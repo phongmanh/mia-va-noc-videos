@@ -16,7 +16,7 @@ python make_episode.py preview episodes/<id>.json 2 9 20  # still frames in out/
 |---|---|---|---|
 | **Bố Ỉn** (Dad, 33) | `bo` | Tired office worker, falls asleep anywhere, pretends to be strict but gives Mía everything | slow, sleepy |
 | **Mẹ Heo** (Mom, 31) | `me` | Runs the house, strict about money and rules, loving underneath. Her raised eyebrow stops everyone | normal |
-| **Mía** (baby girl, 1) | `mia` | Naughty, fast, curious, copies Dad. Two pigtail buns with pink bows, one front tooth, green striped onesie (looks like the page profile picture) | high, cute |
+| **Mía** (little girl, 3 — mẫu giáo) | `mia` | Naughty, fast, curious, copies Dad. Two pigtail buns with pink bows, one front tooth, green striped onesie (looks like the page profile picture) | high, cute |
 | **Nóc** (brown toy poodle) | `noc` | Tiny but acts like the boss of the house. **Never talks — only barks.** Teddy-bear face, pom-pom ears, red collar + gold bell | barks |
 
 Voices: Microsoft Edge neural voices on GitHub (Mẹ + Mía = HoàiMy, Bố = NamMinh, with different speed
