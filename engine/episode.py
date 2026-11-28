@@ -32,7 +32,7 @@ FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "bedroom": 1700, 
 ACTOR_DY = {"me": -40, "bo": 0, "mia": 30, "noc": 100}
 SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.05, "noc": 1.05}
 BATH_SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.15, "noc": 1.25}
-HEAD = {"me": 485, "bo": 475, "mia": 230, "noc": 175}
+HEAD = {"me": 485, "bo": 475, "mia": 240, "noc": 215}
 POSES = {  # (arm_l, arm_r, item angle)
     "stand": (0.25, -0.25, 0.0),
     "hold": (0.25, 1.35, 0.0),

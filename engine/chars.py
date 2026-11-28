@@ -292,7 +292,41 @@ def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
     cr.restore()
 
 
-# ------------------------------------------------------------------ Mía (girl)
+# ------------------------------------------------------------------ Mía (girl) — matches the page profile picture
+HAIR = hexc("#3B2A27")
+MIA_GREEN = hexc("#8DD27E")
+MIA_STRIPE = hexc("#62AD5F")
+MIA_BOW = hexc("#F06BA8")
+
+
+def mia_eye(cr, x, y, mode="open", outer=1):
+    if mode in ("closed", "happy"):
+        eye(cr, x, y, 15, mode)
+        return
+    r = 1.25 if mode == "big" else 1.0
+    ell(cr, x, y, 15 * r, 19 * r, (0.17, 0.11, 0.1), 0)
+    ell(cr, x + 5 * r, y - 6 * r, 7 * r, 7 * r, (1, 1, 1), 0)
+    ell(cr, x - 6 * r, y + 7 * r, 3.5 * r, 3.5 * r, (1, 1, 1), 0)
+    # lashes on the outer top corner
+    ox = x + outer * 13 * r
+    line(cr, [(ox, y - 14 * r), (ox + outer * 9, y - 22 * r)], 4)
+    line(cr, [(ox + outer * 4, y - 6 * r), (ox + outer * 14, y - 11 * r)], 4)
+
+
+def mia_bow(cr, x, y, ang):
+    cr.save()
+    cr.translate(x, y)
+    cr.rotate(ang)
+    for sgn in (-1, 1):
+        cr.move_to(0, 0)
+        cr.line_to(sgn * 26, -14)
+        cr.line_to(sgn * 26, 14)
+        cr.close_path()
+        shape(cr, MIA_BOW, 5)
+    ell(cr, 0, 0, 9, 9, hexc("#E8448C"), 4)
+    cr.restore()
+
+
 def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         arm_l=0.3, arm_r=-0.3, brush=None, head_rot=0.0, step=0.0, teeth=False, point=False, hold=None,
         lie=0.0, sweat=False):
@@ -302,158 +336,185 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
     cr.scale(s * face, s)
     bob = abs(math.sin(step)) * -14 + math.sin(t * 4) * 2
     lx = math.sin(step) * 16
-    for dx, sgn in ((-28, 1), (28, -1)):
-        ell(cr, dx + lx * sgn, -18 + bob * 0.3, 26, 20, hexc("#8ED6A0"))
-    on = hexc("#9BE3AE")
+    for dx, sgn in ((-30, 1), (30, -1)):
+        ell(cr, dx + lx * sgn, -16 + bob * 0.3, 32, 20, MIA_GREEN)
     sh_y = -140 + bob
     if point:
-        arm(cr, 55, sh_y, -math.pi * 0.5, 85, on, lw=24)
-    # body onesie with sugarcane stripes
-    cr.save()
-    cr.translate(0, -85 + bob)
-    cr.scale(72, 82)
-    cr.arc(0, 0, 1, 0, 2 * math.pi)
-    cr.restore()
+        arm(cr, 55, sh_y, -math.pi * 0.5, 85, MIA_GREEN, lw=28)
+    # round onesie with horizontal stripes
+    cy = -88 + bob
+
+    def body_path():
+        cr.save()
+        cr.translate(0, cy)
+        cr.scale(74, 84)
+        cr.arc(0, 0, 1, 0, 2 * math.pi)
+        cr.restore()
+    body_path()
     cr.save()
     cr.clip_preserve()
-    cr.set_source_rgb(*on)
+    cr.set_source_rgb(*MIA_GREEN)
     cr.fill()
-    for i in range(-3, 4):
-        cr.rectangle(i * 26 - 5, -170 + bob, 10, 170)
-    cr.set_source_rgb(*hexc("#6CC58A"))
+    for k in range(4):
+        cr.rectangle(-90, cy - 58 + k * 40, 180, 13)
+    cr.set_source_rgb(*MIA_STRIPE)
     cr.fill()
     cr.restore()
-    cr.translate(0, 0)
-    cr.save()
-    cr.translate(0, -85 + bob)
-    cr.scale(72, 82)
-    cr.arc(0, 0, 1, 0, 2 * math.pi)
-    cr.restore()
+    body_path()
     cr.set_source_rgb(*OUT)
     cr.set_line_width(7)
     cr.stroke()
-    arm(cr, -58, sh_y, arm_l, 70, on, lw=24)
+    arm(cr, -60, sh_y, arm_l, 70, MIA_GREEN, lw=28)
     if not point:
-        hr = arm(cr, 58, sh_y, arm_r, 70, on, lw=24)
+        hr = arm(cr, 60, sh_y, arm_r, 70, MIA_GREEN, lw=28)
         if hold:
             item(cr, hold, hr[0], hr[1] + 8, brush or 0.0, s=0.8)
     # head
-    hy = -230 + bob
+    hy = -240 + bob
     cr.save()
     cr.translate(0, hy + 60)
     cr.rotate(head_rot)
     cr.translate(0, -(hy + 60))
-    ell(cr, 0, hy, 92, 86, SKIN)
-    # curl
-    cr.move_to(-6, hy - 84)
-    cr.curve_to(-30, hy - 130, 30, hy - 150, 22, hy - 110)
-    cr.curve_to(16, hy - 92, -4, hy - 100, 4, hy - 116)
-    cr.set_source_rgb(0.12, 0.1, 0.1)
-    cr.set_line_width(9)
-    cr.stroke()
-    # pink bow on the curl
-    bx, by = 26, hy - 92
+    # pigtail buns and ears (behind the head)
     for sgn in (-1, 1):
-        cr.move_to(bx, by)
-        cr.line_to(bx + sgn * 34, by - 20)
-        cr.line_to(bx + sgn * 34, by + 20)
-        cr.close_path()
-        shape(cr, hexc("#FF7FB0"), 5)
-    ell(cr, bx, by, 10, 10, hexc("#FF5C9A"), 4)
-    eye(cr, -34, hy + 6, 17, eyes)
-    eye(cr, 34, hy + 6, 17, eyes)
-    line(cr, [(-46, hy - 22), (-22, hy - 25)], 5)
-    line(cr, [(22, hy - 25), (46, hy - 22)], 5)
-    ell(cr, -58, hy + 34, 16, 10, CHEEK, 0)
-    ell(cr, 58, hy + 34, 16, 10, CHEEK, 0)
-    mouth(cr, 0, hy + 46, 34, mouth_op, mood, teeth)
+        ell(cr, sgn * 90, hy - 12, 25, 28, HAIR, 6)
+        ell(cr, sgn * 94, hy + 18, 16, 19, SKIN, 6)
+    ell(cr, 0, hy, 98, 92, SKIN)
+    # hair cap with a wavy fringe
+    cr.arc(0, hy, 99, math.pi * 1.07, math.pi * 1.93)
+    cr.curve_to(78, hy - 54, 50, hy - 62, 22, hy - 58)
+    cr.curve_to(10, hy - 48, -6, hy - 46, -16, hy - 58)
+    cr.curve_to(-46, hy - 64, -78, hy - 52, -92, hy - 34)
+    cr.close_path()
+    shape(cr, HAIR, 6)
+    mia_bow(cr, -70, hy - 66, -0.35)
+    mia_bow(cr, 70, hy - 66, 0.35)
+    ex = 38
+    mia_eye(cr, -ex, hy + 8, eyes, -1)
+    mia_eye(cr, ex, hy + 8, eyes, 1)
+    for sgn in (-1, 1):  # thin arched brows
+        cr.move_to(sgn * (ex + 18), hy - 24)
+        cr.curve_to(sgn * (ex + 8), hy - 34, sgn * (ex - 8), hy - 34, sgn * (ex - 18), hy - 26)
+        cr.set_source_rgb(*OUT)
+        cr.set_line_width(5)
+        cr.stroke()
+    ell(cr, -60, hy + 38, 20, 12, hexc("#F4A6A0"), 0)
+    ell(cr, 60, hy + 38, 20, 12, hexc("#F4A6A0"), 0)
+    my = hy + 50
+    if mouth_op <= 0.08 and mood in ("smile", "grin"):
+        w = 26 if mood == "smile" else 36
+        cr.move_to(-w, my - 4)
+        cr.curve_to(-w * 0.5, my + w * 0.9, w * 0.5, my + w * 0.9, w, my - 4)
+        cr.curve_to(w * 0.4, my + 4, -w * 0.4, my + 4, -w, my - 4)
+        shape(cr, hexc("#B8434A"), 5)
+        rrect(cr, -7, my - 1, 14, 11, 2)   # her one front tooth
+        shape(cr, (1, 1, 1), 3)
+    else:
+        mouth(cr, 0, my, 34, mouth_op, mood, teeth)
     if sweat:
-        cr.move_to(88, hy - 50)
-        cr.curve_to(70, hy - 15, 106, hy - 15, 88, hy - 50)
+        cr.move_to(92, hy - 50)
+        cr.curve_to(74, hy - 15, 110, hy - 15, 92, hy - 50)
         shape(cr, (0.6, 0.85, 1.0), 4)
     cr.restore()
     cr.restore()
 
 
-# ------------------------------------------------------------------ Nóc (brown toy poodle)
-BROWN = hexc("#A86B3C")
-BROWN_L = hexc("#C98B57")
-
-
-def pom(cr, x, y, r, n=7):
-    for i in range(n):
-        a = i / n * 2 * math.pi
-        ell(cr, x + math.cos(a) * r * 0.55, y + math.sin(a) * r * 0.55, r * 0.55, r * 0.55, BROWN, 5)
-    ell(cr, x, y, r * 0.75, r * 0.75, BROWN, 0)
-    for i in range(n):
-        a = i / n * 2 * math.pi + 0.3
-        ell(cr, x + math.cos(a) * r * 0.4, y + math.sin(a) * r * 0.4 - 3, r * 0.16, r * 0.16, BROWN_L, 0)
+# ------------------------------------------------------------------ Nóc (brown toy poodle) — matches the profile picture
+NOC_C = hexc("#C27E45")
+NOC_D = hexc("#9A5A2C")
+NOC_M = hexc("#E0AE7E")
 
 
 def noc(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", chin=0.0, step=0.0,
         brush=None, crown=False, point=False, sit=False, hold=None, lie=0.0, sweat=False):
-    """Faces right when face=1."""
+    """Teddy-bear poodle seen from the front; face=1 turns the face a little to the right."""
     cr.save()
     cr.translate(x, y)
     cr.rotate(lie * -math.pi / 2)
     cr.scale(s * face, s)
-    bob = abs(math.sin(step)) * -10
-    lx = math.sin(step) * 14
-    legs = [(-55, 1), (-25, -1), (30, 1), (58, -1)] if not sit else [(30, 1), (58, -1)]
-    for dx, sgn in legs:
-        rrect(cr, dx - 9 + lx * sgn, -70 + bob, 18, 62, 8)
-        shape(cr, BROWN, 5)
-        pom(cr, dx + lx * sgn, -10, 30, 6)
+    bob = abs(math.sin(step)) * -10 + math.sin(t * 3) * 1.5
+    lx = math.sin(step) * 12
     # tail
-    pom(cr, -95, -125 + bob + math.sin(t * 9) * 6, 38, 6)
+    ell(cr, -56, -58 + bob + math.sin(t * 9) * 5, 22, 22, NOC_C, 6)
+    # feet
+    for dx, sgn in ((-28, 1), (28, -1)):
+        ell(cr, dx + lx * sgn, -14, 27, 16, NOC_C, 6)
     # body
-    by = -95 + bob + (15 if sit else 0)
-    for dx in (-50, 0, 45):
-        pom(cr, dx, by, 70, 8)
+    by = -82 + bob + (6 if sit else 0)
+    ell(cr, 0, by + 6, 58, 64, NOC_C)
+    paw = None
     if point:
-        rrect(cr, 50, by - 30, 90, 20, 10)
-        shape(cr, BROWN, 5)
-        pom(cr, 140, by - 20, 26, 6)
+        rrect(cr, 30, by - 48, 100, 30, 15)
+        shape(cr, NOC_C, 6)
+        paw = (130, by - 33)
+        ell(cr, paw[0], paw[1], 20, 20, NOC_C, 6)
     # head
-    hx, hy = 72, -165 + bob - chin * 12
+    hx, hy = 0, -210 + bob - chin * 10
     cr.save()
     cr.translate(hx, hy)
-    cr.rotate(-chin * 0.25)
-    cr.scale(1.3, 1.3)
-    pom(cr, 0, -48, 46, 7)       # top knot
-    pom(cr, -38, 22, 34, 6)     # ear
-    ell(cr, 0, 0, 52, 48, BROWN, 6)
-    ell(cr, 46, 14, 34, 24, BROWN_L, 5)  # snout
-    ell(cr, 76, 6, 11, 9, (0.12, 0.08, 0.08), 0)
-    if eyes == "happy":
-        line(cr, [(10, -10), (20, -20), (30, -10)], 5)
-    elif eyes == "smug":
-        line(cr, [(8, -8), (34, -8)], 6)
-        line(cr, [(8, -18), (34, -14)], 4)
-    else:
-        eye(cr, 20, -8, 12, "big" if eyes == "shock" else "open")
+    cr.rotate(-chin * 0.2)
+    look = 8  # face turned a little toward where he faces
+    for sgn in (-1, 1):  # hanging pom-pom ears
+        for ex_, ey_, r in ((70, -6, 22), (78, 30, 21), (72, 64, 19)):
+            ell(cr, sgn * ex_, ey_, r, r, NOC_D, 6)
+    for kx, ky, r in ((-26, -66, 22), (26, -66, 22), (0, -78, 24), (-13, -100, 19), (15, -101, 19)):
+        ell(cr, kx, ky, r, r, NOC_D, 6)   # top knot
+    ell(cr, 0, 0, 74, 70, NOC_C)
+    ell(cr, look, 30, 30, 26, NOC_M, 0)   # muzzle
+    ell(cr, look, 16, 10, 8, (0.17, 0.11, 0.1), 0)
+    ell(cr, look - 3, 13, 3, 2.5, (1, 1, 1), 0)
+    for sgn in (-1, 1):
+        ex, ey = look + sgn * 32, -6
+        if eyes == "happy":
+            line(cr, [(ex - 12, ey + 4), (ex, ey - 6), (ex + 12, ey + 4)], 6)
+        elif eyes == "smug":
+            line(cr, [(ex - 13, ey), (ex + 13, ey)], 7)
+            line(cr, [(ex - 13, ey - 9), (ex + 13, ey - 6)], 4)
+        elif eyes == "shock":
+            ell(cr, ex, ey, 12, 14, (0.17, 0.11, 0.1), 0)
+            ell(cr, ex + 4, ey - 5, 5, 5, (1, 1, 1), 0)
+        else:  # calm half-closed eyes, like the profile picture
+            cr.move_to(ex - 14, ey)
+            cr.curve_to(ex - 6, ey - 9, ex + 6, ey - 9, ex + 14, ey)
+            cr.curve_to(ex + 6, ey + 5, ex - 6, ey + 5, ex - 14, ey)
+            cr.close_path()
+            shape(cr, (0.17, 0.11, 0.1), 0)
+        ell(cr, look + sgn * 46, 22, 13, 8, CHEEK, 0)
     if mouth_op > 0.08:
-        ell(cr, 52, 36, 14, 6 + mouth_op * 14, (0.55, 0.15, 0.2), 4)
+        ell(cr, look, 40, 12, 5 + mouth_op * 12, (0.55, 0.15, 0.2), 4)
     else:
-        line(cr, [(36, 32), (50, 38), (64, 32)], 4)
+        cr.move_to(look - 12, 36)
+        cr.curve_to(look - 5, 44, look + 5, 44, look + 12, 36)
+        cr.set_source_rgb(*OUT)
+        cr.set_line_width(4)
+        cr.stroke()
     if hold == "toothbrush":
-        toothbrush(cr, 60, 30, brush if brush is not None else 1.2, hexc("#FFD25A"), length=70)
-    elif hold:
-        item(cr, hold, 60, 40, 0.0, s=0.7)
+        toothbrush(cr, look + 30, 40, brush if brush is not None else 1.2, hexc("#FFD25A"), length=70)
+    elif hold and not paw:
+        item(cr, hold, look + 30, 50, 0.0, s=0.7)
     if crown:
-        cr.move_to(-30, -80)
-        for px, py in ((-30, -115), (-12, -95), (4, -122), (20, -95), (38, -115), (38, -80)):
+        cr.move_to(-32, -112)
+        for px, py in ((-36, -150), (-16, -130), (2, -158), (20, -130), (40, -150), (36, -112)):
             cr.line_to(px, py)
         cr.close_path()
         shape(cr, hexc("#FFD25A"), 5)
+    if sweat:
+        cr.move_to(70, -50)
+        cr.curve_to(54, -15, 86, -15, 70, -50)
+        shape(cr, (0.6, 0.85, 1.0), 4)
     cr.restore()
-    # collar + bell
-    cr.save()
-    cr.translate(hx - 10, hy + 46)
-    rrect(cr, -40, -10, 80, 20, 10)
+    if hold and paw and hold != "toothbrush":
+        item(cr, hold, paw[0], paw[1], 0.0, s=0.7)
+    # curved red collar + gold bell
+    cy = hy + 66
+    cr.move_to(-46, cy - 8)
+    cr.curve_to(-20, cy + 8, 20, cy + 8, 46, cy - 8)
+    cr.line_to(48, cy + 8)
+    cr.curve_to(20, cy + 24, -20, cy + 24, -48, cy + 8)
+    cr.close_path()
     shape(cr, hexc("#E8433F"), 5)
-    ell(cr, 6, 22, 13, 13, hexc("#F5C542"), 4)
-    cr.restore()
+    ell(cr, 0, cy + 30, 13, 13, hexc("#F5C542"), 4)
+    line(cr, [(-6, cy + 32), (6, cy + 32)], 3)
     cr.restore()
 
 
