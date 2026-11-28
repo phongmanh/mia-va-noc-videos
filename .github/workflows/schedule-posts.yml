@@ -42,7 +42,6 @@ env:
   AI_LABEL: "true"
   SLOT_SERIES: "07:00=hoc-ngoan,12:00=funny,18:00=bo-hay-me"
   MAX_PER_RUN: "4"     # new episodes made per run
-  MAKE_DRY: "true"     # TEMP: test run, render only
 
 jobs:
   schedule:
