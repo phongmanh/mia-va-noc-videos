@@ -1,0 +1,264 @@
+{
+ "id": "bm04-doi-dien-thoai",
+ "series": "bo-hay-me",
+ "title": "Mía đòi điện thoại",
+ "caption": "Con đòi xem điện thoại: Bố thì \"chút xíu thôi\", Mẹ thì rủ đọc sách 📱📖 Nhà bạn giống Bố hay giống Mẹ? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
+ "question": "Nhà bạn giống Bố hay giống Mẹ?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": false,
+   "length": 4.5,
+   "cast": {
+    "mia": {
+     "x": 540,
+     "face": 1,
+     "pose": "armsup",
+     "eyes": "open"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     0.3,
+     "mia",
+     "say",
+     "Mía muốn xem điện thoại!",
+     "I want to watch the phone!"
+    ],
+    [
+     2.3,
+     "fx",
+     "title",
+     "Mía đòi điện thoại...",
+     2.0
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 11.5,
+   "cast": {
+    "bo": {
+     "x": 300,
+     "face": 1,
+     "pose": "hold",
+     "hold": "phone",
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 560,
+     "face": -1
+    },
+    "noc": {
+     "x": 820,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Cách của Bố",
+     1.5
+    ],
+    [
+     1.6,
+     "bo",
+     "say",
+     "Cho con xem chút thôi nha.",
+     "Just for a little bit, okay?"
+    ],
+    [
+     3.6,
+     "bo",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     3.6,
+     "mia",
+     "set",
+     {
+      "hold": "phone",
+      "pose": "hold",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     4.0,
+     "mia",
+     "say",
+     "Hì hì! Hay quá!",
+     "Hehe! So fun!"
+    ],
+    [
+     5.8,
+     "fx",
+     "title",
+     "1 tiếng sau...",
+     1.6
+    ],
+    [
+     7.4,
+     "bo",
+     "set",
+     {
+      "pose": "raise"
+     }
+    ],
+    [
+     7.5,
+     "bo",
+     "say",
+     "Đưa Bố cất nha con.",
+     "Let Daddy put it away now."
+    ],
+    [
+     9.4,
+     "mia",
+     "shake",
+     0.7
+    ],
+    [
+     9.5,
+     "mia",
+     "say",
+     "Hông! Thêm chút nữa!",
+     "No! A little more!"
+    ],
+    [
+     10.6,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "mood": "flat"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 12,
+   "cast": {
+    "me": {
+     "x": 300,
+     "face": 1,
+     "pose": "hold",
+     "hold": "book",
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 560,
+     "face": -1
+    },
+    "noc": {
+     "x": 820,
+     "face": -1,
+     "sit": true,
+     "hold": "phone"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Cách của Mẹ",
+     1.5
+    ],
+    [
+     1.6,
+     "me",
+     "say",
+     "Mình đọc sách với Mẹ nha?",
+     "How about a book with Mommy?"
+    ],
+    [
+     3.6,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     3.8,
+     "me",
+     "say",
+     "Con mèo kêu sao nè?",
+     "What does the cat say?"
+    ],
+    [
+     5.6,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     5.7,
+     "mia",
+     "say",
+     "Meo meo!",
+     "Meow meow!"
+    ],
+    [
+     7.0,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     7.0,
+     "fx",
+     "hearts",
+     "me",
+     2.0
+    ],
+    [
+     8.6,
+     "fx",
+     "mark",
+     "me",
+     "!",
+     1.2
+    ],
+    [
+     8.6,
+     "noc",
+     "set",
+     {
+      "eyes": "smug",
+      "chin": 0.8
+     }
+    ],
+    [
+     9.2,
+     "noc",
+     "say",
+     "Điện thoại giờ của boss.",
+     "The phone is the boss's now.",
+     "Điện thoại giờ của bót."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,302 @@
+{
+ "id": "fn04-thuong-ai-nhat",
+ "series": "funny",
+ "title": "Mía thương ai nhất?",
+ "caption": "Bố Mẹ nào cũng từng hỏi câu này... và đây là câu trả lời không ai ngờ 😂 Bé nhà bạn trả lời sao? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #bonha",
+ "question": "Hỏi thử bé nhà bạn: thương ai nhất?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": false,
+   "length": 12,
+   "cast": {
+    "bo": {
+     "x": 230,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "mia": {
+     "x": 480,
+     "face": -1
+    },
+    "me": {
+     "x": 730,
+     "face": -1,
+     "eyes": "open"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "bo",
+     "say",
+     "Mía thương Bố nhất, đúng hông?",
+     "You love Daddy most, right?"
+    ],
+    [
+     2.4,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     2.5,
+     "me",
+     "set",
+     {
+      "brow": 0.6
+     }
+    ],
+    [
+     2.6,
+     "me",
+     "say",
+     "Mía thương Mẹ nhất chứ!",
+     "You love Mommy most!"
+    ],
+    [
+     4.6,
+     "bo",
+     "set",
+     {
+      "pose": "hold",
+      "hold": "ball"
+     }
+    ],
+    [
+     4.6,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     4.7,
+     "bo",
+     "say",
+     "Bố mua bóng cho con nè!",
+     "Daddy got you a ball!"
+    ],
+    [
+     6.8,
+     "me",
+     "set",
+     {
+      "pose": "hold",
+      "hold": "candy",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     6.8,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     6.9,
+     "me",
+     "say",
+     "Mẹ có kẹo nè!",
+     "Mommy has candy!"
+    ],
+    [
+     8.6,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     8.8,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     8.8,
+     "fx",
+     "mark",
+     "mia",
+     "?",
+     1.2
+    ],
+    [
+     9.8,
+     "fx",
+     "title",
+     "Mía chọn...",
+     1.8
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 14,
+   "cast": {
+    "bo": {
+     "x": 190,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "mia": {
+     "x": 420,
+     "face": -1
+    },
+    "noc": {
+     "x": 640,
+     "face": -1,
+     "sit": true
+    },
+    "me": {
+     "x": 870,
+     "face": -1,
+     "eyes": "open"
+    }
+   },
+   "events": [
+    [
+     0.4,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     0.6,
+     "mia",
+     "set",
+     {
+      "pose": "hug",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     0.7,
+     "mia",
+     "say",
+     "Mía thương Nóc nhất!",
+     "I love Nóc the most!"
+    ],
+    [
+     2.4,
+     "fx",
+     "hearts",
+     "noc",
+     2.0
+    ],
+    [
+     2.6,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat",
+      "sweat": true
+     }
+    ],
+    [
+     2.6,
+     "me",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat",
+      "brow": 1
+     }
+    ],
+    [
+     2.7,
+     "fx",
+     "mark",
+     "bo",
+     "!?",
+     1.4
+    ],
+    [
+     3.0,
+     "camera",
+     "zoom",
+     "bo",
+     1.6,
+     1.6
+    ],
+    [
+     5.0,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     5.0,
+     "mia",
+     "set",
+     {
+      "pose": "armsup"
+     }
+    ],
+    [
+     5.2,
+     "mia",
+     "say",
+     "Thương cả Bố Mẹ nữa!",
+     "And Daddy and Mommy too!"
+    ],
+    [
+     7.0,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "sweat": false
+     }
+    ],
+    [
+     7.0,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "brow": 0
+     }
+    ],
+    [
+     7.1,
+     "fx",
+     "hearts",
+     "me",
+     2.2
+    ],
+    [
+     7.3,
+     "fx",
+     "hearts",
+     "bo",
+     2.2
+    ],
+    [
+     9.8,
+     "noc",
+     "set",
+     {
+      "eyes": "smug",
+      "chin": 1,
+      "crown": true
+     }
+    ],
+    [
+     10.0,
+     "noc",
+     "say",
+     "Nhưng boss vẫn số một.",
+     "But the boss is still number one.",
+     "Nhưng bót vẫn số một."
+    ]
+   ]
+  }
+ ]
+}

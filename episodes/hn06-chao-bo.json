@@ -1,0 +1,236 @@
+{
+ "id": "hn06-chao-bo",
+ "series": "hoc-ngoan",
+ "title": "Tập 6: Chào Bố đi làm về",
+ "lesson": "When a grown-up comes home, stop and greet them: \"Con chào Bố ạ!\"",
+ "caption": "Bố đi làm về mà con mải chơi, Bố buồn ghê 🥺 Mía học cách chào rồi nè! Bé nhà bạn có tự chào khi Bố Mẹ về không? 👇\n#MiaVaNoc #MiaHocNgoan #daycon #lehoi #hoathinh #giadinh",
+ "question": "Bé nhà bạn có tự chào khi Bố Mẹ về không?",
+ "scenes": [
+  {
+   "set": "living_door",
+   "night": true,
+   "length": 12,
+   "cast": {
+    "bo": {
+     "x": -300,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "mia": {
+     "x": 540,
+     "face": 1,
+     "hold": "ball",
+     "pose": "hold",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 800,
+     "face": -1,
+     "sit": true
+    },
+    "me": {
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "bo",
+     "enter",
+     260,
+     1.0
+    ],
+    [
+     0.3,
+     "bo",
+     "say",
+     "Bố về rồi đây!",
+     "Daddy's home!"
+    ],
+    [
+     2.0,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     2.4,
+     "bo",
+     "say",
+     "Mía ơi... Bố về nè.",
+     "Mía... Daddy's home."
+    ],
+    [
+     4.4,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     4.8,
+     "bo",
+     "set",
+     {
+      "mood": "sad",
+      "eyes": "open"
+     }
+    ],
+    [
+     4.9,
+     "fx",
+     "mark",
+     "bo",
+     "?",
+     1.2
+    ],
+    [
+     6.2,
+     "camera",
+     "zoom",
+     "bo",
+     1.6,
+     2.4
+    ],
+    [
+     6.4,
+     "me",
+     "say",
+     "Con mải chơi, không chào, Bố buồn lắm.",
+     "You didn't say hi, Daddy feels sad."
+    ],
+    [
+     9.6,
+     "noc",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "living_door",
+   "night": true,
+   "length": 15,
+   "cast": {
+    "bo": {
+     "x": 260,
+     "face": 1,
+     "mood": "sad",
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 640,
+     "face": 1,
+     "hold": "ball",
+     "pose": "hold"
+    },
+    "noc": {
+     "x": 880,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     0.3,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     1.2
+    ],
+    [
+     1.0,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     1.2,
+     "mia",
+     "walk",
+     500,
+     1.0
+    ],
+    [
+     2.3,
+     "mia",
+     "set",
+     {
+      "pose": "hug",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     2.4,
+     "mia",
+     "say",
+     "Con chào Bố ạ!",
+     "Hello, Daddy!"
+    ],
+    [
+     4.2,
+     "bo",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     4.2,
+     "fx",
+     "hearts",
+     "bo",
+     2.6
+    ],
+    [
+     4.4,
+     "bo",
+     "say",
+     "Ngoan quá! Bố hết mệt luôn.",
+     "So sweet! I'm not tired anymore."
+    ],
+    [
+     6.6,
+     "fx",
+     "tip",
+     "Người lớn đi đâu về, nhớ chào",
+     "\"Con chào Bố ạ!\"",
+     5.0
+    ],
+    [
+     11.8,
+     "noc",
+     "set",
+     {
+      "eyes": "smug",
+      "chin": 0.8,
+      "mood": "smile"
+     }
+    ],
+    [
+     12.0,
+     "noc",
+     "say",
+     "Boss chào bằng đuôi.",
+     "The boss says hi with his tail.",
+     "Bót chào bằng đuôi."
+    ]
+   ]
+  }
+ ]
+}

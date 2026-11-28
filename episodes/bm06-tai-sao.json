@@ -1,0 +1,235 @@
+{
+ "id": "bm06-tai-sao",
+ "series": "bo-hay-me",
+ "title": "Mía hỏi \"Tại sao?\"",
+ "caption": "Con hỏi \"tại sao\" không ngừng: Bố thì trả lời tới... ngủ luôn, Mẹ thì hỏi lại con 🤔 Nhà bạn giống Bố hay giống Mẹ? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
+ "question": "Nhà bạn giống Bố hay giống Mẹ?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": true,
+   "length": 4.5,
+   "cast": {
+    "mia": {
+     "x": 540,
+     "face": 1,
+     "eyes": "open"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "say",
+     "Tại sao? Tại sao vậy?",
+     "Why? Why is that?"
+    ],
+    [
+     2.2,
+     "fx",
+     "title",
+     "Mía hỏi \"Tại sao?\"...",
+     2.1
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": true,
+   "length": 13,
+   "cast": {
+    "bo": {
+     "x": 300,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 560,
+     "face": -1
+    },
+    "noc": {
+     "x": 820,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Cách của Bố",
+     1.5
+    ],
+    [
+     1.6,
+     "mia",
+     "say",
+     "Sao trời tối vậy Bố?",
+     "Why is it dark, Daddy?"
+    ],
+    [
+     3.6,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     3.7,
+     "bo",
+     "say",
+     "Vì ông mặt trời đi ngủ.",
+     "Because Mr. Sun went to sleep."
+    ],
+    [
+     6.0,
+     "mia",
+     "say",
+     "Sao ông đi ngủ?",
+     "Why did he go to sleep?"
+    ],
+    [
+     7.6,
+     "bo",
+     "set",
+     {
+      "eyes": "sleepy",
+      "mood": "flat"
+     }
+    ],
+    [
+     7.8,
+     "bo",
+     "say",
+     "Vì... ông mệt... giống Bố.",
+     "Because... he's tired... like me."
+    ],
+    [
+     10.2,
+     "bo",
+     "sleep",
+     2.8
+    ],
+    [
+     10.6,
+     "mia",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": true,
+   "length": 13,
+   "cast": {
+    "me": {
+     "x": 300,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 560,
+     "face": -1
+    },
+    "noc": {
+     "x": 820,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Cách của Mẹ",
+     1.5
+    ],
+    [
+     1.6,
+     "mia",
+     "say",
+     "Sao Nóc nhiều lông vậy Mẹ?",
+     "Why is Nóc so fluffy, Mommy?"
+    ],
+    [
+     3.8,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     3.9,
+     "me",
+     "say",
+     "Con nghĩ sao nè?",
+     "What do you think?"
+    ],
+    [
+     5.4,
+     "fx",
+     "mark",
+     "mia",
+     "?",
+     1.2
+    ],
+    [
+     6.4,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     6.5,
+     "mia",
+     "say",
+     "Vì Nóc sợ lạnh!",
+     "Because Nóc gets cold!"
+    ],
+    [
+     8.0,
+     "fx",
+     "hearts",
+     "me",
+     1.8
+    ],
+    [
+     9.6,
+     "mia",
+     "say",
+     "Vậy sao Bố ngủ hoài?",
+     "Then why does Daddy always sleep?"
+    ],
+    [
+     11.4,
+     "me",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     11.4,
+     "fx",
+     "mark",
+     "me",
+     "!?",
+     1.4
+    ]
+   ]
+  }
+ ]
+}

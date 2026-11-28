@@ -1,0 +1,273 @@
+{
+ "id": "hn05-rua-tay",
+ "series": "hoc-ngoan",
+ "title": "Tập 5: Rửa tay trước khi ăn",
+ "lesson": "Wash hands with soap for 20 seconds before eating and after using the toilet.",
+ "caption": "Chơi xong là đòi ăn liền? Cho bé xem vi khuẩn trên tay đi đâu 🧼🙌 Bé nhà bạn có chịu rửa tay trước khi ăn không? 👇\n#MiaVaNoc #MiaHocNgoan #daycon #ruatay #hoathinh #giadinh",
+ "question": "Bé nhà bạn có chịu rửa tay trước khi ăn không?",
+ "scenes": [
+  {
+   "set": "kitchen",
+   "night": false,
+   "length": 8.5,
+   "cast": {
+    "me": {
+     "x": 260,
+     "face": 1,
+     "pose": "hold",
+     "hold": "bowl",
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 1350,
+     "face": -1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 820,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "mia",
+     "run",
+     560,
+     0.9
+    ],
+    [
+     0.4,
+     "mia",
+     "say",
+     "Mía đói! Ăn liền!",
+     "I'm hungry! Food now!"
+    ],
+    [
+     2.2,
+     "me",
+     "set",
+     {
+      "brow": 0.8
+     }
+    ],
+    [
+     2.4,
+     "me",
+     "say",
+     "Khoan! Con rửa tay chưa?",
+     "Wait! Did you wash your hands?"
+    ],
+    [
+     4.5,
+     "mia",
+     "set",
+     {
+      "pose": "armsup",
+      "mood": "smile",
+      "eyes": "open"
+     }
+    ],
+    [
+     4.6,
+     "mia",
+     "say",
+     "Tay Mía sạch mà!",
+     "My hands are clean!"
+    ],
+    [
+     6.6,
+     "fx",
+     "title",
+     "Nếu không rửa tay...",
+     1.8
+    ]
+   ]
+  },
+  {
+   "set": "tooth",
+   "length": 9,
+   "cast": {
+    "me": {
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.3,
+     "me",
+     "say",
+     "Tay vừa chơi xong có nhiều vi khuẩn.",
+     "Hands after playing have lots of germs."
+    ],
+    [
+     2.61,
+     "tooth",
+     "set",
+     {
+      "mood": "worried",
+      "germs": 6,
+      "food": true
+     }
+    ],
+    [
+     4.4,
+     "me",
+     "say",
+     "Ăn vào, bụng con sẽ đau đó.",
+     "Eat them, and your tummy will hurt."
+    ],
+    [
+     6.4,
+     "tooth",
+     "set",
+     {
+      "mood": "hurt"
+     }
+    ],
+    [
+     6.6,
+     "sfx",
+     "sad"
+    ]
+   ]
+  },
+  {
+   "set": "bathroom",
+   "length": 12,
+   "cast": {
+    "mia": {
+     "x": 420,
+     "face": 1,
+     "pose": "raise",
+     "eyes": "open"
+    },
+    "noc": {
+     "x": 700,
+     "face": -1
+    },
+    "me": {
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     1.2
+    ],
+    [
+     0.4,
+     "me",
+     "say",
+     "Xoa xà phòng, đếm tới hai mươi nha.",
+     "Rub with soap and count to twenty."
+    ],
+    [
+     2.8,
+     "fx",
+     "bubbles",
+     "mia",
+     3.6
+    ],
+    [
+     2.8,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     3.0,
+     "mia",
+     "say",
+     "Một, hai, ba... hai mươi!",
+     "One, two, three... twenty!"
+    ],
+    [
+     5.6,
+     "fx",
+     "sparkle",
+     "mia",
+     1.4
+    ],
+    [
+     6.4,
+     "fx",
+     "tip",
+     "Rửa tay với xà phòng 20 giây",
+     "trước khi ăn, sau khi đi vệ sinh",
+     5.0
+    ],
+    [
+     7.2,
+     "noc",
+     "jump",
+     0.5
+    ]
+   ]
+  },
+  {
+   "set": "kitchen",
+   "night": false,
+   "length": 7,
+   "cast": {
+    "me": {
+     "x": 330,
+     "face": 1,
+     "pose": "hold",
+     "hold": "spoon",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "mia": {
+     "x": 560,
+     "face": -1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 820,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.3,
+     "mia",
+     "say",
+     "Tay sạch rồi! Ăn thôi!",
+     "Clean hands! Let's eat!"
+    ],
+    [
+     2.3,
+     "mia",
+     "eat",
+     2.4
+    ],
+    [
+     2.5,
+     "fx",
+     "hearts",
+     "me",
+     2.2
+    ],
+    [
+     2.7,
+     "me",
+     "say",
+     "Giỏi quá! Ăn ngon nha con.",
+     "Well done! Enjoy your food."
+    ]
+   ]
+  }
+ ]
+}

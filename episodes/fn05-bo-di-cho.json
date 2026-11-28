@@ -1,0 +1,261 @@
+{
+ "id": "fn05-bo-di-cho",
+ "series": "funny",
+ "title": "Bố đi chợ",
+ "caption": "Vợ dặn mua rau với trứng... chồng mang về thứ khác 🌸🍬 Tag ông bố đi chợ kiểu này! 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #bonha",
+ "question": "Tag ông bố đi chợ kiểu này!",
+ "scenes": [
+  {
+   "set": "living_door",
+   "night": false,
+   "length": 9,
+   "cast": {
+    "mia": {
+     "x": 230,
+     "face": 1
+    },
+    "me": {
+     "x": 470,
+     "face": 1,
+     "eyes": "open",
+     "pose": "hips"
+    },
+    "bo": {
+     "x": 720,
+     "face": -1,
+     "eyes": "open"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "me",
+     "say",
+     "Anh đi chợ mua rau với trứng nha.",
+     "Go buy veggies and eggs, okay?"
+    ],
+    [
+     2.6,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     2.7,
+     "bo",
+     "say",
+     "Rau, trứng. Nhớ rồi!",
+     "Veggies, eggs. Got it!"
+    ],
+    [
+     4.8,
+     "bo",
+     "exit",
+     1350,
+     1.2
+    ],
+    [
+     6.6,
+     "fx",
+     "title",
+     "1 tiếng sau...",
+     2.0
+    ]
+   ]
+  },
+  {
+   "set": "living_door",
+   "night": false,
+   "length": 10.5,
+   "cast": {
+    "me": {
+     "x": 300,
+     "face": 1,
+     "eyes": "open",
+     "pose": "hips"
+    },
+    "bo": {
+     "x": 1350,
+     "face": -1,
+     "eyes": "happy",
+     "mood": "grin",
+     "pose": "hold",
+     "hold": "flower"
+    }
+   },
+   "events": [
+    [
+     0.1,
+     "bo",
+     "enter",
+     620,
+     1.2
+    ],
+    [
+     1.5,
+     "me",
+     "set",
+     {
+      "brow": 0.8
+     }
+    ],
+    [
+     1.6,
+     "me",
+     "say",
+     "Rau với trứng đâu anh?",
+     "Where are the veggies and eggs?"
+    ],
+    [
+     3.6,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "mood": "smile"
+     }
+    ],
+    [
+     3.8,
+     "bo",
+     "say",
+     "Anh quên... nhưng có hoa cho em!",
+     "I forgot... but I got you flowers!"
+    ],
+    [
+     6.6,
+     "me",
+     "set",
+     {
+      "brow": 0,
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     6.6,
+     "fx",
+     "hearts",
+     "me",
+     2.2
+    ],
+    [
+     6.8,
+     "me",
+     "say",
+     "Thôi... tha cho anh lần này.",
+     "Fine... I'll let it slide this time."
+    ]
+   ]
+  },
+  {
+   "set": "living_door",
+   "night": false,
+   "length": 10,
+   "cast": {
+    "noc": {
+     "x": 180,
+     "face": 1,
+     "sit": true
+    },
+    "me": {
+     "x": 400,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "bo": {
+     "x": 630,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "mia": {
+     "x": 1350,
+     "face": -1,
+     "eyes": "happy",
+     "mood": "grin",
+     "pose": "hold",
+     "hold": "candy"
+    }
+   },
+   "events": [
+    [
+     0.1,
+     "mia",
+     "enter",
+     870,
+     0.9
+    ],
+    [
+     1.0,
+     "bo",
+     "face",
+     -1
+    ],
+    [
+     1.2,
+     "mia",
+     "say",
+     "Bố mua kẹo cho Mía nữa nè!",
+     "Daddy bought me candy too!"
+    ],
+    [
+     3.4,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true,
+      "mood": "flat"
+     }
+    ],
+    [
+     3.4,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     1.2
+    ],
+    [
+     3.5,
+     "me",
+     "set",
+     {
+      "brow": 1,
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     3.6,
+     "me",
+     "say",
+     "Nhớ mua kẹo mà quên rau hả?",
+     "You remembered candy but forgot veggies?"
+    ],
+    [
+     6.2,
+     "noc",
+     "set",
+     {
+      "eyes": "smug",
+      "chin": 0.8
+     }
+    ],
+    [
+     6.4,
+     "noc",
+     "say",
+     "Lần sau boss đi chợ.",
+     "Next time the boss goes shopping.",
+     "Lần sau bót đi chợ."
+    ]
+   ]
+  }
+ ]
+}

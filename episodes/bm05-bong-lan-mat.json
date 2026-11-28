@@ -1,0 +1,301 @@
+{
+ "id": "bm05-bong-lan-mat",
+ "series": "bo-hay-me",
+ "title": "Mía khóc nhè",
+ "caption": "Con khóc vì mất đồ chơi: Bố thì làm trò, Mẹ thì ôm rồi cùng đi tìm 🥹 Nhà bạn giống Bố hay giống Mẹ? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
+ "question": "Nhà bạn giống Bố hay giống Mẹ?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": false,
+   "length": 4.5,
+   "cast": {
+    "mia": {
+     "x": 540,
+     "face": 1,
+     "mood": "cry",
+     "eyes": "closed"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "say",
+     "Hu hu... bóng mất rồi!",
+     "Waah... my ball is gone!"
+    ],
+    [
+     2.3,
+     "fx",
+     "title",
+     "Mía khóc nhè...",
+     2.0
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 12,
+   "cast": {
+    "bo": {
+     "x": 300,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 560,
+     "face": -1,
+     "mood": "cry",
+     "eyes": "closed"
+    },
+    "noc": {
+     "x": 820,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Cách của Bố",
+     1.5
+    ],
+    [
+     1.6,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "teeth": true
+     }
+    ],
+    [
+     1.6,
+     "bo",
+     "say",
+     "Nín đi, Bố làm trò nè!",
+     "Don't cry, watch Daddy's trick!"
+    ],
+    [
+     3.6,
+     "bo",
+     "set",
+     {
+      "pose": "armsup"
+     }
+    ],
+    [
+     3.6,
+     "bo",
+     "jump",
+     0.5
+    ],
+    [
+     4.2,
+     "bo",
+     "shake",
+     0.6
+    ],
+    [
+     4.8,
+     "bo",
+     "jump",
+     0.5
+    ],
+    [
+     5.0,
+     "sfx",
+     "boing"
+    ],
+    [
+     5.4,
+     "mia",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     5.6,
+     "mia",
+     "say",
+     "Hì hì! Bố vui quá!",
+     "Hehe! Daddy's so funny!"
+    ],
+    [
+     7.6,
+     "mia",
+     "set",
+     {
+      "mood": "flat",
+      "eyes": "open"
+     }
+    ],
+    [
+     7.8,
+     "mia",
+     "say",
+     "Ủa... mà bóng đâu?",
+     "Wait... where's my ball?"
+    ],
+    [
+     9.6,
+     "mia",
+     "set",
+     {
+      "mood": "cry",
+      "eyes": "closed"
+     }
+    ],
+    [
+     9.7,
+     "bo",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "shock",
+      "mood": "flat",
+      "sweat": true,
+      "teeth": false
+     }
+    ],
+    [
+     9.8,
+     "fx",
+     "mark",
+     "bo",
+     "!?",
+     1.4
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 12.5,
+   "cast": {
+    "me": {
+     "x": 300,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 540,
+     "face": -1,
+     "mood": "cry",
+     "eyes": "closed"
+    },
+    "noc": {
+     "x": 820,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Cách của Mẹ",
+     1.5
+    ],
+    [
+     1.4,
+     "me",
+     "set",
+     {
+      "pose": "hug",
+      "eyes": "happy"
+     }
+    ],
+    [
+     1.6,
+     "me",
+     "say",
+     "Mẹ ôm nè. Mình cùng tìm nha.",
+     "Here's a hug. Let's look together."
+    ],
+    [
+     4.0,
+     "mia",
+     "set",
+     {
+      "mood": "smile",
+      "eyes": "open"
+     }
+    ],
+    [
+     4.2,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     4.4,
+     "mia",
+     "say",
+     "Bóng ơi, bóng đâu rồi?",
+     "Ball, where are you?"
+    ],
+    [
+     6.4,
+     "noc",
+     "set",
+     {
+      "sit": false,
+      "hold": "ball"
+     }
+    ],
+    [
+     6.5,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     1.2
+    ],
+    [
+     6.6,
+     "sfx",
+     "pop"
+    ],
+    [
+     7.4,
+     "mia",
+     "point",
+     1.8
+    ],
+    [
+     7.5,
+     "mia",
+     "say",
+     "Nóc ngồi lên bóng nãy giờ!",
+     "Nóc was sitting on it all along!"
+    ],
+    [
+     9.8,
+     "noc",
+     "set",
+     {
+      "eyes": "smug",
+      "chin": 0.8
+     }
+    ],
+    [
+     10.0,
+     "noc",
+     "say",
+     "Boss ấp trứng mà.",
+     "The boss was hatching an egg.",
+     "Bót ấp trứng mà."
+    ]
+   ]
+  }
+ ]
+}
