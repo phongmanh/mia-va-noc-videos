@@ -42,6 +42,7 @@ env:
   AI_LABEL: "true"
   SLOT_SERIES: "07:00=hoc-ngoan,12:00=funny,18:00=bo-hay-me"
   MAX_PER_RUN: "4"     # new episodes made per run
+  MAKE_DRY: "true"     # TEMP: test run, render only
 
 jobs:
   schedule:
@@ -60,6 +61,8 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
           pip install -r requirements.txt
           mkdir -p ~/.local/share/fonts && cp assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
+          fc-list | grep -q "Be Vietnam Pro" && echo "font OK"
+          ffmpeg -hide_banner -filters | grep -q rubberband && echo "rubberband OK"
 
       - name: Cache voice model
         uses: actions/cache@v4

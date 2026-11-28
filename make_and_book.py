@@ -51,6 +51,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--max", type=int, default=int(os.environ.get("MAX_PER_RUN", "3")))
     a = ap.parse_args()
+    if os.environ.get("MAKE_DRY", "").lower() == "true":
+        a.dry_run = True
     cfg = autopost.Config.load(need_token=not a.dry_run)
     state = autopost.load_state()
     made = load_made()
