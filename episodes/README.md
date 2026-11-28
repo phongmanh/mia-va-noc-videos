@@ -27,7 +27,7 @@ engine automatically pushes later events back when a line would run into the nex
 
 | `series` | Time | Shape | End card |
 |---|---|---|---|
-| `hoc-ngoan` — **Mía học ngoan** | 07:00 | Mía does something wrong → the family (often Nóc) shows her the right way, warm and funny. One clear, true lesson for small kids (`"lesson"`), and a `fx tip` card that states it. | `"question"` for parents, e.g. "Bé nhà bạn có chịu ...?" |
+| `hoc-ngoan` — **Mía học ngoan** | 07:00 | Must **explain why**: (1) Mía refuses / does it wrong → (2) show **what happens if she doesn't** (simple, true cause → effect, e.g. the `tooth` close-up set with germs and a cavity, or an "imagine" scene with `fx title` "Nếu không...", "Vài tuần sau...") → (3) she understands and does it right → (4) a `fx tip` card with the exact habit (how often / how long). One clear, true, safe lesson for small kids (`"lesson"`). Scary is fine only as mild cartoon (no blood, no doctors with needles). | `"question"` for parents, e.g. "Bé nhà bạn có chịu ...?" |
 | `funny` — **Nhà có Nóc** | 12:00 | A family mess with a twist. Hook → build → twist → Nóc reacts last. | e.g. "Tag bố nhà bạn!" |
 | `bo-hay-me` — **Bố hay Mẹ?** | 18:00 | Bố and Mẹ handle the same problem in opposite ways (scene for each), Mía/Nóc react. Don't say who is right. | the vote: "Nhà bạn giống Bố hay giống Mẹ?" |
 
@@ -53,7 +53,7 @@ Scene:
 
 ```json
 {
-  "set": "living",          // living | living_door (with bedroom door) | bathroom | kitchen | bedroom
+  "set": "living",          // living | living_door (with bedroom door) | bathroom | kitchen | bedroom | tooth
   "night": true,            // window shows night (default true)
   "length": 12,             // seconds
   "cast": {                 // who is in the scene + how they start
@@ -71,9 +71,9 @@ In `bathroom` everyone stands behind the sink counter (only the top half shows) 
 ### Start state / `set` values
 
 `x`, `face` (1 = looks right, -1 = left), `pose` (`stand`, `hold`, `raise`, `armsup`, `shrug`, `hips`,
-`wave`, `hug`), `hold` (`toothbrush`, `toothbrush_blue`, `bowl`, `spoon`, `phone`, `book`, `ball`, `candy`,
+`wave`, `hug`, `cheek` = hand on cheek (toothache)), `hold` (`toothbrush`, `toothbrush_blue`, `bowl`, `spoon`, `phone`, `book`, `ball`, `candy`,
 `remote`, `flower`, or `null`), `eyes` (`open`, `happy`, `shock`, `sleepy`, `smug`, `closed`),
-`mood` (`smile`, `grin`, `sad`, `flat`), `brow` (Mẹ only, 0–1: the raised eyebrow), `sweat` (true/false),
+`mood` (`smile`, `grin`, `sad`, `flat`, `cry` = tears), `brow` (Mẹ only, 0–1: the raised eyebrow), `sweat` (true/false),
 `crown` (Nóc), `chin` (Nóc 0–1, proud), `teeth` (show teeth with `grin`), `visible`, `dy` (move up/down px),
 `sit` (Nóc).
 
@@ -101,7 +101,9 @@ In `bathroom` everyone stands behind the sink counter (only the top half shows) 
 | `[t, "fx", "hearts", "mia", 2]` / `"zzz"` / `"bubbles"` | Floating hearts / zzz / bubbles. |
 | `[t, "fx", "tip", "Line 1", "line 2", 4]` | The lesson card at the bottom (Mía học ngoan). |
 | `[t, "fx", "title", "Bố làm thế này...", 2]` | Big text in the middle (e.g. before each side in Bố hay Mẹ?). |
+| `[t, "tooth", "set", {"mood": "worried", "germs": 6, "food": true, "cavity": 1, "shine": false}]` | Only in the `tooth` set (inside the mouth): a big tooth with a face. `mood` happy / worried / hurt, `germs` 0–10 green germs (pop in), `food` leftover bits, `cavity` 0–1 black hole (grows), `shine` sparkles. Put a hidden actor in the cast (`{"noc": {"visible": false}}`) to narrate. |
+| `[t, "tooth", "brush", 2.5]` | A giant toothbrush sweeps the germs away. |
 | `[t, "sfx", "boing"]` | Sound: `ting`, `boing`, `whoosh`, `thud`, `pop`, `jingle`, `snore`, `sad`, `tada`, `ding`. |
 
 Scene changes (circle wipe), background music, end card and the series badge are added automatically.
-See `hn01-danh-rang.json` for a full example.
+See `hn01b-vi-sao-danh-rang.json` for a full Mía học ngoan example (with the tooth close-up).
