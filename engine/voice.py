@@ -1,4 +1,5 @@
-"""Vietnamese voices: Piper (vi_VN-vais1000-medium) + rubberband pitch per character. Cached by text."""
+"""Vietnamese voices. Main: Kokoro-Vietnamese (offline, runs on the GitHub runner).
+Backup 1: Microsoft Edge voices (online). Backup 2: Piper + rubberband pitch. Cached by text."""
 import glob
 import hashlib
 import io
@@ -24,7 +25,17 @@ EDGE = {
     "mia": ("vi-VN-HoaiMyNeural", "-5%", "+30Hz"),
     "noc": ("vi-VN-NamMinhNeural", "-20%", "-25Hz"),
 }
-ENGINE = os.environ.get("VOICE_ENGINE", "edge")   # "edge" or "piper"
+# Main voices: Kokoro-Vietnamese (chosen Nov 2026). character -> (voice, speed, extra ffmpeg filter)
+# Mẹ and Bố are left natural; Mía is a little higher and quicker so she sounds like a small kid.
+KOKORO = {
+    "me": ("mai_linh", 0.97, ""),
+    "bo": ("manh_dung", 0.93, ""),
+    "mia": ("thuc_trinh", 1.0, "rubberband=pitch=1.12:tempo=1.06,"),
+}
+ENGINE = os.environ.get("VOICE_ENGINE", "kokoro")   # "kokoro", "edge" or "piper"
+_kokoro_ok = None
+_kokoro_tts = None
+_kokoro_packs = {}
 TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
         "silenceremove=start_periods=1:start_threshold=-45dB,areverse,adelay=60,apad=pad_dur=0.08")
 _edge_ok = None
@@ -59,10 +70,45 @@ def _piper():
     return _voice
 
 
+def _kokoro(who, text, out):
+    """Kokoro-Vietnamese voice -> trimmed 48 kHz wav. Returns True on success."""
+    global _kokoro_ok, _kokoro_tts
+    if ENGINE != "kokoro" or _kokoro_ok is False:
+        return False
+    try:
+        import soundfile as sf
+        import torch
+        from huggingface_hub import hf_hub_download
+        from kokoro_vietnamese import KokoroVietnamese
+        from kokoro_vietnamese.core import DEFAULT_HF_REPO_ID, VOICES
+        v, speed, extra = KOKORO[who]
+        if _kokoro_tts is None:
+            _kokoro_tts = KokoroVietnamese(device="cpu", voice=v)
+        if v not in _kokoro_packs:
+            path = hf_hub_download(DEFAULT_HF_REPO_ID, VOICES[v]["filename"])
+            _kokoro_packs[v] = torch.load(path, map_location="cpu", weights_only=True)
+        _kokoro_tts.voicepack = _kokoro_packs[v]
+        audio, _ = _kokoro_tts.synthesize(text, speed=speed)
+        raw = out.with_name(out.stem + "_raw.wav")
+        sf.write(str(raw), audio, 24000)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af",
+                        f"{TRIM},{extra}loudnorm=I=-16:TP=-1.5,aresample={SR}", "-ac", "1",
+                        "-c:a", "pcm_s16le", str(out)], check=True)
+        raw.unlink(missing_ok=True)
+        _kokoro_ok = True
+        return True
+    except Exception as e:
+        print(f"kokoro voice failed: {str(e)[:200]}")
+        if _kokoro_ok is None:
+            _kokoro_ok = False    # never worked in this run: use the Edge / Piper backups
+            print("::warning::Kokoro voices unavailable, using backup voices")
+        return False
+
+
 def _edge(who, text, out):
     """Edge neural voice -> trimmed 48 kHz wav. Returns True on success."""
     global _edge_ok
-    if ENGINE != "edge" or _edge_ok is False:
+    if ENGINE == "piper" or _edge_ok is False:
         return False
     import asyncio
     try:
@@ -113,12 +159,18 @@ def bark_line(text: str) -> np.ndarray:
 
 
 def speak(who: str, text: str) -> np.ndarray:
-    """Return mono float32 audio at 48 kHz for one line (Edge voice, else Piper backup).
+    """Return mono float32 audio at 48 kHz for one line (Kokoro, else Edge, else Piper).
     Nóc only barks."""
     if who == "noc" and BARKS:
         return bark_line(text)
     CACHE.mkdir(parents=True, exist_ok=True)
-    if ENGINE == "edge":
+    if ENGINE == "kokoro":
+        key = hashlib.sha1(f"kokoro|{who}|{text}|{KOKORO[who]}".encode()).hexdigest()[:16]
+        out = CACHE / f"{key}.wav"
+        if out.exists() or _kokoro(who, text, out):
+            w = wave.open(str(out))
+            return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    if ENGINE in ("kokoro", "edge"):
         key = hashlib.sha1(f"edge|{who}|{text}|{EDGE[who]}".encode()).hexdigest()[:16]
         out = CACHE / f"{key}.wav"
         if out.exists() or _edge(who, text, out):

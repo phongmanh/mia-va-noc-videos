@@ -58,16 +58,19 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
+          pip install torch --index-url https://download.pytorch.org/whl/cpu   # small CPU build for Kokoro
           pip install -r requirements.txt
           mkdir -p ~/.local/share/fonts && cp assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
           fc-list | grep -q "Be Vietnam Pro" && echo "font OK"
           ffmpeg -hide_banner -filters | grep -q rubberband && echo "rubberband OK"
 
-      - name: Cache voice model
+      - name: Cache voice models
         uses: actions/cache@v4
         with:
-          path: models
-          key: piper-vi-vais1000-medium
+          path: |
+            models
+            ~/.cache/huggingface
+          key: voices-piper-vi-vais1000-kokoro-vi-a249afe
 
       - name: Book videos on Facebook
         env:
