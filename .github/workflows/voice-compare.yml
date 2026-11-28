@@ -53,6 +53,6 @@ jobs:
         run: |
           git config user.name "voice-test bot"
           git config user.email "actions@github.com"
-          git add voice-test/out
+          git add -f voice-test/out
           git commit -m "Voice test samples" || echo "nothing to commit"
           git push
