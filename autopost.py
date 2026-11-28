@@ -3,8 +3,9 @@
 Mía và Nóc — schedule finished videos on the Facebook Page at fixed times every day.
 
 Where videos come from (--source):
-  release  (default on GitHub)  files attached to the GitHub Release with tag `queue`
-  local                         files in the local `queue/` folder
+  both     (default on GitHub)  the repo's `queue/` folder + files on the GitHub Release with tag `queue`
+  release                       only the GitHub Release with tag `queue`
+  local                         only the local `queue/` folder
 
 Videos are posted in file-name order: 001_xxx.mp4, 002_xxx.mp4 ...
 Caption, first match wins:
@@ -144,10 +145,37 @@ class LocalSource:
         return item.path
 
     def done(self, item: Item) -> None:
+        if os.environ.get("GITHUB_ACTIONS"):   # on GitHub: remove from the repo (the workflow commits it)
+            item.path.unlink()
+            if item.caption_asset:
+                item.caption_asset.unlink()
+            return
         DONE_DIR.mkdir(exist_ok=True)
         shutil.move(str(item.path), DONE_DIR / item.name)
         if item.caption_asset:
             shutil.move(str(item.caption_asset), DONE_DIR / item.caption_asset.name)
+
+
+class BothSource:
+    """GitHub default: videos committed to queue/ in the repo + files on the `queue` release."""
+
+    def __init__(self):
+        self.local, self.release = LocalSource(), ReleaseSource()
+
+    def _src(self, item: Item):
+        return self.local if item.path else self.release
+
+    def list(self) -> list[Item]:
+        return sorted(self.local.list() + self.release.list(), key=lambda i: i.name)
+
+    def attached_caption(self, item: Item):
+        return self._src(item).attached_caption(item)
+
+    def fetch(self, item: Item) -> Path:
+        return self._src(item).fetch(item)
+
+    def done(self, item: Item) -> None:
+        self._src(item).done(item)
 
 
 class ReleaseSource:
@@ -352,14 +380,14 @@ def status(cfg: Config) -> None:
 def main() -> None:
     p = argparse.ArgumentParser(description="Schedule Mía và Nóc videos on Facebook.")
     p.add_argument("cmd", choices=["plan", "schedule", "status"])
-    p.add_argument("--source", choices=["local", "release"],
-                   default="release" if os.environ.get("GITHUB_ACTIONS") else "local")
+    p.add_argument("--source", choices=["local", "release", "both"],
+                   default="both" if os.environ.get("GITHUB_ACTIONS") else "local")
     p.add_argument("--limit", type=int)
     a = p.parse_args()
     cfg = Config.load(need_token=(a.cmd == "schedule"))
     if a.cmd == "status":
         return status(cfg)
-    source = ReleaseSource() if a.source == "release" else LocalSource()
+    source = {"release": ReleaseSource, "both": BothSource, "local": LocalSource}[a.source]()
     run(cfg, source, dry=(a.cmd == "plan"), limit=a.limit)
 
 

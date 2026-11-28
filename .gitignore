@@ -1,6 +1,4 @@
 .env
-queue/*
-!queue/.gitkeep
 done/
 __pycache__/
 *.pyc

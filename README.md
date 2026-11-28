@@ -29,7 +29,10 @@ Because Facebook holds the schedule, a slow or skipped GitHub run is fine: there
    - add `captions/001_vo-binh.txt` in the repo, **or**
    - attach `001_vo-binh.txt` next to the video in the Release, **or**
    - nothing → `captions/default.txt` is used.
-3. GitHub → **Releases → queue → Edit** → drag the files in → **Update release**.
+3. Add the files, either way:
+   - GitHub → **Releases → queue → Edit** → drag the files in → **Save draft**
+     (booked at the next nightly run, or right away with **Actions → Schedule posts → Run workflow**), **or**
+   - commit them to the `queue/` folder of this repo → a run starts **immediately** and books them.
 
 That's it. Keep at least 6 videos in the queue (2 days). The run page shows a ⚠️ warning when it gets low.
 

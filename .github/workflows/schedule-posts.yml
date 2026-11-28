@@ -8,6 +8,9 @@ on:
   schedule:
     - cron: "37 17 * * *"   # 00:37 VN (main)
     - cron: "19 21 * * *"   # 04:19 VN (backup)
+  push:                     # a video pushed to queue/ is booked right away
+    branches: [main]
+    paths: ["queue/**"]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -19,7 +22,7 @@ on:
         required: false
 
 permissions:
-  contents: write      # commit state/booked.json + delete posted files from the release
+  contents: write      # commit state/booked.json + remove posted files from queue/ and the release
 
 concurrency:
   group: schedule-posts
@@ -56,7 +59,7 @@ jobs:
         run: |
           cmd=schedule
           [ "$DRY" = "true" ] && cmd=plan
-          args=($cmd --source release)
+          args=($cmd --source both)
           [ -n "$LIMIT" ] && args+=(--limit "$LIMIT")
           python autopost.py "${args[@]}"
 
@@ -66,6 +69,7 @@ jobs:
           git config user.name "mia-va-noc-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/booked.json
+          git add -A queue/
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Booked posts $(date -u +%F)"
           git pull --rebase --quiet && git push
