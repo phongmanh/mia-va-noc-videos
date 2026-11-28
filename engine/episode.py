@@ -452,6 +452,8 @@ class Renderer:
                 continue
             x, y = C.GERM_POS[i % len(C.GERM_POS)]
             grow = ease(seg(t, b, b + 0.3))
+            if grow <= 1e-3:          # not visible yet (size 0 would crash cairo's scale)
+                continue
             a, dx, dy = 1.0, 0, 0
             if i in st["gone"] and t >= st["gone"][i]:
                 u = seg(t, st["gone"][i], st["gone"][i] + 0.6)
