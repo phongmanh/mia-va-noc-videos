@@ -27,19 +27,14 @@ GitHub → this repo → **Settings → Secrets and variables → Actions → Ne
 
 (`GITHUB_TOKEN` is given to the workflow automatically — nothing to add.)
 
-## 3. Let the workflow write
+## 3. Add videos to the queue
 
-**Settings → Actions → General → Workflow permissions → Read and write permissions → Save.**
+The draft release `queue` already exists: **Releases → queue → Edit** →
+drag in your first videos (and optional `.txt` captions) → **Save draft**.
 
-## 4. Create the queue
+(If it is ever deleted: **Releases → Draft a new release**, tag `queue`, title `queue`, save as draft.)
 
-**Releases → Draft a new release**
-- Tag: `queue` (type it, then *Create new tag*)
-- Title: `queue`
-- Drag in your first videos (and optional `.txt` captions)
-- **Save draft** (a draft is fine, nobody else sees it)
-
-## 5. Test
+## 4. Test
 
 1. **Actions → Schedule posts → Run workflow** with *dry run* ticked → the run page shows the plan.
 2. Run again with *dry run* off and *limit* = `1`.

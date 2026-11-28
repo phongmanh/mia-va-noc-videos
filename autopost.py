@@ -170,7 +170,7 @@ class ReleaseSource:
     def list(self) -> list[Item]:
         rel = self._release()
         if not rel:
-            print(f"::warning::No release with tag '{RELEASE_TAG}' yet. See SETUP.md step 4.")
+            print(f"::warning::No release with tag '{RELEASE_TAG}' yet. See SETUP.md step 3.")
             return []
         assets, page = [], 1
         while True:
@@ -302,7 +302,7 @@ def run(cfg: Config, source, dry: bool, limit: int | None) -> None:
           f"| filling {cfg.days_ahead} days ahead | {len(items)} video(s) waiting\n")
     lines = [f"### Mía và Nóc — {'plan (dry run)' if dry else 'scheduled'}", ""]
     if not plan:
-        msg = "Nothing to do: all slots are booked." if items else "Queue is EMPTY — add videos (SETUP.md step 4)."
+        msg = "Nothing to do: all slots are booked." if items else "Queue is EMPTY — add videos (SETUP.md step 3)."
         print(msg)
         lines.append(f"- {msg}")
 
