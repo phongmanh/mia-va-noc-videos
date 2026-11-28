@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Nightly: for each free 07:00 / 12:00 / 18:00 slot, render the next episode script of that slot's series
+and book it on the Facebook Page. Records what was made in state/made.json.
+
+  python make_and_book.py            render + book (needs FB_PAGE_ID / FB_PAGE_TOKEN)
+  python make_and_book.py --dry-run  only render the videos that would be booked (into out/)
+"""
+import argparse
+import json
+import os
+from datetime import datetime
+from pathlib import Path
+
+import autopost
+from engine.episode import Episode, Renderer
+
+ROOT = Path(__file__).resolve().parent
+MADE = ROOT / "state" / "made.json"
+EPISODES = ROOT / "episodes"
+
+
+def slot_series():
+    raw = os.environ.get("SLOT_SERIES", "07:00=hoc-ngoan,12:00=funny,18:00=bo-hay-me")
+    return dict(p.split("=") for p in raw.split(","))
+
+
+def load_made():
+    return json.loads(MADE.read_text(encoding="utf-8")) if MADE.exists() else {}
+
+
+def pick(series, made, taken):
+    """Next unmade script of this series (file-name order); else any series."""
+    files = sorted(p for p in EPISODES.glob("*.json"))
+    todo = [p for p in files if p.stem not in made and p.stem not in taken]
+    for p in todo:
+        if json.loads(p.read_text(encoding="utf-8")).get("series") == series:
+            return p
+    return todo[0] if todo else None
+
+
+def summary(lines):
+    out = os.environ.get("GITHUB_STEP_SUMMARY")
+    if out:
+        with open(out, "a", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--max", type=int, default=int(os.environ.get("MAX_PER_RUN", "3")))
+    a = ap.parse_args()
+    cfg = autopost.Config.load(need_token=not a.dry_run)
+    state = autopost.load_state()
+    made = load_made()
+    now = datetime.now(cfg.tz)
+    slots = autopost.free_slots(cfg, {b["slot"] for b in state["booked"]}, now)[:a.max]
+    ss = slot_series()
+    fb = None if a.dry_run else autopost.Facebook(cfg)
+    lines = [f"### Mía và Nóc — episodes {'(dry run)' if a.dry_run else 'made + booked'}", ""]
+    taken = set()
+    for slot in slots:
+        series = ss.get(slot.strftime("%H:%M"), "funny")
+        path = pick(series, made, taken)
+        if not path:
+            lines.append(f"- ⚠️ {autopost.fmt(slot)}: no episode script left — add more in episodes/")
+            continue
+        taken.add(path.stem)
+        ep = Episode(path)
+        errors, warnings = ep.check()
+        if errors:
+            lines.append(f"- ❌ `{path.name}` has errors, skipped: " + "; ".join(errors[:3]))
+            continue
+        mp4 = ROOT / "out" / f"{path.stem}.mp4"
+        Renderer(ep).render(mp4)
+        caption = ep.d.get("caption", "")
+        if a.dry_run:
+            lines.append(f"- 🎬 {autopost.fmt(slot)} ← `{path.name}` ({ep.length:.0f}s) — rendered, not booked")
+            continue
+        try:
+            vid = fb.schedule(mp4, caption, slot)
+        except Exception as e:
+            lines.append(f"- ❌ {autopost.fmt(slot)} `{path.name}`: {str(e)[:200]}")
+            continue
+        state["booked"].append({"slot": slot.isoformat(), "file": path.name, "video_id": vid})
+        autopost.save_state(state)
+        made[path.stem] = {"slot": slot.isoformat(), "video_id": vid}
+        MADE.write_text(json.dumps(made, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        lines.append(f"- ✅ {autopost.fmt(slot)} ← `{path.name}` ({ep.length:.0f}s, id {vid})")
+    left = [p for p in EPISODES.glob("*.json") if p.stem not in made]
+    lines += ["", f"Scripts not made yet: **{len(left)}**"]
+    if len(left) < 6:
+        lines.append("⚠️ Fewer than 2 days of scripts left.")
+    summary(lines)
+
+
+if __name__ == "__main__":
+    main()

@@ -2,3 +2,5 @@
 done/
 __pycache__/
 *.pyc
+out/
+models/

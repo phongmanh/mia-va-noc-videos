@@ -1,0 +1,92 @@
+{
+  "id": "hn01-danh-rang",
+  "series": "hoc-ngoan",
+  "title": "Tập 1: Đánh răng cùng Nóc",
+  "lesson": "Brush teeth gently for 2 minutes, morning and night",
+  "caption": "Dạy con đánh răng kiểu này, bé tự chạy vào nhà tắm luôn 😆🦷 Bé nhà bạn có chịu đánh răng không? 👇\n#MiaVaNoc #MiaHocNgoan #daycon #hoathinh #giadinh",
+  "question": "Bé nhà bạn có chịu đánh răng không?",
+  "scenes": [
+    {
+      "set": "living", "night": true, "length": 14,
+      "cast": {
+        "me": {"x": 250, "face": 1, "pose": "raise", "hold": "toothbrush", "eyes": "open"},
+        "bo": {"x": 1350, "face": -1, "eyes": "open"},
+        "mia": {"x": 640, "face": -1},
+        "noc": {"x": 1300, "face": -1}
+      },
+      "events": [
+        [0.3, "me", "say", "Mía ơi, đánh răng đi ngủ nào!", "Mía, time to brush your teeth!"],
+        [2.05, "mia", "say", "Hông chịu đâu!", "Nooo, no way!"],
+        [2.05, "mia", "set", {"mood": "sad"}],
+        [2.05, "mia", "shake", 0.6],
+        [2.7, "mia", "run", 1250, 1.0],
+        [2.7, "mia", "set", {"eyes": "happy", "mood": "grin"}],
+        [4.0, "me", "set", {"pose": "hips", "hold": null}],
+        [4.2, "mia", "run", -200, 2.8],
+        [4.6, "bo", "run", 900, 2.9],
+        [6.4, "bo", "say", "Để bố bắt... ui da, mệt quá.", "I'll catch her... oof, so tired."],
+        [7.3, "bo", "set", {"mood": "sad"}],
+        [7.9, "bo", "fall"],
+        [9.4, "camera", "zoom", "me", 1.75, 1.8],
+        [9.6, "me", "set", {"brow": 1, "mood": "flat"}],
+        [9.6, "fx", "mark", "me", "!?", 1.6],
+        [11.0, "noc", "walk", 800, 1.0],
+        [12.0, "noc", "set", {"eyes": "smug", "chin": 1}],
+        [12.2, "noc", "say", "Để đó, để boss lo.", "Leave it. The boss has got this.", "Để đó, để bót lo."]
+      ]
+    },
+    {
+      "set": "bathroom", "length": 17,
+      "cast": {
+        "mia": {"x": 130, "face": 1, "visible": false},
+        "noc": {"x": 770, "face": -1, "eyes": "happy"}
+      },
+      "events": [
+        [0.4, "noc", "brush", 2.8],
+        [1.6, "mia", "show"],
+        [1.6, "mia", "walk", 250, 0.5],
+        [2.2, "fx", "mark", "mia", "?", 2.0],
+        [3.2, "noc", "set", {"eyes": "smug", "chin": 0.6}],
+        [3.3, "noc", "say", "Răng trắng... mới làm boss được.", "White teeth... that's how you become the boss.", "Răng trắng, mới làm bót được."],
+        [5.6, "mia", "walk", 360, 1.0],
+        [7.7, "mia", "say", "Mía cũng muốn làm boss!", "Mía wants to be the boss too!", "Mía cũng muốn làm bót!"],
+        [7.7, "mia", "set", {"eyes": "happy"}],
+        [8.8, "noc", "set", {"eyes": "happy", "chin": 0.2}],
+        [8.8, "noc", "brush", 5.6],
+        [8.8, "mia", "brush", 5.6],
+        [10.0, "fx", "tip", "Chải nhẹ 2 phút", "sáng và tối", 4.5],
+        [14.4, "mia", "set", {"mood": "grin", "teeth": true, "eyes": "open", "hold": "toothbrush", "pose": "hold"}],
+        [14.4, "camera", "zoom", "mia", 1.6, 2.6],
+        [15.2, "fx", "sparkle", "mia", 1.6]
+      ]
+    },
+    {
+      "set": "living_door", "length": 7,
+      "cast": {
+        "bo": {"x": -150, "face": 1, "hold": "toothbrush_blue", "pose": "hold", "eyes": "sleepy"},
+        "me": {"x": -250, "face": 1, "pose": "hips", "eyes": "open"},
+        "mia": {"x": 1250, "face": -1},
+        "noc": {"x": 1350, "face": -1, "eyes": "smug", "chin": 0.6}
+      },
+      "events": [
+        [0.0, "bo", "tiptoe", 560, 2.0],
+        [1.6, "mia", "walk", 830, 0.4],
+        [1.6, "noc", "walk", 1000, 0.4],
+        [2.0, "bo", "set", {"eyes": "shock", "sweat": true, "mood": "flat"}],
+        [2.0, "fx", "mark", "bo", "!", 1.2],
+        [2.1, "mia", "point", 3.0],
+        [2.1, "noc", "point", 3.0],
+        [2.2, "mia", "say", "Bố chưa đánh răng!", "Dad hasn't brushed yet!"],
+        [3.2, "me", "walk", 200, 0.5],
+        [3.6, "me", "set", {"brow": 1, "mood": "flat"}],
+        [4.3, "bo", "say", "Dạ... vâng ạ.", "...Yes ma'am."],
+        [4.3, "bo", "set", {"mood": "sad", "eyes": "open"}],
+        [5.2, "bo", "walk", -300, 1.6],
+        [5.2, "mia", "set", {"eyes": "happy", "mood": "grin"}],
+        [5.2, "mia", "jump", 0.5],
+        [5.4, "noc", "jump", 0.5],
+        [5.2, "noc", "set", {"eyes": "happy"}]
+      ]
+    }
+  ]
+}

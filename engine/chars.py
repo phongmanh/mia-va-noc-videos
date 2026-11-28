@@ -1,0 +1,638 @@
+"""Mía và Nóc — code-drawn characters and sets (flat pastel cartoon, thick outlines)."""
+import math
+import cairo
+
+OUT = (0.23, 0.16, 0.16)
+SKIN = (0.98, 0.84, 0.72)
+CHEEK = (1.0, 0.62, 0.62)
+W, H = 1080, 1920
+
+
+def hexc(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def shape(cr, fill, lw=7, stroke=OUT):
+    cr.set_source_rgb(*fill)
+    cr.fill_preserve()
+    if lw:
+        cr.set_source_rgb(*stroke)
+        cr.set_line_width(lw)
+        cr.stroke()
+    else:
+        cr.new_path()
+
+
+def ell(cr, x, y, rx, ry, fill, lw=7, stroke=OUT):
+    cr.save()
+    cr.translate(x, y)
+    cr.scale(rx, ry)
+    cr.arc(0, 0, 1, 0, 2 * math.pi)
+    cr.restore()
+    shape(cr, fill, lw, stroke)
+
+
+def rrect(cr, x, y, w, h, r):
+    cr.new_sub_path()
+    cr.arc(x + w - r, y + r, r, -math.pi / 2, 0)
+    cr.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    cr.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
+    cr.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)
+    cr.close_path()
+
+
+def line(cr, pts, lw=7, col=OUT):
+    cr.move_to(*pts[0])
+    for p in pts[1:]:
+        cr.line_to(*p)
+    cr.set_source_rgb(*col)
+    cr.set_line_width(lw)
+    cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    cr.set_line_join(cairo.LINE_JOIN_ROUND)
+    cr.stroke()
+
+
+def toothbrush(cr, x, y, ang, col=(1.0, 0.55, 0.7), length=110, wet=False):
+    cr.save()
+    cr.translate(x, y)
+    cr.rotate(ang)
+    rrect(cr, -8, -length, 16, length, 7)
+    shape(cr, col, 4)
+    rrect(cr, -11, -length - 32, 22, 34, 5)
+    shape(cr, (1, 1, 1), 4)
+    if wet:  # toothpaste
+        ell(cr, 0, -length - 42, 15, 9, (0.75, 0.95, 1.0), 3)
+    cr.restore()
+
+
+def item(cr, name, x, y, ang=0.0, s=1.0, wet=True):
+    """Things a character can hold. (x, y) = the hand."""
+    if not name:
+        return
+    if name == "toothbrush":
+        toothbrush(cr, x, y, ang, hexc("#FF8FB8"), length=100 * s, wet=wet)
+        return
+    cr.save()
+    cr.translate(x, y)
+    cr.rotate(ang)
+    cr.scale(s, s)
+    if name == "toothbrush_blue":
+        cr.restore(); toothbrush(cr, x, y, ang, hexc("#7FC8FF"), length=100 * s, wet=False); return
+    if name == "bowl":
+        cr.move_to(-55, -30); cr.curve_to(-50, 30, 50, 30, 55, -30); cr.close_path()
+        shape(cr, hexc("#FFFFFF"), 5)
+        ell(cr, 0, -30, 55, 12, hexc("#FFE6A8"), 5)
+        line(cr, [(25, -40), (60, -95)], 6, hexc("#C99466"))
+    elif name == "phone":
+        rrect(cr, -30, -55, 60, 100, 10); shape(cr, hexc("#2B2B3A"), 5)
+        rrect(cr, -23, -47, 46, 80, 5); shape(cr, hexc("#9ED8FF"), 0)
+    elif name == "book":
+        rrect(cr, -55, -45, 110, 80, 6); shape(cr, hexc("#FF9E6B"), 5)
+        line(cr, [(0, -45), (0, 35)], 4)
+    elif name == "ball":
+        ell(cr, 0, -30, 38, 38, hexc("#FF6B6B"), 5)
+        line(cr, [(-38, -30), (38, -30)], 4, (1, 1, 1))
+    elif name == "candy":
+        ell(cr, 0, -20, 22, 16, hexc("#FF7FB0"), 4)
+        for sg in (-1, 1):
+            cr.move_to(sg * 20, -20); cr.line_to(sg * 42, -34); cr.line_to(sg * 42, -6); cr.close_path()
+            shape(cr, hexc("#FFD25A"), 4)
+    elif name == "remote":
+        rrect(cr, -16, -70, 32, 100, 10); shape(cr, hexc("#444455"), 5)
+        for k in range(3):
+            ell(cr, 0, -50 + k * 25, 6, 6, hexc("#FF6B6B") if k == 0 else (0.85, 0.85, 0.9), 0)
+    elif name == "flower":
+        line(cr, [(0, 0), (0, -90)], 6, hexc("#4FAF6A"))
+        for k in range(5):
+            a = k * 2 * math.pi / 5
+            ell(cr, math.cos(a) * 18, -100 + math.sin(a) * 18, 14, 14, hexc("#FF9EB5"), 4)
+        ell(cr, 0, -100, 10, 10, hexc("#FFD25A"), 4)
+    elif name == "spoon":
+        line(cr, [(0, 0), (0, -80)], 8, hexc("#AAB4BE"))
+        ell(cr, 0, -92, 14, 18, hexc("#D5DCE3"), 4)
+    cr.restore()
+
+
+def eye(cr, x, y, r, mode="open", look=(0, 0)):
+    if mode == "closed":
+        line(cr, [(x - r, y), (x, y + r * 0.45), (x + r, y)], 6)
+        return
+    if mode == "happy":
+        line(cr, [(x - r, y + r * 0.3), (x, y - r * 0.5), (x + r, y + r * 0.3)], 6)
+        return
+    rr = r * (1.25 if mode == "big" else 1)
+    ell(cr, x, y, rr * 0.82, rr, (0.22, 0.14, 0.1), 0)
+    ell(cr, x + look[0] * rr * 0.2, y + look[1] * rr * 0.2, rr * 0.55, rr * 0.62, (0.45, 0.28, 0.16), 0)
+    ell(cr, x - rr * 0.25, y - rr * 0.35, rr * 0.28, rr * 0.28, (1, 1, 1), 0)
+    ell(cr, x + rr * 0.25, y + rr * 0.3, rr * 0.13, rr * 0.13, (1, 1, 1), 0)
+
+
+def mouth(cr, x, y, w, op, mood="smile", teeth=False):
+    """op 0..1 = how open (lip sync)."""
+    if op > 0.08:
+        h = 6 + op * w * 0.75
+        ell(cr, x, y + h * 0.3, w * 0.45, h * 0.6, (0.55, 0.15, 0.2), 5)
+        ell(cr, x, y + h * 0.55, w * 0.25, h * 0.25, (1.0, 0.5, 0.55), 0)
+        return
+    if mood == "grin":
+        cr.move_to(x - w * 0.6, y - 4)
+        cr.curve_to(x - w * 0.3, y + w * 0.6, x + w * 0.3, y + w * 0.6, x + w * 0.6, y - 4)
+        cr.close_path()
+        shape(cr, (1, 1, 1) if teeth else (0.55, 0.15, 0.2), 5)
+        return
+    if mood == "sad":
+        line(cr, [(x - w * 0.4, y + 8), (x, y - 4), (x + w * 0.4, y + 8)], 5)
+        return
+    if mood == "flat":
+        line(cr, [(x - w * 0.3, y), (x + w * 0.3, y)], 5)
+        return
+    line(cr, [(x - w * 0.4, y - 4), (x - w * 0.15, y + 8), (x + w * 0.15, y + 8), (x + w * 0.4, y - 4)], 5)
+
+
+def arm(cr, sx, sy, ang, length, col, hand=SKIN, lw=30):
+    ex, ey = sx + math.sin(ang) * length, sy + math.cos(ang) * length
+    line(cr, [(sx, sy), (ex, ey)], lw + 12)
+    line(cr, [(sx, sy), (ex, ey)], lw, col)
+    ell(cr, ex, ey, lw * 0.62, lw * 0.62, hand, 5)
+    return ex, ey
+
+
+# ------------------------------------------------------------------ Bố Ỉn
+def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile",
+       arm_l=0.25, arm_r=-0.25, lie=0.0, brush=None, sweat=False, step=0.0, tilt=0.0, hold=None):
+    cr.save()
+    cr.translate(x, y)
+    cr.rotate(lie * -math.pi / 2 + tilt)
+    cr.scale(s * face, s)
+    bob = math.sin(t * 3) * 3
+    # legs
+    lx = math.sin(step) * 22
+    for dx, sgn in ((-35, 1), (35, -1)):
+        rrect(cr, dx - 22 + lx * sgn, -125, 44, 125, 18)
+        shape(cr, SKIN)
+        ell(cr, dx + lx * sgn + 8, -6, 34, 16, (0.35, 0.35, 0.4))
+    # shorts
+    rrect(cr, -82, -195, 164, 95, 26)
+    shape(cr, hexc("#8D939C"))
+    # arms behind body
+    sh_y = -355 + bob
+    hl = arm(cr, -82, sh_y, arm_l, 150, hexc("#5B8DEF"))
+    # body polo
+    rrect(cr, -95, -375 + bob, 190, 200, 50)
+    shape(cr, hexc("#5B8DEF"))
+    line(cr, [(-22, -372 + bob), (0, -335 + bob), (22, -372 + bob)], 6)
+    # pig keychain
+    ell(cr, 70, -190, 16, 14, hexc("#FF9EB5"), 4)
+    ell(cr, 70, -187, 7, 5, hexc("#FF7A9C"), 3)
+    hr = arm(cr, 82, sh_y, arm_r, 150, hexc("#5B8DEF"))
+    if hold:
+        item(cr, hold, hr[0], hr[1] + 10, brush or 0.0)
+    # head
+    hy = -475 + bob
+    ell(cr, 0, hy, 112, 105, SKIN)
+    # messy hair
+    cr.move_to(-112, hy - 5)
+    pts = [(-118, hy - 70), (-80, hy - 120), (-50, hy - 108), (-20, hy - 140), (15, hy - 112),
+           (45, hy - 138), (75, hy - 104), (112, hy - 112), (118, hy - 30), (95, hy - 55),
+           (40, hy - 70), (-10, hy - 62), (-60, hy - 72), (-100, hy - 40)]
+    for p in pts:
+        cr.line_to(*p)
+    cr.close_path()
+    shape(cr, (0.12, 0.1, 0.1), 6)
+    ex = 40
+    mode = {"sleepy": "closed", "open": "open", "shock": "big", "happy": "happy"}[eyes]
+    if eyes == "sleepy":
+        line(cr, [(-ex - 18, hy + 2), (-ex + 18, hy + 2)], 6)
+        line(cr, [(ex - 18, hy + 2), (ex + 18, hy + 2)], 6)
+    else:
+        eye(cr, -ex, hy, 13, mode)
+        eye(cr, ex, hy, 13, mode)
+    # dark circles
+    for d in (-ex, ex):
+        cr.arc(d, hy + 14, 16, 0.2 * math.pi, 0.8 * math.pi)
+        cr.set_source_rgb(0.6, 0.52, 0.6)
+        cr.set_line_width(4)
+        cr.stroke()
+    # glasses
+    for d in (-ex, ex):
+        cr.arc(d, hy, 30, 0, 2 * math.pi)
+        cr.set_source_rgb(0.15, 0.15, 0.18)
+        cr.set_line_width(4)
+        cr.stroke()
+    line(cr, [(-ex + 30, hy - 3), (ex - 30, hy - 3)], 4, (0.15, 0.15, 0.18))
+    ell(cr, -62, hy + 42, 14, 9, CHEEK, 0)
+    ell(cr, 62, hy + 42, 14, 9, CHEEK, 0)
+    mouth(cr, 0, hy + 55, 44, mouth_op, mood)
+    if sweat:
+        cr.move_to(105, hy - 70)
+        cr.curve_to(85, hy - 30, 125, hy - 30, 105, hy - 70)
+        shape(cr, (0.6, 0.85, 1.0), 4)
+    cr.restore()
+
+
+# ------------------------------------------------------------------ Mẹ Heo
+def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
+       arm_l=0.2, arm_r=-0.2, brow=0.0, brush=None, hips=False, step=0.0, hold=None, sweat=False):
+    cr.save()
+    cr.translate(x, y)
+    cr.scale(s * face, s)
+    bob = math.sin(t * 2.6 + 1) * 3
+    lx = math.sin(step) * 20
+    for dx, sgn in ((-30, 1), (30, -1)):
+        rrect(cr, dx - 20 + lx * sgn, -170, 40, 170, 16)
+        shape(cr, hexc("#3E4C7A"))
+        ell(cr, dx + lx * sgn + 6, -8, 32, 14, hexc("#FF9EB5"))
+    sh_y = -365 + bob
+    green = hexc("#6CC58A")
+    if hips:
+        line(cr, [(-80, sh_y), (-130, sh_y + 80), (-78, sh_y + 140)], 42)
+        line(cr, [(-80, sh_y), (-130, sh_y + 80), (-78, sh_y + 140)], 30, green)
+    else:
+        arm(cr, -80, sh_y, arm_l, 145, green)
+    rrect(cr, -88, -385 + bob, 176, 225, 50)
+    shape(cr, green)
+    if hips:
+        line(cr, [(80, sh_y), (130, sh_y + 80), (78, sh_y + 140)], 42)
+        line(cr, [(80, sh_y), (130, sh_y + 80), (78, sh_y + 140)], 30, green)
+        hr = None
+    else:
+        hr = arm(cr, 80, sh_y, arm_r, 145, green)
+    if hold and hr:
+        item(cr, hold, hr[0], hr[1] + 10, brush or 0.0)
+    hy = -485 + bob
+    # bun
+    ell(cr, 0, hy - 125, 52, 46, (0.12, 0.1, 0.1), 6)
+    ell(cr, 0, hy, 108, 102, SKIN)
+    cr.arc(0, hy - 8, 110, math.pi * 1.02, math.pi * 1.98)
+    cr.curve_to(80, hy - 60, 20, hy - 75, -20, hy - 55)
+    cr.curve_to(-60, hy - 45, -100, hy - 30, -108, hy - 2)
+    cr.close_path()
+    shape(cr, (0.12, 0.1, 0.1), 6)
+    # pig clip
+    ell(cr, 52, hy - 118, 26, 22, hexc("#FF9EB5"), 4)
+    ell(cr, 52, hy - 113, 11, 8, hexc("#FF7A9C"), 3)
+    ell(cr, 48, hy - 113, 2.5, 3, OUT, 0)
+    ell(cr, 56, hy - 113, 2.5, 3, OUT, 0)
+    ex = 38
+    eye(cr, -ex, hy + 4, 14, eyes)
+    eye(cr, ex, hy + 4, 14, eyes)
+    for d in (-ex, ex):  # lashes
+        line(cr, [(d + 12, hy - 12), (d + 20, hy - 20)], 4)
+    # brows: right one rises
+    line(cr, [(-ex - 18, hy - 30), (-ex + 16, hy - 32)], 6)
+    line(cr, [(ex - 16, hy - 32 - brow * 26), (ex + 2, hy - 38 - brow * 34), (ex + 20, hy - 30 - brow * 24)], 6)
+    ell(cr, -60, hy + 40, 15, 9, CHEEK, 0)
+    ell(cr, 60, hy + 40, 15, 9, CHEEK, 0)
+    mouth(cr, 0, hy + 55, 40, mouth_op, mood)
+    if sweat:
+        cr.move_to(100, hy - 60)
+        cr.curve_to(80, hy - 20, 120, hy - 20, 100, hy - 60)
+        shape(cr, (0.6, 0.85, 1.0), 4)
+    cr.restore()
+
+
+# ------------------------------------------------------------------ Mía (girl)
+def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
+        arm_l=0.3, arm_r=-0.3, brush=None, head_rot=0.0, step=0.0, teeth=False, point=False, hold=None,
+        lie=0.0, sweat=False):
+    cr.save()
+    cr.translate(x, y)
+    cr.rotate(lie * -math.pi / 2)
+    cr.scale(s * face, s)
+    bob = abs(math.sin(step)) * -14 + math.sin(t * 4) * 2
+    lx = math.sin(step) * 16
+    for dx, sgn in ((-28, 1), (28, -1)):
+        ell(cr, dx + lx * sgn, -18 + bob * 0.3, 26, 20, hexc("#8ED6A0"))
+    on = hexc("#9BE3AE")
+    sh_y = -140 + bob
+    if point:
+        arm(cr, 55, sh_y, -math.pi * 0.5, 85, on, lw=24)
+    # body onesie with sugarcane stripes
+    cr.save()
+    cr.translate(0, -85 + bob)
+    cr.scale(72, 82)
+    cr.arc(0, 0, 1, 0, 2 * math.pi)
+    cr.restore()
+    cr.save()
+    cr.clip_preserve()
+    cr.set_source_rgb(*on)
+    cr.fill()
+    for i in range(-3, 4):
+        cr.rectangle(i * 26 - 5, -170 + bob, 10, 170)
+    cr.set_source_rgb(*hexc("#6CC58A"))
+    cr.fill()
+    cr.restore()
+    cr.translate(0, 0)
+    cr.save()
+    cr.translate(0, -85 + bob)
+    cr.scale(72, 82)
+    cr.arc(0, 0, 1, 0, 2 * math.pi)
+    cr.restore()
+    cr.set_source_rgb(*OUT)
+    cr.set_line_width(7)
+    cr.stroke()
+    arm(cr, -58, sh_y, arm_l, 70, on, lw=24)
+    if not point:
+        hr = arm(cr, 58, sh_y, arm_r, 70, on, lw=24)
+        if hold:
+            item(cr, hold, hr[0], hr[1] + 8, brush or 0.0, s=0.8)
+    # head
+    hy = -230 + bob
+    cr.save()
+    cr.translate(0, hy + 60)
+    cr.rotate(head_rot)
+    cr.translate(0, -(hy + 60))
+    ell(cr, 0, hy, 92, 86, SKIN)
+    # curl
+    cr.move_to(-6, hy - 84)
+    cr.curve_to(-30, hy - 130, 30, hy - 150, 22, hy - 110)
+    cr.curve_to(16, hy - 92, -4, hy - 100, 4, hy - 116)
+    cr.set_source_rgb(0.12, 0.1, 0.1)
+    cr.set_line_width(9)
+    cr.stroke()
+    # pink bow on the curl
+    bx, by = 26, hy - 92
+    for sgn in (-1, 1):
+        cr.move_to(bx, by)
+        cr.line_to(bx + sgn * 34, by - 20)
+        cr.line_to(bx + sgn * 34, by + 20)
+        cr.close_path()
+        shape(cr, hexc("#FF7FB0"), 5)
+    ell(cr, bx, by, 10, 10, hexc("#FF5C9A"), 4)
+    eye(cr, -34, hy + 6, 17, eyes)
+    eye(cr, 34, hy + 6, 17, eyes)
+    line(cr, [(-46, hy - 22), (-22, hy - 25)], 5)
+    line(cr, [(22, hy - 25), (46, hy - 22)], 5)
+    ell(cr, -58, hy + 34, 16, 10, CHEEK, 0)
+    ell(cr, 58, hy + 34, 16, 10, CHEEK, 0)
+    mouth(cr, 0, hy + 46, 34, mouth_op, mood, teeth)
+    if sweat:
+        cr.move_to(88, hy - 50)
+        cr.curve_to(70, hy - 15, 106, hy - 15, 88, hy - 50)
+        shape(cr, (0.6, 0.85, 1.0), 4)
+    cr.restore()
+    cr.restore()
+
+
+# ------------------------------------------------------------------ Nóc (brown toy poodle)
+BROWN = hexc("#A86B3C")
+BROWN_L = hexc("#C98B57")
+
+
+def pom(cr, x, y, r, n=7):
+    for i in range(n):
+        a = i / n * 2 * math.pi
+        ell(cr, x + math.cos(a) * r * 0.55, y + math.sin(a) * r * 0.55, r * 0.55, r * 0.55, BROWN, 5)
+    ell(cr, x, y, r * 0.75, r * 0.75, BROWN, 0)
+    for i in range(n):
+        a = i / n * 2 * math.pi + 0.3
+        ell(cr, x + math.cos(a) * r * 0.4, y + math.sin(a) * r * 0.4 - 3, r * 0.16, r * 0.16, BROWN_L, 0)
+
+
+def noc(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", chin=0.0, step=0.0,
+        brush=None, crown=False, point=False, sit=False, hold=None, lie=0.0, sweat=False):
+    """Faces right when face=1."""
+    cr.save()
+    cr.translate(x, y)
+    cr.rotate(lie * -math.pi / 2)
+    cr.scale(s * face, s)
+    bob = abs(math.sin(step)) * -10
+    lx = math.sin(step) * 14
+    legs = [(-55, 1), (-25, -1), (30, 1), (58, -1)] if not sit else [(30, 1), (58, -1)]
+    for dx, sgn in legs:
+        rrect(cr, dx - 9 + lx * sgn, -70 + bob, 18, 62, 8)
+        shape(cr, BROWN, 5)
+        pom(cr, dx + lx * sgn, -10, 30, 6)
+    # tail
+    pom(cr, -95, -125 + bob + math.sin(t * 9) * 6, 38, 6)
+    # body
+    by = -95 + bob + (15 if sit else 0)
+    for dx in (-50, 0, 45):
+        pom(cr, dx, by, 70, 8)
+    if point:
+        rrect(cr, 50, by - 30, 90, 20, 10)
+        shape(cr, BROWN, 5)
+        pom(cr, 140, by - 20, 26, 6)
+    # head
+    hx, hy = 72, -165 + bob - chin * 12
+    cr.save()
+    cr.translate(hx, hy)
+    cr.rotate(-chin * 0.25)
+    cr.scale(1.3, 1.3)
+    pom(cr, 0, -48, 46, 7)       # top knot
+    pom(cr, -38, 22, 34, 6)     # ear
+    ell(cr, 0, 0, 52, 48, BROWN, 6)
+    ell(cr, 46, 14, 34, 24, BROWN_L, 5)  # snout
+    ell(cr, 76, 6, 11, 9, (0.12, 0.08, 0.08), 0)
+    if eyes == "happy":
+        line(cr, [(10, -10), (20, -20), (30, -10)], 5)
+    elif eyes == "smug":
+        line(cr, [(8, -8), (34, -8)], 6)
+        line(cr, [(8, -18), (34, -14)], 4)
+    else:
+        eye(cr, 20, -8, 12, "big" if eyes == "shock" else "open")
+    if mouth_op > 0.08:
+        ell(cr, 52, 36, 14, 6 + mouth_op * 14, (0.55, 0.15, 0.2), 4)
+    else:
+        line(cr, [(36, 32), (50, 38), (64, 32)], 4)
+    if hold == "toothbrush":
+        toothbrush(cr, 60, 30, brush if brush is not None else 1.2, hexc("#FFD25A"), length=70)
+    elif hold:
+        item(cr, hold, 60, 40, 0.0, s=0.7)
+    if crown:
+        cr.move_to(-30, -80)
+        for px, py in ((-30, -115), (-12, -95), (4, -122), (20, -95), (38, -115), (38, -80)):
+            cr.line_to(px, py)
+        cr.close_path()
+        shape(cr, hexc("#FFD25A"), 5)
+    cr.restore()
+    # collar + bell
+    cr.save()
+    cr.translate(hx - 10, hy + 46)
+    rrect(cr, -40, -10, 80, 20, 10)
+    shape(cr, hexc("#E8433F"), 5)
+    ell(cr, 6, 22, 13, 13, hexc("#F5C542"), 4)
+    cr.restore()
+    cr.restore()
+
+
+# ------------------------------------------------------------------ sets
+def window(cr, x, y, w, h, night=True):
+    rrect(cr, x, y, w, h, 20)
+    shape(cr, hexc("#2C3E73") if night else hexc("#A9DDF7"), 10, hexc("#8C5A3C"))
+    if night:
+        ell(cr, x + w - 80, y + 90, 40, 40, hexc("#FFF2B0"), 0)
+        for sx, sy in ((0.18, 0.18), (0.36, 0.5), (0.6, 0.7), (0.24, 0.82)):
+            ell(cr, x + w * sx, y + h * sy, 5, 5, (1, 1, 0.85), 0)
+    else:
+        ell(cr, x + w - 80, y + 80, 44, 44, hexc("#FFD25A"), 0)
+        for cx, cy in ((0.3, 0.45), (0.55, 0.7)):
+            ell(cr, x + w * cx, y + h * cy, 60, 26, (1, 1, 1), 0)
+    line(cr, [(x + w / 2, y), (x + w / 2, y + h)], 10, hexc("#8C5A3C"))
+
+
+def living_room(cr, door=False, night=True):
+    cr.set_source_rgb(*hexc("#FBE7D6"))
+    cr.paint()
+    # wallpaper dots
+    cr.set_source_rgb(*hexc("#F6D9C2"))
+    for i in range(0, W + 80, 90):
+        for j in range(0, 1350, 90):
+            cr.arc(i + (j // 90 % 2) * 45, j, 6, 0, 2 * math.pi)
+            cr.fill()
+    window(cr, 120, 330, 330, 380, night)
+    # floor
+    cr.rectangle(0, 1350, W, H - 1350)
+    cr.set_source_rgb(*hexc("#DDB38A"))
+    cr.fill()
+    for j in range(1350, H, 70):
+        line(cr, [(0, j), (W, j)], 3, hexc("#C99B6F"))
+    # rug
+    ell(cr, 560, 1660, 420, 120, hexc("#F3A6A6"), 0)
+    ell(cr, 560, 1660, 360, 92, hexc("#F7C3C3"), 0)
+    # sofa
+    rrect(cr, 520, 1000, 480, 200, 50)
+    shape(cr, hexc("#5FB7B0"))
+    rrect(cr, 500, 1130, 520, 200, 40)
+    shape(cr, hexc("#6CC9C1"))
+    for px in (560, 960):
+        rrect(cr, px - 12, 1320, 24, 40, 6)
+        shape(cr, hexc("#8C5A3C"), 5)
+    # lamp + plant
+    line(cr, [(1030, 900), (1030, 1340)], 10, OUT)
+    cr.move_to(970, 900)
+    cr.line_to(1090, 900)
+    cr.line_to(1060, 800)
+    cr.line_to(1000, 800)
+    cr.close_path()
+    shape(cr, hexc("#FFD98A"))
+    if door:
+        rrect(cr, 760, 640, 260, 720, 16)
+        shape(cr, hexc("#B9845A"), 10)
+        rrect(cr, 795, 690, 190, 280, 10)
+        shape(cr, hexc("#C99466"), 5)
+        rrect(cr, 795, 1010, 190, 300, 10)
+        shape(cr, hexc("#C99466"), 5)
+        ell(cr, 800, 1020, 14, 14, hexc("#F5C542"), 4)
+        cr.select_font_face("Be Vietnam Pro", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        cr.set_font_size(27)
+        cr.set_source_rgb(*OUT)
+        cr.move_to(822, 760)
+        cr.show_text("Phòng ngủ")
+
+
+def bathroom(cr):
+    cr.set_source_rgb(*hexc("#D8F0F7"))
+    cr.paint()
+    cr.set_source_rgb(*hexc("#C2E5EF"))
+    cr.set_line_width(4)
+    for i in range(0, W, 90):
+        cr.move_to(i, 0)
+        cr.line_to(i, 1480)
+    for j in range(0, 1480, 90):
+        cr.move_to(0, j)
+        cr.line_to(W, j)
+    cr.stroke()
+    # door on the left
+    rrect(cr, 40, 560, 280, 940, 12)
+    shape(cr, hexc("#3A3A55"), 10, hexc("#B9845A"))
+    # towel rack
+    line(cr, [(700, 640), (1000, 640)], 12, hexc("#AAB4BE"))
+    rrect(cr, 740, 640, 110, 220, 18)
+    shape(cr, hexc("#FFB3C7"), 6)
+    rrect(cr, 870, 640, 100, 190, 18)
+    shape(cr, hexc("#FFE08A"), 6)
+    # cup with brushes
+    rrect(cr, 900, 1360, 90, 120, 16)
+    shape(cr, hexc("#A0D8EF"), 6)
+
+
+def counter(cr):
+    rrect(cr, -20, 1480, W + 40, 500, 30)
+    shape(cr, hexc("#F4F1EC"), 10)
+    cr.rectangle(0, 1530, W, 30)
+    cr.set_source_rgb(*hexc("#E2DDD5"))
+    cr.fill()
+    ell(cr, 540, 1520, 200, 28, hexc("#E9F6FB"), 7)
+    line(cr, [(540, 1490), (540, 1440), (600, 1440)], 16, hexc("#AAB4BE"))
+
+
+def kitchen(cr, night=False):
+    cr.set_source_rgb(*hexc("#FFF4D6"))
+    cr.paint()
+    cr.set_source_rgb(*hexc("#FBE6B5"))
+    for j in range(560, 980, 70):
+        for i in range(0, W, 70):
+            cr.rectangle(i + 4, j + 4, 62, 62)
+    cr.fill()
+    # cabinets
+    for i in range(3):
+        rrect(cr, 520 + i * 180, 300, 165, 230, 14)
+        shape(cr, hexc("#8FCFB8"), 7)
+        ell(cr, 520 + i * 180 + 140, 420, 8, 8, hexc("#F5C542"), 3)
+    window(cr, 110, 330, 320, 330, night)
+    # fridge
+    rrect(cr, 830, 640, 220, 720, 24)
+    shape(cr, hexc("#E9F1F7"), 8)
+    line(cr, [(830, 900), (1050, 900)], 6)
+    line(cr, [(1020, 700), (1020, 860)], 8, hexc("#AAB4BE"))
+    line(cr, [(1020, 940), (1020, 1080)], 8, hexc("#AAB4BE"))
+    # counter
+    rrect(cr, -20, 980, 860, 370, 10)
+    shape(cr, hexc("#F2D3A2"), 8)
+    rrect(cr, -20, 960, 860, 40, 10)
+    shape(cr, hexc("#E8C38A"), 8)
+    ell(cr, 330, 940, 70, 28, hexc("#3A3A45"), 6)  # pot
+    rrect(cr, 260, 860, 140, 80, 20)
+    shape(cr, hexc("#5A5A6A"), 6)
+    cr.rectangle(0, 1350, W, H - 1350)
+    cr.set_source_rgb(*hexc("#E8D6BE"))
+    cr.fill()
+    for j in range(1350, H, 110):
+        for i in range(0, W, 110):
+            if (i // 110 + j // 110) % 2 == 0:
+                cr.rectangle(i, j, 110, 110)
+    cr.set_source_rgb(*hexc("#DCC6A8"))
+    cr.fill()
+    # small dining table
+    rrect(cr, 300, 1380, 480, 40, 14)
+    shape(cr, hexc("#C99466"), 7)
+    for px in (340, 720):
+        rrect(cr, px, 1420, 24, 170, 8)
+        shape(cr, hexc("#B9845A"), 6)
+
+
+def bedroom(cr, night=True):
+    cr.set_source_rgb(*(hexc("#C9C3E8") if night else hexc("#E4E0F7")))
+    cr.paint()
+    cr.set_source_rgb(*(hexc("#BDB6E0") if night else hexc("#D9D3F2")))
+    for i in range(0, W + 60, 120):
+        for j in range(0, 1350, 120):
+            cr.move_to(i + (j // 120 % 2) * 60, j - 12)
+            for k in range(5):
+                a = -math.pi / 2 + k * 4 * math.pi / 5
+                cr.line_to(i + (j // 120 % 2) * 60 + math.cos(a) * 12, j + math.sin(a) * 12)
+            cr.close_path()
+            cr.fill()
+    window(cr, 640, 300, 320, 360, night)
+    cr.rectangle(0, 1350, W, H - 1350)
+    cr.set_source_rgb(*hexc("#B9A3D6"))
+    cr.fill()
+    # bed
+    rrect(cr, 60, 900, 120, 520, 20)
+    shape(cr, hexc("#C99466"), 7)
+    rrect(cr, 80, 1130, 620, 240, 30)
+    shape(cr, hexc("#FFFFFF"), 7)
+    rrect(cr, 260, 1120, 460, 260, 30)
+    shape(cr, hexc("#8EC5FF"), 7)
+    rrect(cr, 110, 1060, 160, 90, 40)
+    shape(cr, hexc("#FFF6D6"), 6)
+    # night lamp
+    rrect(cr, 820, 1180, 160, 170, 12)
+    shape(cr, hexc("#C99466"), 6)
+    ell(cr, 900, 1120, 60, 50, hexc("#FFE08A") if night else hexc("#FFF2C4"), 6)
+    if night:
+        cr.arc(900, 1120, 160, 0, 2 * math.pi)
+        cr.set_source_rgba(1, 0.92, 0.6, 0.18)
+        cr.fill()

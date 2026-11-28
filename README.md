@@ -3,8 +3,13 @@
 Posts one finished episode to the **Mía và Nóc** Facebook Page at **07:00, 12:00 and 18:00** (Vietnam time), every day.
 Works like Daily English: GitHub Actions does the work, you don't need your computer on.
 
-The difference: Daily English *makes* its videos in code. Mía và Nóc episodes are made by hand with AI tools,
-so here **you drop finished videos into a queue** and the robot posts them.
+Two ways to get videos:
+
+1. **Automatic episodes (main way):** each episode is a small script file in [`episodes/`](episodes/README.md).
+   Every night the robot draws, voices and renders the next scripts (code-drawn cartoon, Vietnamese AI voices,
+   VN + EN subtitles) and books them: **07:00 Mía học ngoan · 12:00 Nhà có Nóc · 18:00 Bố hay Mẹ?**
+   A scheduled Claude task writes new scripts when fewer than 2 days are left.
+2. **Your own videos:** drop finished videos into the queue (below). They are booked first.
 
 ```
 You: make episodes  ──▶  drag .mp4 files onto the "queue" Release on GitHub
@@ -54,6 +59,11 @@ That's it. Keep at least 6 videos in the queue (2 days). The run page shows a �
 | `.github/workflows/schedule-posts.yml` | The nightly robot + settings |
 | `captions/` | `default.txt` + optional `<video-name>.txt` |
 | `state/booked.json` | What is already booked (written by the robot) |
+| `state/made.json` | Which episode scripts were already made and booked |
+| `episodes/` | Episode scripts + the [writing guide](episodes/README.md) |
+| `engine/` | Characters, sets, voices, sound, renderer |
+| `make_episode.py` | `check` / `preview` / `render` one script |
+| `make_and_book.py` | The nightly step: render the next scripts for free slots and book them |
 
 ## Run on your own computer (optional)
 

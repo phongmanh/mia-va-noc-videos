@@ -1,16 +1,18 @@
 name: Schedule posts
 
-# Every night, take the next videos from the `queue` release and book them on Facebook
-# for 07:00, 12:00 and 18:00 (Vietnam time), filling DAYS_AHEAD days ahead.
+# Every night:
+#   1. videos you added by hand (repo queue/ folder or the `queue` release) are booked first;
+#   2. the remaining free 07:00 / 12:00 / 18:00 slots get a NEW episode made from episodes/*.json
+#      (07:00 Mía học ngoan, 12:00 Nhà có Nóc, 18:00 Bố hay Mẹ?), filling DAYS_AHEAD days ahead.
 # Facebook publishes them itself, so a late or dropped GitHub run does not matter.
 # The second run is a backup: it only fills slots that are still empty.
 on:
   schedule:
     - cron: "37 17 * * *"   # 00:37 VN (main)
     - cron: "19 21 * * *"   # 04:19 VN (backup)
-  push:                     # a video pushed to queue/ is booked right away
+  push:                     # a video or a new script pushed is booked right away
     branches: [main]
-    paths: ["queue/**"]
+    paths: ["queue/**", "episodes/*.json"]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -18,8 +20,12 @@ on:
         type: boolean
         default: false
       limit:
-        description: "Book at most N videos (empty = all free slots)"
+        description: "Book at most N hand-made videos (empty = all free slots)"
         required: false
+      make:
+        description: "Also make + book new episodes from episodes/*.json"
+        type: boolean
+        default: true
 
 permissions:
   contents: write      # commit state/booked.json + remove posted files from queue/ and the release
@@ -34,11 +40,13 @@ env:
   POST_TYPE: reel      # reel or video
   DAYS_AHEAD: "3"      # max 29
   AI_LABEL: "true"
+  SLOT_SERIES: "07:00=hoc-ngoan,12:00=funny,18:00=bo-hay-me"
+  MAX_PER_RUN: "4"     # new episodes made per run
 
 jobs:
   schedule:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -47,7 +55,17 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - run: pip install -r requirements.txt
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
+          pip install -r requirements.txt
+          mkdir -p ~/.local/share/fonts && cp assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
+
+      - name: Cache voice model
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: piper-vi-vais1000-medium
 
       - name: Book videos on Facebook
         env:
@@ -63,12 +81,30 @@ jobs:
           [ -n "$LIMIT" ] && args+=(--limit "$LIMIT")
           python autopost.py "${args[@]}"
 
+      - name: Make + book new episodes
+        if: ${{ inputs.make != false }}
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY" = "true" ]; then python make_and_book.py --dry-run; else python make_and_book.py; fi
+
+      - name: Keep the videos for 3 days (download from the run page)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episodes
+          path: out/*.mp4
+          if-no-files-found: ignore
+          retention-days: 3
+
       - name: Save state
         if: ${{ always() && inputs.dry_run != true }}
         run: |
           git config user.name "mia-va-noc-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/booked.json
+          git add state/booked.json state/made.json
           git add -A queue/
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Booked posts $(date -u +%F)"

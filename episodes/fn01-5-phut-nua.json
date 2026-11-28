@@ -1,0 +1,55 @@
+{
+  "id": "fn01-5-phut-nua",
+  "series": "funny",
+  "title": "Năm phút nữa...",
+  "caption": "Ông bố nào cũng có \"5 phút nữa\" 😴 Nhưng chỉ cần một chữ là dậy liền 😂 Tag ông bố ngủ nướng nhà bạn!\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #bonha",
+  "question": "Tag ông bố ngủ nướng nhà bạn!",
+  "scenes": [
+    {
+      "set": "bedroom", "night": false, "length": 13,
+      "cast": {
+        "bo": {"x": 780, "face": 1, "lie": 1, "eyes": "sleepy"},
+        "mia": {"x": -200, "face": 1},
+        "noc": {"x": 1000, "face": -1, "sit": true}
+      },
+      "events": [
+        [0.0, "bo", "sleep", 3.5],
+        [0.2, "fx", "title", "6 giờ sáng", 1.6],
+        [1.2, "mia", "walk", 140, 1.0],
+        [2.4, "mia", "say", "Bố ơi, dậy đi!", "Daddy, wake up!"],
+        [4.0, "bo", "say", "Năm phút nữa...", "Five more minutes..."],
+        [5.6, "mia", "set", {"mood": "flat"}],
+        [5.6, "mia", "jump", 0.4],
+        [6.1, "mia", "jump", 0.4],
+        [6.2, "bo", "sleep", 3.4],
+        [6.6, "mia", "say", "Bố ơi! Bố ơi!", "Daddy! Daddy!"],
+        [8.6, "noc", "set", {"eyes": "smug", "chin": 0.6}],
+        [9.4, "mia", "set", {"eyes": "smug", "mood": "grin"}],
+        [9.6, "mia", "say", "Mẹ tới kìa...", "Mom's coming..."],
+        [11.0, "bo", "getup"],
+        [11.0, "bo", "set", {"eyes": "shock", "sweat": true, "mood": "flat"}],
+        [11.1, "fx", "mark", "bo", "!", 1.5],
+        [11.1, "sfx", "boing"]
+      ]
+    },
+    {
+      "set": "kitchen", "night": false, "length": 11,
+      "cast": {
+        "bo": {"x": 620, "face": -1, "pose": "hold", "hold": "bowl", "eyes": "open", "sweat": true, "mood": "grin"},
+        "mia": {"x": -250, "face": 1},
+        "noc": {"x": -350, "face": 1}
+      },
+      "events": [
+        [0.3, "bo", "say", "Bố dậy rồi! Bố nấu ăn nè!", "I'm up! I'm making breakfast!"],
+        [2.6, "mia", "enter", 220, 0.8],
+        [2.9, "noc", "enter", 400, 0.8],
+        [4.2, "fx", "title", "Mẹ... vẫn đang ngủ", 2.2],
+        [4.3, "sfx", "sad"],
+        [6.6, "mia", "set", {"eyes": "happy", "mood": "grin"}],
+        [6.6, "noc", "set", {"eyes": "smug", "chin": 1}],
+        [7.0, "noc", "say", "Boss xử lý xong.", "The boss handled it.", "Bót xử lý xong."],
+        [8.8, "bo", "set", {"mood": "sad"}]
+      ]
+    }
+  ]
+}

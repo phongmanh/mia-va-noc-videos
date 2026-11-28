@@ -1,0 +1,713 @@
+"""Turn an episode script (episodes/*.json) into a 1080x1920 video.
+
+The script format is documented in episodes/README.md.
+"""
+from __future__ import annotations
+
+import json
+import math
+import subprocess
+import wave
+from pathlib import Path
+
+import cairo
+import numpy as np
+
+from . import chars as C
+from . import sound
+from . import voice
+
+FPS, W, H, SR = 30, 1080, 1920, 48000
+END_CARD = 3.5
+ACTORS = ("bo", "me", "mia", "noc")
+NAMES = {"me": ("Mẹ Heo", "#3FA36B"), "mia": ("Mía", "#FF5C9A"), "bo": ("Bố Ỉn", "#3D6FE0"), "noc": ("Nóc", "#A86B3C")}
+SERIES = {
+    "hoc-ngoan": ("Mía học ngoan", "#FF7FB0"),
+    "funny": ("Nhà có Nóc", "#3FB5A8"),
+    "bo-hay-me": ("Bố hay Mẹ?", "#F08A3C"),
+}
+SETS = ("living", "living_door", "bathroom", "kitchen", "bedroom")
+# feet y on each set; scale per actor; head height (for camera / marks)
+FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "bedroom": 1700, "bathroom": 1540}
+ACTOR_DY = {"me": -40, "bo": 0, "mia": 30, "noc": 100}
+SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.05, "noc": 1.05}
+BATH_SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.15, "noc": 1.25}
+HEAD = {"me": 485, "bo": 475, "mia": 230, "noc": 175}
+POSES = {  # (arm_l, arm_r, item angle)
+    "stand": (0.25, -0.25, 0.0),
+    "hold": (0.25, 1.35, 0.0),
+    "raise": (0.25, 2.6, 0.0),
+    "armsup": (-2.6, 2.6, 0.0),
+    "shrug": (-1.3, 1.3, 0.0),
+    "hips": (0.25, -0.25, 0.0),
+    "wave": (0.25, 2.5, 0.0),
+    "hug": (-1.4, 1.4, 0.0),
+}
+EYES = {"open", "happy", "shock", "sleepy", "smug", "closed"}
+MOODS = {"smile", "grin", "sad", "flat"}
+ITEMS = {"toothbrush", "toothbrush_blue", "bowl", "phone", "book", "ball", "candy", "remote", "flower", "spoon"}
+VERBS = {"say", "walk", "run", "tiptoe", "face", "set", "shake", "jump", "fall", "getup", "brush", "point",
+         "enter", "exit", "eat", "sleep", "wave", "hide", "show"}
+FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title"}
+SFX_NAMES = set(sound.SFX)
+
+
+def seg(t, a, b):
+    return 0.0 if b <= a and t < a else 1.0 if b <= a else min(1.0, max(0.0, (t - a) / (b - a)))
+
+
+def ease(u):
+    return u * u * (3 - 2 * u)
+
+
+def lerp(a, b, u):
+    return a + (b - a) * u
+
+
+# ------------------------------------------------------------------ loading / checking
+class Episode:
+    def __init__(self, path):
+        self.path = Path(path)
+        self.d = json.loads(self.path.read_text(encoding="utf-8"))
+        self.series = self.d.get("series", "hoc-ngoan")
+        self.scenes = self.d["scenes"]
+        self.starts = []
+        t = 0.0
+        for sc in self.scenes:
+            self.starts.append(t)
+            t += float(sc["length"])
+        self.body = t
+        self.length = t + END_CARD
+        self.lines = []      # (abs_t, who, vn, en, audio)
+        self.events = []     # (abs_t, scene_idx, ev)
+
+    def check(self, with_voice=True):
+        """Return (errors, warnings). Fills timings when with_voice."""
+        err, warn = [], []
+        d = self.d
+        for k in ("id", "series", "title", "caption", "scenes"):
+            if k not in d:
+                err.append(f"missing '{k}'")
+        if self.series not in SERIES:
+            err.append(f"series must be one of {list(SERIES)}")
+        if not (20 <= self.length <= 65):
+            warn.append(f"total length {self.length:.1f}s (aim for 25-60s)")
+        for si, sc in enumerate(self.scenes):
+            where = f"scene {si + 1}"
+            if sc.get("set") not in SETS:
+                err.append(f"{where}: set must be one of {SETS}")
+            for a, st in sc.get("cast", {}).items():
+                if a not in ACTORS:
+                    err.append(f"{where}: unknown actor '{a}'")
+                    continue
+                for k, v in st.items():
+                    if k == "pose" and v not in POSES:
+                        err.append(f"{where}: {a} pose '{v}' unknown ({sorted(POSES)})")
+                    if k == "hold" and v and v not in ITEMS:
+                        err.append(f"{where}: {a} item '{v}' unknown ({sorted(ITEMS)})")
+                    if k == "eyes" and v not in EYES:
+                        err.append(f"{where}: {a} eyes '{v}' unknown ({sorted(EYES)})")
+                    if k == "mood" and v not in MOODS:
+                        err.append(f"{where}: {a} mood '{v}' unknown ({sorted(MOODS)})")
+            for ev in sc.get("events", []):
+                if not isinstance(ev, list) or len(ev) < 3:
+                    err.append(f"{where}: bad event {ev}")
+                    continue
+                t, who, verb = ev[0], ev[1], ev[2]
+                if not isinstance(t, (int, float)) or t < 0 or t > sc["length"]:
+                    err.append(f"{where}: event time {t} outside 0..{sc['length']}: {ev}")
+                if who in ACTORS:
+                    if who not in sc.get("cast", {}):
+                        err.append(f"{where}: {who} is used but not in this scene's cast")
+                    if verb not in VERBS:
+                        err.append(f"{where}: unknown verb '{verb}' ({sorted(VERBS)})")
+                    if verb == "say" and (len(ev) < 5 or not ev[3] or not ev[4]):
+                        err.append(f"{where}: say needs Vietnamese and English text: {ev}")
+                    if verb == "set" and (len(ev) < 4 or not isinstance(ev[3], dict)):
+                        err.append(f"{where}: set needs an object: {ev}")
+                    if verb in ("walk", "run", "tiptoe", "enter", "exit") and len(ev) < 5:
+                        err.append(f"{where}: {verb} needs x and duration: {ev}")
+                elif who == "fx":
+                    if verb not in FX:
+                        err.append(f"{where}: unknown fx '{verb}' ({sorted(FX)})")
+                elif who == "sfx":
+                    if verb not in SFX_NAMES:
+                        err.append(f"{where}: unknown sfx '{verb}' ({sorted(SFX_NAMES)})")
+                elif who == "camera":
+                    if verb != "zoom":
+                        err.append(f"{where}: camera only supports zoom")
+                else:
+                    err.append(f"{where}: unknown subject '{who}' (actor, fx, sfx or camera)")
+        if err or not with_voice:
+            return err, warn
+        # voice timings
+        self.lines.clear()
+        for si, sc in enumerate(self.scenes):
+            says = sorted([e for e in sc.get("events", []) if len(e) > 2 and e[2] == "say"], key=lambda e: e[0])
+            for i, e in enumerate(says):
+                audio = voice.speak(e[1], e[5] if len(e) > 5 else e[3])
+                dur = len(audio) / SR
+                st = self.starts[si] + e[0]
+                self.lines.append((st, e[1], e[3], e[4], audio))
+                end_local = e[0] + dur
+                if i + 1 < len(says) and end_local > says[i + 1][0] - 0.1:
+                    err.append(f"scene {si + 1}: line at {e[0]}s ('{e[3]}', {dur:.1f}s) overlaps next line at {says[i + 1][0]}s")
+                if end_local > sc["length"]:
+                    err.append(f"scene {si + 1}: line at {e[0]}s ('{e[3]}', {dur:.1f}s) runs past scene end {sc['length']}s")
+        self.lines.sort(key=lambda x: x[0])
+        return err, warn
+
+
+# ------------------------------------------------------------------ actor state
+class Actor:
+    def __init__(self, name, start, set_name):
+        self.name = name
+        self.s = dict(x=540, face=1, pose="stand", eyes="sleepy" if name == "bo" else "open", mood="smile",
+                      hold=None, brow=0.0, sweat=False, crown=False, chin=0.0, lie=0.0, point=False,
+                      visible=True, dy=0.0, teeth=False, sit=False)
+        self.s.update(start)
+        self.set_name = set_name
+        self.events = []
+
+    def state(self, t):
+        s = dict(self.s)
+        s.update(move=None, shake=0.0, step=0.0, jump=0.0, brushing=False, talk=0.0, eating=False, sleeping=False)
+        for ev in self.events:
+            et, verb, args = ev[0], ev[2], ev[3:]
+            if et > t:
+                break
+            if verb in ("walk", "run", "tiptoe", "enter", "exit"):
+                x1, dur = float(args[0]), float(args[1])
+                x0 = s["x"]
+                u = seg(t, et, et + dur)
+                if x1 != x0:
+                    s["face"] = 1 if x1 > x0 else -1
+                s["x"] = lerp(x0, x1, ease(u) if verb == "tiptoe" else u)
+                if u < 1:
+                    speed = {"run": 18, "walk": 11, "tiptoe": 8, "enter": 11, "exit": 11}[verb]
+                    s["step"] = t * speed
+                    s["move"] = verb
+                if verb == "enter":
+                    s["visible"] = True
+                if verb == "exit" and u >= 1:
+                    s["visible"] = False
+            elif verb == "face":
+                s["face"] = 1 if args[0] in (1, "right") else -1
+            elif verb == "set":
+                s.update(args[0])
+            elif verb == "shake":
+                if t < et + float(args[0] if args else 0.6):
+                    s["shake"] = math.sin((t - et) * 28) * 0.18
+            elif verb == "jump":
+                dur = float(args[0]) if args else 0.5
+                if t < et + dur:
+                    s["jump"] = math.sin(seg(t, et, et + dur) * math.pi) * 90
+            elif verb == "fall":
+                s["lie"] = ease(seg(t, et, et + 0.5)) * (1 if self.name != "noc" else 0.3)
+                s["sweat"] = True
+            elif verb == "getup":
+                s["lie"] = s["lie"] * (1 - ease(seg(t, et, et + 0.5)))
+            elif verb == "brush":
+                if t < et + float(args[0] if args else 3):
+                    s["brushing"] = True
+            elif verb == "eat":
+                if t < et + float(args[0] if args else 3):
+                    s["eating"] = True
+            elif verb == "sleep":
+                if t < et + float(args[0] if args else 3):
+                    s["sleeping"] = True
+            elif verb == "point":
+                s["point"] = t < et + float(args[0] if args else 2)
+            elif verb == "wave":
+                if t < et + float(args[0] if args else 1.5):
+                    s["pose"] = "wave"
+                    s["wave_t"] = t - et
+            elif verb == "hide":
+                s["visible"] = False
+            elif verb == "show":
+                s["visible"] = True
+        return s
+
+
+# ------------------------------------------------------------------ drawing helpers
+def font(cr, size, bold=True):
+    cr.select_font_face("Be Vietnam Pro", cairo.FONT_SLANT_NORMAL,
+                        cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
+    cr.set_font_size(size)
+
+
+def center_text(cr, txt, cx, y, size, col=C.OUT, bold=True, outline=None):
+    font(cr, size, bold)
+    e = cr.text_extents(txt)
+    cr.move_to(cx - e.width / 2 - e.x_bearing, y)
+    if outline:
+        cr.text_path(txt)
+        cr.set_source_rgb(*outline)
+        cr.set_line_width(size * 0.18)
+        cr.set_line_join(cairo.LINE_JOIN_ROUND)
+        cr.stroke_preserve()
+        cr.set_source_rgb(*col)
+        cr.fill()
+    else:
+        cr.set_source_rgb(*col)
+        cr.show_text(txt)
+    cr.new_path()
+
+
+def wrap(cr, txt, size, maxw, bold=True):
+    font(cr, size, bold)
+    out, cur = [], ""
+    for w_ in txt.split():
+        test = (cur + " " + w_).strip()
+        if cr.text_extents(test).width > maxw and cur:
+            out.append(cur)
+            cur = w_
+        else:
+            cur = test
+    out.append(cur)
+    return out
+
+
+def sparkle(cr, x, y, r, a=1.0):
+    cr.move_to(x, y - r)
+    for k in range(4):
+        ang = k * math.pi / 2
+        cr.curve_to(x + math.sin(ang) * r * 0.15, y - math.cos(ang) * r * 0.15,
+                    x + math.sin(ang + math.pi / 2) * r * 0.15, y - math.cos(ang + math.pi / 2) * r * 0.15,
+                    x + math.sin(ang + math.pi / 2) * r, y - math.cos(ang + math.pi / 2) * r)
+    cr.set_source_rgba(1, 0.92, 0.4, a)
+    cr.fill_preserve()
+    cr.set_source_rgba(0.9, 0.6, 0.1, a)
+    cr.set_line_width(3)
+    cr.stroke()
+
+
+def heart(cr, x, y, r, a=1.0):
+    cr.move_to(x, y + r * 0.9)
+    cr.curve_to(x - r * 1.6, y - r * 0.2, x - r * 0.6, y - r * 1.3, x, y - r * 0.4)
+    cr.curve_to(x + r * 0.6, y - r * 1.3, x + r * 1.6, y - r * 0.2, x, y + r * 0.9)
+    cr.set_source_rgba(1, 0.4, 0.55, a)
+    cr.fill_preserve()
+    cr.set_source_rgba(0.7, 0.15, 0.3, a)
+    cr.set_line_width(3)
+    cr.stroke()
+
+
+def bubbles(cr, t, x0, y0, seed, n=9):
+    rng = np.random.default_rng(seed)
+    for i in range(n):
+        ph = rng.uniform(0, 3)
+        u = ((t + ph) % 2.2) / 2.2
+        x = x0 + rng.uniform(-90, 90) + math.sin(t * 2 + i) * 15
+        y = y0 - u * 380
+        r = rng.uniform(10, 26) * (0.5 + u * 0.6)
+        cr.arc(x, y, r, 0, 2 * math.pi)
+        cr.set_source_rgba(1, 1, 1, 0.75 * (1 - u))
+        cr.fill_preserve()
+        cr.set_source_rgba(0.5, 0.75, 0.9, 0.7 * (1 - u))
+        cr.set_line_width(3)
+        cr.stroke()
+
+
+# ------------------------------------------------------------------ renderer
+class Renderer:
+    def __init__(self, ep: Episode):
+        self.ep = ep
+        self.bg = {}
+        self.env = []   # (start, who, envelope)
+        for st, who, vn, en, audio in ep.lines:
+            hop = SR // FPS
+            r = np.array([np.sqrt((audio[i:i + hop] ** 2).mean()) for i in range(0, len(audio), hop)])
+            self.env.append((st, who, np.clip(r / (r.max() + 1e-6) * 1.4, 0, 1)))
+        self.scenes = []
+        for si, sc in enumerate(ep.scenes):
+            actors = {}
+            for name, start in sc.get("cast", {}).items():
+                a = Actor(name, start, sc["set"])
+                a.events = sorted([e for e in sc.get("events", []) if e[1] == name], key=lambda e: e[0])
+                actors[name] = a
+            order = list(sc.get("cast", {}).keys())
+            other = sorted([e for e in sc.get("events", []) if e[1] in ("fx", "camera")], key=lambda e: e[0])
+            self.scenes.append((sc, actors, order, other))
+
+    # -------------------------------------------------------------- pieces
+    def background(self, sc):
+        key = (sc["set"], sc.get("night", True))
+        if key not in self.bg:
+            s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+            c = cairo.Context(s)
+            night = sc.get("night", True)
+            {"living": lambda: C.living_room(c, False, night), "living_door": lambda: C.living_room(c, True, night),
+             "bathroom": lambda: C.bathroom(c), "kitchen": lambda: C.kitchen(c, night),
+             "bedroom": lambda: C.bedroom(c, night)}[sc["set"]]()
+            self.bg[key] = s
+        return self.bg[key]
+
+    def talk(self, who, t):
+        for st, w_, env in self.env:
+            if w_ == who and st <= t:
+                i = int((t - st) * FPS)
+                if i < len(env):
+                    return float(env[i])
+        return 0.0
+
+    def pos(self, a: Actor, s, set_name):
+        scale = (BATH_SCALE if set_name == "bathroom" else SCALE)[a.name] * s.get("scale", 1.0)
+        y = FLOOR[set_name] + (0 if set_name == "bathroom" else ACTOR_DY[a.name]) + s["dy"] - s["jump"]
+        return s["x"], y, scale
+
+    def head(self, a: Actor, s, set_name):
+        x, y, scale = self.pos(a, s, set_name)
+        hx, hy = x, y - HEAD[a.name] * scale
+        if s.get("lie", 0) > 0:  # lying down: the head swings to the left
+            u = s["lie"]
+            hx, hy = lerp(hx, x - HEAD[a.name] * scale * 0.95, u), lerp(hy, y - 90 * scale, u)
+        return hx, hy
+
+    def draw_actor(self, cr, a: Actor, s, t, abs_t, set_name):
+        if not s["visible"]:
+            return
+        x, y, scale = self.pos(a, s, set_name)
+        al, ar, ang = POSES.get(s["pose"], POSES["stand"])
+        if s["move"] in ("run",):
+            al, ar = -1.2, 1.2
+        if s["move"] == "tiptoe":
+            al, ar = -0.6, 0.5
+            y -= abs(math.sin(t * 9)) * 25
+        if s["pose"] == "wave":
+            ar = 2.5 + math.sin(s.get("wave_t", 0) * 14) * 0.3
+        hold = s["hold"]
+        if s["brushing"]:
+            hold = hold or "toothbrush"
+            ar, ang = 2.6 + math.sin(t * 20) * 0.25, 0.0
+        if s["eating"]:
+            hold = hold or "spoon"
+            ar = 2.3 + math.sin(t * 6) * 0.35
+        mouth = self.talk(a.name, abs_t)
+        if s["eating"]:
+            mouth = max(mouth, abs(math.sin(t * 6)) * 0.6)
+        eyes = "sleepy" if s["sleeping"] else s["eyes"]
+        common = dict(t=t, mouth_op=mouth)
+        if a.name == "bo":
+            ey = {"closed": "sleepy", "smug": "happy"}.get(eyes, eyes)
+            C.bo(cr, x, y, scale, s["face"], eyes=ey, mood=s["mood"], arm_l=al, arm_r=ar, lie=s["lie"],
+                 brush=ang, hold=hold, sweat=s["sweat"], step=s["step"], **common)
+        elif a.name == "me":
+            ey = {"sleepy": "closed", "smug": "open"}.get(eyes, eyes)
+            C.me(cr, x, y, scale, s["face"], eyes=ey, mood=s["mood"], arm_l=al, arm_r=ar, brow=s["brow"],
+                 brush=ang, hold=hold, hips=s["pose"] == "hips" and not s["move"] and not hold,
+                 step=s["step"], sweat=s["sweat"], **common)
+        elif a.name == "mia":
+            ey = {"sleepy": "closed", "smug": "happy"}.get(eyes, eyes)
+            C.mia(cr, x, y, scale, s["face"], eyes=ey, mood=s["mood"], arm_l=al, arm_r=ar, brush=ang,
+                  hold=hold, head_rot=s["shake"], step=s["step"], teeth=s["teeth"], point=s["point"],
+                  lie=s["lie"], sweat=s["sweat"], **common)
+        else:
+            ey = {"sleepy": "happy", "closed": "happy"}.get(eyes, eyes)
+            nb = 1.2 + math.sin(t * 22) * 0.22 if s["brushing"] else None
+            C.noc(cr, x, y, scale, s["face"], eyes=ey, chin=s["chin"], step=s["step"],
+                  brush=nb, hold="toothbrush" if s["brushing"] else hold, crown=s["crown"], point=s["point"],
+                  sit=s["sit"], lie=s["lie"], **common)
+        hx, hy = self.head(a, s, set_name)
+        if s["brushing"]:
+            bubbles(cr, t, hx + 30 * s["face"], hy + 20, hash(a.name) % 97, 8)
+        if s["sleeping"]:
+            self.zzz(cr, t, hx + 60, hy - 60)
+
+    def zzz(self, cr, t, x, y):
+        for i in range(3):
+            u = ((t * 0.8 + i / 3) % 1)
+            center_text(cr, "z", x + u * 60 + i * 10, y - u * 120, 36 + u * 30, (0.4, 0.45, 0.8), outline=(1, 1, 1))
+
+    def camera(self, cr, sc_events, actors, t, set_name):
+        z, cx, cy = 1.0, 540, 960
+        for e in sc_events:
+            if e[1] != "camera":
+                continue
+            t0, target, zz, dur = e[0], e[3], float(e[4]), float(e[5])
+            u = ease(seg(t, t0, t0 + 0.35)) * (1 - ease(seg(t, t0 + dur - 0.35, t0 + dur)))
+            if u <= 0:
+                continue
+            if isinstance(target, list):
+                tx, ty = target
+            else:
+                a = actors[target]
+                tx, ty = self.head(a, a.state(t), set_name)
+                ty += 120
+            z, cx, cy = lerp(1, zz, u), lerp(540, tx, u), lerp(960, ty, u)
+        cr.translate(540, 960)
+        cr.scale(z, z)
+        cr.translate(-cx, -cy)
+
+    def fx(self, cr, sc_events, actors, t, set_name):
+        for e in sc_events:
+            if e[1] != "fx":
+                continue
+            t0, kind, args = e[0], e[2], e[3:]
+            if kind == "tip":
+                dur = float(args[2]) if len(args) > 2 else 4
+                if t0 <= t < t0 + dur:
+                    a = seg(t, t0, t0 + 0.3) * (1 - seg(t, t0 + dur - 0.3, t0 + dur))
+                    cr.push_group()
+                    C.rrect(cr, 120, 1620, 840, 190, 40)
+                    cr.set_source_rgb(*C.hexc("#FFF6D6"))
+                    cr.fill_preserve()
+                    cr.set_source_rgb(*C.hexc("#F5B83D"))
+                    cr.set_line_width(8)
+                    cr.stroke()
+                    center_text(cr, args[0], 540, 1700, 54)
+                    if len(args) > 1 and args[1]:
+                        center_text(cr, args[1], 540, 1775, 46, C.hexc("#E0663A"))
+                    cr.pop_group_to_source()
+                    cr.paint_with_alpha(a)
+                continue
+            if kind == "title":
+                dur = float(args[1]) if len(args) > 1 else 2
+                if t0 <= t < t0 + dur:
+                    a = seg(t, t0, t0 + 0.25) * (1 - seg(t, t0 + dur - 0.25, t0 + dur))
+                    cr.push_group()
+                    for i, ln in enumerate(wrap(cr, args[0], 80, 960)):
+                        center_text(cr, ln, 540, 700 + i * 96, 80, C.hexc("#FF5C9A"), outline=(1, 1, 1))
+                    cr.pop_group_to_source()
+                    cr.paint_with_alpha(a)
+                continue
+            # actor-anchored effects: [t, "fx", kind, actor, (text), dur]
+            who = args[0]
+            if who not in actors:
+                continue
+            ac = actors[who]
+            st = ac.state(t)
+            if not st["visible"]:
+                continue
+            hx, hy = self.head(ac, st, set_name)
+            if kind == "mark":
+                text, dur = args[1], float(args[2]) if len(args) > 2 else 1.5
+                if t0 <= t < t0 + dur:
+                    rise = 30 * ease(seg(t, t0, t0 + 0.2))
+                    center_text(cr, text, hx + 70, hy - 110 - rise, 96, C.hexc("#E8433F"), outline=(1, 1, 1))
+            elif kind == "sparkle":
+                dur = float(args[1]) if len(args) > 1 else 1.5
+                if t0 <= t < t0 + dur:
+                    a = 1 - seg(t, t0 + dur - 0.3, t0 + dur)
+                    for i, (dx, dy, r) in enumerate([(0, 60, 50), (-80, 10, 30), (75, 0, 34)]):
+                        k = max(0, math.sin((t - t0) * 6 + i))
+                        sparkle(cr, hx + dx, hy + dy, r * (0.6 + 0.4 * k), a)
+            elif kind == "hearts":
+                dur = float(args[1]) if len(args) > 1 else 2
+                if t0 <= t < t0 + dur:
+                    for i in range(4):
+                        u = ((t - t0) * 0.7 + i / 4) % 1
+                        heart(cr, hx - 80 + i * 55, hy - 40 - u * 200, 18 + 8 * math.sin(i), 1 - u)
+            elif kind == "zzz":
+                dur = float(args[1]) if len(args) > 1 else 2
+                if t0 <= t < t0 + dur:
+                    self.zzz(cr, t, hx + 60, hy - 60)
+            elif kind == "bubbles":
+                dur = float(args[1]) if len(args) > 1 else 2
+                if t0 <= t < t0 + dur:
+                    bubbles(cr, t, hx, hy + 20, 5)
+
+    def subtitles(self, cr, t):
+        L = self.ep.lines
+        for i, (st, sp, vn, en, audio) in enumerate(L):
+            end = st + len(audio) / SR + 0.9
+            if i + 1 < len(L):
+                end = min(end, L[i + 1][0] - 0.08)
+            if not (st - 0.05 <= t <= end):
+                continue
+            a = min(1, seg(t, st - 0.05, st + 0.1)) * (1 - seg(t, end - 0.15, end))
+            vl, el = wrap(cr, vn, 58, 900), wrap(cr, en, 36, 900, False)
+            h = 70 + len(vl) * 72 + len(el) * 46
+            cr.push_group()
+            C.rrect(cr, 60, 250, 960, h, 36)
+            cr.set_source_rgba(1, 1, 1, 0.93)
+            cr.fill_preserve()
+            cr.set_source_rgb(*C.hexc(NAMES[sp][1]))
+            cr.set_line_width(6)
+            cr.stroke()
+            font(cr, 32)
+            nm = NAMES[sp][0]
+            nw = cr.text_extents(nm).width
+            C.rrect(cr, 540 - nw / 2 - 24, 222, nw + 48, 54, 27)
+            cr.set_source_rgb(*C.hexc(NAMES[sp][1]))
+            cr.fill()
+            center_text(cr, nm, 540, 260, 32, (1, 1, 1))
+            y = 352
+            for ln in vl:
+                center_text(cr, ln, 540, y, 58)
+                y += 72
+            for ln in el:
+                center_text(cr, ln, 540, y - 8, 36, (0.4, 0.36, 0.36), bold=False)
+                y += 46
+            cr.pop_group_to_source()
+            cr.paint_with_alpha(a)
+
+    def badge(self, cr):
+        name, col = SERIES[self.ep.series]
+        font(cr, 34)
+        w_ = cr.text_extents(name).width
+        C.rrect(cr, 40, 90, w_ + 110, 66, 33)
+        cr.set_source_rgb(*C.hexc(col))
+        cr.fill()
+        C.ell(cr, 78, 123, 18, 18, (1, 1, 1), 0)
+        C.ell(cr, 78, 123, 8, 8, C.hexc(col), 0)
+        cr.set_source_rgb(1, 1, 1)
+        cr.move_to(110, 135)
+        cr.show_text(name)
+        cr.new_path()
+
+    def iris(self, cr, t, mid):
+        a, b = mid - 0.3, mid + 0.3
+        if not (a <= t <= b):
+            return
+        u = seg(t, a, mid) if t < mid else 1 - seg(t, mid, b)
+        r = (1 - ease(u)) * 1150
+        cr.rectangle(0, 0, W, H)
+        cr.arc_negative(540, 960, max(r, 0.1), 2 * math.pi, 0)
+        cr.set_source_rgb(0.18, 0.13, 0.13)
+        cr.fill()
+
+    def end_card(self, cr, t):
+        name, col = SERIES[self.ep.series]
+        cr.set_source_rgb(*C.hexc("#FFE3EE" if self.ep.series == "hoc-ngoan" else
+                                  "#DDF4F1" if self.ep.series == "funny" else "#FFEBD9"))
+        cr.paint()
+        cr.set_source_rgba(1, 1, 1, 0.5)
+        for i in range(0, W + 120, 120):
+            for j in range(0, H + 120, 120):
+                cr.arc(i + (j // 120 % 2) * 60, j, 14, 0, 2 * math.pi)
+                cr.fill()
+        u = t - self.ep.body
+        pop = ease(seg(u, 0, 0.4))
+        cr.save()
+        cr.translate(540, 640)
+        cr.scale(0.6 + 0.4 * pop, 0.6 + 0.4 * pop)
+        center_text(cr, name, 0, 0, 104, C.hexc(col), outline=(1, 1, 1))
+        for i, ln in enumerate(wrap(cr, self.ep.d["title"], 50, 900)):
+            center_text(cr, ln, 0, 95 + i * 62, 50)
+        cr.restore()
+        q = self.ep.d.get("question")
+        if q:
+            for i, ln in enumerate(wrap(cr, q, 46, 900)):
+                center_text(cr, ln, 540, 880 + i * 60, 46, C.hexc(col))
+        C.mia(cr, 400, 1500, 1.35, 1, t, 0, mood="grin", teeth=True, eyes="happy", arm_l=-2.4, arm_r=2.4)
+        C.noc(cr, 720, 1530, 1.3, -1, t, 0, eyes="happy", crown=True, chin=0.5)
+        center_text(cr, "Theo dõi page: 7h · 12h · 18h mỗi ngày", 540, 1720, 42)
+
+    # -------------------------------------------------------------- frame
+    def frame(self, abs_t):
+        s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        cr = cairo.Context(s)
+        ep = self.ep
+        if abs_t >= ep.body:
+            self.end_card(cr, abs_t)
+        else:
+            si = max(i for i, st in enumerate(ep.starts) if st <= abs_t)
+            sc, actors, order, other = self.scenes[si]
+            t = abs_t - ep.starts[si]
+            cr.save()
+            self.camera(cr, other, actors, t, sc["set"])
+            cr.set_source_surface(self.background(sc))
+            cr.paint()
+            states = {n: actors[n].state(t) for n in order}
+            for n in order:
+                self.draw_actor(cr, actors[n], states[n], t, abs_t, sc["set"])
+            if sc["set"] == "bathroom":
+                C.counter(cr)
+            self.fx(cr, other, actors, t, sc["set"])
+            cr.restore()
+            self.badge(cr)
+            self.subtitles(cr, abs_t)
+        for st in ep.starts[1:] + [ep.body]:
+            self.iris(cr, abs_t, st)
+        if abs_t < 0.25:
+            cr.set_source_rgba(0.18, 0.13, 0.13, 1 - abs_t / 0.25)
+            cr.paint()
+        return s
+
+    # -------------------------------------------------------------- audio
+    def audio(self, path):
+        ep = self.ep
+        n = int(ep.length * SR)
+        mix = np.zeros(n, np.float32)
+
+        def add(x, at, g=1.0):
+            i = int(at * SR)
+            if i >= n:
+                return
+            j = min(n, i + len(x))
+            mix[i:j] += x[:j - i] * g
+
+        vmask = np.zeros(n, np.float32)
+        for st, who, vn, en, audio in ep.lines:
+            add(audio, st, 0.95)
+            i, j = int((st - 0.1) * SR), min(n, int((st + len(audio) / SR + 0.15) * SR))
+            vmask[max(0, i):j] = 1
+        vmask = np.convolve(vmask, np.ones(4800) / 4800, "same")
+        mus = sound.music(ep.length, ep.series)[:n]
+        mus *= (0.32 - 0.22 * vmask)
+        mus[int(ep.body * SR):] *= 1.4
+        mus *= np.clip((ep.length - np.arange(n) / SR) / 1.2, 0, 1)
+        mix += mus
+        # automatic sound effects
+        for si, (sc, actors, order, other) in enumerate(self.scenes):
+            base = ep.starts[si]
+            for e in sc.get("events", []):
+                t0, who, verb = base + e[0], e[1], e[2]
+                if who == "sfx":
+                    add(sound.SFX[verb](), t0)
+                elif who == "fx" and verb in ("sparkle",):
+                    add(sound.ting(2600, 1.2), t0)
+                    add(sound.ting(3300, 1.0), t0 + 0.15, 0.7)
+                elif who == "fx" and verb in ("tip", "title"):
+                    add(sound.pop(), t0)
+                elif who == "fx" and verb == "mark":
+                    add(sound.ting(900, 0.4), t0, 0.8)
+                elif who in ACTORS:
+                    if verb in ("walk", "run", "tiptoe", "enter", "exit"):
+                        dur = float(e[4])
+                        gap = {"run": 0.16, "walk": 0.25, "tiptoe": 0.35, "enter": 0.25, "exit": 0.25}[verb]
+                        for k in np.arange(t0, t0 + dur, gap):
+                            add(sound.step(0.06, 0.3 if verb != "tiptoe" else 0.2), k)
+                        if who == "noc":
+                            for k in np.arange(t0, t0 + dur, 0.3):
+                                add(sound.jingle(), k)
+                    elif verb == "fall":
+                        add(sound.thud(), t0 + 0.4)
+                    elif verb == "jump":
+                        add(sound.boing(0.4), t0, 0.6)
+                    elif verb == "brush":
+                        add(sound.brush(float(e[3]) if len(e) > 3 else 3), t0)
+                    elif verb == "set" and isinstance(e[3], dict) and e[3].get("brow", 0) > 0.5:
+                        add(sound.boing(), t0)
+                    elif verb == "sleep":
+                        add(sound.snore(min(2.0, float(e[3]) if len(e) > 3 else 2)), t0, 0.6)
+        for st in ep.starts[1:] + [ep.body]:
+            add(sound.whoosh(0.6), st - 0.3, 0.5)
+        add(sound.tada(), ep.body + 0.1, 0.6)
+        mix = mix / max(1e-6, np.abs(mix).max()) * 0.9
+        with wave.open(str(path), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(SR)
+            w.writeframes((mix * 32767).astype(np.int16).tobytes())
+
+    def render(self, out_mp4):
+        out_mp4 = Path(out_mp4)
+        out_mp4.parent.mkdir(parents=True, exist_ok=True)
+        wav = out_mp4.with_suffix(".wav")
+        self.audio(wav)
+        nfr = int(self.ep.length * FPS)
+        p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra",
+                              "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav),
+                              "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                              "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart",
+                              str(out_mp4)], stdin=subprocess.PIPE)
+        for i in range(nfr):
+            p.stdin.write(bytes(self.frame(i / FPS).get_data()))
+        p.stdin.close()
+        p.wait()
+        wav.unlink()
+        if p.returncode:
+            raise RuntimeError("ffmpeg failed")
+        return out_mp4

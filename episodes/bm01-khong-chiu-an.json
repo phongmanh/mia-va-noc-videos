@@ -1,0 +1,61 @@
+{
+  "id": "bm01-khong-chiu-an",
+  "series": "bo-hay-me",
+  "title": "Mía không chịu ăn",
+  "caption": "Con không chịu ăn: Bố thì \"máy bay\", Mẹ thì \"luật\" 😆 Nhà bạn giống Bố hay giống Mẹ? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
+  "question": "Nhà bạn giống Bố hay giống Mẹ?",
+  "scenes": [
+    {
+      "set": "kitchen", "night": false, "length": 4.5,
+      "cast": {
+        "me": {"x": 230, "face": 1, "pose": "hold", "hold": "bowl", "eyes": "open"},
+        "mia": {"x": 560, "face": -1, "mood": "sad"},
+        "bo": {"x": 880, "face": -1, "eyes": "open"}
+      },
+      "events": [
+        [0.3, "mia", "shake", 0.7],
+        [0.4, "mia", "say", "Hông ăn đâu!", "I don't wanna eat!"],
+        [2.2, "fx", "title", "Mía không chịu ăn...", 2.0]
+      ]
+    },
+    {
+      "set": "kitchen", "night": false, "length": 11,
+      "cast": {
+        "mia": {"x": 280, "face": 1, "mood": "sad"},
+        "bo": {"x": 1300, "face": -1, "pose": "raise", "hold": "spoon", "eyes": "happy", "mood": "grin"},
+        "noc": {"x": 980, "face": -1, "sit": true}
+      },
+      "events": [
+        [0.0, "fx", "title", "Cách của Bố", 1.5],
+        [1.5, "bo", "run", 640, 2.0],
+        [1.6, "bo", "say", "Máy bay tới rồi! Ù ù...", "Here comes the airplane! Vroom..."],
+        [3.8, "mia", "set", {"eyes": "happy", "mood": "grin"}],
+        [3.8, "mia", "eat", 2.4],
+        [4.0, "bo", "jump", 0.5],
+        [6.4, "mia", "say", "Nữa! Nữa!", "More! More!"],
+        [7.6, "fx", "title", "30 chuyến bay sau...", 1.4],
+        [8.2, "bo", "set", {"sweat": true, "mood": "flat", "eyes": "open"}],
+        [9.0, "bo", "fall"],
+        [9.4, "noc", "set", {"eyes": "smug", "chin": 0.8}]
+      ]
+    },
+    {
+      "set": "kitchen", "night": false, "length": 9.5,
+      "cast": {
+        "mia": {"x": 380, "face": 1, "mood": "flat"},
+        "me": {"x": 760, "face": -1, "pose": "hips", "eyes": "open"},
+        "noc": {"x": 1000, "face": -1, "sit": true}
+      },
+      "events": [
+        [0.0, "fx", "title", "Cách của Mẹ", 1.5],
+        [1.6, "me", "set", {"brow": 1, "mood": "flat"}],
+        [1.8, "me", "say", "Ăn xong mới được chơi.", "Finish eating, then you can play."],
+        [4.0, "mia", "set", {"hold": "spoon", "mood": "smile"}],
+        [4.0, "mia", "eat", 3.0],
+        [7.2, "me", "set", {"brow": 0, "mood": "grin", "eyes": "happy"}],
+        [7.2, "fx", "hearts", "me", 2.0],
+        [7.4, "noc", "set", {"eyes": "smug", "chin": 1}]
+      ]
+    }
+  ]
+}
