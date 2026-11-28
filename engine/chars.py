@@ -514,7 +514,17 @@ def noc(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", chin=0.0, ste
         cr.set_line_width(4)
         cr.stroke()
     if hold == "toothbrush":
-        toothbrush(cr, look + 30, 40, brush if brush is not None else 1.2, hexc("#FFD25A"), length=70)
+        # bristles in his mouth, handle out to the front-low side, held by his paw
+        scrub = (brush - 1.2) * 40 if brush is not None else 0.0     # brush wobbles around 1.2 while brushing
+        L = 62
+        ang = -1.15
+        mx, my = look + scrub, 38                                  # mouth
+        bx = mx - (L + 16) * math.sin(ang)
+        by_ = my + (L + 16) * math.cos(ang)
+        line(cr, [(34, 112), (bx, by_ + 4)], 34)                   # foreleg up to the handle
+        line(cr, [(34, 112), (bx, by_ + 4)], 24, NOC_C)
+        toothbrush(cr, bx, by_, ang, hexc("#FFD25A"), length=L)
+        ell(cr, bx, by_ + 4, 17, 17, NOC_C, 5)                     # paw
     elif hold and not paw:
         item(cr, hold, look + 30, 50, 0.0, s=0.7)
     if crown:
