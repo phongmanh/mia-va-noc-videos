@@ -329,7 +329,7 @@ def mia_bow(cr, x, y, ang):
 
 def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         arm_l=0.3, arm_r=-0.3, brush=None, head_rot=0.0, step=0.0, teeth=False, point=False, hold=None,
-        lie=0.0, sweat=False, hold_l=None):
+        lie=0.0, sweat=False, hold_l=None, brushing=False):
     cr.save()
     cr.translate(x, y)
     cr.rotate(lie * -math.pi / 2)
@@ -375,7 +375,7 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         cr.restore()
     else:
         arm(cr, -60, sh_y, arm_l, 70, MIA_GREEN, lw=28)
-    if not point:
+    if not point and not brushing:
         hr = arm(cr, 60, sh_y, arm_r, 70, MIA_GREEN, lw=28)
         if hold:
             item(cr, hold, hr[0], hr[1] + 8, brush or 0.0, s=0.8)
@@ -426,6 +426,15 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         cr.curve_to(74, hy - 15, 110, hy - 15, 92, hy - 50)
         shape(cr, (0.6, 0.85, 1.0), 4)
     cr.restore()
+    if brushing:   # hand up by her chin, brush head in her mouth, scrubbing side to side (in front of the face)
+        w = math.sin(t * 20) * 12
+        hx, hy2 = 74 + w * 0.5, my + 24
+        dx, dy = hx - 60, hy2 - sh_y
+        arm(cr, 60, sh_y, math.atan2(dx, dy), max(20.0, math.hypot(dx, dy)), MIA_GREEN, lw=28)
+        tx, ty = w, my + 2
+        ddx, ddy = tx - hx, ty - hy2
+        toothbrush(cr, hx, hy2, math.atan2(ddx, -ddy), hexc("#FF8FB8"),
+                   length=max(30.0, math.hypot(ddx, ddy) - 17), wet=True)
     cr.restore()
 
 

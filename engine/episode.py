@@ -593,8 +593,9 @@ class Renderer:
         elif a.name == "mia":
             ey = {"sleepy": "closed", "smug": "happy"}.get(eyes, eyes)
             C.mia(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brush=ang,
-                  hold=hold, head_rot=s["shake"], step=s["step"], teeth=s["teeth"], point=s["point"],
-                  lie=s["lie"], sweat=s["sweat"], hold_l=hold_l, **common)
+                  hold=None if s["brushing"] else hold, head_rot=s["shake"], step=s["step"], teeth=s["teeth"],
+                  point=s["point"], lie=s["lie"], sweat=s["sweat"], hold_l=hold_l, brushing=s["brushing"],
+                  **common)
         else:
             ey = {"sleepy": "happy", "closed": "happy"}.get(eyes, eyes)
             nb = 1.2 + math.sin(t * 22) * 0.22 if s["brushing"] else None
