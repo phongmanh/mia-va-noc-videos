@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [kokoro, vieneu]
+        engine: [kokoro]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,7 +33,7 @@ jobs:
             vieneu) pip install -q vieneu ;;
           esac
       - name: Make samples
-        run: python voice-test/make_samples.py ${{ matrix.engine }} styled
+        run: python voice-test/make_long.py
       - uses: actions/upload-artifact@v4
         with:
           name: out-${{ matrix.engine }}
