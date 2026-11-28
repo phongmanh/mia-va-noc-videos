@@ -9,11 +9,6 @@
     "video_id": "1812325587564481",
     "cover": true
   },
-  "hn01b-vi-sao-danh-rang": {
-    "slot": "2026-11-29T07:00:00+07:00",
-    "video_id": "1680915733408948",
-    "cover": true
-  },
   "fn01-5-phut-nua": {
     "slot": "2026-11-29T12:00:00+07:00",
     "video_id": "1655844612702967",
@@ -47,6 +42,16 @@
   "fn03-bo-trong-con": {
     "slot": "2026-12-01T12:00:00+07:00",
     "video_id": "1435268615254059",
+    "cover": true
+  },
+  "hn01b-vi-sao-danh-rang": {
+    "slot": "2026-11-29T07:00:00+07:00",
+    "video_id": "28466769322997536",
+    "cover": true
+  },
+  "bm04-doi-dien-thoai": {
+    "slot": "2026-12-01T18:00:00+07:00",
+    "video_id": "1641302340815606",
     "cover": true
   }
 }
