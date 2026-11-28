@@ -1,0 +1,59 @@
+# One-off voice comparison. Runs only on the voice-test branch; never posts anything.
+name: voice-test
+
+on:
+  push:
+    branches: [voice-test]
+    paths: ["voice-test/make_samples.py", ".github/workflows/voice-test.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [edge, kokoro, vieneu]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - name: Install ${{ matrix.engine }}
+        run: |
+          pip install -q numpy soundfile huggingface_hub
+          case "${{ matrix.engine }}" in
+            edge)   pip install -q edge-tts ;;
+            kokoro) pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+                    pip install -q "git+https://github.com/iamdinhthuan/Kokoro-Vietnamese.git" ;;
+            vieneu) pip install -q vieneu ;;
+          esac
+      - name: Make samples
+        run: python voice-test/make_samples.py ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ matrix.engine }}
+          path: voice-test/out/
+
+  collect:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: voice-test/out
+          merge-multiple: true
+      - name: Commit samples to the voice-test branch
+        run: |
+          git config user.name "voice-test bot"
+          git config user.email "actions@github.com"
+          git add voice-test/out
+          git commit -m "Voice test samples" || echo "nothing to commit"
+          git push
