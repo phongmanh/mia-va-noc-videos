@@ -1,0 +1,32 @@
+# One-off: render one episode with the new Kokoro voices. Never posts anything.
+name: render-test
+on:
+  push:
+    branches: [voice-render-test]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install tools (same as schedule-posts)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+          mkdir -p ~/.local/share/fonts && cp assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
+      - name: Render
+        run: |
+          python make_episode.py render episodes/hn01b-vi-sao-danh-rang.json 2>&1 | tee render.log
+          grep -q "Kokoro voices unavailable" render.log && { echo "::error::Kokoro fell back"; exit 1; } || true
+          mkdir -p voice-test && cp out/hn01b-vi-sao-danh-rang.mp4 voice-test/
+      - name: Commit video
+        run: |
+          git config user.name "render-test bot"; git config user.email "actions@github.com"
+          git add -f voice-test/*.mp4 && git commit -m "render test" && git push
