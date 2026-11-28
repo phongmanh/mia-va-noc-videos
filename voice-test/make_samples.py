@@ -13,6 +13,7 @@ import numpy as np
 import soundfile as sf
 
 ENGINE = sys.argv[1]
+STYLED = len(sys.argv) > 2 and sys.argv[2] == "styled"
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 TMP = HERE / "tmp" / ENGINE
@@ -112,6 +113,21 @@ elif ENGINE == "vieneu":
 else:
     sys.exit(f"unknown engine {ENGINE}")
 
+# Styled cast: picked by measured pitch / liveliness / pace to fit
+# Mía = cheeky small kid, Mẹ = gentle mom, Bố = sleepy put-upon dad.
+STYLE_FX = {  # per character: ffmpeg filter (pitch with formants shifted = smaller "body", tempo)
+    "mia": "rubberband=pitch=1.22:tempo=1.06",
+    "me": "rubberband=tempo=0.97",
+    "bo": "rubberband=pitch=0.97:tempo=0.9",
+}
+if STYLED:
+    if ENGINE == "kokoro":
+        CAST = {"me": "my_yen", "bo": "thanh_dat", "mia": "thuc_trinh"}
+        STYLE_FX["mia"] = "rubberband=pitch=1.12:tempo=1.06"   # already the highest voice
+    elif ENGINE == "vieneu":
+        CAST = {"me": "Kim Thanh", "bo": "Thái Sơn", "mia": "Trúc Ly"}
+        SCENE = [(w, t.replace("ui da, mệt quá", "ui da [thở dài] mệt quá")
+                       .replace("Dạ... vâng ạ.", "Dạ... [thở dài] vâng ạ.")) for w, t in SCENE]
 print("voices:", VOICES)
 print("cast:", CAST)
 
@@ -120,10 +136,12 @@ parts = []
 for i, (who, text) in enumerate(SCENE):
     raw, clean = TMP / f"line{i}_raw.wav", TMP / f"line{i}.wav"
     synth(CAST[who], text, raw)
-    post(raw, clean, MIA_EXTRA if who == "mia" else "")
+    post(raw, clean, STYLE_FX[who] if STYLED else (MIA_EXTRA if who == "mia" else ""))
     parts.append(clean)
-join(parts, OUT / f"{ENGINE}_scene.mp3")
+join(parts, OUT / f"{ENGINE}{'_styled' if STYLED else ''}_scene.mp3")
 print("scene done")
+if STYLED:
+    sys.exit(0)
 
 # Gallery: every voice, plain (no pitch change)
 for v in VOICES:
