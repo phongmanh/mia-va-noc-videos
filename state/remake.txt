@@ -1,3 +1,1 @@
-bm01-khong-chiu-an
-hn02-cam-on
-fn01-5-phut-nua
+# Episode ids to delete from Facebook and make again (one per line). Emptied after each run.
