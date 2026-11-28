@@ -1,6 +1,7 @@
 """Longer Kokoro test: dialogue of 3 real episodes with the styled cast.
 Nóc barks (same bark files the videos use). Output: voice-test/out/kokoro_long_test.mp3"""
 import hashlib
+import sys
 import json
 import subprocess
 from pathlib import Path
@@ -20,10 +21,12 @@ TMP.mkdir(parents=True, exist_ok=True)
 SR = 48000
 
 EPISODES = ["fn02-ai-an-keo", "hn01b-vi-sao-danh-rang", "fn03-bo-trong-con"]
-CAST = {"me": "my_yen", "bo": "thanh_dat", "mia": "thuc_trinh"}
-FX = {"mia": "rubberband=pitch=1.12:tempo=1.06",
-      "me": "rubberband=tempo=0.97",
-      "bo": "rubberband=pitch=0.97:tempo=0.9"}
+# Mẹ and Bố: no after-processing (sounds more natural); Bố slowed with Kokoro's own speed.
+VARIANT = sys.argv[1] if len(sys.argv) > 1 else "a"
+CAST = {"a": {"me": "my_yen", "bo": "thanh_dat", "mia": "thuc_trinh"},
+        "b": {"me": "mai_linh", "bo": "manh_dung", "mia": "thuc_trinh"}}[VARIANT]
+SPEED = {"me": 0.97, "bo": 0.93, "mia": 1.0}
+FX = {"mia": "rubberband=pitch=1.12:tempo=1.06,", "me": "", "bo": ""}
 TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
         "silenceremove=start_periods=1:start_threshold=-45dB,areverse")
 BARKS = sorted((ROOT / "assets" / "sfx").glob("bark_*.wav"))
@@ -48,11 +51,11 @@ def speak(who, text, i):
     if v not in packs:
         packs[v] = torch.load(hf_hub_download(DEFAULT_HF_REPO_ID, KV[v]["filename"]), map_location="cpu", weights_only=True)
     tts.voicepack = packs[v]
-    audio, _ = tts.synthesize(text)
+    audio, _ = tts.synthesize(text, speed=SPEED[who])
     raw, out = TMP / f"{i}_raw.wav", TMP / f"{i}.wav"
     sf.write(str(raw), audio, 24000)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af",
-                    f"{TRIM},{FX[who]},loudnorm=I=-16:TP=-1.5,aresample={SR}", "-ac", "1", str(out)], check=True)
+                    f"{TRIM},{FX[who]}loudnorm=I=-16:TP=-1.5,aresample={SR}", "-ac", "1", str(out)], check=True)
     return load(out)
 
 
@@ -83,5 +86,5 @@ for ep in EPISODES:
 wav = TMP / "long.wav"
 sf.write(str(wav), np.concatenate(track), SR)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-codec:a", "libmp3lame", "-q:a", "3",
-                str(OUT / "kokoro_long_test.mp3")], check=True)
+                str(OUT / f"kokoro_long_natural_{VARIANT}.mp3")], check=True)
 print("done")
