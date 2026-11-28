@@ -23,9 +23,11 @@ jobs:
           mkdir -p ~/.local/share/fonts && cp assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
       - name: Render
         run: |
+          set -o pipefail
           python make_episode.py render episodes/hn01b-vi-sao-danh-rang.json 2>&1 | tee render.log
+          for e in fn02-ai-an-keo fn03-bo-trong-con bm02-khong-chiu-ngu hn02-cam-on fn01-5-phut-nua bm03-don-do-choi hn03-ngu-som; do python make_episode.py render episodes/$e.json 2>&1 | tee -a render.log; done
           grep -q "Kokoro voices unavailable" render.log && { echo "::error::Kokoro fell back"; exit 1; } || true
-          mkdir -p voice-test && cp out/hn01b-vi-sao-danh-rang.mp4 voice-test/
+          mkdir -p voice-test && cp out/hn01b-vi-sao-danh-rang.mp4 out/fn02-ai-an-keo.mp4 voice-test/
       - name: Commit video
         run: |
           git config user.name "render-test bot"; git config user.email "actions@github.com"
