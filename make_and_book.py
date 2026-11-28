@@ -29,14 +29,15 @@ def load_made():
     return json.loads(MADE.read_text(encoding="utf-8")) if MADE.exists() else {}
 
 
-def pick(series, made, taken):
-    """Next unmade script of this series (file-name order); else any series."""
+def pick(series, made, taken, urgent=False):
+    """Next unmade script of this series (file-name order). Another series only when the slot is
+    less than 18 hours away (urgent), so a slot is never left empty at the last moment."""
     files = sorted(p for p in EPISODES.glob("*.json"))
     todo = [p for p in files if p.stem not in made and p.stem not in taken]
     for p in todo:
         if json.loads(p.read_text(encoding="utf-8")).get("series") == series:
             return p
-    return todo[0] if todo else None
+    return todo[0] if (todo and urgent) else None
 
 
 def remake(cfg, state, made, fb, lines):
@@ -99,9 +100,10 @@ def main():
     taken = set()
     for slot in slots:
         series = ss.get(slot.strftime("%H:%M"), "funny")
-        path = pick(series, made, taken)
+        urgent = (slot - now).total_seconds() < 18 * 3600
+        path = pick(series, made, taken, urgent)
         if not path:
-            lines.append(f"- ⚠️ {autopost.fmt(slot)}: no episode script left — add more in episodes/")
+            lines.append(f"- ⏳ {autopost.fmt(slot)}: no {series} script yet (left empty for now)")
             continue
         taken.add(path.stem)
         ep = Episode(path)

@@ -26,9 +26,9 @@ SERIES = {
     "funny": ("Nhà có Nóc", "#3FB5A8"),
     "bo-hay-me": ("Bố hay Mẹ?", "#F08A3C"),
 }
-SETS = ("living", "living_door", "bathroom", "kitchen", "bedroom")
+SETS = ("living", "living_door", "bathroom", "kitchen", "bedroom", "tooth")
 # feet y on each set; scale per actor; head height (for camera / marks)
-FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "bedroom": 1700, "bathroom": 1540}
+FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "bedroom": 1700, "bathroom": 1540, "tooth": 1700}
 ACTOR_DY = {"me": -40, "bo": 0, "mia": 30, "noc": 100}
 SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.05, "noc": 1.05}
 BATH_SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.15, "noc": 1.25}
@@ -42,9 +42,11 @@ POSES = {  # (arm_l, arm_r, item angle)
     "hips": (0.25, -0.25, 0.0),
     "wave": (0.25, 2.5, 0.0),
     "hug": (-1.4, 1.4, 0.0),
+    "cheek": (0.25, 3.0, 0.0),
 }
 EYES = {"open", "happy", "shock", "sleepy", "smug", "closed"}
-MOODS = {"smile", "grin", "sad", "flat"}
+MOODS = {"smile", "grin", "sad", "flat", "cry"}
+TOOTH_MOODS = {"happy", "worried", "hurt"}
 ITEMS = {"toothbrush", "toothbrush_blue", "bowl", "phone", "book", "ball", "candy", "remote", "flower", "spoon"}
 VERBS = {"say", "walk", "run", "tiptoe", "face", "set", "shake", "jump", "fall", "getup", "brush", "point",
          "enter", "exit", "eat", "sleep", "wave", "hide", "show"}
@@ -133,6 +135,13 @@ class Episode:
                 elif who == "sfx":
                     if verb not in SFX_NAMES:
                         err.append(f"{where}: unknown sfx '{verb}' ({sorted(SFX_NAMES)})")
+                elif who == "tooth":
+                    if sc.get("set") != "tooth":
+                        err.append(f"{where}: 'tooth' events only work in the tooth set")
+                    if verb not in ("set", "brush"):
+                        err.append(f"{where}: tooth supports set and brush")
+                    if verb == "set" and isinstance(ev[3], dict) and ev[3].get("mood", "happy") not in TOOTH_MOODS:
+                        err.append(f"{where}: tooth mood must be one of {sorted(TOOTH_MOODS)}")
                 elif who == "camera":
                     if verb != "zoom":
                         err.append(f"{where}: camera only supports zoom")
@@ -347,6 +356,71 @@ class Renderer:
             other = sorted([e for e in sc.get("events", []) if e[1] in ("fx", "camera")], key=lambda e: e[0])
             self.scenes.append((sc, actors, order, other))
 
+    # -------------------------------------------------------------- tooth close-up
+    def tooth_state(self, sc, t):
+        st = dict(mood="happy", germs=0, cavity=0.0, food=False, shine=False)
+        born = []        # appear time of each germ
+        gone = {}        # germ index -> time it is brushed off
+        cav_from, cav_to, cav_t = 0.0, 0.0, 0.0
+        for e in sorted([e for e in sc.get("events", []) if e[1] == "tooth"], key=lambda e: e[0]):
+            if e[0] > t:
+                break
+            if e[2] == "set":
+                d = e[3]
+                if "germs" in d:
+                    n = int(d["germs"])
+                    before = len(born)
+                    for k in range(before, n):
+                        born.append(e[0] + 0.18 * (k - before))
+                    if n < len(born):
+                        for i in range(n, len(born)):
+                            gone.setdefault(i, e[0])
+                if "cavity" in d:
+                    cav_from, cav_to, cav_t = st["cavity"], float(d["cavity"]), e[0]
+                for k in ("mood", "food", "shine"):
+                    if k in d:
+                        st[k] = d[k]
+            elif e[2] == "brush":
+                dur = float(e[3]) if len(e) > 3 else 3
+                alive = [i for i in range(len(born)) if i not in gone]
+                for j, i in enumerate(alive):
+                    gone[i] = e[0] + dur * (j + 1) / (len(alive) + 1)
+                st["brush"] = (e[0], dur)
+        st["cavity"] = lerp(cav_from, cav_to, ease(seg(t, cav_t, cav_t + 1.5)))
+        st["born"], st["gone"] = born, gone
+        return st
+
+    def draw_tooth(self, cr, sc, t):
+        st = self.tooth_state(sc, t)
+        C.big_tooth(cr, t, st["mood"], st["cavity"], st["food"], st["shine"])
+        for i, b in enumerate(st["born"]):
+            if t < b:
+                continue
+            x, y = C.GERM_POS[i % len(C.GERM_POS)]
+            grow = ease(seg(t, b, b + 0.3))
+            a, dx, dy = 1.0, 0, 0
+            if i in st["gone"] and t >= st["gone"][i]:
+                u = seg(t, st["gone"][i], st["gone"][i] + 0.6)
+                a, dx, dy = 1 - u, (1 if x > 540 else -1) * 500 * u, -300 * u
+                if u >= 1:
+                    continue
+            C.germ(cr, x + dx, y + dy, 1.1 * grow, t, i, a)
+        if "brush" in st:
+            b0, dur = st["brush"]
+            if b0 <= t < b0 + dur:
+                x = 540 + math.sin((t - b0) * 9) * 230
+                cr.save()
+                cr.translate(x, 620)
+                cr.rotate(math.pi / 2)
+                C.rrect(cr, -40, -700, 80, 560, 30)
+                C.shape(cr, C.hexc("#FF8FB8"), 8)
+                C.rrect(cr, -70, -140, 140, 200, 20)
+                C.shape(cr, (1, 1, 1), 8)
+                for k in range(6):
+                    C.line(cr, [(-70, -110 + k * 32), (-130, -110 + k * 32)], 10, C.hexc("#9ED8FF"))
+                cr.restore()
+                bubbles(cr, t, 540, 900, 11, 14)
+
     # -------------------------------------------------------------- pieces
     def background(self, sc):
         key = (sc["set"], sc.get("night", True))
@@ -356,7 +430,7 @@ class Renderer:
             night = sc.get("night", True)
             {"living": lambda: C.living_room(c, False, night), "living_door": lambda: C.living_room(c, True, night),
              "bathroom": lambda: C.bathroom(c), "kitchen": lambda: C.kitchen(c, night),
-             "bedroom": lambda: C.bedroom(c, night)}[sc["set"]]()
+             "bedroom": lambda: C.bedroom(c, night), "tooth": lambda: C.mouth_bg(c)}[sc["set"]]()
             self.bg[key] = s
         return self.bg[key]
 
@@ -400,6 +474,7 @@ class Renderer:
         if s["eating"]:
             hold = hold or "spoon"
             ar = 2.3 + math.sin(t * 6) * 0.35
+        mood_draw = "sad" if s["mood"] == "cry" else s["mood"]
         mouth = self.talk(a.name, abs_t)
         if s["eating"]:
             mouth = max(mouth, abs(math.sin(t * 6)) * 0.6)
@@ -407,16 +482,16 @@ class Renderer:
         common = dict(t=t, mouth_op=mouth)
         if a.name == "bo":
             ey = {"closed": "sleepy", "smug": "happy"}.get(eyes, eyes)
-            C.bo(cr, x, y, scale, s["face"], eyes=ey, mood=s["mood"], arm_l=al, arm_r=ar, lie=s["lie"],
+            C.bo(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, lie=s["lie"],
                  brush=ang, hold=hold, sweat=s["sweat"], step=s["step"], **common)
         elif a.name == "me":
             ey = {"sleepy": "closed", "smug": "open"}.get(eyes, eyes)
-            C.me(cr, x, y, scale, s["face"], eyes=ey, mood=s["mood"], arm_l=al, arm_r=ar, brow=s["brow"],
+            C.me(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brow=s["brow"],
                  brush=ang, hold=hold, hips=s["pose"] == "hips" and not s["move"] and not hold,
                  step=s["step"], sweat=s["sweat"], **common)
         elif a.name == "mia":
             ey = {"sleepy": "closed", "smug": "happy"}.get(eyes, eyes)
-            C.mia(cr, x, y, scale, s["face"], eyes=ey, mood=s["mood"], arm_l=al, arm_r=ar, brush=ang,
+            C.mia(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brush=ang,
                   hold=hold, head_rot=s["shake"], step=s["step"], teeth=s["teeth"], point=s["point"],
                   lie=s["lie"], sweat=s["sweat"], **common)
         else:
@@ -426,7 +501,14 @@ class Renderer:
                   brush=nb, hold="toothbrush" if s["brushing"] else hold, crown=s["crown"], point=s["point"],
                   sit=s["sit"], lie=s["lie"], **common)
         hx, hy = self.head(a, s, set_name)
-        if s["brushing"]:
+        if s["mood"] == "cry":
+            for k in range(3):
+                u = ((t * 1.3 + k / 3) % 1)
+                for sg in (-1, 1):
+                    ex, ey = hx + sg * 34 * scale, hy + 30 * scale + u * 90
+                    cr.move_to(ex, ey)
+                    cr.curve_to(ex - 8, ey + 16, ex + 8, ey + 16, ex, ey)
+                    C.shape(cr, (0.55, 0.8, 1.0), 3)
             bubbles(cr, t, hx + 30 * s["face"], hy + 20, hash(a.name) % 97, 8)
         if s["sleeping"]:
             self.zzz(cr, t, hx + 60, hy - 60)
@@ -626,6 +708,8 @@ class Renderer:
             self.camera(cr, other, actors, t, sc["set"])
             cr.set_source_surface(self.background(sc))
             cr.paint()
+            if sc["set"] == "tooth":
+                self.draw_tooth(cr, sc, t)
             states = {n: actors[n].state(t) for n in order}
             for n in order:
                 self.draw_actor(cr, actors[n], states[n], t, abs_t, sc["set"])
@@ -673,6 +757,17 @@ class Renderer:
                 t0, who, verb = base + e[0], e[1], e[2]
                 if who == "sfx":
                     add(sound.SFX[verb](), t0)
+                elif who == "tooth" and verb == "brush":
+                    add(sound.brush(float(e[3]) if len(e) > 3 else 3), t0, 1.4)
+                elif who == "tooth" and verb == "set" and isinstance(e[3], dict):
+                    if "germs" in e[3]:
+                        for k in range(min(int(e[3]["germs"]), 6)):
+                            add(sound.pop(), t0 + 0.18 * k, 0.7)
+                    if e[3].get("shine"):
+                        add(sound.ting(2600, 1.2), t0)
+                        add(sound.ting(3300, 1.0), t0 + 0.15, 0.7)
+                    if e[3].get("mood") == "hurt":
+                        add(sound.sad(), t0 + 0.2, 0.8)
                 elif who == "fx" and verb in ("sparkle",):
                     add(sound.ting(2600, 1.2), t0)
                     add(sound.ting(3300, 1.0), t0 + 0.15, 0.7)

@@ -636,3 +636,154 @@ def bedroom(cr, night=True):
         cr.arc(900, 1120, 160, 0, 2 * math.pi)
         cr.set_source_rgba(1, 0.92, 0.6, 0.18)
         cr.fill()
+
+
+# ------------------------------------------------------------------ inside the mouth (tooth close-up)
+GERM_POS = [(330, 820), (760, 800), (560, 760), (250, 1010), (830, 1020), (430, 690), (680, 690),
+            (210, 1180), (870, 1190), (540, 640)]
+
+
+def mouth_bg(cr):
+    cr.set_source_rgb(*hexc("#6E1F33"))
+    cr.paint()
+    # upper gum + small teeth
+    cr.rectangle(0, 0, W, 330)
+    cr.set_source_rgb(*hexc("#E87C93"))
+    cr.fill()
+    for i in range(5):
+        rrect(cr, -40 + i * 240, 180, 200, 230, 60)
+        shape(cr, hexc("#FFFBF2"), 7)
+    # tongue
+    ell(cr, 540, 1980, 700, 330, hexc("#E4677F"), 8)
+    line(cr, [(540, 1700), (540, 1900)], 6, hexc("#C9506A"))
+    # lower gum
+    cr.rectangle(0, 1330, W, 260)
+    cr.set_source_rgb(*hexc("#F28CA0"))
+    cr.fill()
+    for i in range(0, W, 90):
+        ell(cr, i + 45, 1335, 50, 22, hexc("#F7A9B9"), 0)
+    # neighbour teeth
+    for x in (-60, 1140):
+        rrect(cr, x - 130, 820, 260, 560, 70)
+        shape(cr, hexc("#FFFBF2"), 8)
+
+
+def germ(cr, x, y, s, t, i, a=1.0):
+    cr.push_group()
+    cr.save()
+    cr.translate(x, y + math.sin(t * 6 + i) * 8)
+    cr.rotate(math.sin(t * 4 + i * 1.7) * 0.15)
+    cr.scale(s, s)
+    for sg in (-1, 1):  # horns
+        cr.move_to(sg * 14, -30)
+        cr.line_to(sg * 30, -62)
+        cr.line_to(sg * 34, -26)
+        cr.close_path()
+        shape(cr, hexc("#5A9E3A"), 5)
+    cr.move_to(0, -42)
+    for k in range(12):  # wobbly blob
+        a_ = k / 12 * 2 * math.pi
+        r = 42 + math.sin(a_ * 3 + t * 5 + i) * 5
+        cr.line_to(math.sin(a_) * r, -math.cos(a_) * r)
+    cr.close_path()
+    shape(cr, hexc("#8BD35C"), 6)
+    for k, (dx, dy) in enumerate(((-18, 14), (16, -16), (4, 22))):
+        ell(cr, dx, dy, 5, 5, hexc("#6BB045"), 0)
+    for sg in (-1, 1):
+        ell(cr, sg * 14, -6, 10, 11, (1, 1, 1), 4)
+        ell(cr, sg * 12, -4, 5, 6, OUT, 0)
+        line(cr, [(sg * 26, -24), (sg * 6, -16)], 5)
+    cr.move_to(-18, 14)
+    cr.curve_to(-8, 28, 8, 28, 18, 14)
+    cr.close_path()
+    shape(cr, (0.45, 0.12, 0.18), 4)
+    for dx in (-8, 6):
+        cr.move_to(dx, 15); cr.line_to(dx + 4, 22); cr.line_to(dx + 8, 15); cr.close_path()
+        shape(cr, (1, 1, 1), 0)
+    cr.restore()
+    cr.pop_group_to_source()
+    cr.paint_with_alpha(a)
+
+
+def big_tooth(cr, t, mood="happy", cavity=0.0, food=False, shine=False):
+    cx = 540
+    # roots into the gum
+    for sg in (-1, 1):
+        cr.move_to(cx + sg * 60, 1200)
+        cr.curve_to(cx + sg * 80, 1400, cx + sg * 170, 1420, cx + sg * 200, 1250)
+        shape(cr, hexc("#FFF6E6"), 8)
+    # crown
+    cr.move_to(cx - 260, 700)
+    cr.curve_to(cx - 260, 560, cx - 150, 560, cx - 90, 610)
+    cr.curve_to(cx - 40, 650, cx + 40, 650, cx + 90, 610)
+    cr.curve_to(cx + 150, 560, cx + 260, 560, cx + 260, 700)
+    cr.curve_to(cx + 270, 900, cx + 250, 1120, cx + 200, 1250)
+    cr.curve_to(cx + 120, 1300, cx - 120, 1300, cx - 200, 1250)
+    cr.curve_to(cx - 250, 1120, cx - 270, 900, cx - 260, 700)
+    cr.close_path()
+    col = hexc("#FFFDF6") if mood == "happy" else hexc("#FFF3D6") if mood == "worried" else hexc("#F7E6BE")
+    shape(cr, col, 9)
+    ell(cr, cx - 150, 720, 40, 70, (1, 1, 1), 0)  # gloss
+    if food:
+        for k, (dx, dy, r) in enumerate(((-120, 640, 22), (60, 620, 18), (150, 660, 24), (-30, 700, 14), (200, 760, 16))):
+            ell(cr, cx + dx, dy, r, r * 0.8, hexc("#E2A85A") if k % 2 else hexc("#C98A4B"), 4)
+    if cavity > 0.01:
+        r = 26 + 64 * cavity
+        cr.move_to(cx + 120 + r, 730)
+        for k in range(1, 13):
+            a_ = k / 12 * 2 * math.pi
+            rr = r * (0.8 + 0.25 * math.sin(a_ * 4))
+            cr.line_to(cx + 120 + math.cos(a_) * rr, 730 + math.sin(a_) * rr * 0.8)
+        cr.close_path()
+        shape(cr, hexc("#3B2418"), 5)
+    # face
+    fy = 930
+    if mood == "happy":
+        for sg in (-1, 1):
+            line(cr, [(cx + sg * 95 - 28, fy + 8), (cx + sg * 95, fy - 18), (cx + sg * 95 + 28, fy + 8)], 9)
+        cr.move_to(cx - 70, fy + 70)
+        cr.curve_to(cx - 40, fy + 150, cx + 40, fy + 150, cx + 70, fy + 70)
+        cr.close_path()
+        shape(cr, (0.55, 0.15, 0.2), 7)
+        ell(cr, cx - 160, fy + 60, 34, 20, CHEEK, 0)
+        ell(cr, cx + 160, fy + 60, 34, 20, CHEEK, 0)
+    elif mood == "worried":
+        for sg in (-1, 1):
+            eye(cr, cx + sg * 95, fy, 26, "big")
+            line(cr, [(cx + sg * 130, fy - 60), (cx + sg * 70, fy - 46)], 8)
+        line(cr, [(cx - 50, fy + 100), (cx - 20, fy + 88), (cx + 20, fy + 100), (cx + 50, fy + 88)], 8)
+        cr.move_to(cx + 230, fy - 110)
+        cr.curve_to(cx + 205, fy - 60, cx + 255, fy - 60, cx + 230, fy - 110)
+        shape(cr, (0.6, 0.85, 1.0), 5)
+    else:  # hurt
+        for sg in (-1, 1):
+            c_ = cx + sg * 95
+            line(cr, [(c_ + sg * 30, fy - 20), (c_ - sg * 30, fy), (c_ + sg * 30, fy + 20)], 9)
+        cr.move_to(cx - 60, fy + 110)
+        for k in range(1, 7):
+            cr.line_to(cx - 60 + k * 20, fy + 110 + (-14 if k % 2 else 0))
+        cr.set_source_rgb(*OUT)
+        cr.set_line_width(8)
+        cr.stroke()
+        for k in range(3):  # tears
+            u = ((t * 1.2 + k / 3) % 1)
+            for sg in (-1, 1):
+                cr.move_to(cx + sg * 110, fy + 30 + u * 160)
+                cr.curve_to(cx + sg * 96, fy + 56 + u * 160, cx + sg * 124, fy + 56 + u * 160, cx + sg * 110, fy + 30 + u * 160)
+                shape(cr, (0.55, 0.8, 1.0), 4)
+        for k in range(4):  # pain lines
+            a_ = -0.9 + k * 0.6
+            r0 = 330 + math.sin(t * 12 + k) * 12
+            line(cr, [(cx + 120 + math.cos(a_ - 1.2) * r0 * 0.5, 730 + math.sin(a_ - 1.2) * r0 * 0.5),
+                      (cx + 120 + math.cos(a_ - 1.2) * (r0 * 0.5 + 70), 730 + math.sin(a_ - 1.2) * (r0 * 0.5 + 70))],
+                 9, hexc("#E8433F"))
+    if shine:
+        for k, (dx, dy, r) in enumerate(((-190, 640, 40), (210, 620, 30), (0, 560, 26))):
+            s_ = 0.6 + 0.4 * max(0, math.sin(t * 6 + k))
+            cr.move_to(cx + dx, dy - r * s_)
+            for q in range(4):
+                a_ = q * math.pi / 2
+                cr.line_to(cx + dx + math.sin(a_ + math.pi / 4) * r * s_ * 0.2, dy - math.cos(a_ + math.pi / 4) * r * s_ * 0.2)
+                cr.line_to(cx + dx + math.sin(a_ + math.pi / 2) * r * s_, dy - math.cos(a_ + math.pi / 2) * r * s_)
+            cr.close_path()
+            shape(cr, hexc("#FFE680"), 4, hexc("#E0A020"))
