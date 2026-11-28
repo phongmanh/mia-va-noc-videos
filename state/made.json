@@ -44,14 +44,14 @@
     "video_id": "1435268615254059",
     "cover": true
   },
-  "hn01b-vi-sao-danh-rang": {
-    "slot": "2026-11-29T07:00:00+07:00",
-    "video_id": "28466769322997536",
-    "cover": true
-  },
   "bm04-doi-dien-thoai": {
     "slot": "2026-12-01T18:00:00+07:00",
     "video_id": "1641302340815606",
+    "cover": true
+  },
+  "hn01b-vi-sao-danh-rang": {
+    "slot": "2026-11-29T07:00:00+07:00",
+    "video_id": "4630265200623503",
     "cover": true
   }
 }

@@ -46,14 +46,14 @@
       "video_id": "1435268615254059"
     },
     {
-      "slot": "2026-11-29T07:00:00+07:00",
-      "file": "hn01b-vi-sao-danh-rang.json",
-      "video_id": "28466769322997536"
-    },
-    {
       "slot": "2026-12-01T18:00:00+07:00",
       "file": "bm04-doi-dien-thoai.json",
       "video_id": "1641302340815606"
+    },
+    {
+      "slot": "2026-11-29T07:00:00+07:00",
+      "file": "hn01b-vi-sao-danh-rang.json",
+      "video_id": "4630265200623503"
     }
   ]
 }
