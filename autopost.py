@@ -300,6 +300,10 @@ class Facebook:
             "access_token": self.cfg.token, "description": caption, "published": "false",
             "scheduled_publish_time": str(int(when.timestamp()))})["id"]
 
+    def delete(self, video_id: str) -> None:
+        """Remove a (scheduled) video from the Page."""
+        self._ok(self.http.delete(f"{self.graph}/{video_id}", params={"access_token": self.cfg.token}, timeout=60))
+
     def schedule(self, video: Path, caption: str, when: datetime) -> str:
         return (self.reel if self.cfg.post_type == "reel" else self.video)(video, caption, when)
 

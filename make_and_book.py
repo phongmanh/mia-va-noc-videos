@@ -16,6 +16,7 @@ from engine.episode import Episode, Renderer
 
 ROOT = Path(__file__).resolve().parent
 MADE = ROOT / "state" / "made.json"
+REMAKE = ROOT / "state" / "remake.txt"
 EPISODES = ROOT / "episodes"
 
 
@@ -38,6 +39,39 @@ def pick(series, made, taken):
     return todo[0] if todo else None
 
 
+def remake(cfg, state, made, fb, lines):
+    """Episodes listed in state/remake.txt: delete their scheduled Facebook post and make them again."""
+    if not REMAKE.exists():
+        return
+    ids = [l.strip() for l in REMAKE.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+    if not ids:
+        return
+    now = datetime.now(cfg.tz)
+    for eid in ids:
+        m = made.get(eid)
+        if not m:
+            lines.append(f"- remake `{eid}`: not booked yet, nothing to delete")
+            continue
+        slot = datetime.fromisoformat(m["slot"])
+        if slot <= now + autopost.MIN_LEAD:
+            lines.append(f"- remake `{eid}`: already posted (or too close), kept")
+            continue
+        if fb:
+            try:
+                fb.delete(m["video_id"])
+            except Exception as e:
+                lines.append(f"- ❌ remake `{eid}`: could not delete post {m['video_id']}: {str(e)[:150]}")
+                continue
+        state["booked"] = [b for b in state["booked"] if b["slot"] != m["slot"]]
+        del made[eid]
+        lines.append(f"- ♻️ `{eid}`: removed the post at {autopost.fmt(slot)}, making it again")
+    if fb:
+        autopost.save_state(state)
+        MADE.write_text(json.dumps(made, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        REMAKE.write_text("# Episode ids to delete from Facebook and make again (one per line). Emptied after each run.\n",
+                          encoding="utf-8")
+
+
 def summary(lines):
     out = os.environ.get("GITHUB_STEP_SUMMARY")
     if out:
@@ -56,11 +90,12 @@ def main():
     cfg = autopost.Config.load(need_token=not a.dry_run)
     state = autopost.load_state()
     made = load_made()
+    fb = None if a.dry_run else autopost.Facebook(cfg)
+    lines = [f"### Mía và Nóc — episodes {'(dry run)' if a.dry_run else 'made + booked'}", ""]
+    remake(cfg, state, made, fb, lines)
     now = datetime.now(cfg.tz)
     slots = autopost.free_slots(cfg, {b["slot"] for b in state["booked"]}, now)[:a.max]
     ss = slot_series()
-    fb = None if a.dry_run else autopost.Facebook(cfg)
-    lines = [f"### Mía và Nóc — episodes {'(dry run)' if a.dry_run else 'made + booked'}", ""]
     taken = set()
     for slot in slots:
         series = ss.get(slot.strftime("%H:%M"), "funny")

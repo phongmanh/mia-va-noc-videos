@@ -12,7 +12,7 @@ on:
     - cron: "19 21 * * *"   # 04:19 VN (backup)
   push:                     # a video or a new script pushed is booked right away
     branches: [main]
-    paths: ["queue/**", "episodes/*.json"]
+    paths: ["queue/**", "episodes/*.json", "state/remake.txt"]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -106,7 +106,7 @@ jobs:
         run: |
           git config user.name "mia-va-noc-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/booked.json state/made.json
+          git add state/booked.json state/made.json state/remake.txt
           git add -A queue/
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Booked posts $(date -u +%F)"

@@ -19,6 +19,10 @@ python make_episode.py preview episodes/<id>.json 2 9 20  # still frames in out/
 | **Mía** (baby girl, 1) | `mia` | Naughty, fast, curious, copies Dad. Pink bow on her curl | high, cute |
 | **Nóc** (brown toy poodle) | `noc` | Tiny but acts like the boss of the house. Talks rarely, deep "mafia boss" voice | deep, slow |
 
+Voices: Microsoft Edge neural voices on GitHub (Mẹ + Mía = HoàiMy, Bố + Nóc = NamMinh, with different speed
+and pitch); offline Piper voices are the backup. Real line lengths differ a little between the two, so the
+engine automatically pushes later events back when a line would run into the next one.
+
 ## Three series (one per time slot)
 
 | `series` | Time | Shape | End card |
@@ -77,7 +81,7 @@ In `bathroom` everyone stands behind the sink counter (only the top half shows) 
 
 | Event | Meaning |
 |---|---|
-| `[t, "mia", "say", "Vietnamese", "English"]` | Speak. Subtitles + lip sync are automatic. Optional 6th item = how the voice should read it (e.g. `"bót"` for "boss"). Lines must not overlap — `check` tells you each line's length. |
+| `[t, "mia", "say", "Vietnamese", "English"]` | Speak. Subtitles + lip sync are automatic. Optional 6th item = how the voice should read it (e.g. `"bót"` for "boss"). Leave ~0.3 s between lines; if a line runs long, later events move back automatically. |
 | `[t, "bo", "walk", x, seconds]` | Walk to x. Also `"run"`, `"tiptoe"` (sneaky). Turns to face the way they go. Footsteps automatic. |
 | `[t, "noc", "enter", x, seconds]` / `"exit"` | Walk in (becomes visible) / walk out (hidden at the end). |
 | `[t, "mia", "set", {"eyes": "happy", "mood": "grin"}]` | Change any start-state value. |

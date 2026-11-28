@@ -140,20 +140,37 @@ class Episode:
                     err.append(f"{where}: unknown subject '{who}' (actor, fx, sfx or camera)")
         if err or not with_voice:
             return err, warn
-        # voice timings
+        # voice timings. Real voice lengths differ a little between voice engines, so instead of
+        # failing, push later events back when a line would run into the next one.
         self.lines.clear()
+        audio_of = {}
         for si, sc in enumerate(self.scenes):
             says = sorted([e for e in sc.get("events", []) if len(e) > 2 and e[2] == "say"], key=lambda e: e[0])
             for i, e in enumerate(says):
                 audio = voice.speak(e[1], e[5] if len(e) > 5 else e[3])
+                audio_of[id(e)] = audio
                 dur = len(audio) / SR
-                st = self.starts[si] + e[0]
-                self.lines.append((st, e[1], e[3], e[4], audio))
                 end_local = e[0] + dur
-                if i + 1 < len(says) and end_local > says[i + 1][0] - 0.1:
-                    err.append(f"scene {si + 1}: line at {e[0]}s ('{e[3]}', {dur:.1f}s) overlaps next line at {says[i + 1][0]}s")
-                if end_local > sc["length"]:
-                    err.append(f"scene {si + 1}: line at {e[0]}s ('{e[3]}', {dur:.1f}s) runs past scene end {sc['length']}s")
+                if i + 1 < len(says) and end_local > says[i + 1][0] - 0.15:
+                    delta = round(end_local + 0.15 - says[i + 1][0], 2)
+                    t_next = says[i + 1][0]
+                    for ev in sc.get("events", []):
+                        if ev[0] >= t_next and ev is not e:
+                            ev[0] = round(ev[0] + delta, 2)
+                    sc["length"] = round(float(sc["length"]) + delta, 2)
+                    warn.append(f"scene {si + 1}: '{e[3]}' is {dur:.1f}s long; later events moved {delta:.2f}s")
+                if end_local + 0.3 > float(sc["length"]):
+                    sc["length"] = round(end_local + 0.3, 2)
+        t = 0.0
+        self.starts = []
+        for sc in self.scenes:
+            self.starts.append(t)
+            t += float(sc["length"])
+        self.body, self.length = t, t + END_CARD
+        for si, sc in enumerate(self.scenes):
+            for e in sc.get("events", []):
+                if len(e) > 2 and e[2] == "say":
+                    self.lines.append((self.starts[si] + e[0], e[1], e[3], e[4], audio_of[id(e)]))
         self.lines.sort(key=lambda x: x[0])
         return err, warn
 
