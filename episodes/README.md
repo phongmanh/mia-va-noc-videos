@@ -17,10 +17,15 @@ python make_episode.py preview episodes/<id>.json 2 9 20  # still frames in out/
 | **Bố Ỉn** (Dad, 33) | `bo` | Tired office worker, falls asleep anywhere, pretends to be strict but gives Mía everything | slow, sleepy |
 | **Mẹ Heo** (Mom, 31) | `me` | Runs the house, strict about money and rules, loving underneath. Her raised eyebrow stops everyone | normal |
 | **Mía** (baby girl, 1) | `mia` | Naughty, fast, curious, copies Dad. Pink bow on her curl | high, cute |
-| **Nóc** (brown toy poodle) | `noc` | Tiny but acts like the boss of the house. Talks rarely, deep "mafia boss" voice | deep, slow |
+| **Nóc** (brown toy poodle) | `noc` | Tiny but acts like the boss of the house. **Never talks — only barks.** | barks |
 
-Voices: Microsoft Edge neural voices on GitHub (Mẹ + Mía = HoàiMy, Bố + Nóc = NamMinh, with different speed
-and pitch); offline Piper voices are the backup. Real line lengths differ a little between the two, so the
+Voices: Microsoft Edge neural voices on GitHub (Mẹ + Mía = HoàiMy, Bố = NamMinh, with different speed
+and pitch); offline Piper voices are the backup.
+
+**Nóc only barks.** A `say` line for `noc` becomes 2–3 small barks, and the subtitle shows "Gâu! Gâu!" with
+what he means underneath (write that meaning as his line, max ~6 words, e.g. "Để boss cho xem."). Anything
+viewers must *hear* — explanations, the lesson — is said by Mẹ, Bố or Mía. Mẹ can narrate a scene she is not
+in: put `"me": {"visible": false}` in the cast and give her the `say` lines. Real line lengths differ a little between the two, so the
 engine automatically pushes later events back when a line would run into the next one.
 
 ## Three series (one per time slot)

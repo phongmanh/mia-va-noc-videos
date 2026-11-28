@@ -89,8 +89,34 @@ def _edge(who, text, out):
     return False
 
 
+BARKS = sorted((ROOT / "assets" / "sfx").glob("bark_*.wav"))
+
+
+def _wav(path):
+    w = wave.open(str(path))
+    return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+
+
+def bark_line(text: str) -> np.ndarray:
+    """Nóc never talks: 2-3 small barks, then quiet time so people can read his subtitle."""
+    n = 2 if len(text.split()) <= 6 else 3
+    seed = int(hashlib.sha1(text.encode()).hexdigest(), 16)
+    parts = []
+    for k in range(n):
+        parts.append(_wav(BARKS[(seed + k) % len(BARKS)]) * (1.0 if k == 0 else 0.9))
+        parts.append(np.zeros(int(SR * (0.13 + 0.05 * ((seed >> k) & 1))), np.float32))
+    audio = np.concatenate(parts)
+    read = max(1.6, 0.065 * len(text))
+    if len(audio) < read * SR:
+        audio = np.concatenate([audio, np.zeros(int(read * SR) - len(audio), np.float32)])
+    return audio
+
+
 def speak(who: str, text: str) -> np.ndarray:
-    """Return mono float32 audio at 48 kHz for one line (Edge voice, else Piper backup)."""
+    """Return mono float32 audio at 48 kHz for one line (Edge voice, else Piper backup).
+    Nóc only barks."""
+    if who == "noc" and BARKS:
+        return bark_line(text)
     CACHE.mkdir(parents=True, exist_ok=True)
     if ENGINE == "edge":
         key = hashlib.sha1(f"edge|{who}|{text}|{EDGE[who]}".encode()).hexdigest()[:16]

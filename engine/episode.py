@@ -615,8 +615,9 @@ class Renderer:
             if not (st - 0.05 <= t <= end):
                 continue
             a = min(1, seg(t, st - 0.05, st + 0.1)) * (1 - seg(t, end - 0.15, end))
-            vl, el = wrap(cr, vn, 58, 900), wrap(cr, en, 36, 900, False)
-            h = 70 + len(vl) * 72 + len(el) * 46
+            dog = sp == "noc"
+            vl, el = wrap(cr, vn, 58 if not dog else 46, 900), wrap(cr, en, 36, 900, False)
+            h = 70 + len(vl) * (72 if not dog else 58) + len(el) * 46 + (76 if dog else 0)
             cr.push_group()
             C.rrect(cr, 60, 250, 960, h, 36)
             cr.set_source_rgba(1, 1, 1, 0.93)
@@ -632,7 +633,13 @@ class Renderer:
             cr.fill()
             center_text(cr, nm, 540, 260, 32, (1, 1, 1))
             y = 352
-            for ln in vl:
+            if dog:   # Nóc only barks: show the bark, then what he means
+                center_text(cr, "Gâu! Gâu!" if len(vn.split()) <= 6 else "Gâu! Gâu! Gâu!", 540, y, 62, C.hexc("#A86B3C"))
+                y += 76
+                for ln in vl:
+                    center_text(cr, ln, 540, y - 6, 46, (0.32, 0.27, 0.27))
+                    y += 58
+            for ln in ([] if dog else vl):
                 center_text(cr, ln, 540, y, 58)
                 y += 72
             for ln in el:

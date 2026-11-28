@@ -88,7 +88,17 @@ def tada():
     return out
 
 
-SFX = {"ting": lambda: ting(2600, 1.0), "boing": boing, "whoosh": lambda: whoosh(0.6), "thud": thud,
+def bark():
+    import wave
+    from pathlib import Path
+    f = sorted((Path(__file__).resolve().parent.parent / "assets" / "sfx").glob("bark_*.wav"))
+    if not f:
+        return pop()
+    w = wave.open(str(f[_rng.integers(len(f))]))
+    return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+
+
+SFX = {"bark": bark, "ting": lambda: ting(2600, 1.0), "boing": boing, "whoosh": lambda: whoosh(0.6), "thud": thud,
        "pop": pop, "jingle": jingle, "snore": snore, "sad": sad, "tada": tada,
        "ding": lambda: ting(1500, 0.6)}
 

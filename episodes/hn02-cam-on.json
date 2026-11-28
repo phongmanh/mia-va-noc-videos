@@ -7,62 +7,315 @@
   "question": "Bé nhà bạn đã biết nói cảm ơn chưa?",
   "scenes": [
     {
-      "set": "living", "night": false, "length": 10,
+      "set": "living",
+      "night": false,
+      "length": 10,
       "cast": {
-        "bo": {"x": 300, "face": 1, "pose": "hold", "hold": "ball", "eyes": "open"},
-        "mia": {"x": 760, "face": -1},
-        "noc": {"x": 980, "face": -1, "sit": true}
+        "bo": {
+          "x": 300,
+          "face": 1,
+          "pose": "hold",
+          "hold": "ball",
+          "eyes": "open"
+        },
+        "mia": {
+          "x": 760,
+          "face": -1
+        },
+        "noc": {
+          "x": 980,
+          "face": -1,
+          "sit": true
+        }
       },
       "events": [
-        [0.3, "bo", "say", "Mía ơi, bố mua bóng mới nè!", "Mía, Dad bought you a new ball!"],
-        [2.4, "mia", "run", 520, 0.6],
-        [2.4, "mia", "set", {"eyes": "happy", "mood": "grin"}],
-        [3.1, "bo", "set", {"hold": null, "pose": "stand"}],
-        [3.1, "mia", "set", {"hold": "ball", "pose": "hold"}],
-        [3.4, "mia", "exit", 1350, 1.2],
-        [4.8, "bo", "set", {"mood": "sad"}],
-        [4.8, "fx", "mark", "bo", "?", 1.4],
-        [5.0, "bo", "say", "Ủa... con quên gì hông?", "Hmm... didn't you forget something?"],
-        [7.2, "noc", "set", {"eyes": "smug", "chin": 1}],
-        [7.4, "noc", "say", "Để boss dạy.", "Let the boss teach her.", "Để bót dạy."]
+        [
+          0.3,
+          "bo",
+          "say",
+          "Mía ơi, bố mua bóng mới nè!",
+          "Mía, Dad bought you a new ball!"
+        ],
+        [
+          2.4,
+          "mia",
+          "run",
+          520,
+          0.6
+        ],
+        [
+          2.4,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          3.1,
+          "bo",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          3.1,
+          "mia",
+          "set",
+          {
+            "hold": "ball",
+            "pose": "hold"
+          }
+        ],
+        [
+          3.4,
+          "mia",
+          "exit",
+          1350,
+          1.2
+        ],
+        [
+          4.8,
+          "bo",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          4.8,
+          "fx",
+          "mark",
+          "bo",
+          "?",
+          1.4
+        ],
+        [
+          5.0,
+          "bo",
+          "say",
+          "Ủa... con quên gì hông?",
+          "Hmm... didn't you forget something?"
+        ],
+        [
+          7.2,
+          "noc",
+          "set",
+          {
+            "eyes": "smug",
+            "chin": 1
+          }
+        ],
+        [
+          7.4,
+          "noc",
+          "say",
+          "Để boss dạy.",
+          "Let the boss teach her."
+        ]
       ]
     },
     {
-      "set": "kitchen", "night": false, "length": 8,
+      "set": "kitchen",
+      "night": false,
+      "length": 10,
       "cast": {
-        "me": {"x": 760, "face": -1, "pose": "hold", "hold": "bowl", "eyes": "open"},
-        "noc": {"x": 480, "face": 1, "chin": 0.3},
-        "mia": {"x": 180, "face": 1, "hold": "ball"}
+        "me": {
+          "x": 760,
+          "face": -1,
+          "pose": "hold",
+          "hold": "bowl",
+          "eyes": "open"
+        },
+        "noc": {
+          "x": 480,
+          "face": 1,
+          "chin": 0.3
+        },
+        "mia": {
+          "x": 180,
+          "face": 1,
+          "hold": "ball"
+        }
       },
       "events": [
-        [0.4, "me", "say", "Nóc ơi, cơm của con nè.", "Nóc, here's your food."],
-        [2.3, "me", "set", {"hold": null, "pose": "stand"}],
-        [2.3, "noc", "set", {"eyes": "happy", "chin": 0, "hold": "bowl"}],
-        [2.6, "noc", "say", "Dạ, con cảm ơn Mẹ ạ.", "Thank you, Mom."],
-        [4.6, "me", "set", {"eyes": "happy", "mood": "grin"}],
-        [4.6, "fx", "hearts", "me", 2.4],
-        [5.2, "fx", "mark", "mia", "!", 1.4],
-        [5.2, "mia", "set", {"eyes": "shock"}]
+        [
+          0.4,
+          "me",
+          "say",
+          "Nóc ơi, cơm của con nè.",
+          "Nóc, here's your food."
+        ],
+        [
+          2.3,
+          "me",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          2.3,
+          "noc",
+          "set",
+          {
+            "eyes": "happy",
+            "chin": 0,
+            "hold": "bowl"
+          }
+        ],
+        [
+          2.6,
+          "noc",
+          "say",
+          "Dạ, con cảm ơn Mẹ ạ.",
+          "Thank you, Mom."
+        ],
+        [
+          4.6,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          4.6,
+          "fx",
+          "hearts",
+          "me",
+          2.4
+        ],
+        [
+          4.8,
+          "me",
+          "say",
+          "Nóc biết nói cảm ơn, ngoan quá!",
+          "Nóc said thank you. Good boy!"
+        ],
+        [
+          7.2,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          1.4
+        ],
+        [
+          7.2,
+          "mia",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ]
       ]
     },
     {
-      "set": "living", "night": false, "length": 12,
+      "set": "living",
+      "night": false,
+      "length": 12,
       "cast": {
-        "bo": {"x": 300, "face": 1, "mood": "sad", "eyes": "open"},
-        "mia": {"x": 1300, "face": -1, "hold": "ball"},
-        "noc": {"x": 1400, "face": -1}
+        "bo": {
+          "x": 300,
+          "face": 1,
+          "mood": "sad",
+          "eyes": "open"
+        },
+        "mia": {
+          "x": 1300,
+          "face": -1,
+          "hold": "ball"
+        },
+        "noc": {
+          "x": 1400,
+          "face": -1
+        }
       },
       "events": [
-        [0.2, "mia", "walk", 560, 1.1],
-        [1.4, "mia", "set", {"eyes": "happy", "mood": "grin"}],
-        [1.5, "mia", "say", "Con cảm ơn Bố ạ!", "Thank you, Daddy!"],
-        [3.5, "bo", "set", {"eyes": "happy", "mood": "grin", "pose": "hug"}],
-        [3.5, "fx", "hearts", "bo", 2.5],
-        [3.7, "bo", "say", "Ngoan quá! Thơm bố cái nào.", "So sweet! Give Daddy a kiss."],
-        [6.0, "mia", "jump", 0.5],
-        [6.2, "fx", "tip", "Được cho quà, nhớ nói", "\"Con cảm ơn ạ!\"", 5.0],
-        [6.4, "noc", "enter", 840, 1.0],
-        [7.6, "noc", "set", {"eyes": "smug", "chin": 1, "crown": true}]
+        [
+          0.2,
+          "mia",
+          "walk",
+          560,
+          1.1
+        ],
+        [
+          1.4,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          1.5,
+          "mia",
+          "say",
+          "Con cảm ơn Bố ạ!",
+          "Thank you, Daddy!"
+        ],
+        [
+          3.5,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin",
+            "pose": "hug"
+          }
+        ],
+        [
+          3.5,
+          "fx",
+          "hearts",
+          "bo",
+          2.5
+        ],
+        [
+          3.7,
+          "bo",
+          "say",
+          "Ngoan quá! Thơm bố cái nào.",
+          "So sweet! Give Daddy a kiss."
+        ],
+        [
+          6.0,
+          "mia",
+          "jump",
+          0.5
+        ],
+        [
+          6.2,
+          "fx",
+          "tip",
+          "Được cho quà, nhớ nói",
+          "\"Con cảm ơn ạ!\"",
+          5.0
+        ],
+        [
+          6.4,
+          "noc",
+          "enter",
+          840,
+          1.0
+        ],
+        [
+          7.6,
+          "noc",
+          "set",
+          {
+            "eyes": "smug",
+            "chin": 1,
+            "crown": true
+          }
+        ]
       ]
     }
   ]
