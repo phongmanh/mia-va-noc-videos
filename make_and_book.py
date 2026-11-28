@@ -73,6 +73,24 @@ def remake(cfg, state, made, fb, lines):
                           encoding="utf-8")
 
 
+def add_covers(cfg, made, fb, lines):
+    """Booked episodes from before covers existed: give them the end-card cover now."""
+    now = datetime.now(cfg.tz)
+    for eid, m in made.items():
+        path = EPISODES / f"{eid}.json"
+        if m.get("cover") or not path.exists() or datetime.fromisoformat(m["slot"]) <= now:
+            continue
+        ep = Episode(path)
+        if ep.check()[0]:
+            continue
+        thumb = Renderer(ep).thumbnail(ROOT / "out" / f"{eid}.jpg")
+        if fb and fb.set_thumbnail(m["video_id"], thumb):
+            m["cover"] = True
+            lines.append(f"- 🖼️ cover added to `{eid}` ({autopost.fmt(datetime.fromisoformat(m['slot']))})")
+    if fb:
+        MADE.write_text(json.dumps(made, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def summary(lines):
     out = os.environ.get("GITHUB_STEP_SUMMARY")
     if out:
@@ -94,6 +112,7 @@ def main():
     fb = None if a.dry_run else autopost.Facebook(cfg)
     lines = [f"### Mía và Nóc — episodes {'(dry run)' if a.dry_run else 'made + booked'}", ""]
     remake(cfg, state, made, fb, lines)
+    add_covers(cfg, made, fb, lines)
     now = datetime.now(cfg.tz)
     slots = autopost.free_slots(cfg, {b["slot"] for b in state["booked"]}, now)[:a.max]
     ss = slot_series()
@@ -112,19 +131,21 @@ def main():
             lines.append(f"- ❌ `{path.name}` has errors, skipped: " + "; ".join(errors[:3]))
             continue
         mp4 = ROOT / "out" / f"{path.stem}.mp4"
-        Renderer(ep).render(mp4)
+        r = Renderer(ep)
+        r.render(mp4)
+        thumb = r.thumbnail(ROOT / "out" / f"{path.stem}.jpg")
         caption = ep.d.get("caption", "")
         if a.dry_run:
             lines.append(f"- 🎬 {autopost.fmt(slot)} ← `{path.name}` ({ep.length:.0f}s) — rendered, not booked")
             continue
         try:
-            vid = fb.schedule(mp4, caption, slot)
+            vid = fb.schedule(mp4, caption, slot, thumb)
         except Exception as e:
             lines.append(f"- ❌ {autopost.fmt(slot)} `{path.name}`: {str(e)[:200]}")
             continue
         state["booked"].append({"slot": slot.isoformat(), "file": path.name, "video_id": vid})
         autopost.save_state(state)
-        made[path.stem] = {"slot": slot.isoformat(), "video_id": vid}
+        made[path.stem] = {"slot": slot.isoformat(), "video_id": vid, "cover": True}
         MADE.write_text(json.dumps(made, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         lines.append(f"- ✅ {autopost.fmt(slot)} ← `{path.name}` ({ep.length:.0f}s, id {vid})")
     left = [p for p in EPISODES.glob("*.json") if p.stem not in made]

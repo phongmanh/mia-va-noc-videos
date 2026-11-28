@@ -274,7 +274,19 @@ class Facebook:
             r = send(data)
         return self._ok(r)
 
-    def reel(self, video: Path, caption: str, when: datetime) -> str:
+    def set_thumbnail(self, video_id: str, image: Path) -> bool:
+        """Use our own cover image for a video/reel. Never fatal."""
+        try:
+            with image.open("rb") as f:
+                self._ok(self.http.post(f"{self.graph}/{video_id}/thumbnails", timeout=120,
+                                        data={"access_token": self.cfg.token, "is_preferred": "true"},
+                                        files={"source": (image.name, f, "image/jpeg")}))
+            return True
+        except Exception as e:
+            print(f"::warning::Cover image not set for {video_id}: {str(e)[:200]}")
+            return False
+
+    def reel(self, video: Path, caption: str, when: datetime, thumb: Path | None = None) -> str:
         url = f"{self.graph}/{self.cfg.page_id}/video_reels"
         tok = self.cfg.token
         start = self._ok(self.http.post(url, data={"upload_phase": "start", "access_token": tok}, timeout=60))
@@ -283,29 +295,34 @@ class Facebook:
             self._ok(self.http.post(
                 f"https://rupload.facebook.com/video-upload/{self.cfg.graph_version}/{vid}", data=f, timeout=1800,
                 headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(video.stat().st_size)}))
+        if thumb:
+            self.set_thumbnail(vid, thumb)
         self._with_ai_label(lambda d: self.http.post(url, data=d, timeout=120), {
             "upload_phase": "finish", "video_id": vid, "access_token": tok,
             "video_state": "SCHEDULED", "scheduled_publish_time": str(int(when.timestamp())),
             "description": caption})
         return vid
 
-    def video(self, video: Path, caption: str, when: datetime) -> str:
+    def video(self, video: Path, caption: str, when: datetime, thumb: Path | None = None) -> str:
         url = f"https://graph-video.facebook.com/{self.cfg.graph_version}/{self.cfg.page_id}/videos"
 
         def send(d):
             with video.open("rb") as f:
                 return self.http.post(url, data=d, timeout=1800,
                                       files={"source": (video.name, f, "video/mp4")})
-        return self._with_ai_label(send, {
+        vid = self._with_ai_label(send, {
             "access_token": self.cfg.token, "description": caption, "published": "false",
             "scheduled_publish_time": str(int(when.timestamp()))})["id"]
+        if thumb:
+            self.set_thumbnail(vid, thumb)
+        return vid
 
     def delete(self, video_id: str) -> None:
         """Remove a (scheduled) video from the Page."""
         self._ok(self.http.delete(f"{self.graph}/{video_id}", params={"access_token": self.cfg.token}, timeout=60))
 
-    def schedule(self, video: Path, caption: str, when: datetime) -> str:
-        return (self.reel if self.cfg.post_type == "reel" else self.video)(video, caption, when)
+    def schedule(self, video: Path, caption: str, when: datetime, thumb: Path | None = None) -> str:
+        return (self.reel if self.cfg.post_type == "reel" else self.video)(video, caption, when, thumb)
 
 
 # ------------------------------------------------------------- commands ---

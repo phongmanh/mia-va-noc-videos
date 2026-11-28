@@ -804,6 +804,16 @@ class Renderer:
             w.setframerate(SR)
             w.writeframes((mix * 32767).astype(np.int16).tobytes())
 
+    def thumbnail(self, out_jpg):
+        """Cover image = the end card (series name, episode title, question, Mía + Nóc)."""
+        out_jpg = Path(out_jpg)
+        out_jpg.parent.mkdir(parents=True, exist_ok=True)
+        png = out_jpg.with_suffix(".png")
+        self.frame(self.ep.body + 1.2).write_to_png(str(png))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(png), "-q:v", "3", str(out_jpg)], check=True)
+        png.unlink()
+        return out_jpg
+
     def render(self, out_mp4):
         out_mp4 = Path(out_mp4)
         out_mp4.parent.mkdir(parents=True, exist_ok=True)
