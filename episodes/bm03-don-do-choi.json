@@ -1,0 +1,302 @@
+{
+ "id": "bm03-don-do-choi",
+ "series": "bo-hay-me",
+ "title": "Ai dọn đồ chơi?",
+ "caption": "Đồ chơi bừa khắp nhà: Bố thì dọn giùm, Mẹ thì bày trò thi đua 🧸 Nhà bạn giống Bố hay giống Mẹ? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
+ "question": "Nhà bạn giống Bố hay giống Mẹ?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": false,
+   "length": 4.5,
+   "cast": {
+    "mia": {
+     "x": 540,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin",
+     "hold": "ball"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "say",
+     "Mía chơi xong rồi!",
+     "I'm done playing!"
+    ],
+    [
+     1.8,
+     "mia",
+     "exit",
+     1350,
+     1.0
+    ],
+    [
+     2.2,
+     "fx",
+     "title",
+     "Ai dọn đồ chơi đây?",
+     2.1
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 11,
+   "cast": {
+    "bo": {
+     "x": 290,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 540,
+     "face": -1,
+     "hold": "ball",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 800,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Cách của Bố",
+     1.5
+    ],
+    [
+     1.6,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     1.6,
+     "bo",
+     "say",
+     "Để Bố dọn cho con!",
+     "Daddy will tidy up for you!"
+    ],
+    [
+     3.6,
+     "mia",
+     "set",
+     {
+      "hold": null
+     }
+    ],
+    [
+     3.6,
+     "bo",
+     "set",
+     {
+      "hold": "ball",
+      "pose": "hold"
+     }
+    ],
+    [
+     3.9,
+     "bo",
+     "exit",
+     -300,
+     1.0
+    ],
+    [
+     5.2,
+     "bo",
+     "enter",
+     290,
+     1.0
+    ],
+    [
+     5.2,
+     "bo",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     5.6,
+     "mia",
+     "set",
+     {
+      "hold": "book",
+      "pose": "hold"
+     }
+    ],
+    [
+     6.0,
+     "mia",
+     "say",
+     "Còn nữa nè Bố!",
+     "There's more, Daddy!"
+    ],
+    [
+     7.8,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true,
+      "mood": "flat"
+     }
+    ],
+    [
+     7.8,
+     "fx",
+     "mark",
+     "bo",
+     "!?",
+     1.4
+    ],
+    [
+     9.0,
+     "noc",
+     "set",
+     {
+      "eyes": "smug",
+      "chin": 0.8
+     }
+    ],
+    [
+     9.2,
+     "noc",
+     "say",
+     "Bố làm, con chơi.",
+     "Dad works, kid plays."
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 11,
+   "cast": {
+    "me": {
+     "x": 290,
+     "face": 1,
+     "pose": "hips",
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 540,
+     "face": -1,
+     "hold": "book"
+    },
+    "noc": {
+     "x": 800,
+     "face": -1,
+     "sit": true,
+     "hold": "ball"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Cách của Mẹ",
+     1.5
+    ],
+    [
+     1.6,
+     "me",
+     "say",
+     "Thi xem ai cất nhanh hơn nha!",
+     "Let's race to see who tidies faster!"
+    ],
+    [
+     3.6,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     3.8,
+     "mia",
+     "exit",
+     1350,
+     0.8
+    ],
+    [
+     4.8,
+     "mia",
+     "enter",
+     540,
+     0.8
+    ],
+    [
+     4.8,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     5.8,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     5.9,
+     "mia",
+     "say",
+     "Mía thắng rồi!",
+     "I won!"
+    ],
+    [
+     7.6,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     7.6,
+     "fx",
+     "hearts",
+     "me",
+     2.0
+    ],
+    [
+     8.4,
+     "noc",
+     "set",
+     {
+      "eyes": "smug",
+      "chin": 1
+     }
+    ],
+    [
+     8.6,
+     "noc",
+     "say",
+     "Bóng này của boss.",
+     "This ball is the boss's."
+    ]
+   ]
+  }
+ ]
+}

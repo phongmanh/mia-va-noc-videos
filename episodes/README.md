@@ -16,8 +16,8 @@ python make_episode.py preview episodes/<id>.json 2 9 20  # still frames in out/
 |---|---|---|---|
 | **Bố Ỉn** (Dad, 33) | `bo` | Tired office worker, falls asleep anywhere, pretends to be strict but gives Mía everything | slow, sleepy |
 | **Mẹ Heo** (Mom, 31) | `me` | Runs the house, strict about money and rules, loving underneath. Her raised eyebrow stops everyone | normal |
-| **Mía** (baby girl, 1) | `mia` | Naughty, fast, curious, copies Dad. Pink bow on her curl | high, cute |
-| **Nóc** (brown toy poodle) | `noc` | Tiny but acts like the boss of the house. **Never talks — only barks.** | barks |
+| **Mía** (baby girl, 1) | `mia` | Naughty, fast, curious, copies Dad. Two pigtail buns with pink bows, one front tooth, green striped onesie (looks like the page profile picture) | high, cute |
+| **Nóc** (brown toy poodle) | `noc` | Tiny but acts like the boss of the house. **Never talks — only barks.** Teddy-bear face, pom-pom ears, red collar + gold bell | barks |
 
 Voices: Microsoft Edge neural voices on GitHub (Mẹ + Mía = HoàiMy, Bố = NamMinh, with different speed
 and pitch); offline Piper voices are the backup.
@@ -33,8 +33,8 @@ engine automatically pushes later events back when a line would run into the nex
 | `series` | Time | Shape | End card |
 |---|---|---|---|
 | `hoc-ngoan` — **Mía học ngoan** | 07:00 | Must **explain why**: (1) Mía refuses / does it wrong → (2) show **what happens if she doesn't** (simple, true cause → effect, e.g. the `tooth` close-up set with germs and a cavity, or an "imagine" scene with `fx title` "Nếu không...", "Vài tuần sau...") → (3) she understands and does it right → (4) a `fx tip` card with the exact habit (how often / how long). One clear, true, safe lesson for small kids (`"lesson"`). Scary is fine only as mild cartoon (no blood, no doctors with needles). | `"question"` for parents, e.g. "Bé nhà bạn có chịu ...?" |
-| `funny` — **Nhà có Nóc** | 12:00 | A family mess with a twist. Hook → build → twist → Nóc reacts last. | e.g. "Tag bố nhà bạn!" |
-| `bo-hay-me` — **Bố hay Mẹ?** | 18:00 | Bố and Mẹ handle the same problem in opposite ways (scene for each), Mía/Nóc react. Don't say who is right. | the vote: "Nhà bạn giống Bố hay giống Mẹ?" |
+| `funny` — **Nhà có Nóc** | 12:00 | A family mess with a twist. Hook → build → twist → Nóc reacts last (a bark line). | e.g. "Tag bố nhà bạn!" |
+| `bo-hay-me` — **Bố hay Mẹ?** | 18:00 | Bố and Mẹ handle the same problem in opposite ways (scene for each), Mía/Nóc react. Don't say who is right. **End on a small surprise**, not on a calm moment (e.g. Mẹ falls asleep reading the story, Nóc keeps the ball). | the vote: "Nhà bạn giống Bố hay giống Mẹ?" |
 
 Rules for every episode: 25–45 s, 2–4 scenes, 5–9 short spoken lines (each under ~10 words), the hook in
 the first 2 seconds, no violence or danger copied by kids, captions written **for parents**
@@ -70,7 +70,16 @@ Scene:
 }
 ```
 
-Screen is 1080 wide: left edge x=0, middle 540, right edge 1080. Keep people ~200 px apart.
+Screen is 1080 wide: left edge x=0, middle 540, right edge 1080. The camera is zoomed in a little (×1.15) and the
+floor is lifted so faces stay above the Facebook caption and buttons, so:
+
+- **Stand people between x=170 and x=910** (outside that the frame cuts them). Off screen = below -100 or above 1180.
+- **Keep people ~220 px apart** (Mía's buns and Nóc's ears are wide). With 3 people: e.g. 230 / 470 / 720.
+- **Falling / lying down** needs ~500 px of free floor on one side (the body falls toward the side with more room).
+  A lying person's `x` is where their feet are.
+- **Feeding**: give the feeder `"hold": "spoon"` and stand them **within ~250 px** of the eater, then `[t, "mia", "eat", 3]`:
+  the spoon goes into the eater's mouth by itself. Someone eating alone gets a spoon + bowl.
+- `check` warns about all of these. Fix every warning before pushing.
 In `bathroom` everyone stands behind the sink counter (only the top half shows) — use `mia` and `noc` there.
 
 ### Start state / `set` values
@@ -79,7 +88,7 @@ In `bathroom` everyone stands behind the sink counter (only the top half shows) 
 `wave`, `hug`, `cheek` = hand on cheek (toothache)), `hold` (`toothbrush`, `toothbrush_blue`, `bowl`, `spoon`, `phone`, `book`, `ball`, `candy`,
 `remote`, `flower`, or `null`), `eyes` (`open`, `happy`, `shock`, `sleepy`, `smug`, `closed`),
 `mood` (`smile`, `grin`, `sad`, `flat`, `cry` = tears), `brow` (Mẹ only, 0–1: the raised eyebrow), `sweat` (true/false),
-`crown` (Nóc), `chin` (Nóc 0–1, proud), `teeth` (show teeth with `grin`), `visible`, `dy` (move up/down px),
+`crown` (Nóc), `chin` (Nóc 0–1, proud), `mood: sad` also works for Nóc (frown), `teeth` (show teeth with `grin`), `visible`, `dy` (move up/down px),
 `sit` (Nóc).
 
 ### Events

@@ -1,0 +1,222 @@
+{
+ "id": "fn03-bo-trong-con",
+ "series": "funny",
+ "title": "Bố trông con",
+ "caption": "Mẹ nhờ Bố trông con 10 phút... và đây là kết quả 😂 Tag ông bố \"trông con\" kiểu này! 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #bonha",
+ "question": "Tag ông bố \"trông con\" kiểu này!",
+ "scenes": [
+  {
+   "set": "living_door",
+   "night": false,
+   "length": 8.5,
+   "cast": {
+    "me": {
+     "x": 230,
+     "face": 1,
+     "eyes": "open"
+    },
+    "bo": {
+     "x": 470,
+     "face": -1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 720,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "me",
+     "say",
+     "Anh trông con 10 phút nhé.",
+     "Watch Mía for 10 minutes, okay?"
+    ],
+    [
+     2.3,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     2.4,
+     "bo",
+     "say",
+     "Dễ mà! Cứ để anh.",
+     "Easy! Leave it to me."
+    ],
+    [
+     4.4,
+     "me",
+     "exit",
+     -300,
+     1.2
+    ],
+    [
+     6.0,
+     "fx",
+     "title",
+     "10 phút sau...",
+     2.2
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 7,
+   "cast": {
+    "bo": {
+     "x": 900,
+     "face": 1,
+     "lie": 1,
+     "eyes": "sleepy"
+    },
+    "mia": {
+     "x": 220,
+     "face": 1,
+     "eyes": "open"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "bo",
+     "sleep",
+     7.0
+    ],
+    [
+     0.6,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     0.8,
+     "mia",
+     "say",
+     "Suỵt! Bố ngủ rồi.",
+     "Shh! Daddy's asleep."
+    ],
+    [
+     3.0,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     3.0,
+     "fx",
+     "hearts",
+     "mia",
+     2.5
+    ]
+   ]
+  },
+  {
+   "set": "living_door",
+   "night": false,
+   "length": 11,
+   "cast": {
+    "me": {
+     "x": -300,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 520,
+     "face": -1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 780,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "me",
+     "enter",
+     260,
+     1.0
+    ],
+    [
+     1.4,
+     "me",
+     "say",
+     "Ủa, Bố đâu rồi con?",
+     "Hm, where's Daddy?"
+    ],
+    [
+     3.2,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     3.2,
+     "mia",
+     "point",
+     2.2
+    ],
+    [
+     3.3,
+     "mia",
+     "say",
+     "Mía đang trông Bố ngủ nè!",
+     "I'm watching Daddy sleep!"
+    ],
+    [
+     5.6,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     5.6,
+     "fx",
+     "hearts",
+     "me",
+     2.4
+    ],
+    [
+     5.8,
+     "me",
+     "say",
+     "Vậy ai trông ai đây?",
+     "So who's babysitting who?"
+    ],
+    [
+     8.0,
+     "noc",
+     "set",
+     {
+      "eyes": "smug",
+      "chin": 1,
+      "crown": true
+     }
+    ],
+    [
+     8.2,
+     "noc",
+     "say",
+     "Boss trông cả nhà.",
+     "The boss watches everyone."
+    ]
+   ]
+  }
+ ]
+}

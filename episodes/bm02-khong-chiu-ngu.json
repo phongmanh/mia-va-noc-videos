@@ -1,0 +1,260 @@
+{
+ "id": "bm02-khong-chiu-ngu",
+ "series": "bo-hay-me",
+ "title": "Mía không chịu ngủ",
+ "caption": "Giờ đi ngủ: Bố thì \"chơi thêm chút\", Mẹ thì kể chuyện 😴 Nhà bạn giống Bố hay giống Mẹ? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
+ "question": "Nhà bạn giống Bố hay giống Mẹ?",
+ "scenes": [
+  {
+   "set": "bedroom",
+   "night": true,
+   "length": 4.5,
+   "cast": {
+    "mia": {
+     "x": 540,
+     "face": 1,
+     "eyes": "open",
+     "mood": "grin",
+     "hold": "ball"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     0.3,
+     "mia",
+     "say",
+     "Mía hông buồn ngủ!",
+     "I'm not sleepy!"
+    ],
+    [
+     2.2,
+     "fx",
+     "title",
+     "Mía không chịu ngủ...",
+     2.0
+    ]
+   ]
+  },
+  {
+   "set": "bedroom",
+   "night": true,
+   "length": 11,
+   "cast": {
+    "bo": {
+     "x": 290,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 540,
+     "face": -1,
+     "hold": "ball",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 800,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Cách của Bố",
+     1.5
+    ],
+    [
+     1.5,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     1.6,
+     "bo",
+     "say",
+     "Chơi thêm chút rồi ngủ nha!",
+     "Let's play a bit, then sleep!"
+    ],
+    [
+     3.6,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     3.8,
+     "bo",
+     "jump",
+     0.5
+    ],
+    [
+     4.3,
+     "mia",
+     "say",
+     "Hì hì! Chơi nữa!",
+     "Hehe! More!"
+    ],
+    [
+     6.0,
+     "fx",
+     "title",
+     "1 tiếng sau...",
+     1.6
+    ],
+    [
+     6.8,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "mood": "flat"
+     }
+    ],
+    [
+     7.0,
+     "bo",
+     "sleep",
+     4.0
+    ],
+    [
+     7.6,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     8.3,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     9.0,
+     "noc",
+     "set",
+     {
+      "eyes": "smug",
+      "chin": 0.8
+     }
+    ],
+    [
+     9.2,
+     "noc",
+     "say",
+     "Boss đi ngủ trước.",
+     "The boss is going to bed first."
+    ]
+   ]
+  },
+  {
+   "set": "bedroom",
+   "night": true,
+   "length": 11,
+   "cast": {
+    "me": {
+     "x": 290,
+     "face": 1,
+     "pose": "hold",
+     "hold": "book",
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 540,
+     "face": -1,
+     "eyes": "open"
+    },
+    "noc": {
+     "x": 800,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Cách của Mẹ",
+     1.5
+    ],
+    [
+     1.6,
+     "me",
+     "say",
+     "Lên giường, nghe Mẹ kể chuyện nhé.",
+     "Into bed, and listen to my story."
+    ],
+    [
+     3.8,
+     "mia",
+     "set",
+     {
+      "mood": "flat"
+     }
+    ],
+    [
+     4.2,
+     "me",
+     "say",
+     "Ngày xửa ngày xưa...",
+     "Once upon a time..."
+    ],
+    [
+     6.2,
+     "mia",
+     "sleep",
+     4.8
+    ],
+    [
+     6.4,
+     "noc",
+     "sleep",
+     4.6
+    ],
+    [
+     7.2,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     7.2,
+     "fx",
+     "hearts",
+     "me",
+     1.8
+    ],
+    [
+     9.0,
+     "me",
+     "sleep",
+     2.0
+    ],
+    [
+     9.1,
+     "fx",
+     "mark",
+     "me",
+     "?",
+     1.4
+    ]
+   ]
+  }
+ ]
+}

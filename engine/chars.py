@@ -160,7 +160,7 @@ def arm(cr, sx, sy, ang, length, col, hand=SKIN, lw=30):
 
 # ------------------------------------------------------------------ Bố Ỉn
 def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile",
-       arm_l=0.25, arm_r=-0.25, lie=0.0, brush=None, sweat=False, step=0.0, tilt=0.0, hold=None):
+       arm_l=0.25, arm_r=-0.25, lie=0.0, brush=None, sweat=False, step=0.0, tilt=0.0, hold=None, item_s=1.0):
     cr.save()
     cr.translate(x, y)
     cr.rotate(lie * -math.pi / 2 + tilt)
@@ -187,7 +187,7 @@ def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile"
     ell(cr, 70, -187, 7, 5, hexc("#FF7A9C"), 3)
     hr = arm(cr, 82, sh_y, arm_r, 150, hexc("#5B8DEF"))
     if hold:
-        item(cr, hold, hr[0], hr[1] + 10, brush or 0.0)
+        item(cr, hold, hr[0], hr[1] + 10, brush or 0.0, s=item_s)
     # head
     hy = -475 + bob
     ell(cr, 0, hy, 112, 105, SKIN)
@@ -233,7 +233,7 @@ def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile"
 
 # ------------------------------------------------------------------ Mẹ Heo
 def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
-       arm_l=0.2, arm_r=-0.2, brow=0.0, brush=None, hips=False, step=0.0, hold=None, sweat=False):
+       arm_l=0.2, arm_r=-0.2, brow=0.0, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0):
     cr.save()
     cr.translate(x, y)
     cr.scale(s * face, s)
@@ -259,7 +259,7 @@ def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
     else:
         hr = arm(cr, 80, sh_y, arm_r, 145, green)
     if hold and hr:
-        item(cr, hold, hr[0], hr[1] + 10, brush or 0.0)
+        item(cr, hold, hr[0], hr[1] + 10, brush or 0.0, s=item_s)
     hy = -485 + bob
     # bun
     ell(cr, 0, hy - 125, 52, 46, (0.12, 0.1, 0.1), 6)
@@ -329,7 +329,7 @@ def mia_bow(cr, x, y, ang):
 
 def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         arm_l=0.3, arm_r=-0.3, brush=None, head_rot=0.0, step=0.0, teeth=False, point=False, hold=None,
-        lie=0.0, sweat=False):
+        lie=0.0, sweat=False, hold_l=None):
     cr.save()
     cr.translate(x, y)
     cr.rotate(lie * -math.pi / 2)
@@ -364,7 +364,17 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
     cr.set_source_rgb(*OUT)
     cr.set_line_width(7)
     cr.stroke()
-    arm(cr, -60, sh_y, arm_l, 70, MIA_GREEN, lw=28)
+    if hold_l == "bowl":   # small bowl held in front of her tummy
+        arm(cr, -60, sh_y, -0.9, 62, MIA_GREEN, lw=28)
+        cr.save()
+        cr.translate(-20, sh_y + 72)
+        cr.scale(0.75, 0.75)
+        cr.move_to(-55, -30); cr.curve_to(-50, 30, 50, 30, 55, -30); cr.close_path()
+        shape(cr, (1, 1, 1), 6)
+        ell(cr, 0, -30, 55, 12, hexc("#FFE6A8"), 6)
+        cr.restore()
+    else:
+        arm(cr, -60, sh_y, arm_l, 70, MIA_GREEN, lw=28)
     if not point:
         hr = arm(cr, 60, sh_y, arm_r, 70, MIA_GREEN, lw=28)
         if hold:
@@ -426,7 +436,7 @@ NOC_M = hexc("#E0AE7E")
 
 
 def noc(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", chin=0.0, step=0.0,
-        brush=None, crown=False, point=False, sit=False, hold=None, lie=0.0, sweat=False):
+        brush=None, crown=False, point=False, sit=False, hold=None, lie=0.0, sweat=False, mood="smile"):
     """Teddy-bear poodle seen from the front; face=1 turns the face a little to the right."""
     cr.save()
     cr.translate(x, y)
@@ -482,6 +492,12 @@ def noc(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", chin=0.0, ste
         ell(cr, look + sgn * 46, 22, 13, 8, CHEEK, 0)
     if mouth_op > 0.08:
         ell(cr, look, 40, 12, 5 + mouth_op * 12, (0.55, 0.15, 0.2), 4)
+    elif mood == "sad":
+        cr.move_to(look - 12, 44)
+        cr.curve_to(look - 5, 36, look + 5, 36, look + 12, 44)
+        cr.set_source_rgb(*OUT)
+        cr.set_line_width(4)
+        cr.stroke()
     else:
         cr.move_to(look - 12, 36)
         cr.curve_to(look - 5, 44, look + 5, 44, look + 12, 36)

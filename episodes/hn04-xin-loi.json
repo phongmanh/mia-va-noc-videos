@@ -1,0 +1,264 @@
+{
+ "id": "hn04-xin-loi",
+ "series": "hoc-ngoan",
+ "title": "Tập 4: Nói xin lỗi",
+ "lesson": "When you make someone sad, say sorry.",
+ "caption": "Giành đồ chơi của bạn, bạn buồn lắm đó 🥺 Mía học nói \"xin lỗi\" rồi! Bé nhà bạn đã biết nói xin lỗi chưa? 👇\n#MiaVaNoc #MiaHocNgoan #daycon #hoathinh #giadinh",
+ "question": "Bé nhà bạn đã biết nói xin lỗi chưa?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": false,
+   "length": 8,
+   "cast": {
+    "mia": {
+     "x": 280,
+     "face": 1,
+     "eyes": "open"
+    },
+    "noc": {
+     "x": 560,
+     "face": -1,
+     "hold": "ball",
+     "eyes": "happy"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     0.8,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     1.2,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     1.3,
+     "mia",
+     "say",
+     "Của Mía!",
+     "Mine!"
+    ],
+    [
+     2.6,
+     "noc",
+     "set",
+     {
+      "hold": null,
+      "eyes": "shock"
+     }
+    ],
+    [
+     2.6,
+     "mia",
+     "set",
+     {
+      "hold": "ball",
+      "pose": "hold"
+     }
+    ],
+    [
+     2.6,
+     "sfx",
+     "pop"
+    ],
+    [
+     3.4,
+     "mia",
+     "exit",
+     -300,
+     1.0
+    ],
+    [
+     4.4,
+     "noc",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "sad",
+      "sit": true
+     }
+    ],
+    [
+     4.4,
+     "sfx",
+     "sad"
+    ],
+    [
+     4.8,
+     "noc",
+     "say",
+     "Bóng của boss mà...",
+     "That was the boss's ball..."
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 9,
+   "cast": {
+    "me": {
+     "x": 230,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 470,
+     "face": -1,
+     "hold": "ball",
+     "pose": "hold",
+     "eyes": "open"
+    },
+    "noc": {
+     "x": 740,
+     "face": -1,
+     "sit": true,
+     "mood": "sad"
+    }
+   },
+   "events": [
+    [
+     0.3,
+     "me",
+     "say",
+     "Mía giành bóng, Nóc buồn lắm đó.",
+     "You took the ball, Nóc is very sad."
+    ],
+    [
+     2.6,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     2.6,
+     "mia",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     2.8,
+     "mia",
+     "say",
+     "Nóc buồn hả Mẹ?",
+     "Is Nóc sad, Mommy?"
+    ],
+    [
+     4.7,
+     "me",
+     "say",
+     "Làm bạn buồn thì mình xin lỗi nhé.",
+     "If we make a friend sad, we say sorry."
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 10,
+   "cast": {
+    "mia": {
+     "x": 360,
+     "face": 1,
+     "hold": "ball",
+     "pose": "hold",
+     "eyes": "open"
+    },
+    "noc": {
+     "x": 620,
+     "face": -1,
+     "sit": true,
+     "mood": "sad"
+    }
+   },
+   "events": [
+    [
+     0.3,
+     "mia",
+     "say",
+     "Mía xin lỗi Nóc nha.",
+     "I'm sorry, Nóc."
+    ],
+    [
+     2.2,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     2.2,
+     "noc",
+     "set",
+     {
+      "hold": "ball",
+      "mood": "smile",
+      "eyes": "happy",
+      "sit": false
+     }
+    ],
+    [
+     2.4,
+     "noc",
+     "jump",
+     0.5
+    ],
+    [
+     2.4,
+     "fx",
+     "hearts",
+     "noc",
+     2.2
+    ],
+    [
+     3.0,
+     "noc",
+     "say",
+     "Boss tha lỗi.",
+     "The boss forgives you."
+    ],
+    [
+     4.8,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     4.8,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     5.4,
+     "fx",
+     "tip",
+     "Lỡ làm bạn buồn, nhớ nói",
+     "\"Con xin lỗi!\"",
+     4.4
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+{
+ "id": "fn02-ai-an-keo",
+ "series": "funny",
+ "title": "Ai ăn kẹo của Mẹ?",
+ "caption": "Kẹo của Mẹ biến mất, cả nhà bị nghi... trừ một người 😏 Nhà bạn ai hay ăn vụng nhất? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #bonha",
+ "question": "Nhà bạn ai hay ăn vụng nhất?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": false,
+   "length": 10,
+   "cast": {
+    "me": {
+     "x": 220,
+     "face": 1,
+     "pose": "hips",
+     "eyes": "open",
+     "mood": "flat"
+    },
+    "mia": {
+     "x": 470,
+     "face": -1
+    },
+    "noc": {
+     "x": 720,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "me",
+     "say",
+     "Ai ăn hết kẹo của Mẹ?",
+     "Who ate all my candy?"
+    ],
+    [
+     0.3,
+     "me",
+     "set",
+     {
+      "brow": 1
+     }
+    ],
+    [
+     2.3,
+     "mia",
+     "shake",
+     0.7
+    ],
+    [
+     2.4,
+     "mia",
+     "say",
+     "Hông phải Mía!",
+     "Not me!"
+    ],
+    [
+     4.2,
+     "noc",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     4.2,
+     "fx",
+     "mark",
+     "noc",
+     "?",
+     1.2
+    ],
+    [
+     4.5,
+     "noc",
+     "say",
+     "Boss vô tội!",
+     "The boss is innocent!"
+    ],
+    [
+     6.6,
+     "noc",
+     "face",
+     1
+    ],
+    [
+     6.6,
+     "noc",
+     "set",
+     {
+      "eyes": "smug",
+      "chin": 0.8
+     }
+    ],
+    [
+     6.7,
+     "noc",
+     "point",
+     2.5
+    ],
+    [
+     7.2,
+     "fx",
+     "title",
+     "Nghi phạm cuối cùng...",
+     2.4
+    ]
+   ]
+  },
+  {
+   "set": "bedroom",
+   "night": false,
+   "length": 12,
+   "cast": {
+    "bo": {
+     "x": 820,
+     "face": 1,
+     "lie": 1,
+     "eyes": "sleepy",
+     "hold": "candy"
+    },
+    "me": {
+     "x": -300,
+     "face": 1,
+     "pose": "hips",
+     "eyes": "open",
+     "mood": "flat"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "bo",
+     "sleep",
+     5.0
+    ],
+    [
+     0.4,
+     "me",
+     "enter",
+     180,
+     1.0
+    ],
+    [
+     1.7,
+     "fx",
+     "mark",
+     "me",
+     "!",
+     1.2
+    ],
+    [
+     2.0,
+     "me",
+     "set",
+     {
+      "brow": 1
+     }
+    ],
+    [
+     3.8,
+     "me",
+     "say",
+     "Anh Ỉn!",
+     "Ỉn!"
+    ],
+    [
+     5.0,
+     "bo",
+     "getup"
+    ],
+    [
+     5.0,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true,
+      "mood": "grin"
+     }
+    ],
+    [
+     5.1,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     1.2
+    ],
+    [
+     5.1,
+     "sfx",
+     "boing"
+    ],
+    [
+     5.8,
+     "bo",
+     "say",
+     "Anh... giữ kẹo giúp em thôi!",
+     "I was... just keeping it safe for you!"
+    ],
+    [
+     8.4,
+     "me",
+     "say",
+     "Giữ trong bụng hả?",
+     "Keeping it in your tummy?"
+    ],
+    [
+     10.4,
+     "me",
+     "set",
+     {
+      "brow": 0,
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 8,
+   "cast": {
+    "mia": {
+     "x": 300,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 560,
+     "face": -1,
+     "eyes": "smug",
+     "chin": 1
+    }
+   },
+   "events": [
+    [
+     0.3,
+     "noc",
+     "say",
+     "Boss biết từ đầu.",
+     "The boss knew all along."
+    ],
+    [
+     2.4,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     2.6,
+     "mia",
+     "say",
+     "Bố bị bắt rồi!",
+     "Daddy got caught!"
+    ],
+    [
+     4.6,
+     "noc",
+     "set",
+     {
+      "crown": true
+     }
+    ],
+    [
+     4.6,
+     "fx",
+     "sparkle",
+     "noc",
+     1.6
+    ]
+   ]
+  }
+ ]
+}

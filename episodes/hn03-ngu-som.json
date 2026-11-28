@@ -1,0 +1,268 @@
+{
+ "id": "hn03-ngu-som",
+ "series": "hoc-ngoan",
+ "title": "Tập 3: Vì sao phải ngủ sớm?",
+ "lesson": "Go to bed on time: little kids need 11-14 hours of sleep a day to have energy and grow.",
+ "caption": "Thức khuya thì sáng mai ra sao? Xem xong Mía tự đi ngủ luôn 😴 Bé nhà bạn thường đi ngủ lúc mấy giờ? 👇\n#MiaVaNoc #MiaHocNgoan #daycon #hoathinh #giadinh",
+ "question": "Bé nhà bạn thường đi ngủ lúc mấy giờ?",
+ "scenes": [
+  {
+   "set": "bedroom",
+   "night": true,
+   "length": 9.5,
+   "cast": {
+    "me": {
+     "x": 260,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 500,
+     "face": -1,
+     "hold": "ball",
+     "eyes": "open",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 760,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "me",
+     "say",
+     "Mía ơi, đến giờ ngủ rồi.",
+     "Mía, it's bedtime."
+    ],
+    [
+     2.2,
+     "mia",
+     "shake",
+     0.7
+    ],
+    [
+     2.3,
+     "mia",
+     "say",
+     "Mía chưa buồn ngủ đâu!",
+     "I'm not sleepy yet!"
+    ],
+    [
+     4.3,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     4.9,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     5.6,
+     "me",
+     "set",
+     {
+      "brow": 0.4
+     }
+    ],
+    [
+     5.8,
+     "me",
+     "say",
+     "Thức khuya thì mai sẽ ra sao?",
+     "Stay up late, and tomorrow?"
+    ],
+    [
+     7.8,
+     "fx",
+     "title",
+     "Nếu thức khuya...",
+     1.7
+    ]
+   ]
+  },
+  {
+   "set": "kitchen",
+   "night": false,
+   "length": 12.5,
+   "cast": {
+    "noc": {
+     "x": 240,
+     "face": 1,
+     "sit": true
+    },
+    "mia": {
+     "x": 480,
+     "face": 1,
+     "eyes": "sleepy",
+     "mood": "flat"
+    },
+    "bo": {
+     "x": 740,
+     "face": -1,
+     "eyes": "open",
+     "hold": "ball",
+     "pose": "hold"
+    },
+    "me": {
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Sáng hôm sau...",
+     1.5
+    ],
+    [
+     0.6,
+     "mia",
+     "sleep",
+     3.0
+    ],
+    [
+     1.6,
+     "me",
+     "say",
+     "Ngủ ít, sáng dậy con sẽ rất mệt.",
+     "Too little sleep makes you very tired."
+    ],
+    [
+     4.2,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     4.3,
+     "bo",
+     "say",
+     "Mía ơi, chơi bóng không?",
+     "Mía, want to play ball?"
+    ],
+    [
+     6.3,
+     "mia",
+     "set",
+     {
+      "mood": "cry",
+      "eyes": "closed"
+     }
+    ],
+    [
+     6.3,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     6.4,
+     "mia",
+     "say",
+     "Mía mệt... hông muốn chơi.",
+     "I'm tired... I don't want to play."
+    ],
+    [
+     8.6,
+     "me",
+     "say",
+     "Ngủ đủ giấc, con mới khỏe và lớn nhanh.",
+     "Enough sleep makes you strong and helps you grow."
+    ],
+    [
+     11.0,
+     "noc",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "bedroom",
+   "night": true,
+   "length": 11,
+   "cast": {
+    "me": {
+     "x": 220,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 460,
+     "face": -1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 720,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.3,
+     "mia",
+     "say",
+     "Mía đi ngủ đây! Mẹ ngủ ngon.",
+     "I'm going to sleep! Good night, Mom."
+    ],
+    [
+     2.8,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     2.8,
+     "fx",
+     "hearts",
+     "me",
+     2.0
+    ],
+    [
+     3.0,
+     "me",
+     "say",
+     "Ngoan quá! Ngủ ngon nhé con.",
+     "Good girl! Sleep tight."
+    ],
+    [
+     5.2,
+     "mia",
+     "sleep",
+     5.8
+    ],
+    [
+     5.4,
+     "noc",
+     "sleep",
+     5.6
+    ],
+    [
+     5.8,
+     "fx",
+     "tip",
+     "Bé 1-2 tuổi cần ngủ 11-14 tiếng",
+     "mỗi ngày, tính cả giấc trưa",
+     5.0
+    ]
+   ]
+  }
+ ]
+}

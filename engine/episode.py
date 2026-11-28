@@ -33,6 +33,14 @@ ACTOR_DY = {"me": -40, "bo": 0, "mia": 30, "noc": 100}
 SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.05, "noc": 1.05}
 BATH_SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.15, "noc": 1.25}
 HEAD = {"me": 485, "bo": 475, "mia": 240, "noc": 215}
+# Default camera: zoom in a little and lift the floor, so faces stay above the Reels caption/buttons
+# (bottom ~350 px of the phone screen is covered by the page name, caption and buttons).
+BASE_ZOOM = 1.15
+FEET_ON_SCREEN = 1560
+SAFE_X = (170, 910)          # stand inside this so nobody is cut by the zoomed edges
+HALF_W = {"bo": 105, "me": 115, "mia": 105, "noc": 100}   # body half-width (x scale) for overlap checks
+SHOULDER = {"bo": (82, -355, 150), "me": (80, -365, 145)}  # local shoulder x, y, arm length
+SPOON = 92
 POSES = {  # (arm_l, arm_r, item angle)
     "stand": (0.25, -0.25, 0.0),
     "hold": (0.25, 1.35, 0.0),
@@ -82,6 +90,51 @@ class Episode:
         self.length = t + END_CARD
         self.lines = []      # (abs_t, who, vn, en, audio)
         self.events = []     # (abs_t, scene_idx, ev)
+
+    def layout_warnings(self):
+        """People too close (bodies overlap) or standing where the zoomed frame cuts them."""
+        out = []
+        for si, sc in enumerate(self.scenes):
+            sc_ = (BATH_SCALE if sc.get("set") == "bathroom" else SCALE)
+            if sc.get("set") == "tooth":
+                continue
+            # rest positions: start x, then the end of every move
+            spots = {a: [(0.0, st.get("x", 540))] for a, st in sc.get("cast", {}).items()
+                     if a in ACTORS and st.get("visible", True)}
+            for ev in sorted(sc.get("events", []), key=lambda e: e[0]):
+                if len(ev) > 4 and ev[1] in ACTORS and ev[2] in ("walk", "run", "tiptoe", "enter"):
+                    spots.setdefault(ev[1], []).append((ev[0] + float(ev[4]), float(ev[3])))
+            for ev in sc.get("events", []):
+                if len(ev) > 2 and ev[1] in ("bo", "me", "mia") and ev[2] == "fall":
+                    xs = [max([p for p in spots[o] if p[0] <= ev[0] + 0.01], default=spots[o][0])[1]
+                          for o in spots]
+                    me_x = max([p for p in spots[ev[1]] if p[0] <= ev[0] + 0.01], default=spots[ev[1]][0])[1]
+                    others = [x for x in xs if x != me_x]
+                    room = max(min([me_x - x for x in others if x < me_x] + [me_x - SAFE_X[0] + 120]),
+                               min([x - me_x for x in others if x >= me_x] + [SAFE_X[1] + 120 - me_x]))
+                    need = HEAD[ev[1]] * sc_[ev[1]] + 60
+                    if room < need:
+                        out.append(f"scene {si + 1}: {ev[1]} falls at {ev[0]}s but has only {room:.0f} px of room "
+                                   f"(needs {need:.0f}); move people apart")
+            lying = {a for a, st in sc.get("cast", {}).items() if st.get("lie")}
+            names = list(spots)
+            for a in names:
+                for t, x in spots[a]:
+                    if not (SAFE_X[0] - 20 <= x <= SAFE_X[1] + 20) and not (x < -100 or x > 1180):
+                        out.append(f"scene {si + 1}: {a} stops at x={x:.0f}, the edge of the frame cuts them "
+                                   f"(keep {SAFE_X[0]}-{SAFE_X[1]})")
+            for i, a in enumerate(names):
+                for b in names[i + 1:]:
+                    if a in lying or b in lying:
+                        continue
+                    need = HALF_W[a] * sc_[a] + HALF_W[b] * sc_[b]
+                    for t, xa in spots[a]:
+                        xb = max([p for p in spots[b] if p[0] <= t + 0.01], default=spots[b][0])[1]
+                        if abs(xa - xb) < need and -100 <= xa <= 1180:
+                            out.append(f"scene {si + 1}: {a} and {b} overlap at x={xa:.0f}/{xb:.0f} "
+                                       f"(need {need:.0f} px apart)")
+                            break
+        return out
 
     def check(self, with_voice=True):
         """Return (errors, warnings). Fills timings when with_voice."""
@@ -147,6 +200,7 @@ class Episode:
                         err.append(f"{where}: camera only supports zoom")
                 else:
                     err.append(f"{where}: unknown subject '{who}' (actor, fx, sfx or camera)")
+        warn += self.layout_warnings()
         if err or not with_voice:
             return err, warn
         # voice timings. Real voice lengths differ a little between voice engines, so instead of
@@ -442,6 +496,29 @@ class Renderer:
                     return float(env[i])
         return 0.0
 
+    def feeding(self, actors, states, set_name):
+        """{feeder: eater} for everyone eating next to someone holding a spoon."""
+        out = {}
+        for e, se in states.items():
+            if not (se["eating"] and se["visible"]) or se["hold"]:
+                continue
+            ex = se["x"]
+            best = None
+            for f, sf in states.items():
+                if f == e or f not in SHOULDER or not sf["visible"] or sf["hold"] != "spoon":
+                    continue
+                d = abs(sf["x"] - ex)
+                if d < 420 and (best is None or d < best[0]):
+                    best = (d, f)
+            if best:
+                out[best[1]] = e
+        return out
+
+    def mouth_pos(self, a: Actor, s, set_name):
+        x, y, scale = self.pos(a, s, set_name)
+        hx, hy = self.head(a, s, set_name)
+        return hx, hy + {"mia": 52, "noc": 30}.get(a.name, 55) * scale
+
     def pos(self, a: Actor, s, set_name):
         scale = (BATH_SCALE if set_name == "bathroom" else SCALE)[a.name] * s.get("scale", 1.0)
         y = FLOOR[set_name] + (0 if set_name == "bathroom" else ACTOR_DY[a.name]) + s["dy"] - s["jump"]
@@ -450,12 +527,12 @@ class Renderer:
     def head(self, a: Actor, s, set_name):
         x, y, scale = self.pos(a, s, set_name)
         hx, hy = x, y - HEAD[a.name] * scale
-        if s.get("lie", 0) > 0:  # lying down: the head swings to the left
-            u = s["lie"]
-            hx, hy = lerp(hx, x - HEAD[a.name] * scale * 0.95, u), lerp(hy, y - 90 * scale, u)
+        if s.get("lie", 0) != 0:  # lying down: the head swings to the side it falls to
+            u, side = abs(s["lie"]), (1 if s["lie"] > 0 else -1)
+            hx, hy = lerp(hx, x - side * HEAD[a.name] * scale * 0.95, u), lerp(hy, y - 90 * scale, u)
         return hx, hy
 
-    def draw_actor(self, cr, a: Actor, s, t, abs_t, set_name):
+    def draw_actor(self, cr, a: Actor, s, t, abs_t, set_name, feed=None, fed=False):
         if not s["visible"]:
             return
         x, y, scale = self.pos(a, s, set_name)
@@ -471,35 +548,57 @@ class Renderer:
         if s["brushing"]:
             hold = hold or "toothbrush"
             ar, ang = 2.6 + math.sin(t * 20) * 0.25, 0.0
-        if s["eating"]:
+        hold_l = None
+        spoon_ang, spoon_s = ang, 1.0
+        if s["eating"] and not fed:
             hold = hold or "spoon"
             ar = 2.3 + math.sin(t * 6) * 0.35
+            hold_l = "bowl"
+        if feed is not None:   # aim the spoon at the eater's mouth, in and out ("airplane")
+            mx, my = feed
+            k = 0.5 + 0.5 * math.sin(t * 5)          # 1 = in the mouth
+            face = s["face"]
+            mx -= face * (1 - k) * 110
+            my += (1 - k) * 40 - 8
+            lx, ly = (mx - x) / (scale * face), (my - y) / scale
+            sx, sy, L = SHOULDER[a.name]
+            dx, dy = lx - sx, ly - sy
+            d = math.hypot(dx, dy)
+            ar = math.atan2(dx, dy)
+            # straight arm toward the mouth; the spoon covers the rest of the way
+            hx_, hy_ = sx + math.sin(ar) * L, sy + math.cos(ar) * L + 10
+            rx, ry = lx - hx_, ly - hy_
+            spoon_ang = math.atan2(rx, -ry)
+            spoon_s = max(0.6, min(1.8, math.hypot(rx, ry) / SPOON))
+            hold = "spoon"
         mood_draw = "sad" if s["mood"] == "cry" else s["mood"]
         mouth = self.talk(a.name, abs_t)
-        if s["eating"]:
+        if s["eating"] and fed:
+            mouth = max(mouth, max(0.0, math.sin(t * 5)) * 0.7)
+        elif s["eating"]:
             mouth = max(mouth, abs(math.sin(t * 6)) * 0.6)
         eyes = "sleepy" if s["sleeping"] else s["eyes"]
         common = dict(t=t, mouth_op=mouth)
         if a.name == "bo":
             ey = {"closed": "sleepy", "smug": "happy"}.get(eyes, eyes)
             C.bo(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, lie=s["lie"],
-                 brush=ang, hold=hold, sweat=s["sweat"], step=s["step"], **common)
+                 brush=spoon_ang, hold=hold, sweat=s["sweat"], step=s["step"], item_s=spoon_s, **common)
         elif a.name == "me":
             ey = {"sleepy": "closed", "smug": "open"}.get(eyes, eyes)
             C.me(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brow=s["brow"],
-                 brush=ang, hold=hold, hips=s["pose"] == "hips" and not s["move"] and not hold,
+                 brush=spoon_ang, hold=hold, item_s=spoon_s, hips=s["pose"] == "hips" and not s["move"] and not hold,
                  step=s["step"], sweat=s["sweat"], **common)
         elif a.name == "mia":
             ey = {"sleepy": "closed", "smug": "happy"}.get(eyes, eyes)
             C.mia(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brush=ang,
                   hold=hold, head_rot=s["shake"], step=s["step"], teeth=s["teeth"], point=s["point"],
-                  lie=s["lie"], sweat=s["sweat"], **common)
+                  lie=s["lie"], sweat=s["sweat"], hold_l=hold_l, **common)
         else:
             ey = {"sleepy": "happy", "closed": "happy"}.get(eyes, eyes)
             nb = 1.2 + math.sin(t * 22) * 0.22 if s["brushing"] else None
             C.noc(cr, x, y, scale, s["face"], eyes=ey, chin=s["chin"], step=s["step"],
                   brush=nb, hold="toothbrush" if s["brushing"] else hold, crown=s["crown"], point=s["point"],
-                  sit=s["sit"], lie=s["lie"], **common)
+                  sit=s["sit"], lie=s["lie"], mood=mood_draw, **common)
         hx, hy = self.head(a, s, set_name)
         if s["mood"] == "cry":
             for k in range(3):
@@ -518,8 +617,15 @@ class Renderer:
             u = ((t * 0.8 + i / 3) % 1)
             center_text(cr, "z", x + u * 60 + i * 10, y - u * 120, 36 + u * 30, (0.4, 0.45, 0.8), outline=(1, 1, 1))
 
+    @staticmethod
+    def base_view(set_name):
+        if set_name == "tooth":
+            return 1.0, 540, 960
+        return BASE_ZOOM, 540, FLOOR[set_name] - (FEET_ON_SCREEN - 960) / BASE_ZOOM
+
     def camera(self, cr, sc_events, actors, t, set_name):
-        z, cx, cy = 1.0, 540, 960
+        z0, cx0, cy0 = self.base_view(set_name)
+        z, cx, cy = z0, cx0, cy0
         for e in sc_events:
             if e[1] != "camera":
                 continue
@@ -533,14 +639,14 @@ class Renderer:
                 a = actors[target]
                 tx, ty = self.head(a, a.state(t), set_name)
                 ty += 120
-            z, cx, cy = lerp(1, zz, u), lerp(540, tx, u), lerp(960, ty, u)
+            z, cx, cy = lerp(z0, max(zz, z0), u), lerp(cx0, tx, u), lerp(cy0, ty, u)
         cr.translate(540, 960)
         cr.scale(z, z)
         cr.translate(-cx, -cy)
 
-    def fx(self, cr, sc_events, actors, t, set_name):
+    def fx(self, cr, sc_events, actors, t, set_name, screen=False):
         for e in sc_events:
-            if e[1] != "fx":
+            if e[1] != "fx" or (e[2] in ("tip", "title")) != screen:
                 continue
             t0, kind, args = e[0], e[2], e[3:]
             if kind == "tip":
@@ -548,15 +654,15 @@ class Renderer:
                 if t0 <= t < t0 + dur:
                     a = seg(t, t0, t0 + 0.3) * (1 - seg(t, t0 + dur - 0.3, t0 + dur))
                     cr.push_group()
-                    C.rrect(cr, 120, 1620, 840, 190, 40)
+                    C.rrect(cr, 120, 600, 840, 190, 40)
                     cr.set_source_rgb(*C.hexc("#FFF6D6"))
                     cr.fill_preserve()
                     cr.set_source_rgb(*C.hexc("#F5B83D"))
                     cr.set_line_width(8)
                     cr.stroke()
-                    center_text(cr, args[0], 540, 1700, 54)
+                    center_text(cr, args[0], 540, 680, 54)
                     if len(args) > 1 and args[1]:
-                        center_text(cr, args[1], 540, 1775, 46, C.hexc("#E0663A"))
+                        center_text(cr, args[1], 540, 755, 46, C.hexc("#E0663A"))
                     cr.pop_group_to_source()
                     cr.paint_with_alpha(a)
                 continue
@@ -663,7 +769,7 @@ class Renderer:
         cr.new_path()
 
     def iris(self, cr, t, mid):
-        a, b = mid - 0.3, mid + 0.3
+        a, b = mid - 0.16, mid + 0.16
         if not (a <= t <= b):
             return
         u = seg(t, a, mid) if t < mid else 1 - seg(t, mid, b)
@@ -714,16 +820,33 @@ class Renderer:
             cr.save()
             self.camera(cr, other, actors, t, sc["set"])
             cr.set_source_surface(self.background(sc))
+            cr.get_source().set_extend(cairo.EXTEND_PAD)   # the zoom can show a bit past the drawn floor
             cr.paint()
             if sc["set"] == "tooth":
                 self.draw_tooth(cr, sc, t)
             states = {n: actors[n].state(t) for n in order}
+            for n in order:   # fall away from the nearest person
+                st = states[n]
+                if st["lie"]:
+                    others = [states[m]["x"] for m in order if m != n and states[m]["visible"]]
+                    # room on each side (frame edge counts as a wall)
+                    left = min([st["x"] - ox for ox in others if ox < st["x"]] + [st["x"] - SAFE_X[0] + 120])
+                    right = min([ox - st["x"] for ox in others if ox >= st["x"]] + [SAFE_X[1] + 120 - st["x"]])
+                    if right > left:
+                        st["lie"] = -st["lie"]
+            feeds = self.feeding(actors, states, sc["set"])
             for n in order:
-                self.draw_actor(cr, actors[n], states[n], t, abs_t, sc["set"])
+                feed = None
+                if n in feeds:
+                    e = feeds[n]
+                    feed = self.mouth_pos(actors[e], states[e], sc["set"])
+                self.draw_actor(cr, actors[n], states[n], t, abs_t, sc["set"], feed=feed,
+                                fed=n in feeds.values())
             if sc["set"] == "bathroom":
                 C.counter(cr)
             self.fx(cr, other, actors, t, sc["set"])
             cr.restore()
+            self.fx(cr, other, actors, t, sc["set"], screen=True)
             self.badge(cr)
             self.subtitles(cr, abs_t)
         for st in ep.starts[1:] + [ep.body]:
@@ -802,7 +925,7 @@ class Renderer:
                     elif verb == "sleep":
                         add(sound.snore(min(2.0, float(e[3]) if len(e) > 3 else 2)), t0, 0.6)
         for st in ep.starts[1:] + [ep.body]:
-            add(sound.whoosh(0.6), st - 0.3, 0.5)
+            add(sound.whoosh(0.4), st - 0.2, 0.5)
         add(sound.tada(), ep.body + 0.1, 0.6)
         mix = mix / max(1e-6, np.abs(mix).max()) * 0.9
         with wave.open(str(path), "wb") as w:
