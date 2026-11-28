@@ -1,10 +1,9 @@
-# One-off voice comparison. Runs only on the voice-test branch; never posts anything.
-name: voice-test
+# One-off voice comparison. Runs only on the voice-compare branch; never posts anything.
+name: voice-compare
 
 on:
   push:
-    branches: [voice-test]
-    paths: ["voice-test/make_samples.py", ".github/workflows/voice-test.yml"]
+    branches: [voice-compare]
 
 permissions:
   contents: write
@@ -50,7 +49,7 @@ jobs:
         with:
           path: voice-test/out
           merge-multiple: true
-      - name: Commit samples to the voice-test branch
+      - name: Commit samples to the voice-compare branch
         run: |
           git config user.name "voice-test bot"
           git config user.email "actions@github.com"
