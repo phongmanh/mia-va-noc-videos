@@ -158,6 +158,44 @@ def arm(cr, sx, sy, ang, length, col, hand=SKIN, lw=30):
     return ex, ey
 
 
+def mitten(cr, x, y, ang, r=19, thumb=1):
+    """A cartoon hand at the end of an arm pointing along `ang`: a mitten with a thumb.
+    thumb=+1 puts the thumb on the arm's local +x side (toward the body for the left arm)."""
+    cr.save()
+    cr.translate(x, y)
+    cr.rotate(-ang)                      # local +y now runs along the arm, away from the shoulder
+    ell(cr, thumb * r * 0.78, r * 0.05, r * 0.42, r * 0.6, SKIN, 5)   # thumb, behind the palm
+    ell(cr, 0, r * 0.35, r * 0.86, r * 1.05, SKIN, 5)                 # palm + fingers
+    line(cr, [(-r * 0.2, r * 1.0), (-r * 0.2, r * 0.62)], 3)          # finger creases
+    line(cr, [(r * 0.2, r * 1.0), (r * 0.2, r * 0.62)], 3)
+    cr.restore()
+
+
+def parent_arm(cr, sx, sy, ang, length, col, thumb, lw=30):
+    """Sleeve only; the hand is drawn later with mitten() so it can sit on top of a held item."""
+    ex, ey = sx + math.sin(ang) * length, sy + math.cos(ang) * length
+    line(cr, [(sx, sy), (ex, ey)], lw + 12)
+    line(cr, [(sx, sy), (ex, ey)], lw, col)
+    # cuff
+    cx, cy = sx + math.sin(ang) * (length - 8), sy + math.cos(ang) * (length - 8)
+    line(cr, [(cx, cy), (ex, ey)], lw + 12)
+    line(cr, [(cx, cy), (ex, ey)], lw, tuple(c * 0.85 for c in col))
+    return ex, ey
+
+
+REST = 0.2   # parents' arms hang a little outward, so both hands show beside the body
+
+
+def rest_arms(arm_l, arm_r):
+    """Old 'stand' numbers point the arms inward (fine for Mía's round tummy, wrong for adults):
+    swap any small inward hang for a small outward one."""
+    if 0 <= arm_l < 0.6:
+        arm_l = -REST
+    if -0.6 < arm_r <= 0:
+        arm_r = REST
+    return arm_l, arm_r
+
+
 # ------------------------------------------------------------------ Bố Ỉn
 def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile",
        arm_l=0.25, arm_r=-0.25, lie=0.0, brush=None, sweat=False, step=0.0, tilt=0.0, hold=None, item_s=1.0):
@@ -175,19 +213,27 @@ def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile"
     # shorts
     rrect(cr, -82, -195, 164, 95, 26)
     shape(cr, hexc("#8D939C"))
-    # arms behind body
+    arm_l, arm_r = rest_arms(arm_l, arm_r)
+    blue = hexc("#5B8DEF")
     sh_y = -355 + bob
-    hl = arm(cr, -82, sh_y, arm_l, 150, hexc("#5B8DEF"))
+    # left arm always behind the body; right arm behind too while it just hangs
+    hl = parent_arm(cr, -82, sh_y, arm_l, 150, blue, thumb=1)
+    r_behind = abs(arm_r) < 0.6 and not hold
+    if r_behind:
+        hr = parent_arm(cr, 82, sh_y, arm_r, 150, blue, thumb=-1)
     # body polo
     rrect(cr, -95, -375 + bob, 190, 200, 50)
-    shape(cr, hexc("#5B8DEF"))
+    shape(cr, blue)
     line(cr, [(-22, -372 + bob), (0, -335 + bob), (22, -372 + bob)], 6)
     # pig keychain
     ell(cr, 70, -190, 16, 14, hexc("#FF9EB5"), 4)
     ell(cr, 70, -187, 7, 5, hexc("#FF7A9C"), 3)
-    hr = arm(cr, 82, sh_y, arm_r, 150, hexc("#5B8DEF"))
+    mitten(cr, hl[0], hl[1], arm_l, thumb=1)
+    if not r_behind:
+        hr = parent_arm(cr, 82, sh_y, arm_r, 150, blue, thumb=-1)
     if hold:
         item(cr, hold, hr[0], hr[1] + 10, brush or 0.0, s=item_s)
+    mitten(cr, hr[0], hr[1], arm_r, thumb=-1)
     # head
     hy = -475 + bob
     ell(cr, 0, hy, 112, 105, SKIN)
@@ -245,21 +291,28 @@ def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         ell(cr, dx + lx * sgn + 6, -8, 32, 14, hexc("#FF9EB5"))
     sh_y = -365 + bob
     green = hexc("#6CC58A")
+    arm_l, arm_r = rest_arms(arm_l, arm_r)
+    hl = hr = None
+    r_behind = abs(arm_r) < 0.6 and not hold and not hips
     if hips:
         line(cr, [(-80, sh_y), (-130, sh_y + 80), (-78, sh_y + 140)], 42)
         line(cr, [(-80, sh_y), (-130, sh_y + 80), (-78, sh_y + 140)], 30, green)
     else:
-        arm(cr, -80, sh_y, arm_l, 145, green)
+        hl = parent_arm(cr, -80, sh_y, arm_l, 145, green, thumb=1)
+        if r_behind:
+            hr = parent_arm(cr, 80, sh_y, arm_r, 145, green, thumb=-1)
     rrect(cr, -88, -385 + bob, 176, 225, 50)
     shape(cr, green)
     if hips:
         line(cr, [(80, sh_y), (130, sh_y + 80), (78, sh_y + 140)], 42)
         line(cr, [(80, sh_y), (130, sh_y + 80), (78, sh_y + 140)], 30, green)
-        hr = None
     else:
-        hr = arm(cr, 80, sh_y, arm_r, 145, green)
-    if hold and hr:
-        item(cr, hold, hr[0], hr[1] + 10, brush or 0.0, s=item_s)
+        mitten(cr, hl[0], hl[1], arm_l, thumb=1)
+        if not r_behind:
+            hr = parent_arm(cr, 80, sh_y, arm_r, 145, green, thumb=-1)
+        if hold:
+            item(cr, hold, hr[0], hr[1] + 10, brush or 0.0, s=item_s)
+        mitten(cr, hr[0], hr[1], arm_r, thumb=-1)
     hy = -485 + bob
     # bun
     ell(cr, 0, hy - 125, 52, 46, (0.12, 0.1, 0.1), 6)
