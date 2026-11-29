@@ -49,5 +49,26 @@
     "video_id": "1190652086633075",
     "cover": true,
     "youtube_id": "zhFlrnwH4Fw"
+  },
+  "fn03-bo-trong-con": {
+    "slot": "2026-12-01T12:00:00+07:00",
+    "video_id": "1456333119377821",
+    "cover": true,
+    "youtube_id": "DezyPLMJa0w"
+  },
+  "bm04-doi-dien-thoai": {
+    "slot": "2026-12-01T18:00:00+07:00",
+    "video_id": "1165579949353637",
+    "cover": true
+  },
+  "hn04-xin-loi": {
+    "slot": "2026-12-02T07:00:00+07:00",
+    "video_id": "1165906582455365",
+    "cover": true
+  },
+  "fn04-thuong-ai-nhat": {
+    "slot": "2026-12-02T12:00:00+07:00",
+    "video_id": "2656150128131844",
+    "cover": true
   }
 }
