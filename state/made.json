@@ -12,12 +12,14 @@
   "fn01-5-phut-nua": {
     "slot": "2026-11-29T12:00:00+07:00",
     "video_id": "1655844612702967",
-    "cover": true
+    "cover": true,
+    "youtube_id": "phEvTF1eAO0"
   },
   "bm02-khong-chiu-ngu": {
     "slot": "2026-11-29T18:00:00+07:00",
     "video_id": "1892315142110894",
-    "cover": true
+    "cover": true,
+    "youtube_id": "kWXQ50TQr4Y"
   },
   "hn02-cam-on": {
     "slot": "2026-11-30T07:00:00+07:00",
