@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Nightly: for each free 07:00 / 12:00 / 18:00 slot, render the next episode script of that slot's series
 and book it on the Facebook Page. Records what was made in state/made.json.
+When the YouTube secrets are set, every episode also goes to youtube.com/@MiaVaNoc as a Short that
+goes public at the same slot; episodes booked before that get uploaded too (YT_BACKFILL per run).
 
   python make_and_book.py            render + book (needs FB_PAGE_ID / FB_PAGE_TOKEN)
   python make_and_book.py --dry-run  only render the videos that would be booked (into out/)
@@ -12,6 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 import autopost
+import youtube
 from engine.episode import Episode, Renderer
 
 ROOT = Path(__file__).resolve().parent
@@ -40,7 +43,7 @@ def pick(series, made, taken, urgent=False):
     return todo[0] if (todo and urgent) else None
 
 
-def remake(cfg, state, made, fb, lines):
+def remake(cfg, state, made, fb, yt, lines):
     """Episodes listed in state/remake.txt: delete their scheduled Facebook post and make them again."""
     if not REMAKE.exists():
         return
@@ -63,6 +66,14 @@ def remake(cfg, state, made, fb, lines):
             except Exception as e:
                 lines.append(f"- ❌ remake `{eid}`: could not delete post {m['video_id']}: {str(e)[:150]}")
                 continue
+        if fb and m.get("youtube_id"):
+            if not yt:
+                lines.append(f"- ⚠️ remake `{eid}`: YouTube not connected, delete https://youtu.be/{m['youtube_id']} by hand")
+            else:
+                try:
+                    yt.delete(m["youtube_id"])
+                except Exception as e:
+                    lines.append(f"- ⚠️ remake `{eid}`: could not delete YouTube {m['youtube_id']}: {str(e)[:150]}")
         state["booked"] = [b for b in state["booked"] if b["slot"] != m["slot"]]
         del made[eid]
         lines.append(f"- ♻️ `{eid}`: removed the post at {autopost.fmt(slot)}, making it again")
@@ -91,6 +102,41 @@ def add_covers(cfg, made, fb, lines):
         MADE.write_text(json.dumps(made, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def save_made(made):
+    MADE.write_text(json.dumps(made, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def to_youtube(yt, ep, mp4, thumb, slot, m, lines):
+    """Upload one rendered episode to YouTube; store the id in its made.json entry."""
+    try:
+        m["youtube_id"] = yt.upload(mp4, ep.d, slot, thumb)
+        lines.append(f"  - ▶️ YouTube: https://youtu.be/{m['youtube_id']}")
+        return True
+    except Exception as e:
+        lines.append(f"  - ❌ YouTube upload failed for `{ep.d.get('id')}`: {str(e)[:200]}")
+        return False
+
+
+def backfill_youtube(cfg, made, yt, lines, limit):
+    """Episodes already booked on Facebook but not on YouTube yet: render again and upload."""
+    if not yt or limit <= 0:
+        return
+    now = datetime.now(cfg.tz)
+    todo = sorted((datetime.fromisoformat(m["slot"]), eid) for eid, m in made.items()
+                  if not m.get("youtube_id") and (EPISODES / f"{eid}.json").exists()
+                  and datetime.fromisoformat(m["slot"]) > now + autopost.MIN_LEAD)
+    for slot, eid in todo[:limit]:
+        ep = Episode(EPISODES / f"{eid}.json")
+        if ep.check()[0]:
+            continue
+        r = Renderer(ep)
+        mp4 = r.render(ROOT / "out" / f"{eid}.mp4") or ROOT / "out" / f"{eid}.mp4"
+        thumb = r.thumbnail(ROOT / "out" / f"{eid}.jpg")
+        lines.append(f"- ⬆️ {autopost.fmt(slot)} `{eid}` (already on Facebook) → YouTube")
+        if to_youtube(yt, ep, mp4, thumb, slot, made[eid], lines):
+            save_made(made)
+
+
 def summary(lines):
     out = os.environ.get("GITHUB_STEP_SUMMARY")
     if out:
@@ -110,9 +156,12 @@ def main():
     state = autopost.load_state()
     made = load_made()
     fb = None if a.dry_run else autopost.Facebook(cfg)
-    lines = [f"### Mía và Nóc — episodes {'(dry run)' if a.dry_run else 'made + booked'}", ""]
-    remake(cfg, state, made, fb, lines)
+    yt = None if a.dry_run else youtube.connect()
+    lines = [f"### Mía và Nóc — episodes {'(dry run)' if a.dry_run else 'made + booked'}", "",
+             f"YouTube: {'connected' if yt else 'off (secrets not set)' if not youtube.enabled() else 'login failed'}", ""]
+    remake(cfg, state, made, fb, yt, lines)
     add_covers(cfg, made, fb, lines)
+    backfill_youtube(cfg, made, yt, lines, int(os.environ.get("YT_BACKFILL", "2")))
     now = datetime.now(cfg.tz)
     slots = autopost.free_slots(cfg, {b["slot"] for b in state["booked"]}, now)[:a.max]
     ss = slot_series()
@@ -146,8 +195,10 @@ def main():
         state["booked"].append({"slot": slot.isoformat(), "file": path.name, "video_id": vid})
         autopost.save_state(state)
         made[path.stem] = {"slot": slot.isoformat(), "video_id": vid, "cover": True}
-        MADE.write_text(json.dumps(made, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        save_made(made)
         lines.append(f"- ✅ {autopost.fmt(slot)} ← `{path.name}` ({ep.length:.0f}s, id {vid})")
+        if yt and to_youtube(yt, ep, mp4, thumb, slot, made[path.stem], lines):
+            save_made(made)
     left = [p for p in EPISODES.glob("*.json") if p.stem not in made]
     lines += ["", f"Scripts not made yet: **{len(left)}**"]
     if len(left) < 6:

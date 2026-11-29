@@ -27,6 +27,31 @@ GitHub → this repo → **Settings → Secrets and variables → Actions → Ne
 
 (`GITHUB_TOKEN` is given to the workflow automatically — nothing to add.)
 
+## 2b. YouTube (@MiaVaNoc) — optional, Facebook works without it
+
+Every made episode is also uploaded to <https://www.youtube.com/@MiaVaNoc> as a Short. It is uploaded
+*private* and YouTube makes it public at the same 07:00 / 12:00 / 18:00 slot as Facebook.
+Episodes already booked on Facebook are uploaded too (2 per run, soonest first).
+
+1. Use the same Google Cloud OAuth **Desktop app** client JSON as Daily English
+   (Google Cloud console → APIs & Services → Credentials → download it again if you lost it).
+2. On your computer, in this repo:
+   ```bash
+   pip install google-auth-oauthlib
+   python get_youtube_token.py ~/Downloads/client_secret_xxx.json
+   ```
+   Sign in and pick the **Mía và Nóc** channel (not Daily English).
+3. Add the three printed values as secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
+4. Verify the channel by phone at <https://www.youtube.com/verify> so custom covers work.
+
+Settings in `.github/workflows/schedule-posts.yml`:
+- `YT_MADE_FOR_KIDS` — `"true"` marks videos as made for kids (YouTube then turns off comments and
+  personalised ads). Set `"false"` only if the videos are aimed at parents, not children.
+- `YT_BACKFILL` — how many older episodes to upload per run. YouTube's free quota is about 6 uploads a day.
+
+Note: if Daily English's Google project is not audited yet, YouTube may keep API uploads **private**.
+Then publish them by hand in YouTube Studio, or send Google's *YouTube API Services – Audit and Quota Extension Form*.
+
 ## 3. Add videos to the queue
 
 The draft release `queue` already exists: **Releases → queue → Edit** →

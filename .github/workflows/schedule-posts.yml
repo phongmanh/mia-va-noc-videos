@@ -42,6 +42,8 @@ env:
   AI_LABEL: "true"
   SLOT_SERIES: "07:00=hoc-ngoan,12:00=funny,18:00=bo-hay-me"
   MAX_PER_RUN: "4"     # new episodes made per run
+  YT_MADE_FOR_KIDS: "true"   # YouTube "made for kids" (true turns off comments + personalised ads)
+  YT_BACKFILL: "2"           # episodes already on Facebook uploaded to YouTube per run (quota: ~6 uploads/day)
 
 jobs:
   schedule:
@@ -86,11 +88,14 @@ jobs:
           [ -n "$LIMIT" ] && args+=(--limit "$LIMIT")
           python autopost.py "${args[@]}"
 
-      - name: Make + book new episodes
+      - name: Make + book new episodes (Facebook + YouTube)
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.make }}
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           DRY: ${{ inputs.dry_run }}
         run: |
           if [ "$DRY" = "true" ]; then python make_and_book.py --dry-run; else python make_and_book.py; fi

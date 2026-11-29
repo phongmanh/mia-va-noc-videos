@@ -7,3 +7,5 @@ edge-tts>=7.0
 soundfile>=0.12
 huggingface_hub>=0.23
 kokoro-vietnamese @ git+https://github.com/iamdinhthuan/Kokoro-Vietnamese.git@a249afe5555aec6c435165c2f61ec0f71284812f
+google-api-python-client>=2.100
+google-auth>=2.23
