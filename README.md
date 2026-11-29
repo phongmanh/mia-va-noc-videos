@@ -78,5 +78,5 @@ python autopost.py schedule       # upload + book
 ## Good to know
 
 - Facebook allows a scheduled time from 10 minutes to 30 days ahead, and 30 Reels per day via the API.
-- Reels: vertical 9:16; up to 90 s is safest.
+- Reels: vertical 9:16, no length limit on Facebook. YouTube Shorts: up to 3 min. Episodes aim for 45–100 s (see the [writing guide](episodes/README.md#how-long-a-real-little-story-not-a-30-second-gag)).
 - Each Reel is marked as AI-made (`AI_LABEL`), like Daily English. Meta asks for this on realistic AI content.

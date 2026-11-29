@@ -1,0 +1,468 @@
+{
+  "id": "bm07-mia-bi-te",
+  "series": "bo-hay-me",
+  "title": "Mía bị té",
+  "caption": "Bé té: Bố \"đánh đất\", Mẹ hỏi đau chỗ nào. Cuối cùng Mía học được cả hai 😂❤️ Nhà bạn đánh đất hay dạy bé tự đứng dậy? 👇\n#MiaVaNoc #BoHayMe #hoathinh #daycon #nuoicon",
+  "question": "Nhà bạn đánh đất hay dạy bé tự đứng dậy?",
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 10,
+      "cast": {
+        "mia": {
+          "x": 300,
+          "face": 1,
+          "hold": "ball"
+        },
+        "noc": {
+          "x": 820,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.2,
+          "mia",
+          "say",
+          "Nóc ơi, bắt nè!",
+          "Nóc, catch!"
+        ],
+        [
+          1.5,
+          "mia",
+          "run",
+          560,
+          0.8
+        ],
+        [
+          2.3,
+          "mia",
+          "set",
+          {
+            "hold": null
+          }
+        ],
+        [
+          2.3,
+          "mia",
+          "fall"
+        ],
+        [
+          2.4,
+          "sfx",
+          "thud"
+        ],
+        [
+          2.9,
+          "mia",
+          "set",
+          {
+            "mood": "cry",
+            "eyes": "closed"
+          }
+        ],
+        [
+          3.1,
+          "mia",
+          "say",
+          "Hu hu… đau quá!",
+          "Waah… it hurts!"
+        ],
+        [
+          5.2,
+          "noc",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          5.2,
+          "fx",
+          "mark",
+          "noc",
+          "!",
+          1.2
+        ],
+        [
+          7.0,
+          "fx",
+          "title",
+          "Bố làm thế này…",
+          2
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 15,
+      "cast": {
+        "mia": {
+          "x": 300,
+          "face": 1,
+          "mood": "cry",
+          "eyes": "closed"
+        },
+        "bo": {
+          "x": 1350,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.2,
+          "bo",
+          "run",
+          620,
+          0.8
+        ],
+        [
+          1.2,
+          "bo",
+          "say",
+          "Ai làm con gái Bố té?",
+          "Who made my girl fall?"
+        ],
+        [
+          3.4,
+          "bo",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          3.5,
+          "sfx",
+          "thud"
+        ],
+        [
+          3.6,
+          "bo",
+          "say",
+          "Đất hư! Bố đánh đất nè!",
+          "Bad floor! Daddy spanks the floor!"
+        ],
+        [
+          5.9,
+          "sfx",
+          "thud"
+        ],
+        [
+          6.3,
+          "sfx",
+          "thud"
+        ],
+        [
+          6.9,
+          "mia",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          7.1,
+          "mia",
+          "say",
+          "Hihi! Đánh nữa đi Bố!",
+          "Hehe! Hit it again, Daddy!"
+        ],
+        [
+          9.4,
+          "bo",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          9.4,
+          "fx",
+          "hearts",
+          "mia",
+          2
+        ],
+        [
+          9.6,
+          "bo",
+          "say",
+          "Hết đau chưa con?",
+          "Does it still hurt?"
+        ],
+        [
+          11.6,
+          "mia",
+          "say",
+          "Hết rồi! Tại đất hư mà.",
+          "Not anymore! It was the floor's fault."
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 17,
+      "cast": {
+        "mia": {
+          "x": 640,
+          "face": -1,
+          "mood": "cry",
+          "eyes": "closed"
+        },
+        "me": {
+          "x": -250,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Mẹ làm thế này…",
+          1.8
+        ],
+        [
+          2.0,
+          "me",
+          "enter",
+          400,
+          1.0
+        ],
+        [
+          3.2,
+          "me",
+          "say",
+          "Mẹ thấy rồi. Đau chỗ nào con?",
+          "I saw. Where does it hurt?"
+        ],
+        [
+          5.6,
+          "mia",
+          "set",
+          {
+            "eyes": "open"
+          }
+        ],
+        [
+          5.7,
+          "mia",
+          "say",
+          "Đầu gối… hu hu.",
+          "My knee… waah."
+        ],
+        [
+          7.6,
+          "me",
+          "say",
+          "Mẹ thổi nha. Phù… phù…",
+          "Let me blow on it. Phoo… phoo…"
+        ],
+        [
+          8.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          10.2,
+          "me",
+          "say",
+          "Tại sao con té, con biết hông?",
+          "Do you know why you fell?"
+        ],
+        [
+          12.6,
+          "mia",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          12.8,
+          "mia",
+          "say",
+          "Tại Mía chạy nhanh, hông nhìn.",
+          "I ran fast and didn't look."
+        ],
+        [
+          15.0,
+          "me",
+          "set",
+          {
+            "eyes": "happy"
+          }
+        ],
+        [
+          15.0,
+          "fx",
+          "sparkle",
+          "mia",
+          1.5
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 18,
+      "cast": {
+        "bo": {
+          "x": 880,
+          "face": -1,
+          "eyes": "sleepy"
+        },
+        "mia": {
+          "x": 190,
+          "face": 1
+        },
+        "noc": {
+          "x": 1350,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.2,
+          "bo",
+          "say",
+          "Bóng ai để giữa nhà vậy…",
+          "Whose ball is in the middle of…"
+        ],
+        [
+          2.0,
+          "bo",
+          "walk",
+          430,
+          1.2
+        ],
+        [
+          3.2,
+          "bo",
+          "fall"
+        ],
+        [
+          3.3,
+          "sfx",
+          "thud"
+        ],
+        [
+          3.4,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          1.0
+        ],
+        [
+          4.2,
+          "bo",
+          "say",
+          "Ui da!",
+          "Ouch!"
+        ],
+        [
+          5.2,
+          "mia",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          5.3,
+          "mia",
+          "say",
+          "Bố té rồi!",
+          "Daddy fell!"
+        ],
+        [
+          7.0,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "smile"
+          }
+        ],
+        [
+          7.2,
+          "mia",
+          "say",
+          "Bố đừng khóc. Mía thổi nha. Phù…",
+          "Don't cry Daddy. I'll blow. Phoo…"
+        ],
+        [
+          8.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          9.9,
+          "mia",
+          "say",
+          "Rồi Mía đánh đất luôn!",
+          "And I'll spank the floor too!"
+        ],
+        [
+          11.6,
+          "sfx",
+          "thud"
+        ],
+        [
+          12.0,
+          "sfx",
+          "thud"
+        ],
+        [
+          12.8,
+          "bo",
+          "getup"
+        ],
+        [
+          13.4,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          13.4,
+          "fx",
+          "hearts",
+          "bo",
+          2
+        ],
+        [
+          13.6,
+          "bo",
+          "say",
+          "Con gái Bố học cả hai luôn.",
+          "My girl learned both ways."
+        ],
+        [
+          15.6,
+          "noc",
+          "enter",
+          690,
+          1.0
+        ],
+        [
+          16.6,
+          "noc",
+          "say",
+          "Đất có làm gì đâu.",
+          "The floor did nothing."
+        ]
+      ]
+    }
+  ]
+}

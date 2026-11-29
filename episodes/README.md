@@ -36,9 +36,42 @@ engine automatically pushes later events back when a line would run into the nex
 | `funny` — **Nhà có Nóc** | 12:00 | A family mess with a twist. Hook → build → twist → Nóc reacts last (a bark line). | e.g. "Tag bố nhà bạn!" |
 | `bo-hay-me` — **Bố hay Mẹ?** | 18:00 | Bố and Mẹ handle the same problem in opposite ways (scene for each), Mía/Nóc react. Don't say who is right. **End on a small surprise**, not on a calm moment (e.g. Mẹ falls asleep reading the story, Nóc keeps the ball). | the vote: "Nhà bạn giống Bố hay giống Mẹ?" |
 
-Rules for every episode: 25–45 s, 2–4 scenes, 5–9 short spoken lines (each under ~10 words), the hook in
-the first 2 seconds, no violence or danger copied by kids, captions written **for parents**
-(not "made for kids"), always kind at the end. Each new episode must be a new situation.
+Rules for every episode: the hook in the first 2 seconds, no violence or danger copied by kids, captions
+written **for parents** (not "made for kids"), always kind at the end. Each new episode must be a new situation.
+
+## How long (a real little story, not a 30-second gag)
+
+Each episode tells one small, complete story with a meaning, like a very short *Bluey*. Length comes from
+**story beats**, never from slow pauses or filler lines.
+
+| Series | Length (end card included) | Scenes | Spoken lines | Beats |
+|---|---|---|---|---|
+| **Nhà có Nóc** (funny) | **45–75 s** | 3–5 | 14–24 | hook → the mess grows **3 times** (each step bigger) → twist → kind ending → Nóc last |
+| **Bố hay Mẹ?** | **60–90 s** | 4–5 | 16–26 | the problem → Bố's way **and what happens** → Mẹ's way **and what happens** → Mía shows what she took from both → small surprise |
+| **Mía học ngoan** | **60–100 s** | 4–6 | 16–28 | Mía's reason for refusing (a real kid reason) → **what happens if not** (shown, not told) → Mía asks "tại sao?" and gets a simple true answer → she does it right by herself → tip card |
+
+Hard limit: **150 s** (`check` gives an ERROR above it; YouTube only keeps videos up to 3 minutes as Shorts).
+`check` warns when an episode is far outside its series' range.
+
+Why these numbers: Facebook Reels and YouTube Shorts both allow long videos now (Facebook: no limit since
+2025; Shorts: up to 3 minutes). Short gags win on raw views, but **stories and lessons need 45–90 s** to have a
+setup, a change and a payoff, and Facebook now pays more for **watch time**. Past ~90 s many viewers leave,
+so only the lesson series may go a little longer.
+
+What makes the extra time *meaningful*:
+1. **A story question in the first 3 s** — what Mía wants, or what went wrong. Viewers stay to see the answer.
+2. **Something new every 10–15 s** — a new person walks in, a reveal, a scene change, a `camera zoom`, an
+   `fx title`. Never two quiet lines in a row with nothing happening.
+3. **A real reason behind the problem** — Mía is tired, hungry, scared, or copying a grown-up. Not "just naughty".
+4. **Show the consequence** — in a scene, not only in words (the cold soup, the sleepy morning, the lonely ball).
+5. **A heart moment before the end** — a hug, a "con xin lỗi", Mía helping someone, a parent admitting a
+   mistake. This is the *meaning* parents share. Then end on the joke / surprise.
+6. **Callback** — the ending repeats something from the start in a new way (Mía uses Mẹ's "đếm tới ba" on Bố).
+7. Lines stay short (under ~12 words each, they are subtitles). Longer episodes = **more lines and more
+   events**, not longer sentences. Scenes are 10–20 s each.
+
+Full-length examples to copy: `fn06-mia-lam-me.json` (funny, rule of three + callback),
+`bm07-mia-bi-te.json` (both ways, then Mía mixes them), `hn07-do-nong.json` (show the consequence, "tại sao?", Mía teaches Bố).
 
 ## File format
 

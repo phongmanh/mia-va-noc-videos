@@ -26,6 +26,9 @@ SERIES = {
     "funny": ("Nhà có Nóc", "#3FB5A8"),
     "bo-hay-me": ("Bố hay Mẹ?", "#F08A3C"),
 }
+# Target length per series, end card included (see episodes/README.md "How long").
+TARGET_LENGTH = {"funny": (45, 75), "bo-hay-me": (60, 90), "hoc-ngoan": (60, 100)}
+MAX_LENGTH = 150             # hard stop: well under YouTube's 3-minute Shorts limit
 SETS = ("living", "living_door", "bathroom", "kitchen", "bedroom", "tooth")
 # feet y on each set; scale per actor; head height (for camera / marks)
 FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "bedroom": 1700, "bathroom": 1540, "tooth": 1700}
@@ -145,8 +148,12 @@ class Episode:
                 err.append(f"missing '{k}'")
         if self.series not in SERIES:
             err.append(f"series must be one of {list(SERIES)}")
-        if not (20 <= self.length <= 65):
-            warn.append(f"total length {self.length:.1f}s (aim for 25-60s)")
+        lo, hi = TARGET_LENGTH.get(self.series, (45, 100))
+        if self.length > MAX_LENGTH:
+            err.append(f"total length {self.length:.1f}s is over {MAX_LENGTH}s "
+                       "(YouTube only treats videos up to 3 min as Shorts)")
+        elif not (lo - 5 <= self.length <= hi + 10):
+            warn.append(f"total length {self.length:.1f}s (aim for {lo}-{hi}s for this series)")
         for si, sc in enumerate(self.scenes):
             where = f"scene {si + 1}"
             if sc.get("set") not in SETS:

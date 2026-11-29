@@ -1,0 +1,446 @@
+{
+  "id": "hn07-do-nong",
+  "series": "hoc-ngoan",
+  "title": "Đồ nóng không được chạm",
+  "caption": "Bé muốn phụ Mẹ bưng tô canh nóng? Hơn 90% vết bỏng ở trẻ dưới 5 tuổi xảy ra trong bếp (UNICEF). Cho bé xem để bé hiểu vì sao nha ❤️ Nhà bạn để đồ nóng ở đâu? 👇\n#MiaVaNoc #MiaHocNgoan #daycon #antoanchobe #hoathinh",
+  "question": "Nhà bạn để đồ nóng ở đâu?",
+  "lesson": "Hot food and drinks can burn a child's thin skin. Only grown-ups carry hot things; children stay away from the stove and hot bowls and help in other ways.",
+  "scenes": [
+    {
+      "set": "kitchen",
+      "night": false,
+      "length": 12,
+      "cast": {
+        "me": {
+          "x": 300,
+          "face": 1,
+          "pose": "hold",
+          "hold": "bowl"
+        },
+        "mia": {
+          "x": 640,
+          "face": -1
+        },
+        "noc": {
+          "x": 880,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.2,
+          "me",
+          "say",
+          "Canh nóng tới rồi nè!",
+          "Hot soup is here!"
+        ],
+        [
+          0.4,
+          "fx",
+          "bubbles",
+          "me",
+          4
+        ],
+        [
+          2.4,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          2.5,
+          "mia",
+          "say",
+          "Để Mía bưng giùm Mẹ!",
+          "Let me carry it for you!"
+        ],
+        [
+          4.4,
+          "mia",
+          "walk",
+          530,
+          0.8
+        ],
+        [
+          5.0,
+          "me",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          5.0,
+          "fx",
+          "mark",
+          "me",
+          "!",
+          1.0
+        ],
+        [
+          5.2,
+          "me",
+          "say",
+          "Khoan! Tô này nóng lắm con.",
+          "Wait! This bowl is very hot."
+        ],
+        [
+          7.5,
+          "mia",
+          "say",
+          "Mía lớn rồi mà! Mía làm được!",
+          "I'm big now! I can do it!"
+        ],
+        [
+          9.8,
+          "me",
+          "set",
+          {
+            "eyes": "open"
+          }
+        ],
+        [
+          9.9,
+          "me",
+          "say",
+          "Để Mẹ chỉ con xem nha.",
+          "Let me show you something."
+        ]
+      ]
+    },
+    {
+      "set": "kitchen",
+      "night": false,
+      "length": 14,
+      "cast": {
+        "me": {
+          "x": 250,
+          "face": 1,
+          "pose": "hold",
+          "hold": "bowl"
+        },
+        "noc": {
+          "x": 660,
+          "face": -1
+        },
+        "mia": {
+          "x": 900,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Nếu chạm vào…",
+          1.8
+        ],
+        [
+          0.3,
+          "fx",
+          "bubbles",
+          "me",
+          6
+        ],
+        [
+          2.0,
+          "noc",
+          "walk",
+          480,
+          0.9
+        ],
+        [
+          3.0,
+          "noc",
+          "set",
+          {
+            "eyes": "happy"
+          }
+        ],
+        [
+          3.2,
+          "noc",
+          "say",
+          "Thơm quá, boss thử chút.",
+          "Smells good, the boss will try.",
+          "Thơm quá, bót thử chút."
+        ],
+        [
+          5.4,
+          "sfx",
+          "boing"
+        ],
+        [
+          5.4,
+          "noc",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          5.4,
+          "fx",
+          "mark",
+          "noc",
+          "!",
+          1.2
+        ],
+        [
+          5.5,
+          "noc",
+          "jump",
+          0.5
+        ],
+        [
+          6.1,
+          "noc",
+          "run",
+          660,
+          0.5
+        ],
+        [
+          6.8,
+          "noc",
+          "set",
+          {
+            "sweat": true,
+            "mood": "sad"
+          }
+        ],
+        [
+          7.2,
+          "mia",
+          "say",
+          "Nóc bị nóng hả Mẹ?",
+          "Did Nóc get burned, Mom?"
+        ],
+        [
+          9.5,
+          "me",
+          "say",
+          "Nóc chỉ hơi nóng mũi, may quá.",
+          "Just a warm nose, luckily."
+        ]
+      ]
+    },
+    {
+      "set": "kitchen",
+      "night": false,
+      "length": 15.5,
+      "cast": {
+        "me": {
+          "x": 300,
+          "face": 1
+        },
+        "mia": {
+          "x": 560,
+          "face": -1
+        },
+        "noc": {
+          "x": 820,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.3,
+          "mia",
+          "say",
+          "Tại sao Mẹ cầm được?",
+          "Why can you hold it?"
+        ],
+        [
+          2.3,
+          "me",
+          "say",
+          "Mẹ cầm chỗ không nóng, và cầm rất chậm.",
+          "I hold the cool part, very slowly."
+        ],
+        [
+          5.2,
+          "me",
+          "say",
+          "Da của con còn mỏng, chạm là phỏng.",
+          "Your skin is thin, a touch can burn."
+        ],
+        [
+          7.9,
+          "mia",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          8.0,
+          "mia",
+          "say",
+          "Phỏng là đau lắm hả Mẹ?",
+          "Does a burn hurt a lot?"
+        ],
+        [
+          10.2,
+          "me",
+          "say",
+          "Đau lắm, nên mình phải cẩn thận.",
+          "A lot, so we must be careful."
+        ],
+        [
+          12.6,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "smile"
+          }
+        ],
+        [
+          12.8,
+          "mia",
+          "say",
+          "Vậy Mía giúp việc khác nha!",
+          "Then I'll help another way!"
+        ]
+      ]
+    },
+    {
+      "set": "kitchen",
+      "night": false,
+      "length": 19,
+      "cast": {
+        "me": {
+          "x": 230,
+          "face": 1,
+          "pose": "hold",
+          "hold": "bowl"
+        },
+        "mia": {
+          "x": 470,
+          "face": 1,
+          "hold": "spoon"
+        },
+        "noc": {
+          "x": 690,
+          "face": -1,
+          "sit": true
+        },
+        "bo": {
+          "x": 1350,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.2,
+          "fx",
+          "bubbles",
+          "me",
+          5
+        ],
+        [
+          0.3,
+          "mia",
+          "say",
+          "Mía lấy muỗng cho cả nhà!",
+          "I'll get spoons for everyone!"
+        ],
+        [
+          1.8,
+          "fx",
+          "sparkle",
+          "mia",
+          1.5
+        ],
+        [
+          2.6,
+          "me",
+          "say",
+          "Giỏi quá! Đồ nóng để Mẹ bưng.",
+          "Great! Mommy carries hot things."
+        ],
+        [
+          4.8,
+          "bo",
+          "enter",
+          900,
+          1.0
+        ],
+        [
+          5.9,
+          "bo",
+          "say",
+          "Canh thơm quá, để Bố nếm!",
+          "Smells great, let me taste!"
+        ],
+        [
+          8.0,
+          "mia",
+          "say",
+          "Bố! Tô canh nóng lắm đó!",
+          "Daddy! The soup is very hot!"
+        ],
+        [
+          8.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.5,
+          2
+        ],
+        [
+          10.2,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          10.3,
+          "bo",
+          "say",
+          "Dạ… Bố chờ nguội.",
+          "Okay… I'll wait till it cools."
+        ],
+        [
+          12.3,
+          "me",
+          "set",
+          {
+            "eyes": "happy"
+          }
+        ],
+        [
+          12.3,
+          "fx",
+          "hearts",
+          "me",
+          2
+        ],
+        [
+          12.5,
+          "me",
+          "say",
+          "Con gái Mẹ nhớ bài rồi.",
+          "My girl remembered the lesson."
+        ],
+        [
+          14.6,
+          "fx",
+          "tip",
+          "Đồ nóng: chỉ người lớn bưng",
+          "Bé đứng xa bếp và tô canh nóng",
+          4.4
+        ]
+      ]
+    }
+  ]
+}
