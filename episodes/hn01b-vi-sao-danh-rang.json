@@ -1,388 +1,391 @@
 {
-  "id": "hn01b-vi-sao-danh-rang",
-  "series": "hoc-ngoan",
-  "title": "Vì sao phải đánh răng?",
-  "lesson": "If you don't brush, germs eat the food left on your teeth, make holes (cavities) and it hurts. Brush 2 times a day, 2 minutes.",
-  "caption": "Bé lười đánh răng? Cho bé xem chuyện gì xảy ra trong miệng nếu không đánh răng 🦷😱 Bé nhà bạn đánh răng mấy lần mỗi ngày? 👇\n#MiaVaNoc #MiaHocNgoan #daycon #danhrang #hoathinh",
-  "question": "Bé nhà bạn đánh răng mấy lần mỗi ngày?",
-  "scenes": [
-    {
-      "set": "living_door",
-      "night": true,
-      "length": 8,
-      "cast": {
-        "me": {
-          "x": 250,
-          "face": 1,
-          "pose": "hold",
-          "hold": "toothbrush",
-          "eyes": "open"
-        },
-        "mia": {
-          "x": 600,
-          "face": -1
-        },
-        "noc": {
-          "x": 905,
-          "face": -1,
-          "sit": true
-        }
-      },
-      "events": [
-        [
-          0.3,
-          "me",
-          "say",
-          "Mía ơi, đánh răng rồi mới ngủ nha.",
-          "Mía, brush your teeth before bed."
-        ],
-        [
-          2.6,
-          "mia",
-          "shake",
-          0.6
-        ],
-        [
-          2.7,
-          "mia",
-          "say",
-          "Hông cần đâu, răng Mía trắng mà!",
-          "No need, my teeth are white!"
-        ],
-        [
-          5.0,
-          "mia",
-          "walk",
-          685,
-          1.2
-        ],
-        [
-          5.2,
-          "noc",
-          "set",
-          {
-            "eyes": "smug",
-            "chin": 1
-          }
-        ],
-        [
-          5.6,
-          "noc",
-          "say",
-          "Để boss cho xem.",
-          "Let the boss show you."
-        ]
-      ]
+ "id": "hn01b-vi-sao-danh-rang",
+ "series": "hoc-ngoan",
+ "title": "Vì sao phải đánh răng?",
+ "lesson": "If you don't brush, germs eat the food left on your teeth, make holes (cavities) and it hurts. Brush 2 times a day, 2 minutes.",
+ "caption": "Bé lười đánh răng? Cho bé xem chuyện gì xảy ra trong miệng nếu không đánh răng 🦷😱 Bé nhà bạn đánh răng mấy lần mỗi ngày? 👇\n#MiaVaNoc #MiaHocNgoan #daycon #danhrang #hoathinh",
+ "question": "Bé nhà bạn đánh răng mấy lần mỗi ngày?",
+ "scenes": [
+  {
+   "set": "living_door",
+   "night": true,
+   "length": 8,
+   "cast": {
+    "me": {
+     "x": 250,
+     "face": 1,
+     "pose": "hold",
+     "hold": "toothbrush",
+     "eyes": "open"
     },
-    {
-      "set": "tooth",
-      "length": 15,
-      "cast": {
-        "me": {
-          "visible": false
-        }
-      },
-      "events": [
-        [
-          0.0,
-          "fx",
-          "title",
-          "Nếu không đánh răng...",
-          2.2
-        ],
-        [
-          0.0,
-          "tooth",
-          "set",
-          {
-            "mood": "happy",
-            "food": true
-          }
-        ],
-        [
-          2.3,
-          "tooth",
-          "set",
-          {
-            "germs": 4
-          }
-        ],
-        [
-          2.6,
-          "me",
-          "say",
-          "Thức ăn còn dính trên răng, vi khuẩn sẽ ăn nó.",
-          "Food left on your teeth feeds the germs."
-        ],
-        [
-          6.6,
-          "tooth",
-          "set",
-          {
-            "germs": 8,
-            "mood": "worried"
-          }
-        ],
-        [
-          7.0,
-          "me",
-          "say",
-          "Chúng làm răng bị sâu, thủng lỗ đen.",
-          "They make dark holes in your teeth."
-        ],
-        [
-          9.6,
-          "tooth",
-          "set",
-          {
-            "cavity": 1,
-            "mood": "hurt"
-          }
-        ],
-        [
-          11.2,
-          "me",
-          "say",
-          "Răng sâu đau lắm đó.",
-          "Cavities hurt a lot."
-        ]
-      ]
+    "mia": {
+     "x": 600,
+     "face": -1
     },
-    {
-      "set": "bedroom",
-      "night": false,
-      "length": 7.5,
-      "cast": {
-        "noc": {
-          "x": 230,
-          "face": 1,
-          "sit": true,
-          "eyes": "open"
-        },
-        "mia": {
-          "x": 520,
-          "face": 1,
-          "pose": "cheek",
-          "mood": "cry",
-          "eyes": "closed"
-        },
-        "me": {
-          "x": 830,
-          "face": -1,
-          "mood": "sad",
-          "eyes": "open"
-        }
-      },
-      "events": [
-        [
-          0.0,
-          "fx",
-          "title",
-          "Vài tuần sau...",
-          1.4
-        ],
-        [
-          1.5,
-          "mia",
-          "say",
-          "Ui da! Răng Mía đau quá!",
-          "Ouch! My tooth hurts!"
-        ],
-        [
-          3.8,
-          "me",
-          "set",
-          {
-            "pose": "hug"
-          }
-        ],
-        [
-          3.9,
-          "me",
-          "say",
-          "Tại con không chịu đánh răng đó.",
-          "That's because you didn't brush."
-        ]
-      ]
-    },
-    {
-      "set": "living_door",
-      "night": true,
-      "length": 5.5,
-      "cast": {
-        "me": {
-          "x": 250,
-          "face": 1,
-          "pose": "hold",
-          "hold": "toothbrush",
-          "eyes": "open"
-        },
-        "mia": {
-          "x": 685,
-          "face": -1,
-          "eyes": "shock"
-        },
-        "noc": {
-          "x": 905,
-          "face": -1,
-          "eyes": "smug",
-          "chin": 1
-        }
-      },
-      "events": [
-        [
-          0.2,
-          "fx",
-          "mark",
-          "mia",
-          "!",
-          1.2
-        ],
-        [
-          0.5,
-          "mia",
-          "say",
-          "Mía đi đánh răng liền!",
-          "I'll go brush right now!"
-        ],
-        [
-          2.4,
-          "mia",
-          "run",
-          380,
-          0.7
-        ],
-        [
-          3.1,
-          "me",
-          "set",
-          {
-            "hold": null,
-            "pose": "stand",
-            "eyes": "happy",
-            "mood": "grin"
-          }
-        ],
-        [
-          3.1,
-          "mia",
-          "set",
-          {
-            "hold": "toothbrush",
-            "pose": "raise",
-            "eyes": "happy",
-            "mood": "grin"
-          }
-        ],
-        [
-          3.6,
-          "mia",
-          "exit",
-          -250,
-          1.2
-        ]
-      ]
-    },
-    {
-      "set": "bathroom",
-      "length": 8.5,
-      "cast": {
-        "mia": {
-          "x": 360,
-          "face": 1,
-          "eyes": "happy"
-        },
-        "noc": {
-          "x": 770,
-          "face": -1,
-          "eyes": "happy"
-        },
-        "me": {
-          "visible": false
-        }
-      },
-      "events": [
-        [
-          0.2,
-          "mia",
-          "brush",
-          7.8
-        ],
-        [
-          0.2,
-          "noc",
-          "brush",
-          1.0
-        ],
-        [
-          1.3,
-          "noc",
-          "set",
-          {
-            "eyes": "smug",
-            "chin": 0.5
-          }
-        ],
-        [
-          1.4,
-          "me",
-          "say",
-          "Chải mặt ngoài, mặt trong, cả mặt nhai nha.",
-          "Brush the outside, the inside and the tops."
-        ],
-        [
-          4.0,
-          "fx",
-          "tip",
-          "Đánh răng 2 lần mỗi ngày",
-          "sáng và tối, mỗi lần 2 phút",
-          4.4
-        ]
-      ]
-    },
-    {
-      "set": "tooth",
-      "length": 6,
-      "cast": {
-        "mia": {
-          "visible": false
-        }
-      },
-      "events": [
-        [
-          0.0,
-          "tooth",
-          "set",
-          {
-            "mood": "worried",
-            "germs": 6,
-            "food": true
-          }
-        ],
-        [
-          0.6,
-          "tooth",
-          "brush",
-          2.6
-        ],
-        [
-          3.2,
-          "tooth",
-          "set",
-          {
-            "mood": "happy",
-            "food": false,
-            "shine": true
-          }
-        ],
-        [
-          3.4,
-          "mia",
-          "say",
-          "Răng Mía sạch bong rồi!",
-          "My teeth are squeaky clean!"
-        ]
-      ]
+    "noc": {
+     "x": 905,
+     "face": -1,
+     "sit": true
     }
-  ]
+   },
+   "events": [
+    [
+     0.3,
+     "me",
+     "say",
+     "Mía ơi, đánh răng rồi mới ngủ nha.",
+     "Mía, brush your teeth before bed."
+    ],
+    [
+     2.6,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     2.7,
+     "mia",
+     "say",
+     "Hông cần đâu, răng Mía trắng mà!",
+     "No need, my teeth are white!"
+    ],
+    [
+     5.0,
+     "mia",
+     "walk",
+     685,
+     1.2
+    ],
+    [
+     5.2,
+     "noc",
+     "set",
+     {
+      "eyes": "smug",
+      "chin": 1
+     }
+    ],
+    [
+     5.6,
+     "noc",
+     "say",
+     "Để boss cho xem.",
+     "Let the boss show you."
+    ]
+   ]
+  },
+  {
+   "set": "tooth",
+   "length": 15,
+   "cast": {
+    "me": {
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Nếu không đánh răng...",
+     2.2
+    ],
+    [
+     0.0,
+     "tooth",
+     "set",
+     {
+      "mood": "happy",
+      "food": true
+     }
+    ],
+    [
+     2.3,
+     "tooth",
+     "set",
+     {
+      "germs": 4
+     }
+    ],
+    [
+     2.6,
+     "me",
+     "say",
+     "Thức ăn còn dính trên răng, vi khuẩn sẽ ăn nó.",
+     "Food left on your teeth feeds the germs."
+    ],
+    [
+     6.6,
+     "tooth",
+     "set",
+     {
+      "germs": 8,
+      "mood": "worried"
+     }
+    ],
+    [
+     7.0,
+     "me",
+     "say",
+     "Chúng làm răng bị sâu, thủng lỗ đen.",
+     "They make dark holes in your teeth."
+    ],
+    [
+     9.6,
+     "tooth",
+     "set",
+     {
+      "cavity": 1,
+      "mood": "hurt"
+     }
+    ],
+    [
+     11.2,
+     "me",
+     "say",
+     "Răng sâu đau lắm đó.",
+     "Cavities hurt a lot."
+    ]
+   ]
+  },
+  {
+   "set": "bedroom",
+   "night": false,
+   "length": 7.5,
+   "cast": {
+    "noc": {
+     "x": 230,
+     "face": 1,
+     "sit": true,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 520,
+     "face": 1,
+     "pose": "cheek",
+     "mood": "cry",
+     "eyes": "closed"
+    },
+    "me": {
+     "x": 830,
+     "face": -1,
+     "mood": "sad",
+     "eyes": "open"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Vài tuần sau...",
+     1.4
+    ],
+    [
+     1.5,
+     "mia",
+     "say",
+     "Ui da! Răng Mía đau quá!",
+     "Ouch! My tooth hurts!"
+    ],
+    [
+     3.8,
+     "me",
+     "set",
+     {
+      "pose": "hug"
+     }
+    ],
+    [
+     3.9,
+     "me",
+     "say",
+     "Tại con không chịu đánh răng đó.",
+     "That's because you didn't brush."
+    ]
+   ]
+  },
+  {
+   "set": "living_door",
+   "night": true,
+   "length": 5.5,
+   "cast": {
+    "me": {
+     "x": 250,
+     "face": 1,
+     "pose": "hold",
+     "hold": "toothbrush",
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 685,
+     "face": -1,
+     "eyes": "shock"
+    },
+    "noc": {
+     "x": 905,
+     "face": -1,
+     "eyes": "smug",
+     "chin": 1
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     1.2
+    ],
+    [
+     0.5,
+     "mia",
+     "say",
+     "Mía đi đánh răng liền!",
+     "I'll go brush right now!"
+    ],
+    [
+     2.4,
+     "mia",
+     "run",
+     380,
+     0.7
+    ],
+    [
+     3.1,
+     "me",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     3.1,
+     "mia",
+     "set",
+     {
+      "hold": "toothbrush",
+      "pose": "raise",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     3.6,
+     "mia",
+     "exit",
+     -250,
+     1.2
+    ]
+   ]
+  },
+  {
+   "set": "bathroom",
+   "length": 8.5,
+   "cast": {
+    "mia": {
+     "x": 360,
+     "face": 1,
+     "eyes": "happy"
+    },
+    "noc": {
+     "x": 770,
+     "face": -1,
+     "eyes": "happy"
+    },
+    "me": {
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "brush",
+     7.8
+    ],
+    [
+     0.2,
+     "noc",
+     "brush",
+     1.0
+    ],
+    [
+     1.3,
+     "noc",
+     "set",
+     {
+      "eyes": "smug",
+      "chin": 0.5
+     }
+    ],
+    [
+     1.4,
+     "me",
+     "say",
+     "Chải mặt ngoài, mặt trong, cả mặt nhai nha.",
+     "Brush the outside, the inside and the tops."
+    ],
+    [
+     4.0,
+     "fx",
+     "tip",
+     "Đánh răng 2 lần mỗi ngày",
+     "sáng và tối, mỗi lần 2 phút",
+     4.4
+    ]
+   ]
+  },
+  {
+   "set": "tooth",
+   "length": 6,
+   "cast": {
+    "mia": {
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "tooth",
+     "set",
+     {
+      "mood": "worried",
+      "germs": 6,
+      "food": true
+     }
+    ],
+    [
+     0.6,
+     "tooth",
+     "brush",
+     2.6
+    ],
+    [
+     3.2,
+     "tooth",
+     "set",
+     {
+      "mood": "happy",
+      "food": false,
+      "shine": true
+     }
+    ],
+    [
+     3.4,
+     "mia",
+     "say",
+     "Răng Mía sạch bong rồi!",
+     "My teeth are squeaky clean!"
+    ]
+   ]
+  }
+ ],
+ "audit_ok": {
+  "toothbrush": "scene 3 is about the toothache from not brushing"
+ }
 }

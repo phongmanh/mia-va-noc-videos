@@ -8,7 +8,22 @@ Check a script before pushing it:
 ```bash
 python make_episode.py check episodes/<id>.json          # finds mistakes + times every voice line
 python make_episode.py preview episodes/<id>.json 2 9 20  # still frames in out/ to look at
+python make_episode.py audit episodes/<id>.json          # story vs screen (see below)
 ```
+
+### Story audit (required before an episode is posted)
+
+**What the characters say must match what viewers see.** If a line or title talks about toys on the floor,
+a ball, a phone, dishes, the bedroom…, that thing must be on screen in that scene: held by someone, on the
+floor (`"toys"`), or the set itself. Bad example: "Ai dọn đồ chơi?" with an empty floor; Bố tripping on a
+ball that isn't there; a tip card with numbers for the wrong age (Mía is 3).
+
+1. `audit` checks the words automatically. The robot **will not book** an episode with an audit finding.
+   If a finding is fine on purpose (the ball is lost, the candy was already eaten), say why in the episode:
+   `"audit_ok": {"ball": "the ball is lost: not seeing it is the story"}` (key = the label in the finding).
+2. `audit` also saves `out/<id>_audit.png`: one frame for every spoken line and title, with the line under it.
+   **Look at every frame** and ask: does the picture show what this line says? Is the right person doing it?
+   Is a fact on a tip card true for a 3-year-old? Fix anything that doesn't match, then audit again.
 
 ## The family (never change these)
 

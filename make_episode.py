@@ -4,6 +4,8 @@
   python make_episode.py check episodes/<id>.json          check a script (also times the voice lines)
   python make_episode.py preview episodes/<id>.json 3 12   save still frames at 3 s and 12 s to out/
   python make_episode.py render episodes/<id>.json         make out/<id>.mp4
+  python make_episode.py audit episodes/<id>.json          story-vs-screen check + out/<id>_audit.png
+                                                           (one frame per spoken line / title, to look at)
 """
 import argparse
 import sys
@@ -24,18 +26,68 @@ def load(path, voice=True):
     return ep, not errors
 
 
+def contact_sheet(ep, r):
+    """A grid of small frames: the moment of every spoken line and title, with the line under it."""
+    import cairo
+    shots = []
+    for si, sc in enumerate(ep.d["scenes"]):
+        base = ep.starts[si]
+        for e in sorted(sc.get("events", []), key=lambda e: e[0]):
+            if e[2] == "say":
+                shots.append((base + e[0] + 0.7, f"{si + 1} · {e[1]}: {e[3]}"))
+            elif e[1] == "fx" and e[2] == "title":
+                shots.append((base + e[0] + 0.6, f"{si + 1} · title: {e[3]}"))
+        shots.append((base + float(sc["length"]) - 0.3, f"{si + 1} · end of scene"))
+    cols, w, h, cap = 4, 270, 480, 64
+    rows = (len(shots) + cols - 1) // cols
+    sheet = cairo.ImageSurface(cairo.FORMAT_RGB24, cols * w, rows * (h + cap))
+    cr = cairo.Context(sheet)
+    cr.set_source_rgb(1, 1, 1)
+    cr.paint()
+    for i, (t, label) in enumerate(shots):
+        x, y = (i % cols) * w, (i // cols) * (h + cap)
+        cr.save()
+        cr.translate(x, y)
+        cr.scale(w / 1080, h / 1920)
+        cr.set_source_surface(r.frame(min(t, ep.body - 0.05)))
+        cr.paint()
+        cr.restore()
+        cr.set_source_rgb(0.1, 0.1, 0.1)
+        cr.select_font_face("Be Vietnam Pro", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        cr.set_font_size(13)
+        words, line, ly = label.split(), "", y + h + 16
+        for wd in words:   # wrap to the cell width
+            if cr.text_extents(line + " " + wd).width > w - 10 and line:
+                cr.move_to(x + 5, ly); cr.show_text(line); line, ly = wd, ly + 16
+            else:
+                line = (line + " " + wd).strip()
+        cr.move_to(x + 5, ly); cr.show_text(line)
+    (ROOT / "out").mkdir(exist_ok=True)
+    out = ROOT / "out" / f"{ep.d['id']}_audit.png"
+    sheet.write_to_png(str(out))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["check", "preview", "render"])
+    ap.add_argument("cmd", choices=["check", "preview", "render", "audit"])
     ap.add_argument("episode")
     ap.add_argument("times", nargs="*", type=float)
     ap.add_argument("-o", "--out")
+    ap.add_argument("--no-voice", action="store_true", help="skip voice timing (quick look; times may shift a little)")
     a = ap.parse_args()
-    ep, ok = load(a.episode)
+    ep, ok = load(a.episode, voice=not a.no_voice)
     print(f"{Path(a.episode).name}: {ep.length:.1f}s, {len(ep.lines)} lines, {'OK' if ok else 'HAS ERRORS'}")
     if not ok:
         sys.exit(1)
     r = Renderer(ep)
+    if a.cmd == "audit":
+        problems = ep.audit()
+        for p in problems:
+            print(f"  AUDIT: {p}")
+        out = contact_sheet(ep, r)
+        print(f"  {out}  <- look at every frame: is what each line talks about really on screen?")
+        sys.exit(1 if problems else 0)
     if a.cmd == "preview":
         (ROOT / "out").mkdir(exist_ok=True)
         for t in a.times:

@@ -179,6 +179,10 @@ def main():
         if errors:
             lines.append(f"- ❌ `{path.name}` has errors, skipped: " + "; ".join(errors[:3]))
             continue
+        problems = ep.audit()
+        if problems:   # story vs screen: never post a video that talks about something viewers can't see
+            lines.append(f"- 🔍 `{path.name}` failed the story audit, skipped: " + "; ".join(problems[:3]))
+            continue
         mp4 = ROOT / "out" / f"{path.stem}.mp4"
         r = Renderer(ep)
         r.render(mp4)

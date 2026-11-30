@@ -260,5 +260,8 @@
     ]
    ]
   }
- ]
+ ],
+ "audit_ok": {
+  "phone": "scene 1: Mía is asking for the phone; Bố has it in scene 2"
+ }
 }

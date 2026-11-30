@@ -87,11 +87,24 @@
    ]
   },
   {
-   "set": "tooth",
+   "set": "kitchen",
+   "night": false,
    "length": 9,
    "cast": {
     "me": {
      "visible": false
+    },
+    "mia": {
+     "x": 470,
+     "face": 1,
+     "hold": "ball",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 720,
+     "face": -1,
+     "sit": true
     }
    },
    "events": [
@@ -103,14 +116,10 @@
      "Hands after playing have lots of germs."
     ],
     [
-     2.61,
-     "tooth",
-     "set",
-     {
-      "mood": "worried",
-      "germs": 6,
-      "food": true
-     }
+     2.0,
+     "mia",
+     "eat",
+     2.2
     ],
     [
      4.4,
@@ -120,17 +129,36 @@
      "Eat them, and your tummy will hurt."
     ],
     [
-     6.4,
-     "tooth",
+     6.2,
+     "mia",
      "set",
      {
-      "mood": "hurt"
+      "hold": null,
+      "mood": "cry",
+      "eyes": "closed",
+      "sweat": true
      }
     ],
     [
-     6.6,
+     6.4,
      "sfx",
      "sad"
+    ],
+    [
+     6.6,
+     "noc",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     1.8,
+     "mia",
+     "set",
+     {
+      "hold": "spoon"
+     }
     ]
    ]
   },

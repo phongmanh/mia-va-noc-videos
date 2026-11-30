@@ -61,6 +61,26 @@ VERBS = {"say", "walk", "run", "tiptoe", "face", "set", "shake", "jump", "fall",
          "enter", "exit", "eat", "sleep", "wave", "hide", "show"}
 FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title"}
 SFX_NAMES = set(sound.SFX)
+# Story audit: a thing the dialogue or a title talks about must be on screen (held, on the floor, or the set).
+# (label, words that mention it, things that count as showing it, how far: 0 = same scene, 1 = also the next one)
+AUDIT_RULES = [
+    ("messy toys", r"(dọn|cất|bừa).{0,25}đồ chơi|đồ chơi.{0,25}(dọn|cất|bừa)", {"floor_toys"}, 1),
+    ("toys", r"đồ chơi", {"floor_toys", "ball", "book", "blocks", "car", "teddy", "duck"}, 1),
+    ("ball", r"\bbóng\b|\bbanh\b", {"ball"}, 0),
+    ("candy", r"\bkẹo\b", {"candy"}, 0),
+    ("phone", r"điện thoại", {"phone"}, 0),
+    ("remote", r"điều khiển|remote", {"remote"}, 0),
+    ("toothbrush", r"bàn chải|đánh răng", {"toothbrush", "toothbrush_blue", "brush", "set:tooth", "set:bathroom"}, 0),
+    ("book", r"\bsách\b", {"book"}, 0),
+    ("bowl / food", r"\btô\b|\bchén\b|\bcanh\b|\bcơm\b", {"bowl", "eat", "set:kitchen"}, 0),
+    ("spoon", r"\bmuỗng\b|\bthìa\b", {"spoon", "eat"}, 0),
+    ("flower", r"bông hoa|\bhoa\b(?! hậu)", {"flower"}, 0),
+    ("teddy", r"gấu bông", {"teddy"}, 0),
+    ("toy car", r"xe đồ chơi|xe hơi", {"car"}, 0),
+    ("duck", r"con vịt", {"duck"}, 0),
+    ("blocks", r"xếp hình|khối gỗ", {"blocks"}, 0),
+    ("bedroom", r"lên giường", {"set:bedroom"}, 1),
+]
 TOY_Y = 1735                 # where floor toys sit (just in front of the sofa, behind people's feet)
 TOY_FLY = 0.55               # seconds a toy takes to fly into the toy box
 
@@ -139,6 +159,53 @@ class Episode:
                             break
         return out
 
+    def shown(self, sc):
+        """Everything a viewer can see in a scene: held items, floor toys, actions, the set."""
+        out = {f"set:{sc.get('set')}"}
+        for st in sc.get("cast", {}).values():
+            if st.get("hold"):
+                out.add(st["hold"])
+        toys = sc.get("toys", [])
+        for ty in toys:
+            out.add(ty.get("item") if isinstance(ty, dict) else ty)
+        if toys:
+            out.add("floor_toys")
+        for ev in sc.get("events", []):
+            if len(ev) > 3 and ev[2] == "set" and isinstance(ev[3], dict) and ev[3].get("hold"):
+                out.add(ev[3]["hold"])
+            if len(ev) > 2 and ev[2] in ("eat", "brush"):
+                out.add(ev[2])
+        return out
+
+    def audit(self):
+        """Story vs screen: things the lines and titles talk about that viewers can't see.
+        A finding that is fine on purpose (e.g. the ball is only on the phone screen) goes in the episode's
+        "audit_ok": {"ball": "why it's fine"} so it is not reported again."""
+        import re
+        ok = self.d.get("audit_ok", {})
+        shown = [self.shown(sc) for sc in self.scenes]
+        out = []
+        for si, sc in enumerate(self.scenes):
+            for ev in sc.get("events", []):
+                if len(ev) < 4:
+                    continue
+                if ev[2] == "say" and ev[1] in ACTORS:
+                    text = str(ev[3])
+                elif ev[1] == "fx" and ev[2] in ("title", "tip"):
+                    text = " ".join(str(x) for x in ev[3:] if isinstance(x, str))
+                else:
+                    continue
+                low = text.lower()
+                for label, rx, need, reach in AUDIT_RULES:
+                    if label in ok or not re.search(rx, low):
+                        continue
+                    seen = set().union(*shown[si:si + 1 + reach])
+                    if not (need & seen):
+                        out.append(f"scene {si + 1}: \"{text}\" talks about {label}, but there is no "
+                                   f"{' / '.join(sorted(need))} on screen")
+                    break   # one finding per line is enough
+        return out
+
     def check(self, with_voice=True):
         """Return (errors, warnings). Fills timings when with_voice."""
         err, warn = [], []
@@ -209,8 +276,10 @@ class Episode:
                     if verb == "set" and isinstance(ev[3], dict) and ev[3].get("mood", "happy") not in TOOTH_MOODS:
                         err.append(f"{where}: tooth mood must be one of {sorted(TOOTH_MOODS)}")
                 elif who == "toys":
-                    if verb not in ("tidy", "mess"):
-                        err.append(f"{where}: toys supports tidy and mess: {ev}")
+                    if verb not in ("tidy", "mess", "roll"):
+                        err.append(f"{where}: toys supports tidy, mess and roll: {ev}")
+                    elif verb == "roll" and (len(ev) < 6 or not isinstance(ev[3], int)):
+                        err.append(f"{where}: roll needs one toy number, x and seconds: {ev}")
                     elif not toys:
                         err.append(f"{where}: 'toys' event but the scene has no \"toys\" list")
                     else:
@@ -523,6 +592,9 @@ class Renderer:
         for e in other:
             if e[1] != "toys":
                 continue
+            if e[2] == "roll":
+                plan[e[3]].append((e[0], ("roll", float(e[4]), float(e[5]))))
+                continue
             idx = e[3] if len(e) > 3 else "all"
             idx = list(range(len(toys))) if idx == "all" else (idx if isinstance(idx, list) else [idx])
             gap = float(e[4]) if len(e) > 4 else 0.25
@@ -535,6 +607,12 @@ class Renderer:
             for et, verb in p:
                 if et > t:
                     break
+                if isinstance(verb, tuple):   # roll along the floor
+                    _, x1, dur = verb
+                    u = seg(t, et, et + dur)
+                    x = lerp(st[0], x1, 1 - (1 - u) ** 2)
+                    st = (x, st[1], st[2], st[3] + (x - st[0]) / 40, st[4])
+                    continue
                 if verb == "tidy":
                     u = seg(t, et, et + TOY_FLY)
                     if u >= 1:
@@ -998,6 +1076,8 @@ class Renderer:
                         add(sound.ting(3300, 1.0), t0 + 0.15, 0.7)
                     if e[3].get("mood") == "hurt":
                         add(sound.sad(), t0 + 0.2, 0.8)
+                elif who == "toys" and verb == "roll":
+                    add(sound.whoosh(0.4), t0, 0.5)
                 elif who == "toys":
                     k = len(sc.get("toys", []))
                     idx = e[3] if len(e) > 3 else "all"

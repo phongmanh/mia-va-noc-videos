@@ -192,7 +192,7 @@
      "eyes": "closed"
     },
     "noc": {
-     "x": 820,
+     "x": 760,
      "face": -1,
      "sit": true
     }
@@ -248,8 +248,7 @@
      "noc",
      "set",
      {
-      "sit": false,
-      "hold": "ball"
+      "sit": false
      }
     ],
     [
@@ -294,8 +293,24 @@
      "Boss ấp trứng mà.",
      "The boss was hatching an egg.",
      "Bót ấp trứng mà."
+    ],
+    [
+     6.4,
+     "noc",
+     "walk",
+     910,
+     0.6
     ]
+   ],
+   "toys": [
+    {
+     "item": "ball",
+     "x": 760
+    }
    ]
   }
- ]
+ ],
+ "audit_ok": {
+  "ball": "the ball is lost: not seeing it is the story"
+ }
 }
