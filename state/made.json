@@ -44,12 +44,6 @@
     "cover": true,
     "youtube_id": "REQzxTrqzbA"
   },
-  "hn03-ngu-som": {
-    "slot": "2026-12-01T07:00:00+07:00",
-    "video_id": "1190652086633075",
-    "cover": true,
-    "youtube_id": "zhFlrnwH4Fw"
-  },
   "fn03-bo-trong-con": {
     "slot": "2026-12-01T12:00:00+07:00",
     "video_id": "1456333119377821",
@@ -71,17 +65,8 @@
   "fn04-thuong-ai-nhat": {
     "slot": "2026-12-02T12:00:00+07:00",
     "video_id": "2656150128131844",
-    "cover": true
-  },
-  "bm05-bong-lan-mat": {
-    "slot": "2026-12-02T18:00:00+07:00",
-    "video_id": "1834532817453747",
-    "cover": true
-  },
-  "hn05-rua-tay": {
-    "slot": "2026-12-03T07:00:00+07:00",
-    "video_id": "1124287877266555",
-    "cover": true
+    "cover": true,
+    "youtube_id": "0_WFUST5ng4"
   },
   "fn05-bo-di-cho": {
     "slot": "2026-12-03T12:00:00+07:00",
@@ -94,5 +79,23 @@
     "video_id": "1685806689998607",
     "cover": true,
     "youtube_id": "4rf1rGdAL58"
+  },
+  "hn03-ngu-som": {
+    "slot": "2026-12-01T07:00:00+07:00",
+    "video_id": "1170887409241538",
+    "cover": true,
+    "youtube_id": "I6aDY1qCUXc"
+  },
+  "bm05-bong-lan-mat": {
+    "slot": "2026-12-02T18:00:00+07:00",
+    "video_id": "1455935156135442",
+    "cover": true,
+    "youtube_id": "PMCtTpapZGM"
+  },
+  "hn05-rua-tay": {
+    "slot": "2026-12-03T07:00:00+07:00",
+    "video_id": "1180611614560378",
+    "cover": true,
+    "youtube_id": "YtRpJp7A-SA"
   }
 }

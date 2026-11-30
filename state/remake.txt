@@ -1,4 +1,1 @@
 # Episode ids to delete from Facebook and make again (one per line). Emptied after each run.
-hn03-ngu-som
-bm05-bong-lan-mat
-hn05-rua-tay
