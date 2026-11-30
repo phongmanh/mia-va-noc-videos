@@ -1,0 +1,279 @@
+{
+ "id": "fn08-bo-tap-the-duc",
+ "series": "funny",
+ "title": "Bố giảm cân",
+ "caption": "Bố quyết tâm giảm cân… được đúng năm phút 😂 Nhưng nghe gọi ăn thì chạy nhanh nhất nhà. Tag ông bố đang \"giảm cân\" nhà bạn! 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #bodimelam",
+ "question": "Tag ông bố đang \"giảm cân\" nhà bạn!",
+ "scenes": [
+  {
+   "set": "living",
+   "night": false,
+   "length": 9.5,
+   "cast": {
+    "mia": {
+     "x": 250,
+     "face": 1
+    },
+    "bo": {
+     "x": 520,
+     "face": 1,
+     "pose": "raise",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 790,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "bo",
+     "say",
+     "Từ hôm nay, Bố giảm cân!",
+     "Starting today, Daddy's losing weight!"
+    ],
+    [
+     2.4,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     2.5,
+     "mia",
+     "say",
+     "Mía tập với Bố!",
+     "I'll work out with you!"
+    ],
+    [
+     4.2,
+     "bo",
+     "face",
+     -1
+    ],
+    [
+     4.3,
+     "bo",
+     "say",
+     "Nhảy nào! Một, hai! Một, hai!",
+     "Jump! One, two! One, two!"
+    ],
+    [
+     4.6,
+     "bo",
+     "jump",
+     0.4
+    ],
+    [
+     5.2,
+     "bo",
+     "jump",
+     0.4
+    ],
+    [
+     5.8,
+     "bo",
+     "jump",
+     0.4
+    ],
+    [
+     4.7,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     5.3,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     5.9,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     6.5,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     5.0,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     5.6,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     6.2,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     7.6,
+     "fx",
+     "title",
+     "Năm phút sau...",
+     1.6
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 15.5,
+   "cast": {
+    "mia": {
+     "x": 220,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "bo": {
+     "x": 900,
+     "face": 1,
+     "lie": 1,
+     "eyes": "closed",
+     "mood": "flat",
+     "sweat": true
+    },
+    "me": {
+     "visible": false
+    },
+    "noc": {
+     "x": 1350,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "bo",
+     "say",
+     "Bố... nghỉ chút...",
+     "Daddy... needs a little rest..."
+    ],
+    [
+     1.9,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     2.5,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     2.0,
+     "mia",
+     "say",
+     "Một, hai! Bố dậy tập tiếp!",
+     "One, two! Get up, Daddy!"
+    ],
+    [
+     4.5,
+     "bo",
+     "say",
+     "Năm phút nữa...",
+     "Five more minutes..."
+    ],
+    [
+     6.0,
+     "bo",
+     "sleep",
+     1.6
+    ],
+    [
+     7.0,
+     "me",
+     "say",
+     "Ra ăn nè! Có thịt kho!",
+     "Come eat! Braised pork!"
+    ],
+    [
+     9.0,
+     "bo",
+     "getup"
+    ],
+    [
+     9.0,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": false,
+      "mood": "grin"
+     }
+    ],
+    [
+     9.0,
+     "sfx",
+     "boing"
+    ],
+    [
+     9.1,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     0.8
+    ],
+    [
+     9.7,
+     "bo",
+     "exit",
+     1350,
+     0.6
+    ],
+    [
+     10.6,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     10.8,
+     "mia",
+     "say",
+     "Bố chạy nhanh hơn lúc tập!",
+     "Daddy runs faster than when he works out!"
+    ],
+    [
+     12.6,
+     "noc",
+     "enter",
+     520,
+     0.9
+    ],
+    [
+     13.6,
+     "noc",
+     "set",
+     {
+      "eyes": "smug",
+      "chin": 0.6
+     }
+    ]
+   ]
+  }
+ ]
+}

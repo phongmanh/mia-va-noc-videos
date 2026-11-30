@@ -1,0 +1,312 @@
+{
+ "id": "fn09-mia-nghe-dien-thoai",
+ "series": "funny",
+ "title": "Mía nghe điện thoại",
+ "caption": "Đưa điện thoại cho con nghe Bà Nội gọi… và cả nhà bị \"khai\" sạch 😂 Bé nhà bạn có hay kể chuyện nhà cho ông bà nghe không? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #ongbachaumuoi",
+ "question": "Bé nhà bạn có hay \"khai\" chuyện nhà với ông bà không?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": false,
+   "length": 14,
+   "cast": {
+    "bo": {
+     "x": 230,
+     "face": 1,
+     "eyes": "sleepy"
+    },
+    "mia": {
+     "x": 490,
+     "face": 1,
+     "hold": "phone",
+     "pose": "hold"
+    },
+    "me": {
+     "x": 750,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "sfx",
+     "jingle"
+    ],
+    [
+     0.0,
+     "bo",
+     "sleep",
+     6.8
+    ],
+    [
+     0.8,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     0.9,
+     "mia",
+     "say",
+     "A lô! Bà Nội hả? Mía nè!",
+     "Hello! Grandma? It's Mía!"
+    ],
+    [
+     3.2,
+     "me",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     3.3,
+     "me",
+     "say",
+     "Ủa, ai cho con nghe điện thoại?",
+     "Wait, who let you answer the phone?"
+    ],
+    [
+     5.6,
+     "mia",
+     "say",
+     "Dạ, Bố đang ngủ á Bà!",
+     "Daddy's sleeping, Grandma!"
+    ],
+    [
+     7.6,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true
+     }
+    ],
+    [
+     7.6,
+     "sfx",
+     "boing"
+    ],
+    [
+     7.6,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     1.0
+    ],
+    [
+     8.0,
+     "bo",
+     "say",
+     "Bố... Bố đang suy nghĩ mà!",
+     "I'm... I'm thinking!"
+    ],
+    [
+     10.2,
+     "mia",
+     "say",
+     "Mẹ nói Bố ngáy như máy cày!",
+     "Mom says Daddy snores like a tractor!"
+    ],
+    [
+     12.4,
+     "me",
+     "set",
+     {
+      "sweat": true,
+      "mood": "flat"
+     }
+    ],
+    [
+     12.4,
+     "camera",
+     "zoom",
+     "me",
+     1.6,
+     1.5
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 17,
+   "cast": {
+    "bo": {
+     "x": 200,
+     "face": 1,
+     "sweat": true
+    },
+    "me": {
+     "x": 420,
+     "face": 1,
+     "sweat": true,
+     "mood": "flat"
+    },
+    "mia": {
+     "x": 650,
+     "face": -1,
+     "hold": "phone",
+     "pose": "hold"
+    },
+    "noc": {
+     "x": 1350,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "say",
+     "Bà muốn nói chuyện với Bố Mẹ nè!",
+     "Grandma wants to talk to you both!"
+    ],
+    [
+     2.4,
+     "bo",
+     "face",
+     1
+    ],
+    [
+     2.5,
+     "bo",
+     "say",
+     "Em nghe đi.",
+     "You take it."
+    ],
+    [
+     3.9,
+     "me",
+     "face",
+     -1
+    ],
+    [
+     4.0,
+     "me",
+     "say",
+     "Mẹ anh mà, anh nghe đi!",
+     "She's your mom, you take it!"
+    ],
+    [
+     6.2,
+     "me",
+     "face",
+     1
+    ],
+    [
+     6.4,
+     "mia",
+     "say",
+     "Bà nói... Bà nghe hết rồi!",
+     "Grandma says... she heard everything!"
+    ],
+    [
+     8.4,
+     "bo",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     8.4,
+     "me",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     8.4,
+     "sfx",
+     "boing"
+    ],
+    [
+     8.5,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     1.0
+    ],
+    [
+     8.5,
+     "fx",
+     "mark",
+     "me",
+     "!",
+     1.0
+    ],
+    [
+     9.6,
+     "noc",
+     "enter",
+     880,
+     0.9
+    ],
+    [
+     10.6,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     10.9,
+     "noc",
+     "say",
+     "Boss chào Bà Nội.",
+     "Boss says hi to Grandma.",
+     "Bót chào Bà Nội."
+    ],
+    [
+     12.8,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     13.0,
+     "mia",
+     "say",
+     "Bà cười quá trời luôn!",
+     "Grandma is laughing so hard!"
+    ],
+    [
+     14.8,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "sweat": false
+     }
+    ],
+    [
+     14.8,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "sweat": false
+     }
+    ],
+    [
+     14.9,
+     "fx",
+     "hearts",
+     "mia",
+     2.0
+    ]
+   ]
+  }
+ ]
+}

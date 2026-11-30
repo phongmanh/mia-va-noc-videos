@@ -1,0 +1,334 @@
+{
+ "id": "hn09-an-rau",
+ "series": "hoc-ngoan",
+ "title": "Vì sao phải ăn rau?",
+ "lesson": "Vegetables and fruit have fiber that keeps poop soft, so it comes out easily. Eat some at every meal.",
+ "caption": "\"Rau đắng, con chỉ ăn thịt!\" — câu quen không mẹ? Rau và trái cây có chất xơ giúp bé đi ị dễ, bữa nào cũng nên có một ít. Bé nhà bạn thích rau gì nhất? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #daycon #anuongchobe",
+ "question": "Bé nhà bạn thích ăn rau gì nhất?",
+ "scenes": [
+  {
+   "set": "kitchen",
+   "night": false,
+   "length": 9.5,
+   "cast": {
+    "noc": {
+     "x": 190,
+     "face": 1,
+     "sit": true
+    },
+    "mia": {
+     "x": 420,
+     "face": 1,
+     "hold": "spoon"
+    },
+    "me": {
+     "x": 680,
+     "face": -1,
+     "pose": "hips"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "say",
+     "Rau đắng! Mía chỉ ăn thịt!",
+     "Veggies are bitter! I only eat meat!"
+    ],
+    [
+     2.2,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     2.8,
+     "me",
+     "set",
+     {
+      "brow": 1
+     }
+    ],
+    [
+     2.9,
+     "me",
+     "say",
+     "Hông ăn rau thì sao, biết hông?",
+     "Know what happens with no veggies?"
+    ],
+    [
+     5.2,
+     "mia",
+     "set",
+     {
+      "pose": "shrug"
+     }
+    ],
+    [
+     5.3,
+     "mia",
+     "say",
+     "Thì... hông sao hết!",
+     "Um... nothing!"
+    ],
+    [
+     7.4,
+     "fx",
+     "title",
+     "Ba ngày sau...",
+     1.8
+    ]
+   ]
+  },
+  {
+   "set": "bathroom",
+   "night": false,
+   "length": 11.5,
+   "cast": {
+    "mia": {
+     "x": 400,
+     "face": 1,
+     "sweat": true,
+     "eyes": "closed",
+     "mood": "flat"
+    },
+    "noc": {
+     "x": 760,
+     "face": -1
+    },
+    "me": {
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "say",
+     "Mẹ ơi... Mía rặn hoài hông ra!",
+     "Mom... I push and push, nothing comes!"
+    ],
+    [
+     2.4,
+     "noc",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     2.4,
+     "fx",
+     "mark",
+     "noc",
+     "!?",
+     1.2
+    ],
+    [
+     3.2,
+     "me",
+     "say",
+     "Thiếu rau, bụng khó đi ị lắm con.",
+     "Without veggies, pooping gets hard."
+    ],
+    [
+     5.9,
+     "me",
+     "say",
+     "Rau giúp đi ị mềm và dễ.",
+     "Veggies make poop soft and easy."
+    ],
+    [
+     8.4,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "sad"
+     }
+    ],
+    [
+     8.6,
+     "mia",
+     "say",
+     "Vậy Mía ăn rau...",
+     "Then I'll eat veggies..."
+    ]
+   ]
+  },
+  {
+   "set": "kitchen",
+   "night": false,
+   "length": 19,
+   "cast": {
+    "mia": {
+     "x": 300,
+     "face": 1,
+     "hold": "spoon"
+    },
+    "bo": {
+     "x": 600,
+     "face": -1,
+     "hold": "spoon"
+    },
+    "noc": {
+     "x": 860,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "eat",
+     2
+    ],
+    [
+     0.4,
+     "mia",
+     "say",
+     "Một miếng rau, một miếng thịt!",
+     "One bite veggies, one bite meat!"
+    ],
+    [
+     2.6,
+     "fx",
+     "sparkle",
+     "mia",
+     1.5
+    ],
+    [
+     2.8,
+     "fx",
+     "tip",
+     "Bữa nào cũng có rau",
+     "hoặc trái cây: bụng khỏe, đi ị dễ",
+     4.4
+    ],
+    [
+     3.4,
+     "bo",
+     "face",
+     1
+    ],
+    [
+     3.6,
+     "bo",
+     "set",
+     {
+      "eyes": "smug"
+     }
+    ],
+    [
+     4.2,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     4.6,
+     "noc",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     7.2,
+     "mia",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     7.2,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     1.0
+    ],
+    [
+     7.4,
+     "mia",
+     "say",
+     "Bố! Bố cho Nóc ăn rau hả?",
+     "Daddy! Are you giving Nóc your veggies?"
+    ],
+    [
+     9.6,
+     "bo",
+     "face",
+     -1
+    ],
+    [
+     9.6,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "eyes": "open"
+     }
+    ],
+    [
+     9.8,
+     "bo",
+     "say",
+     "Dạ... Bố chia cho Nóc thôi.",
+     "Uh... just sharing with Nóc."
+    ],
+    [
+     11.8,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     12.0,
+     "mia",
+     "say",
+     "Bố ăn đi! Hông thôi rặn hoài á!",
+     "Eat them! Or you'll push and push!"
+    ],
+    [
+     14.4,
+     "bo",
+     "eat",
+     2
+    ],
+    [
+     14.4,
+     "bo",
+     "set",
+     {
+      "eyes": "closed",
+      "mood": "flat"
+     }
+    ],
+    [
+     16.4,
+     "noc",
+     "set",
+     {
+      "eyes": "smug",
+      "chin": 0.6
+     }
+    ],
+    [
+     16.6,
+     "noc",
+     "say",
+     "Boss thích rau mà.",
+     "Boss likes veggies anyway.",
+     "Bót thích rau mà."
+    ]
+   ]
+  }
+ ]
+}

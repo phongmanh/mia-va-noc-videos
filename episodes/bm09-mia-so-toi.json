@@ -1,0 +1,370 @@
+{
+ "id": "bm09-mia-so-toi",
+ "series": "bo-hay-me",
+ "title": "Mía sợ tối",
+ "caption": "Nửa đêm bé la \"có quái vật!\" Bố xông vô đuổi, Mẹ nắm tay đi xem cùng con 😂 Bé sợ tối, nhà bạn làm giống Bố hay giống Mẹ? 👇\n#MiaVaNoc #BoHayMe #hoathinh #daycon #nuoicon",
+ "question": "Bé sợ tối, nhà bạn giống Bố hay giống Mẹ?",
+ "scenes": [
+  {
+   "set": "bedroom",
+   "night": true,
+   "length": 9,
+   "cast": {
+    "mia": {
+     "x": 620,
+     "face": -1,
+     "eyes": "shock",
+     "mood": "flat"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "sfx",
+     "snore"
+    ],
+    [
+     0.3,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     1.0
+    ],
+    [
+     1.4,
+     "mia",
+     "say",
+     "Bố ơi! Mẹ ơi! Có quái vật!",
+     "Daddy! Mommy! A monster!"
+    ],
+    [
+     3.8,
+     "sfx",
+     "snore"
+    ],
+    [
+     4.6,
+     "mia",
+     "say",
+     "Nó ngáy dưới giường kìa!",
+     "It's snoring under the bed!"
+    ],
+    [
+     6.8,
+     "fx",
+     "title",
+     "Bố tới trước...",
+     1.8
+    ]
+   ]
+  },
+  {
+   "set": "bedroom",
+   "night": true,
+   "length": 12.5,
+   "cast": {
+    "mia": {
+     "x": 620,
+     "face": -1,
+     "eyes": "shock",
+     "mood": "flat"
+    },
+    "bo": {
+     "x": 1350,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "bo",
+     "enter",
+     380,
+     1.2
+    ],
+    [
+     1.3,
+     "bo",
+     "set",
+     {
+      "pose": "raise",
+      "eyes": "smug",
+      "mood": "grin"
+     }
+    ],
+    [
+     1.4,
+     "bo",
+     "say",
+     "Quái vật đâu! Bố đuổi đi!",
+     "Where's the monster! I'll chase it away!"
+    ],
+    [
+     3.7,
+     "bo",
+     "say",
+     "Hây da! Ra đây coi!",
+     "Hi-yah! Come out!"
+    ],
+    [
+     5.6,
+     "sfx",
+     "snore"
+    ],
+    [
+     6.2,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true,
+      "pose": "stand",
+      "mood": "flat"
+     }
+    ],
+    [
+     6.2,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     0.8
+    ],
+    [
+     6.2,
+     "sfx",
+     "boing"
+    ],
+    [
+     6.6,
+     "bo",
+     "run",
+     860,
+     0.7
+    ],
+    [
+     7.4,
+     "bo",
+     "face",
+     -1
+    ],
+    [
+     7.6,
+     "bo",
+     "say",
+     "Bố… bảo vệ con từ phía sau!",
+     "I'll… protect you from behind!"
+    ],
+    [
+     9.8,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     10.0,
+     "mia",
+     "say",
+     "Bố cũng sợ hả?",
+     "Are you scared too?"
+    ]
+   ]
+  },
+  {
+   "set": "bedroom",
+   "night": true,
+   "length": 22,
+   "cast": {
+    "mia": {
+     "x": 600,
+     "face": 1,
+     "eyes": "shock",
+     "mood": "flat"
+    },
+    "me": {
+     "x": 1350,
+     "face": -1
+    },
+    "noc": {
+     "x": 210,
+     "face": 1,
+     "sit": true,
+     "eyes": "sleepy",
+     "visible": false
+    },
+    "bo": {
+     "x": 1350,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Mẹ tới sau...",
+     1.6
+    ],
+    [
+     1.8,
+     "me",
+     "enter",
+     840,
+     1.0
+    ],
+    [
+     3.0,
+     "me",
+     "say",
+     "Mẹ đây. Mình cùng đi xem nha.",
+     "I'm here. Let's go look together."
+    ],
+    [
+     5.4,
+     "mia",
+     "say",
+     "Mía sợ lắm...",
+     "I'm so scared..."
+    ],
+    [
+     7.0,
+     "me",
+     "set",
+     {
+      "pose": "hug"
+     }
+    ],
+    [
+     7.2,
+     "me",
+     "say",
+     "Sợ thì nắm tay Mẹ nè.",
+     "If you're scared, hold my hand."
+    ],
+    [
+     9.4,
+     "me",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     9.4,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     9.6,
+     "me",
+     "walk",
+     430,
+     1.6
+    ],
+    [
+     9.6,
+     "mia",
+     "walk",
+     650,
+     1.6
+    ],
+    [
+     11.6,
+     "sfx",
+     "snore"
+    ],
+    [
+     12.0,
+     "noc",
+     "show"
+    ],
+    [
+     12.0,
+     "fx",
+     "zzz",
+     "noc",
+     2.0
+    ],
+    [
+     12.6,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     12.8,
+     "mia",
+     "say",
+     "Là Nóc ngáy!",
+     "It's Nóc snoring!"
+    ],
+    [
+     14.4,
+     "noc",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "sad"
+     }
+    ],
+    [
+     14.6,
+     "noc",
+     "say",
+     "Ngủ cũng bị nói.",
+     "Can't even nap in peace."
+    ],
+    [
+     16.4,
+     "bo",
+     "tiptoe",
+     870,
+     1.2
+    ],
+    [
+     17.6,
+     "bo",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "grin"
+     }
+    ],
+    [
+     17.7,
+     "bo",
+     "say",
+     "Bố biết là Nóc từ đầu.",
+     "I knew it was Nóc all along."
+    ],
+    [
+     19.8,
+     "me",
+     "face",
+     1
+    ],
+    [
+     19.8,
+     "me",
+     "set",
+     {
+      "brow": 1
+     }
+    ],
+    [
+     19.8,
+     "camera",
+     "zoom",
+     "me",
+     1.6,
+     1.6
+    ]
+   ]
+  }
+ ]
+}

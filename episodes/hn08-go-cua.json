@@ -1,0 +1,442 @@
+{
+ "id": "hn08-go-cua",
+ "series": "hoc-ngoan",
+ "title": "Có người gõ cửa",
+ "lesson": "When someone knocks, don't open the door yourself, even if the voice sounds familiar: call Mom or Dad.",
+ "caption": "Nghe gõ cửa là bé chạy ra mở liền? Mía học được: có người gõ cửa thì gọi Bố Mẹ, bé không tự mở, kể cả khi nghe giọng quen. Bé nhà bạn đã biết điều này chưa? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #daycon #antoanchobe",
+ "question": "Bé nhà bạn đã biết: có người gõ cửa thì gọi Bố Mẹ chưa?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": false,
+   "length": 12,
+   "cast": {
+    "mia": {
+     "x": 400,
+     "face": 1
+    },
+    "noc": {
+     "x": 650,
+     "face": 1,
+     "sit": true
+    },
+    "me": {
+     "x": -250,
+     "face": 1
+    }
+   },
+   "events": [
+    [
+     0.3,
+     "sfx",
+     "thud"
+    ],
+    [
+     0.6,
+     "sfx",
+     "thud"
+    ],
+    [
+     0.9,
+     "sfx",
+     "thud"
+    ],
+    [
+     0.5,
+     "noc",
+     "set",
+     {
+      "eyes": "shock",
+      "sit": false
+     }
+    ],
+    [
+     0.5,
+     "fx",
+     "mark",
+     "noc",
+     "!",
+     1.2
+    ],
+    [
+     1.3,
+     "noc",
+     "say",
+     "Có người ngoài cửa!",
+     "Someone's at the door!"
+    ],
+    [
+     3.0,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     3.1,
+     "mia",
+     "say",
+     "Để Mía mở cửa cho!",
+     "I'll open the door!"
+    ],
+    [
+     4.9,
+     "mia",
+     "run",
+     880,
+     0.8
+    ],
+    [
+     5.0,
+     "me",
+     "enter",
+     230,
+     0.9
+    ],
+    [
+     6.0,
+     "me",
+     "say",
+     "Mía! Khoan đã con!",
+     "Mía! Wait!"
+    ],
+    [
+     7.6,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     7.6,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     8.0,
+     "me",
+     "say",
+     "Con biết ai ngoài đó hông?",
+     "Do you know who's out there?"
+    ],
+    [
+     10.0,
+     "mia",
+     "set",
+     {
+      "pose": "shrug",
+      "mood": "flat"
+     }
+    ],
+    [
+     10.1,
+     "mia",
+     "say",
+     "Dạ... hông biết.",
+     "Um... no."
+    ]
+   ],
+   "toys": [
+    {
+     "item": "blocks",
+     "x": 250
+    }
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 16,
+   "cast": {
+    "me": {
+     "x": 280,
+     "face": 1
+    },
+    "mia": {
+     "x": 540,
+     "face": -1
+    },
+    "noc": {
+     "x": 790,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Vì sao phải hỏi?",
+     1.8
+    ],
+    [
+     2.0,
+     "me",
+     "say",
+     "Người lạ, mình chưa biết tốt hay xấu.",
+     "A stranger could be good or bad. We don't know."
+    ],
+    [
+     4.9,
+     "mia",
+     "say",
+     "Nhưng người ta cười hiền mà Mẹ?",
+     "But what if they smile nicely?"
+    ],
+    [
+     7.3,
+     "me",
+     "say",
+     "Cười hiền vẫn là người lạ con à.",
+     "A nice smile is still a stranger."
+    ],
+    [
+     9.9,
+     "me",
+     "say",
+     "Nghe gõ cửa, con gọi Bố Mẹ nha.",
+     "When someone knocks, call Mom or Dad."
+    ],
+    [
+     12.4,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     12.5,
+     "mia",
+     "say",
+     "Dạ! Mía gọi, hông tự mở.",
+     "Okay! I call, I don't open."
+    ],
+    [
+     14.6,
+     "noc",
+     "jump",
+     0.5
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 17,
+   "cast": {
+    "mia": {
+     "x": 480,
+     "face": 1
+    },
+    "noc": {
+     "x": 730,
+     "face": 1,
+     "sit": true
+    },
+    "me": {
+     "x": -250,
+     "face": 1
+    },
+    "bo": {
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Chiều hôm đó...",
+     1.5
+    ],
+    [
+     1.8,
+     "sfx",
+     "thud"
+    ],
+    [
+     2.1,
+     "sfx",
+     "thud"
+    ],
+    [
+     2.4,
+     "sfx",
+     "thud"
+    ],
+    [
+     2.7,
+     "bo",
+     "say",
+     "Mía ơi, mở cửa cho Bố!",
+     "Mía, open the door for Daddy!"
+    ],
+    [
+     4.8,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     4.9,
+     "mia",
+     "say",
+     "Bố về!",
+     "Daddy's home!"
+    ],
+    [
+     6.2,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     6.2,
+     "fx",
+     "mark",
+     "mia",
+     "?",
+     1.2
+    ],
+    [
+     6.5,
+     "mia",
+     "say",
+     "Ủa... phải gọi Mẹ trước!",
+     "Wait... I have to call Mom first!"
+    ],
+    [
+     8.6,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     8.8,
+     "mia",
+     "say",
+     "Mẹ ơi! Có người gõ cửa!",
+     "Mom! Someone's knocking!"
+    ],
+    [
+     10.8,
+     "me",
+     "enter",
+     230,
+     0.9
+    ],
+    [
+     12.0,
+     "me",
+     "say",
+     "Ai đó ạ?",
+     "Who is it?"
+    ],
+    [
+     13.5,
+     "bo",
+     "say",
+     "Anh nè! Anh quên chìa khóa.",
+     "It's me! I forgot my keys."
+    ],
+    [
+     15.6,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 13,
+   "cast": {
+    "noc": {
+     "x": 190,
+     "face": 1,
+     "sit": true
+    },
+    "mia": {
+     "x": 410,
+     "face": 1
+    },
+    "me": {
+     "x": 640,
+     "face": 1
+    },
+    "bo": {
+     "x": 870,
+     "face": -1,
+     "sweat": true,
+     "eyes": "sleepy"
+    }
+   },
+   "events": [
+    [
+     0.3,
+     "bo",
+     "say",
+     "Bố đứng ngoài lâu lắm đó!",
+     "Daddy waited outside so long!"
+    ],
+    [
+     2.6,
+     "mia",
+     "say",
+     "Tại Mía phải gọi Mẹ trước!",
+     "Because I had to call Mom first!"
+    ],
+    [
+     4.8,
+     "bo",
+     "set",
+     {
+      "sweat": false,
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     5.0,
+     "bo",
+     "say",
+     "Giỏi! Bố đợi bao lâu cũng được.",
+     "Good girl! I'll wait as long as it takes."
+    ],
+    [
+     7.4,
+     "fx",
+     "hearts",
+     "mia",
+     2.2
+    ],
+    [
+     7.6,
+     "fx",
+     "tip",
+     "Có người gõ cửa: gọi Bố Mẹ",
+     "Bé không tự mở, kể cả giọng quen",
+     5.0
+    ]
+   ]
+  }
+ ]
+}

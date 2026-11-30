@@ -1,0 +1,380 @@
+{
+ "id": "bm10-doi-bong-moi",
+ "series": "bo-hay-me",
+ "title": "Mía đòi bóng mới",
+ "caption": "Thấy món đồ chơi trên điện thoại là đòi liền: Bố bấm mua ngay, Mẹ hẹn quà sinh nhật 😂 Bé đòi mua đồ chơi, nhà bạn mua liền hay chờ dịp? 👇\n#MiaVaNoc #BoHayMe #hoathinh #daycon #nuoicon",
+ "question": "Bé đòi đồ chơi: nhà bạn mua liền hay chờ dịp?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": false,
+   "length": 7,
+   "cast": {
+    "mia": {
+     "x": 470,
+     "face": 1,
+     "hold": "phone",
+     "pose": "hold",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 760,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "say",
+     "Bóng bảy màu! Mía muốn cái này!",
+     "A rainbow ball! I want this one!"
+    ],
+    [
+     2.6,
+     "mia",
+     "say",
+     "Bố ơi! Mẹ ơi! Mua cho Mía!",
+     "Daddy! Mommy! Buy it for me!"
+    ],
+    [
+     5.0,
+     "fx",
+     "title",
+     "Bố trả lời...",
+     1.6
+    ]
+   ],
+   "toys": [
+    {
+     "item": "ball",
+     "x": 250
+    }
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 11,
+   "cast": {
+    "bo": {
+     "x": 300,
+     "face": 1
+    },
+    "mia": {
+     "x": 560,
+     "face": -1,
+     "hold": "phone",
+     "pose": "hold"
+    },
+    "me": {
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.1,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     0.2,
+     "bo",
+     "say",
+     "Dễ! Bố bấm mua liền!",
+     "Easy! I'll order it right now!"
+    ],
+    [
+     2.2,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     2.2,
+     "bo",
+     "set",
+     {
+      "hold": "phone",
+      "pose": "hold"
+     }
+    ],
+    [
+     2.4,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     2.5,
+     "fx",
+     "hearts",
+     "mia",
+     1.4
+    ],
+    [
+     4.0,
+     "me",
+     "say",
+     "Tháng này mua ba trái bóng rồi đó anh.",
+     "That's the third ball this month, honey."
+    ],
+    [
+     6.6,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true,
+      "mood": "flat"
+     }
+    ],
+    [
+     6.6,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     0.8
+    ],
+    [
+     6.8,
+     "bo",
+     "say",
+     "Ơ... trái này khác màu mà em.",
+     "Uh... but this one's a different color."
+    ],
+    [
+     9.2,
+     "fx",
+     "title",
+     "Mẹ trả lời...",
+     1.6
+    ]
+   ],
+   "toys": [
+    {
+     "item": "ball",
+     "x": 820
+    }
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 16,
+   "cast": {
+    "me": {
+     "x": 280,
+     "face": 1
+    },
+    "mia": {
+     "x": 580,
+     "face": -1,
+     "hold": "phone",
+     "pose": "hold"
+    },
+    "noc": {
+     "x": 830,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "me",
+     "say",
+     "Mình ghi vào quà sinh nhật nha.",
+     "Let's put it on your birthday list."
+    ],
+    [
+     2.6,
+     "mia",
+     "say",
+     "Sinh nhật là chừng nào?",
+     "When's my birthday?"
+    ],
+    [
+     4.6,
+     "me",
+     "say",
+     "Còn hai tháng nữa con.",
+     "Two more months."
+    ],
+    [
+     6.4,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     6.6,
+     "mia",
+     "say",
+     "Hai tháng là... ngày mai hả?",
+     "Two months is... tomorrow?"
+    ],
+    [
+     8.8,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     9.0,
+     "me",
+     "say",
+     "Lâu hơn chút. Giờ chơi bóng cũ nha?",
+     "A bit longer. Play with the old ball now?"
+    ],
+    [
+     11.6,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     12.0,
+     "toys",
+     "roll",
+     0,
+     200,
+     0.9
+    ],
+    [
+     12.0,
+     "sfx",
+     "boing"
+    ],
+    [
+     12.3,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     12.6,
+     "mia",
+     "say",
+     "Bóng cũ vẫn lăn được nè!",
+     "The old ball still rolls!"
+    ]
+   ],
+   "toys": [
+    {
+     "item": "ball",
+     "x": 430
+    }
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 10,
+   "cast": {
+    "bo": {
+     "x": 280,
+     "face": 1,
+     "hold": "phone",
+     "pose": "hold",
+     "eyes": "happy"
+    },
+    "me": {
+     "x": 540,
+     "face": -1
+    },
+    "mia": {
+     "x": 800,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "point",
+     1.6
+    ],
+    [
+     0.3,
+     "mia",
+     "say",
+     "Mẹ ơi, Bố coi điện thoại mới kìa!",
+     "Mom, Daddy's looking at a new phone!"
+    ],
+    [
+     2.6,
+     "me",
+     "set",
+     {
+      "brow": 1
+     }
+    ],
+    [
+     2.6,
+     "camera",
+     "zoom",
+     "me",
+     1.6,
+     1.4
+    ],
+    [
+     2.8,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true
+     }
+    ],
+    [
+     4.3,
+     "mia",
+     "say",
+     "Bố cũng ghi vào sinh nhật nha!",
+     "Put it on your birthday list too, Daddy!"
+    ],
+    [
+     6.4,
+     "bo",
+     "set",
+     {
+      "mood": "flat"
+     }
+    ],
+    [
+     6.6,
+     "bo",
+     "say",
+     "Sinh nhật Bố... còn mười tháng.",
+     "My birthday... is ten months away."
+    ]
+   ],
+   "toys": [
+    {
+     "item": "ball",
+     "x": 410
+    }
+   ]
+  }
+ ]
+}

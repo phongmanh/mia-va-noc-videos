@@ -1,0 +1,282 @@
+{
+ "id": "bm08-mia-tu-dau-ra",
+ "series": "bo-hay-me",
+ "title": "Mía từ đâu ra?",
+ "caption": "Câu hỏi bé 3 tuổi nào cũng hỏi: \"Con từ đâu ra?\" Bố trả lời kiểu Bố, Mẹ trả lời kiểu Mẹ 😂 Còn nhà bạn, bạn trả lời bé thế nào? 👇\n#MiaVaNoc #BoHayMe #hoathinh #daycon #nuoicon",
+ "question": "Bé hỏi \"Con từ đâu ra?\", nhà bạn giống Bố hay giống Mẹ?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": false,
+   "length": 18,
+   "cast": {
+    "bo": {
+     "x": 240,
+     "face": 1
+    },
+    "mia": {
+     "x": 490,
+     "face": -1
+    },
+    "me": {
+     "x": 740,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "say",
+     "Bố ơi, Mía từ đâu ra vậy?",
+     "Daddy, where did I come from?"
+    ],
+    [
+     2.2,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true
+     }
+    ],
+    [
+     2.2,
+     "fx",
+     "mark",
+     "bo",
+     "!?",
+     1.0
+    ],
+    [
+     3.4,
+     "bo",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "grin",
+      "sweat": false
+     }
+    ],
+    [
+     3.5,
+     "bo",
+     "say",
+     "Bố mua ở siêu thị, giảm giá!",
+     "I bought you at the supermarket, on sale!"
+    ],
+    [
+     5.8,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     6.0,
+     "mia",
+     "say",
+     "Giảm giá hả? Vậy Mía rẻ hả?",
+     "On sale? So I was cheap?"
+    ],
+    [
+     8.2,
+     "me",
+     "set",
+     {
+      "brow": 1
+     }
+    ],
+    [
+     8.2,
+     "camera",
+     "zoom",
+     "me",
+     1.6,
+     1.5
+    ],
+    [
+     9.8,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     9.8,
+     "me",
+     "set",
+     {
+      "brow": 0,
+      "mood": "smile"
+     }
+    ],
+    [
+     10.0,
+     "me",
+     "say",
+     "Con ở trong bụng Mẹ chín tháng.",
+     "You grew in Mommy's tummy for nine months."
+    ],
+    [
+     12.6,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     12.8,
+     "mia",
+     "say",
+     "Rồi Mía chui ra chơi hả?",
+     "And then I came out to play?"
+    ],
+    [
+     14.8,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     15.0,
+     "me",
+     "say",
+     "Ừ, ra làm con của Bố Mẹ.",
+     "Yes, to be our little girl."
+    ],
+    [
+     16.4,
+     "fx",
+     "hearts",
+     "mia",
+     1.6
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 11.5,
+   "cast": {
+    "bo": {
+     "x": 300,
+     "face": 1
+    },
+    "mia": {
+     "x": 540,
+     "face": -1
+    },
+    "me": {
+     "x": 790,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "point",
+     1.8
+    ],
+    [
+     0.3,
+     "mia",
+     "say",
+     "Vậy bụng Bố bự, có em bé hả?",
+     "So Daddy's big tummy has a baby?"
+    ],
+    [
+     2.8,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true
+     }
+    ],
+    [
+     2.8,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     1.0
+    ],
+    [
+     3.4,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "teeth": true
+     }
+    ],
+    [
+     3.6,
+     "me",
+     "say",
+     "Có trà sữa thôi con!",
+     "Just bubble tea in there!"
+    ],
+    [
+     5.6,
+     "bo",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile",
+      "sweat": false
+     }
+    ],
+    [
+     5.8,
+     "bo",
+     "say",
+     "Bụng Bố… toàn tình thương!",
+     "Daddy's tummy… is full of love!"
+    ],
+    [
+     7.8,
+     "mia",
+     "walk",
+     470,
+     0.5
+    ],
+    [
+     8.2,
+     "mia",
+     "set",
+     {
+      "pose": "hug",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     8.2,
+     "bo",
+     "set",
+     {
+      "pose": "hug",
+      "eyes": "happy"
+     }
+    ],
+    [
+     8.4,
+     "fx",
+     "hearts",
+     "bo",
+     2.0
+    ]
+   ]
+  }
+ ]
+}
