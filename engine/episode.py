@@ -61,6 +61,8 @@ VERBS = {"say", "walk", "run", "tiptoe", "face", "set", "shake", "jump", "fall",
          "enter", "exit", "eat", "sleep", "wave", "hide", "show"}
 FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title"}
 SFX_NAMES = set(sound.SFX)
+TOY_Y = 1735                 # where floor toys sit (just in front of the sofa, behind people's feet)
+TOY_FLY = 0.55               # seconds a toy takes to fly into the toy box
 
 
 def seg(t, a, b):
@@ -155,6 +157,13 @@ class Episode:
             where = f"scene {si + 1}"
             if sc.get("set") not in SETS:
                 err.append(f"{where}: set must be one of {SETS}")
+            toys = sc.get("toys", [])
+            for k, ty in enumerate(toys):
+                name = ty.get("item") if isinstance(ty, dict) else ty
+                if name not in C.FLOOR_TOYS:
+                    err.append(f"{where}: toy {k} '{name}' unknown ({list(C.FLOOR_TOYS)})")
+            if toys and sc.get("set") in ("bathroom", "tooth"):
+                err.append(f"{where}: floor toys only work in sets with a floor (not {sc.get('set')})")
             for a, st in sc.get("cast", {}).items():
                 if a not in ACTORS:
                     err.append(f"{where}: unknown actor '{a}'")
@@ -199,11 +208,23 @@ class Episode:
                         err.append(f"{where}: tooth supports set and brush")
                     if verb == "set" and isinstance(ev[3], dict) and ev[3].get("mood", "happy") not in TOOTH_MOODS:
                         err.append(f"{where}: tooth mood must be one of {sorted(TOOTH_MOODS)}")
+                elif who == "toys":
+                    if verb not in ("tidy", "mess"):
+                        err.append(f"{where}: toys supports tidy and mess: {ev}")
+                    elif not toys:
+                        err.append(f"{where}: 'toys' event but the scene has no \"toys\" list")
+                    else:
+                        idx = ev[3] if len(ev) > 3 else "all"
+                        idx = list(range(len(toys))) if idx == "all" else (idx if isinstance(idx, list) else [idx])
+                        if any(not isinstance(i, int) or not 0 <= i < len(toys) for i in idx):
+                            err.append(f"{where}: toy number must be 0..{len(toys) - 1} or \"all\": {ev}")
+                    if verb == "tidy" and "toybox" not in sc:
+                        warn.append(f"{where}: toys tidy with no \"toybox\": toys just pop away")
                 elif who == "camera":
                     if verb != "zoom":
                         err.append(f"{where}: camera only supports zoom")
                 else:
-                    err.append(f"{where}: unknown subject '{who}' (actor, fx, sfx or camera)")
+                    err.append(f"{where}: unknown subject '{who}' (actor, fx, sfx, toys or camera)")
         warn += self.layout_warnings()
         if err or not with_voice:
             return err, warn
@@ -411,7 +432,7 @@ class Renderer:
                 a.events = sorted([e for e in sc.get("events", []) if e[1] == name], key=lambda e: e[0])
                 actors[name] = a
             order = list(sc.get("cast", {}).keys())
-            other = sorted([e for e in sc.get("events", []) if e[1] in ("fx", "camera")], key=lambda e: e[0])
+            other = sorted([e for e in sc.get("events", []) if e[1] in ("fx", "camera", "toys")], key=lambda e: e[0])
             self.scenes.append((sc, actors, order, other))
 
     # -------------------------------------------------------------- tooth close-up
@@ -480,6 +501,77 @@ class Renderer:
                     C.line(cr, [(-70, -110 + k * 32), (-130, -110 + k * 32)], 10, C.hexc("#9ED8FF"))
                 cr.restore()
                 bubbles(cr, t, 540, 900, 11, 14)
+
+    # -------------------------------------------------------------- floor toys
+    @staticmethod
+    def toy_list(sc):
+        out = []
+        toys = sc.get("toys", [])
+        for k, ty in enumerate(toys):
+            d = ty if isinstance(ty, dict) else {"item": ty}
+            x = d.get("x", 200 + k * (680 / max(1, len(toys) - 1)) if len(toys) > 1 else 540)
+            out.append(dict(item=d["item"], x=float(x), y=TOY_Y + float(d.get("dy", 0)),
+                            ang=float(d.get("tilt", 0)) * math.pi / 180, out=bool(d.get("hidden", False))))
+        return out
+
+    def toy_states(self, sc, other, t):
+        """Each toy: (x, y, scale, angle, alpha) or None when it is put away."""
+        toys = self.toy_list(sc)
+        box = sc.get("toybox")
+        bx, by = (float(box), TOY_Y + 20) if box is not None else (None, None)
+        plan = [[] for _ in toys]            # per toy: (time, "tidy"/"mess")
+        for e in other:
+            if e[1] != "toys":
+                continue
+            idx = e[3] if len(e) > 3 else "all"
+            idx = list(range(len(toys))) if idx == "all" else (idx if isinstance(idx, list) else [idx])
+            gap = float(e[4]) if len(e) > 4 else 0.25
+            for n, i in enumerate(idx):
+                plan[i].append((e[0] + n * gap, e[2]))
+        res = []
+        for ty, p in zip(toys, plan):
+            st = (ty["x"], ty["y"], 1.0, ty["ang"], 1.0)
+            gone = ty["out"]
+            for et, verb in p:
+                if et > t:
+                    break
+                if verb == "tidy":
+                    u = seg(t, et, et + TOY_FLY)
+                    if u >= 1:
+                        gone = True
+                        continue
+                    if bx is None:   # no box: shrink away
+                        st = (ty["x"], ty["y"], 1 - u, ty["ang"], 1 - u)
+                    else:            # hop up and into the box
+                        x = lerp(ty["x"], bx, u)
+                        y = lerp(ty["y"], by - 60, u) - math.sin(u * math.pi) * 260
+                        st = (x, y, 1 - 0.35 * u, ty["ang"] + u * 2 * math.pi, 1.0)
+                else:                # mess: pops back onto the floor
+                    gone = False
+                    u = seg(t, et, et + 0.3)
+                    k = 1 + 0.25 * math.sin(u * math.pi)
+                    st = (ty["x"], ty["y"] - math.sin(u * math.pi) * 60, min(1, u * 1.5) * k, ty["ang"], 1.0)
+            res.append((ty["item"], None if gone else st))
+        return res
+
+    def draw_toys(self, cr, sc, other, t):
+        if not sc.get("toys") and sc.get("toybox") is None:
+            return
+        box = sc.get("toybox")
+        if box is not None:
+            C.toybox(cr, float(box), TOY_Y + 20, front=False)
+        for name, st in self.toy_states(sc, other, t):
+            if st is None:
+                continue
+            x, y, s, ang, a = st
+            if s <= 0.02:
+                continue
+            cr.push_group()
+            C.floor_toy(cr, name, x, y, s * 1.2, ang)
+            cr.pop_group_to_source()
+            cr.paint_with_alpha(a)
+        if box is not None:
+            C.toybox(cr, float(box), TOY_Y + 20, front=True)
 
     # -------------------------------------------------------------- pieces
     def background(self, sc):
@@ -831,6 +923,7 @@ class Renderer:
             cr.paint()
             if sc["set"] == "tooth":
                 self.draw_tooth(cr, sc, t)
+            self.draw_toys(cr, sc, other, t)
             states = {n: actors[n].state(t) for n in order}
             for n in order:   # fall away from the nearest person
                 st = states[n]
@@ -905,6 +998,13 @@ class Renderer:
                         add(sound.ting(3300, 1.0), t0 + 0.15, 0.7)
                     if e[3].get("mood") == "hurt":
                         add(sound.sad(), t0 + 0.2, 0.8)
+                elif who == "toys":
+                    k = len(sc.get("toys", []))
+                    idx = e[3] if len(e) > 3 else "all"
+                    n_ = k if idx == "all" else (len(idx) if isinstance(idx, list) else 1)
+                    gap = float(e[4]) if len(e) > 4 else 0.25
+                    for m in range(n_):
+                        add(sound.pop(), t0 + m * gap + (TOY_FLY if verb == "tidy" else 0), 0.7)
                 elif who == "fx" and verb in ("sparkle",):
                     add(sound.ting(2600, 1.2), t0)
                     add(sound.ting(3300, 1.0), t0 + 0.15, 0.7)

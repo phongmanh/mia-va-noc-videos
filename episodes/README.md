@@ -102,6 +102,22 @@ floor is lifted so faces stay above the Facebook caption and buttons, so:
 - **Feeding**: give the feeder `"hold": "spoon"` and stand them **within ~250 px** of the eater, then `[t, "mia", "eat", 3]`:
   the spoon goes into the eater's mouth by itself. Someone eating alone gets a spoon + bowl.
 - `check` warns about all of these. Fix every warning before pushing.
+### Toys on the floor (+ toy box)
+
+If the story is about toys or a messy room, **show the mess**: give the scene a `"toys"` list. They sit on the floor
+behind people's feet. Optional `"toybox": x` draws a toy box (put it in a gap, ~200 px wide).
+
+```json
+"toybox": 720,
+"toys": [ {"item": "blocks", "x": 350}, {"item": "car", "x": 170, "tilt": -8},
+          {"item": "teddy", "x": 560, "hidden": true} ]      // hidden = not on the floor yet
+```
+
+Toys: `ball`, `book`, `blocks`, `car`, `teddy`, `duck` (+ `candy`, `remote`, `flower`, `phone`). Toy numbers start at 0.
+Events: `[t, "toys", "tidy", 1]` the toy hops into the toy box (or pops away if there is none);
+`[t, "toys", "mess", [2, 3, 4], 0.15]` toys pop back onto the floor (list = one after another, 0.15 s apart).
+`"all"` instead of a number = every toy. Pop sounds are automatic. Have someone walk to a toy just before it is tidied.
+
 In `bathroom` everyone stands behind the sink counter (only the top half shows) — use `mia` and `noc` there.
 
 ### Start state / `set` values
@@ -139,6 +155,7 @@ In `bathroom` everyone stands behind the sink counter (only the top half shows) 
 | `[t, "fx", "title", "Bố làm thế này...", 2]` | Big text in the middle (e.g. before each side in Bố hay Mẹ?). |
 | `[t, "tooth", "set", {"mood": "worried", "germs": 6, "food": true, "cavity": 1, "shine": false}]` | Only in the `tooth` set (inside the mouth): a big tooth with a face. `mood` happy / worried / hurt, `germs` 0–10 green germs (pop in), `food` leftover bits, `cavity` 0–1 black hole (grows), `shine` sparkles. Put a hidden actor in the cast (`{"noc": {"visible": false}}`) to narrate. |
 | `[t, "tooth", "brush", 2.5]` | A giant toothbrush sweeps the germs away. |
+| `[t, "toys", "tidy", 0]` / `"mess"` | Put a floor toy away / drop it back (see *Toys on the floor*). |
 | `[t, "sfx", "boing"]` | Sound: `ting`, `boing`, `whoosh`, `thud`, `pop`, `jingle`, `snore`, `sad`, `tada`, `ding`. |
 
 Scene changes (circle wipe), background music, end card and the series badge are added automatically.

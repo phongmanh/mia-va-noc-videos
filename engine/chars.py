@@ -114,6 +114,86 @@ def item(cr, name, x, y, ang=0.0, s=1.0, wet=True):
     cr.restore()
 
 
+FLOOR_TOYS = ("ball", "book", "blocks", "car", "teddy", "duck", "candy", "remote", "flower", "phone")
+
+
+def floor_toy(cr, name, x, y, s=1.0, ang=0.0):
+    """A toy lying on the floor. (x, y) = where it touches the floor."""
+    cr.save()
+    cr.translate(x, y)
+    cr.rotate(ang)
+    cr.scale(s, s)
+    if name == "ball":
+        ell(cr, 0, -36, 36, 36, hexc("#FF6B6B"), 5)
+        cr.move_to(-36, -36); cr.curve_to(-12, -22, 12, -22, 36, -36)
+        cr.set_source_rgb(1, 1, 1); cr.set_line_width(5); cr.stroke()
+        ell(cr, -12, -52, 8, 6, (1, 0.8, 0.8), 0)
+    elif name == "book":       # lying open on the floor
+        cr.move_to(-62, -6); cr.line_to(-56, -34); cr.line_to(0, -26); cr.line_to(0, 2); cr.close_path()
+        shape(cr, hexc("#FFF4E0"), 5)
+        cr.move_to(62, -6); cr.line_to(56, -34); cr.line_to(0, -26); cr.line_to(0, 2); cr.close_path()
+        shape(cr, hexc("#FFF4E0"), 5)
+        line(cr, [(-62, -2), (0, 6), (62, -2)], 8, hexc("#FF9E6B"))
+        for k in (1, 2):
+            line(cr, [(-48, -30 + k * 8), (-12, -25 + k * 8)], 3, hexc("#D9C3A5"))
+    elif name == "blocks":     # three letter blocks
+        for bx, by, col, ch in ((-34, 0, "#7FC8FF", "A"), (30, 0, "#FFD25A", "B"), (-2, -56, "#7ED68F", "C")):
+            rrect(cr, bx - 28, by - 54, 56, 54, 8); shape(cr, hexc(col), 5)
+            cr.select_font_face("Be Vietnam Pro", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+            cr.set_font_size(34); cr.set_source_rgb(1, 1, 1)
+            e = cr.text_extents(ch); cr.move_to(bx - e.width / 2 - e.x_bearing, by - 27 + e.height / 2); cr.show_text(ch)
+    elif name == "car":
+        rrect(cr, -58, -50, 116, 36, 14); shape(cr, hexc("#5B8DEF"), 5)
+        cr.move_to(-30, -50); cr.line_to(-18, -78); cr.line_to(24, -78); cr.line_to(36, -50); cr.close_path()
+        shape(cr, hexc("#5B8DEF"), 5)
+        rrect(cr, -12, -72, 30, 18, 4); shape(cr, hexc("#CDEBFF"), 0)
+        for wx in (-32, 32):
+            ell(cr, wx, -14, 15, 15, hexc("#3B3B4A"), 5)
+            ell(cr, wx, -14, 6, 6, hexc("#CFCFD8"), 0)
+    elif name == "teddy":
+        ell(cr, 0, -40, 34, 36, hexc("#C98B5A"), 5)                       # body
+        for sx in (-1, 1):
+            ell(cr, sx * 26, -10, 16, 12, hexc("#C98B5A"), 5)              # feet
+            ell(cr, sx * 30, -98, 13, 13, hexc("#C98B5A"), 5)              # ears
+        ell(cr, 0, -92, 30, 28, hexc("#C98B5A"), 5)                       # head
+        ell(cr, 0, -84, 13, 10, hexc("#F2D2B0"), 0)
+        ell(cr, 0, -88, 5, 4, OUT, 0)
+        for sx in (-1, 1):
+            ell(cr, sx * 11, -98, 4, 4, OUT, 0)
+        ell(cr, 0, -40, 18, 18, hexc("#F2D2B0"), 0)
+    elif name == "duck":
+        ell(cr, 0, -26, 42, 26, hexc("#FFD84D"), 5)
+        ell(cr, 18, -62, 22, 22, hexc("#FFD84D"), 5)
+        cr.move_to(36, -62); cr.line_to(58, -56); cr.line_to(36, -50); cr.close_path()
+        shape(cr, hexc("#FF9A3C"), 4)
+        ell(cr, 24, -68, 4, 4, OUT, 0)
+        cr.move_to(-40, -34); cr.line_to(-56, -48); cr.line_to(-44, -22); cr.close_path()
+        shape(cr, hexc("#FFD84D"), 4)
+    else:                      # anything Mía can hold, laid on its side
+        cr.restore()
+        item(cr, name, x, y, ang, s)
+        return
+    cr.restore()
+
+
+def toybox(cr, x, y, front=True):
+    """A toy box on the floor. Back first, then (after the toys) the front, so toys drop inside."""
+    if not front:
+        cr.move_to(x - 100, y - 120); cr.line_to(x - 80, y - 150); cr.line_to(x + 120, y - 150)
+        cr.line_to(x + 100, y - 120); cr.close_path()
+        shape(cr, hexc("#9C5C2E"), 6)
+        return
+    rrect(cr, x - 100, y - 125, 200, 125, 12)
+    shape(cr, hexc("#E39A55"), 7)
+    line(cr, [(x - 100, y - 80), (x + 100, y - 80)], 5, hexc("#C97F3E"))
+    cr.select_font_face("Be Vietnam Pro", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    cr.set_font_size(30)
+    cr.set_source_rgb(1, 1, 1)
+    e = cr.text_extents("ĐỒ CHƠI")
+    cr.move_to(x - e.width / 2 - e.x_bearing, y - 30)
+    cr.show_text("ĐỒ CHƠI")
+
+
 def eye(cr, x, y, r, mode="open", look=(0, 0)):
     if mode == "closed":
         line(cr, [(x - r, y), (x, y + r * 0.45), (x + r, y)], 6)

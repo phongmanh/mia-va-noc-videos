@@ -8,10 +8,34 @@
   {
    "set": "living",
    "night": false,
-   "length": 4.5,
+   "length": 5.5,
+   "toys": [
+    {
+     "item": "blocks",
+     "x": 200
+    },
+    {
+     "item": "car",
+     "x": 360,
+     "tilt": -8
+    },
+    {
+     "item": "book",
+     "x": 720
+    },
+    {
+     "item": "duck",
+     "x": 880
+    },
+    {
+     "item": "ball",
+     "x": 470,
+     "hidden": true
+    }
+   ],
    "cast": {
     "mia": {
-     "x": 540,
+     "x": 560,
      "face": 1,
      "eyes": "happy",
      "mood": "grin",
@@ -27,42 +51,79 @@
      "I'm done playing!"
     ],
     [
-     1.8,
+     1.9,
+     "mia",
+     "set",
+     {
+      "hold": null
+     }
+    ],
+    [
+     1.9,
+     "toys",
+     "mess",
+     4
+    ],
+    [
+     2.2,
      "mia",
      "exit",
      1350,
      1.0
     ],
     [
-     2.2,
+     2.8,
      "fx",
      "title",
      "Ai dọn đồ chơi đây?",
-     2.1
+     2.4
     ]
    ]
   },
   {
    "set": "living",
    "night": false,
-   "length": 11,
+   "length": 14,
+   "toybox": 720,
+   "toys": [
+    {
+     "item": "blocks",
+     "x": 350
+    },
+    {
+     "item": "book",
+     "x": 500
+    },
+    {
+     "item": "car",
+     "x": 170,
+     "hidden": true
+    },
+    {
+     "item": "duck",
+     "x": 330,
+     "hidden": true
+    },
+    {
+     "item": "teddy",
+     "x": 560,
+     "hidden": true
+    }
+   ],
    "cast": {
     "bo": {
-     "x": 290,
+     "x": 200,
      "face": 1,
      "eyes": "open"
     },
-    "mia": {
-     "x": 540,
-     "face": -1,
-     "hold": "ball",
-     "eyes": "happy",
-     "mood": "grin"
-    },
     "noc": {
-     "x": 800,
+     "x": 900,
      "face": -1,
      "sit": true
+    },
+    "mia": {
+     "x": -250,
+     "face": 1
     }
    },
    "events": [
@@ -90,63 +151,81 @@
      "Daddy will tidy up for you!"
     ],
     [
-     3.6,
-     "mia",
+     3.4,
+     "bo",
+     "walk",
+     300,
+     0.6
+    ],
+    [
+     4.1,
+     "toys",
+     "tidy",
+     0
+    ],
+    [
+     4.7,
+     "bo",
+     "walk",
+     450,
+     0.6
+    ],
+    [
+     5.4,
+     "toys",
+     "tidy",
+     1
+    ],
+    [
+     6.2,
+     "bo",
      "set",
      {
-      "hold": null
+      "pose": "armsup"
      }
     ],
     [
-     3.6,
+     6.2,
+     "bo",
+     "say",
+     "Xong! Sạch bong!",
+     "Done! Spotless!"
+    ],
+    [
+     7.8,
      "bo",
      "set",
      {
-      "hold": "ball",
-      "pose": "hold"
-     }
-    ],
-    [
-     3.9,
-     "bo",
-     "exit",
-     -300,
-     1.0
-    ],
-    [
-     5.2,
-     "bo",
-     "enter",
-     290,
-     1.0
-    ],
-    [
-     5.2,
-     "bo",
-     "set",
-     {
-      "hold": null,
       "pose": "stand"
      }
     ],
     [
-     5.6,
+     7.8,
      "mia",
-     "set",
-     {
-      "hold": "book",
-      "pose": "hold"
-     }
+     "enter",
+     200,
+     0.8
     ],
     [
-     6.0,
+     8.6,
+     "toys",
+     "mess",
+     [
+      2,
+      3,
+      4
+     ],
+     0.15
+    ],
+    [
+     8.9,
      "mia",
      "say",
      "Còn nữa nè Bố!",
      "There's more, Daddy!"
     ],
     [
-     7.8,
+     10.4,
      "bo",
      "set",
      {
@@ -156,7 +235,7 @@
      }
     ],
     [
-     7.8,
+     10.4,
      "fx",
      "mark",
      "bo",
@@ -164,7 +243,7 @@
      1.4
     ],
     [
-     9.0,
+     11.8,
      "noc",
      "set",
      {
@@ -173,7 +252,7 @@
      }
     ],
     [
-     9.2,
+     12.0,
      "noc",
      "say",
      "Bố làm, con chơi.",
@@ -184,21 +263,40 @@
   {
    "set": "living",
    "night": false,
-   "length": 11,
+   "length": 13,
+   "toybox": 720,
+   "toys": [
+    {
+     "item": "car",
+     "x": 150
+    },
+    {
+     "item": "duck",
+     "x": 330
+    },
+    {
+     "item": "teddy",
+     "x": 590
+    },
+    {
+     "item": "blocks",
+     "x": 440,
+     "dy": 10
+    }
+   ],
    "cast": {
     "me": {
-     "x": 290,
+     "x": 230,
      "face": 1,
      "pose": "hips",
      "eyes": "open"
     },
     "mia": {
-     "x": 540,
-     "face": -1,
-     "hold": "book"
+     "x": 470,
+     "face": -1
     },
     "noc": {
-     "x": 800,
+     "x": 900,
      "face": -1,
      "sit": true,
      "hold": "ball"
@@ -231,41 +329,62 @@
     [
      3.8,
      "mia",
-     "exit",
-     1350,
-     0.8
+     "run",
+     590,
+     0.4
     ],
     [
-     4.8,
-     "mia",
-     "enter",
-     540,
-     0.8
+     4.2,
+     "toys",
+     "tidy",
+     2
     ],
     [
-     4.8,
+     4.6,
      "mia",
+     "run",
+     400,
+     0.4
+    ],
+    [
+     5.0,
+     "toys",
+     "tidy",
+     [
+      3,
+      1
+     ],
+     0.3
+    ],
+    [
+     5.0,
+     "me",
      "set",
      {
-      "hold": null,
       "pose": "stand"
      }
     ],
     [
-     5.8,
+     5.4,
+     "toys",
+     "tidy",
+     0
+    ],
+    [
+     6.2,
      "mia",
      "jump",
      0.5
     ],
     [
-     5.9,
+     6.3,
      "mia",
      "say",
      "Mía thắng rồi!",
      "I won!"
     ],
     [
-     7.6,
+     8.0,
      "me",
      "set",
      {
@@ -274,14 +393,14 @@
      }
     ],
     [
-     7.6,
+     8.0,
      "fx",
      "hearts",
      "me",
      2.0
     ],
     [
-     8.4,
+     9.0,
      "noc",
      "set",
      {
@@ -290,7 +409,7 @@
      }
     ],
     [
-     8.6,
+     9.2,
      "noc",
      "say",
      "Bóng này của boss.",
