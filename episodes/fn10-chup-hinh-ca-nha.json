@@ -1,0 +1,399 @@
+{
+ "id": "fn10-chup-hinh-ca-nha",
+ "series": "funny",
+ "title": "Chụp hình cả nhà",
+ "caption": "Chụp một tấm hình cả nhà gửi Bà Nội mà khó hơn đi làm 😂 Người thì nhắm mắt, đứa thì chạy mất… Nhà bạn ai chụp hình cũng nhắm mắt? Tag vào đây! 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #chuphinh",
+ "question": "Tag người chụp hình toàn nhắm mắt nhà bạn!",
+ "scenes": [
+  {
+   "set": "garden",
+   "night": false,
+   "length": 17,
+   "cast": {
+    "mia": {
+     "x": 215,
+     "face": 1
+    },
+    "me": {
+     "x": 440,
+     "face": 1
+    },
+    "noc": {
+     "x": 660,
+     "face": 1,
+     "sit": true
+    },
+    "bo": {
+     "x": 870,
+     "face": -1,
+     "hold": "phone",
+     "pose": "hold",
+     "eyes": "happy"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "bo",
+     "say",
+     "Cả nhà đứng yên! Chụp gửi Bà Nội!",
+     "Everyone hold still! A photo for Grandma!"
+    ],
+    [
+     2.5,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     2.5,
+     "me",
+     "set",
+     {
+      "mood": "grin"
+     }
+    ],
+    [
+     2.8,
+     "bo",
+     "set",
+     {
+      "eyes": "open"
+     }
+    ],
+    [
+     2.9,
+     "bo",
+     "say",
+     "Mà thiếu Bố... Bố hẹn giờ!",
+     "But I'm not in it... timer!"
+    ],
+    [
+     5.0,
+     "bo",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     5.1,
+     "bo",
+     "jump",
+     0.4
+    ],
+    [
+     5.6,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     5.7,
+     "mia",
+     "say",
+     "Một, hai, ba...",
+     "One, two, three..."
+    ],
+    [
+     7.3,
+     "bo",
+     "set",
+     {
+      "eyes": "closed"
+     }
+    ],
+    [
+     7.4,
+     "sfx",
+     "ting"
+    ],
+    [
+     7.4,
+     "fx",
+     "title",
+     "Tách!",
+     0.8
+    ],
+    [
+     8.4,
+     "me",
+     "set",
+     {
+      "brow": 1,
+      "mood": "flat"
+     }
+    ],
+    [
+     8.5,
+     "me",
+     "say",
+     "Anh nhắm mắt rồi kìa!",
+     "Your eyes were closed!"
+    ],
+    [
+     10.4,
+     "bo",
+     "set",
+     {
+      "eyes": "open",
+      "sweat": true,
+      "mood": "smile"
+     }
+    ],
+    [
+     10.5,
+     "bo",
+     "say",
+     "Lại! Lần này Bố mở to!",
+     "Again! Eyes wide open this time!"
+    ],
+    [
+     12.5,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "grin",
+      "sweat": false
+     }
+    ],
+    [
+     12.5,
+     "me",
+     "set",
+     {
+      "brow": 0,
+      "mood": "grin"
+     }
+    ],
+    [
+     12.8,
+     "noc",
+     "set",
+     {
+      "sit": false
+     }
+    ],
+    [
+     12.9,
+     "noc",
+     "face",
+     -1
+    ],
+    [
+     13.0,
+     "noc",
+     "exit",
+     -250,
+     0.9
+    ],
+    [
+     13.4,
+     "sfx",
+     "ting"
+    ],
+    [
+     13.4,
+     "fx",
+     "title",
+     "Tách!",
+     0.8
+    ],
+    [
+     14.4,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     14.5,
+     "mia",
+     "say",
+     "Nóc chạy mất tiêu rồi!",
+     "Nóc ran off!"
+    ]
+   ]
+  },
+  {
+   "set": "garden",
+   "night": false,
+   "length": 18,
+   "cast": {
+    "mia": {
+     "x": 215,
+     "face": 1
+    },
+    "me": {
+     "x": 440,
+     "face": 1
+    },
+    "noc": {
+     "x": 660,
+     "face": 1,
+     "sit": true
+    },
+    "bo": {
+     "x": 870,
+     "face": -1,
+     "hold": "phone",
+     "pose": "hold"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "bo",
+     "say",
+     "Để coi hình đẹp hông...",
+     "Let's see the photos..."
+    ],
+    [
+     2.0,
+     "bo",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     2.0,
+     "fx",
+     "mark",
+     "bo",
+     "!?",
+     1.2
+    ],
+    [
+     2.0,
+     "sfx",
+     "boing"
+    ],
+    [
+     2.4,
+     "bo",
+     "say",
+     "Ủa... nãy giờ Bố bấm quay video!",
+     "Wait... I was filming a video!"
+    ],
+    [
+     4.8,
+     "me",
+     "set",
+     {
+      "brow": 1
+     }
+    ],
+    [
+     4.9,
+     "me",
+     "say",
+     "Vậy hình đâu anh?",
+     "So where's the photo?"
+    ],
+    [
+     6.6,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "mood": "flat"
+     }
+    ],
+    [
+     6.7,
+     "bo",
+     "say",
+     "Hông có hình... mà lỡ gửi Bà rồi.",
+     "No photo... and I already sent it."
+    ],
+    [
+     9.3,
+     "sfx",
+     "ding"
+    ],
+    [
+     9.4,
+     "mia",
+     "say",
+     "Bà nhắn gì vậy Bố?",
+     "What did Grandma say?"
+    ],
+    [
+     11.2,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "sweat": false
+     }
+    ],
+    [
+     11.3,
+     "bo",
+     "say",
+     "Bà nói: coi mười lần chưa chán!",
+     "She says: watched it ten times already!"
+    ],
+    [
+     13.5,
+     "me",
+     "set",
+     {
+      "brow": 0,
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     13.5,
+     "fx",
+     "hearts",
+     "me",
+     2.0
+    ],
+    [
+     13.6,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     14.0,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     14.1,
+     "mia",
+     "say",
+     "Lần sau Mía nhắm mắt giống Bố!",
+     "Next time I'll close my eyes like Daddy!"
+    ],
+    [
+     16.3,
+     "mia",
+     "set",
+     {
+      "eyes": "closed"
+     }
+    ]
+   ]
+  }
+ ]
+}

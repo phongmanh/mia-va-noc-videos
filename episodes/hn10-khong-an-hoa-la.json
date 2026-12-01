@@ -1,0 +1,450 @@
+{
+ "id": "hn10-khong-an-hoa-la",
+ "series": "hoc-ngoan",
+ "title": "Hoa lá lạ, không bỏ miệng",
+ "lesson": "Some pretty plants, flowers and berries are poisonous and can make a child vomit or have a tummy ache. Never put leaves, flowers or berries in your mouth: ask Mom or Dad first.",
+ "caption": "Bé 3 tuổi thấy gì đẹp cũng muốn bỏ vào miệng, kể cả hoa lá ngoài vườn 🌸 Có những cây rất đẹp nhưng có độc, ăn vào bé dễ đau bụng, nôn ói. Nhà bạn dạy bé điều này thế nào? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #daycon #antoanchobe",
+ "question": "Bé nhà bạn có hay bỏ đồ lạ vào miệng không?",
+ "scenes": [
+  {
+   "set": "garden",
+   "night": false,
+   "length": 12.5,
+   "cast": {
+    "mia": {
+     "x": 330,
+     "face": -1
+    },
+    "noc": {
+     "x": 570,
+     "face": -1,
+     "sit": true
+    },
+    "me": {
+     "x": 1350,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "say",
+     "Trái đỏ trên cây kìa! Chắc ngọt lắm!",
+     "Red berries on the tree! Must be sweet!"
+    ],
+    [
+     2.6,
+     "mia",
+     "set",
+     {
+      "pose": "raise",
+      "eyes": "happy"
+     }
+    ],
+    [
+     2.7,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     3.2,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     3.9,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     4.0,
+     "mia",
+     "say",
+     "Hông với tới...",
+     "Can't reach..."
+    ],
+    [
+     5.4,
+     "mia",
+     "set",
+     {
+      "hold": "flower",
+      "pose": "hold",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     5.4,
+     "sfx",
+     "pop"
+    ],
+    [
+     5.8,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     5.9,
+     "mia",
+     "say",
+     "Vậy Mía ăn hoa thử!",
+     "Then I'll try a flower!"
+    ],
+    [
+     7.6,
+     "noc",
+     "set",
+     {
+      "sit": false,
+      "eyes": "shock"
+     }
+    ],
+    [
+     7.6,
+     "fx",
+     "mark",
+     "noc",
+     "!",
+     1.2
+    ],
+    [
+     7.8,
+     "noc",
+     "say",
+     "Đừng ăn! Mẹ ơi!",
+     "Don't eat it! Mom!"
+    ],
+    [
+     9.0,
+     "me",
+     "run",
+     800,
+     0.8
+    ],
+    [
+     10.0,
+     "me",
+     "say",
+     "Mía! Khoan, đừng bỏ vô miệng!",
+     "Mía! Wait, not in your mouth!"
+    ]
+   ]
+  },
+  {
+   "set": "garden",
+   "night": false,
+   "length": 19,
+   "cast": {
+    "mia": {
+     "x": 330,
+     "face": 1,
+     "hold": "flower",
+     "pose": "hold"
+    },
+    "noc": {
+     "x": 570,
+     "face": 1,
+     "sit": true
+    },
+    "me": {
+     "x": 800,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "say",
+     "Hoa đẹp vậy, sao hông ăn được?",
+     "It's so pretty, why can't I eat it?"
+    ],
+    [
+     2.6,
+     "me",
+     "say",
+     "Có cây rất đẹp mà có độc đó con.",
+     "Some very pretty plants are poisonous."
+    ],
+    [
+     5.2,
+     "me",
+     "say",
+     "Ăn vào là đau bụng, ói đó.",
+     "Eat them and you get a tummy ache and throw up."
+    ],
+    [
+     7.5,
+     "mia",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     7.5,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     1.0
+    ],
+    [
+     7.7,
+     "mia",
+     "say",
+     "Ói hả? Giống hôm Nóc ăn cỏ hả?",
+     "Throw up? Like when Nóc ate grass?"
+    ],
+    [
+     10.2,
+     "noc",
+     "set",
+     {
+      "eyes": "closed",
+      "mood": "sad",
+      "sweat": true
+     }
+    ],
+    [
+     10.3,
+     "noc",
+     "say",
+     "Chuyện cũ rồi mà.",
+     "That's old news."
+    ],
+    [
+     12.1,
+     "me",
+     "set",
+     {
+      "eyes": "happy"
+     }
+    ],
+    [
+     12.2,
+     "me",
+     "say",
+     "Nên lá, hoa, trái lạ...",
+     "So strange leaves, flowers, berries..."
+    ],
+    [
+     13.9,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand",
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     14.0,
+     "mia",
+     "say",
+     "...hông bỏ vô miệng!",
+     "...never go in my mouth!"
+    ],
+    [
+     14.6,
+     "fx",
+     "tip",
+     "Lá, hoa, trái lạ: không bỏ vào miệng",
+     "Muốn ăn gì, hỏi Bố Mẹ trước",
+     4.4
+    ],
+    [
+     15.6,
+     "fx",
+     "sparkle",
+     "mia",
+     1.5
+    ]
+   ]
+  },
+  {
+   "set": "garden",
+   "night": false,
+   "length": 18,
+   "cast": {
+    "noc": {
+     "x": 190,
+     "face": 1,
+     "sit": true
+    },
+    "me": {
+     "x": 405,
+     "face": 1
+    },
+    "mia": {
+     "x": 650,
+     "face": 1
+    },
+    "bo": {
+     "x": 1350,
+     "face": -1,
+     "hold": "bowl",
+     "pose": "hold",
+     "eyes": "happy",
+     "mood": "grin"
+    }
+   },
+   "events": [
+    [
+     0.1,
+     "bo",
+     "enter",
+     900,
+     1.0
+    ],
+    [
+     1.3,
+     "bo",
+     "say",
+     "Trái cây Bố rửa sạch rồi nè!",
+     "Daddy washed some fruit!"
+    ],
+    [
+     3.4,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     3.5,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     3.6,
+     "mia",
+     "say",
+     "Mẹ ơi, cái này ăn được hông?",
+     "Mom, can I eat this one?"
+    ],
+    [
+     5.9,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     6.0,
+     "me",
+     "say",
+     "Trái cây rửa sạch, ăn được con!",
+     "Washed fruit, yes you can!"
+    ],
+    [
+     8.2,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     8.4,
+     "bo",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     8.5,
+     "mia",
+     "eat",
+     2.5
+    ],
+    [
+     8.6,
+     "fx",
+     "hearts",
+     "me",
+     2.0
+    ],
+    [
+     11.2,
+     "bo",
+     "face",
+     -1
+    ],
+    [
+     11.3,
+     "bo",
+     "set",
+     {
+      "pose": "raise"
+     }
+    ],
+    [
+     11.4,
+     "bo",
+     "say",
+     "Còn trái đỏ trên cây, Bố hái thử...",
+     "And those red berries, I'll pick one..."
+    ],
+    [
+     13.8,
+     "me",
+     "set",
+     {
+      "brow": 1,
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     13.8,
+     "camera",
+     "zoom",
+     "me",
+     1.6,
+     1.6
+    ],
+    [
+     14.0,
+     "me",
+     "say",
+     "Anh cũng phải hỏi em trước!",
+     "You ask me first too!"
+    ],
+    [
+     16.0,
+     "bo",
+     "set",
+     {
+      "pose": "stand",
+      "sweat": true,
+      "mood": "flat"
+     }
+    ],
+    [
+     16.1,
+     "bo",
+     "say",
+     "Dạ... anh hỏi.",
+     "Yes ma'am... asking."
+    ]
+   ]
+  }
+ ]
+}

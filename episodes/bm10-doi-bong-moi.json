@@ -292,18 +292,18 @@
    "length": 10,
    "cast": {
     "bo": {
-     "x": 280,
+     "x": 230,
      "face": 1,
      "hold": "phone",
      "pose": "hold",
      "eyes": "happy"
     },
     "me": {
-     "x": 540,
+     "x": 560,
      "face": -1
     },
     "mia": {
-     "x": 800,
+     "x": 840,
      "face": -1
     }
    },
@@ -372,7 +372,7 @@
    "toys": [
     {
      "item": "ball",
-     "x": 410
+     "x": 380
     }
    ]
   }

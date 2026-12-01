@@ -137,18 +137,18 @@
    "length": 17,
    "cast": {
     "bo": {
-     "x": 200,
+     "x": 190,
      "face": 1,
      "sweat": true
     },
     "me": {
-     "x": 420,
+     "x": 450,
      "face": 1,
      "sweat": true,
      "mood": "flat"
     },
     "mia": {
-     "x": 650,
+     "x": 700,
      "face": -1,
      "hold": "phone",
      "pose": "hold"
@@ -246,7 +246,7 @@
      9.6,
      "noc",
      "enter",
-     880,
+     905,
      0.9
     ],
     [

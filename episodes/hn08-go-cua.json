@@ -370,20 +370,20 @@
    "length": 13,
    "cast": {
     "noc": {
-     "x": 190,
+     "x": 220,
      "face": 1,
      "sit": true
     },
     "mia": {
-     "x": 410,
+     "x": 440,
      "face": 1
     },
     "me": {
-     "x": 640,
+     "x": 665,
      "face": 1
     },
     "bo": {
-     "x": 870,
+     "x": 890,
      "face": -1,
      "sweat": true,
      "eyes": "sleepy"
