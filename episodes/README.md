@@ -95,7 +95,7 @@ Scene:
 
 ```json
 {
-  "set": "living",          // living | living_door (with bedroom door) | bathroom | kitchen | bedroom | tooth
+  "set": "living",          // living | living_door (with bedroom door) | bathroom | kitchen | bedroom | garden | tooth
   "night": true,            // window shows night (default true)
   "length": 12,             // seconds
   "cast": {                 // who is in the scene + how they start
@@ -117,6 +117,25 @@ floor is lifted so faces stay above the Facebook caption and buttons, so:
 - **Feeding**: give the feeder `"hold": "spoon"` and stand them **within ~250 px** of the eater, then `[t, "mia", "eat", 3]`:
   the spoon goes into the eater's mouth by itself. Someone eating alone gets a spoon + bowl.
 - `check` warns about all of these. Fix every warning before pushing.
+### The right place for what happens
+
+**Put every moment in the place it would really happen**, with the things it needs. Viewers notice when it's wrong.
+
+| What happens | Set |
+|---|---|
+| Sleeping, bedtime, waking up, a bedtime story, scared at night | `bedroom` (there is a bed). Bố's nap can be on the sofa in `living`. |
+| Playing outside, ball games, watering flowers, running around, a neighbour at the gate | `garden` (house front, fence, tree, flowers, grass; `"night"` works too) |
+| Eating, cooking, hot things | `kitchen` |
+| Brushing teeth, washing hands, bath | `bathroom` |
+| Playing with toys, TV, the phone, someone at the door | `living` / `living_door` |
+
+- A `sleep` of 2.5 s or more must be in the `bedroom` or `living` (the audit reports it anywhere else).
+- Someone lying in bed awake: `"inbed": true` in the cast. Get out with `[t, "mia", "set", {"inbed": false}]` (or in
+  with `true`); it is animated. Two people can be in the bed at once.
+- In the bedroom the bed covers x ≈ 150–790. While someone is in bed, keep standing people at x ≥ 820 (or briefly
+  in front of the foot of the bed) so they don't hide the sleeper's face. On the sofa (x ≈ 500–1020) do the same:
+  stand at x ≤ 350.
+
 ### Toys on the floor (+ toy box)
 
 If the story is about toys or a messy room, **show the mess**: give the scene a `"toys"` list. They sit on the floor
@@ -158,7 +177,7 @@ In `bathroom` everyone stands behind the sink counter (only the top half shows) 
 | `[t, "bo", "fall"]` / `"getup"` | Flop on the floor (tired / shocked) / get back up. |
 | `[t, "mia", "brush", 4]` | Brush teeth for 4 s (toothbrush + bubbles + sound). |
 | `[t, "mia", "eat", 3]` | Eat with a spoon for 3 s. |
-| `[t, "bo", "sleep", 3]` | Fall asleep standing (zzz + snore). |
+| `[t, "bo", "sleep", 3]` | Sleep (zzz + snore). 2.5 s or more: in the `bedroom` they get into the bed under the blanket, in the `living` room they lie on the sofa, and they get up again when it ends. Shorter: nodding off where they stand. |
 | `[t, "mia", "point", 2]` | Point forward for 2 s (Mía, Nóc). |
 | `[t, "me", "wave", 1.5]` | Wave. |
 | `[t, "mia", "hide"]` / `"show"` | Disappear / appear. |

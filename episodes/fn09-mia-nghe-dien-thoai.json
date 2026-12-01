@@ -11,19 +11,19 @@
    "length": 14,
    "cast": {
     "bo": {
-     "x": 230,
-     "face": 1,
+     "x": 760,
+     "face": -1,
      "eyes": "sleepy"
     },
     "mia": {
-     "x": 490,
-     "face": 1,
+     "x": 480,
+     "face": -1,
      "hold": "phone",
      "pose": "hold"
     },
     "me": {
-     "x": 750,
-     "face": -1
+     "x": 210,
+     "face": 1
     }
    },
    "events": [

@@ -6,6 +6,8 @@ OUT = (0.23, 0.16, 0.16)
 SKIN = (0.98, 0.84, 0.72)
 CHEEK = (1.0, 0.62, 0.62)
 W, H = 1080, 1920
+BED_X = 150            # bedroom: left edge of the headboard
+BED_RIGHT = BED_X + 640  # foot end of the blanket
 
 
 def hexc(h):
@@ -359,9 +361,11 @@ def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile"
 
 # ------------------------------------------------------------------ Mẹ Heo
 def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
-       arm_l=0.2, arm_r=-0.2, brow=0.0, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0):
+       arm_l=0.2, arm_r=-0.2, brow=0.0, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0,
+       lie=0.0):
     cr.save()
     cr.translate(x, y)
+    cr.rotate(lie * -math.pi / 2)
     cr.scale(s * face, s)
     bob = math.sin(t * 2.6 + 1) * 3
     lx = math.sin(step) * 20
@@ -848,23 +852,102 @@ def bedroom(cr, night=True):
     cr.rectangle(0, 1350, W, H - 1350)
     cr.set_source_rgb(*hexc("#B9A3D6"))
     cr.fill()
-    # bed
-    rrect(cr, 60, 900, 120, 520, 20)
+    # bed (BED_X = left edge of the headboard)
+    bx = BED_X
+    rrect(cr, bx, 900, 120, 520, 20)
     shape(cr, hexc("#C99466"), 7)
-    rrect(cr, 80, 1130, 620, 240, 30)
+    rrect(cr, bx + 20, 1130, 600, 240, 30)
     shape(cr, hexc("#FFFFFF"), 7)
-    rrect(cr, 260, 1120, 460, 260, 30)
+    rrect(cr, bx + 200, 1120, 440, 260, 30)
     shape(cr, hexc("#8EC5FF"), 7)
-    rrect(cr, 110, 1060, 160, 90, 40)
+    rrect(cr, bx + 50, 1060, 160, 90, 40)
     shape(cr, hexc("#FFF6D6"), 6)
     # night lamp
-    rrect(cr, 820, 1180, 160, 170, 12)
+    rrect(cr, 860, 1180, 140, 170, 12)
     shape(cr, hexc("#C99466"), 6)
-    ell(cr, 900, 1120, 60, 50, hexc("#FFE08A") if night else hexc("#FFF2C4"), 6)
+    ell(cr, 930, 1120, 56, 48, hexc("#FFE08A") if night else hexc("#FFF2C4"), 6)
     if night:
-        cr.arc(900, 1120, 160, 0, 2 * math.pi)
+        cr.arc(930, 1120, 160, 0, 2 * math.pi)
         cr.set_source_rgba(1, 0.92, 0.6, 0.18)
         cr.fill()
+
+
+def blanket(cr, x0, x1, top, a=1.0):
+    """Blanket over someone in bed (drawn over the sleeper, so only the head shows)."""
+    cr.push_group()
+    rrect(cr, x0, top, x1 - x0, 1380 - top, 34)
+    shape(cr, hexc("#8EC5FF"), 7)
+    for i, k in enumerate(range(int(x0) + 70, int(x1) - 40, 110)):   # little stars on it
+        ell(cr, k, top + 70 + (i % 2) * 70, 11, 11, hexc("#FFF6D6"), 0)
+    line(cr, [(x0 + 18, top + 34), (x1 - 18, top + 34)], 5, hexc("#6FAEF0"))   # folded edge
+    cr.pop_group_to_source()
+    cr.paint_with_alpha(a)
+
+
+def garden(cr, night=False):
+    """Front garden: sky, house wall with the door on the right, fence, tree, flowers, grass."""
+    cr.set_source_rgb(*(hexc("#2C3E73") if night else hexc("#BFE6FA")))
+    cr.paint()
+    if night:
+        ell(cr, 200, 300, 55, 55, hexc("#FFF2B0"), 0)
+        for sx, sy in ((420, 200), (640, 380), (300, 520), (560, 160), (120, 640)):
+            ell(cr, sx, sy, 6, 6, (1, 1, 0.85), 0)
+    else:
+        ell(cr, 190, 290, 70, 70, hexc("#FFD25A"), 0)
+        for cx, cy, r in ((450, 260, 1.0), (640, 470, 0.8)):
+            ell(cr, cx, cy, 90 * r, 36 * r, (1, 1, 1), 0)
+            ell(cr, cx + 50 * r, cy - 20 * r, 60 * r, 34 * r, (1, 1, 1), 0)
+    # house wall + door (right side)
+    rrect(cr, 760, 380, 400, 1000, 10)
+    shape(cr, hexc("#FBE7D6"), 8)
+    cr.move_to(720, 400)
+    cr.line_to(960, 230)
+    cr.line_to(1200, 400)
+    cr.close_path()
+    shape(cr, hexc("#E0795A"), 8)
+    rrect(cr, 830, 860, 200, 500, 14)
+    shape(cr, hexc("#B9845A"), 8)
+    ell(cr, 860, 1110, 12, 12, hexc("#F5C542"), 4)
+    window(cr, 850, 520, 180, 200, night)
+    # tree (left)
+    rrect(cr, 150, 760, 70, 600, 20)
+    shape(cr, hexc("#9A6B47"), 7)
+    for cx, cy, r in ((185, 640, 170), (90, 760, 110), (290, 760, 120)):
+        ell(cr, cx, cy, r, r * 0.9, hexc("#7CC36A") if not night else hexc("#4F8A4A"), 7)
+    for ax, ay in ((130, 600), (240, 690), (90, 790), (300, 800)):
+        ell(cr, ax, ay, 14, 14, hexc("#F2685E"), 4)
+    # fence
+    for i in range(0, 760, 70):
+        cr.move_to(i + 10, 1350)
+        cr.line_to(i + 10, 1130)
+        cr.line_to(i + 32, 1100)
+        cr.line_to(i + 54, 1130)
+        cr.line_to(i + 54, 1350)
+        cr.close_path()
+        shape(cr, hexc("#FFF8EC"), 6)
+    for fy in (1170, 1290):
+        rrect(cr, 0, fy, 770, 24, 6)
+        shape(cr, hexc("#FFF8EC"), 6)
+    # grass + path to the door
+    cr.rectangle(0, 1350, W, H - 1350)
+    cr.set_source_rgb(*(hexc("#8FD27A") if not night else hexc("#4E7F4A")))
+    cr.fill()
+    cr.move_to(840, 1350)
+    cr.line_to(1020, 1350)
+    cr.line_to(1120, H)
+    cr.line_to(760, H)
+    cr.close_path()
+    shape(cr, hexc("#E8D6BE"), 0)
+    for gx, gy in ((80, 1420), (300, 1480), (520, 1400), (180, 1620), (640, 1560), (420, 1700), (90, 1820)):
+        line(cr, [(gx, gy), (gx + 8, gy - 22), (gx + 16, gy)], 4, hexc("#5FA84E"))
+    # flower bed along the fence
+    for i, fx in enumerate(range(40, 740, 85)):
+        col = ("#F06BA8", "#FFD25A", "#FF8A5B", "#B78CF2")[i % 4]
+        line(cr, [(fx, 1370), (fx, 1320)], 5, hexc("#5FA84E"))
+        for k in range(5):
+            a = k * 2 * math.pi / 5
+            ell(cr, fx + math.cos(a) * 13, 1312 + math.sin(a) * 13, 10, 10, hexc(col), 3)
+        ell(cr, fx, 1312, 8, 8, hexc("#FFF2B0"), 3)
 
 
 # ------------------------------------------------------------------ inside the mouth (tooth close-up)

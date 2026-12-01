@@ -14,7 +14,8 @@
      "x": 620,
      "face": -1,
      "eyes": "shock",
-     "mood": "flat"
+     "mood": "flat",
+     "inbed": true
     }
    },
    "events": [
@@ -30,6 +31,14 @@
      "mia",
      "!",
      1.0
+    ],
+    [
+     0.8,
+     "mia",
+     "set",
+     {
+      "inbed": false
+     }
     ],
     [
      1.4,

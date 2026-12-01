@@ -27,9 +27,16 @@ SERIES = {
     "bo-hay-me": ("Bố hay Mẹ?", "#F08A3C"),
 }
 MAX_LENGTH = 150             # hard stop: well under YouTube's 3-minute Shorts limit
-SETS = ("living", "living_door", "bathroom", "kitchen", "bedroom", "tooth")
+SETS = ("living", "living_door", "bathroom", "kitchen", "bedroom", "garden", "tooth")
 # feet y on each set; scale per actor; head height (for camera / marks)
-FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "bedroom": 1700, "bathroom": 1540, "tooth": 1700}
+FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "bedroom": 1700, "garden": 1700, "bathroom": 1540, "tooth": 1700}
+# Where people sleep: a "sleep" of SLEEP_MIN seconds or more puts them in the bed (bedroom) or on the sofa
+# (living room). head_x = where the head rests, y = body line, slot = shift for a 2nd/3rd person.
+# A shorter "sleep" is nodding off where they stand.
+BEDS = {"bedroom": dict(head_x=C.BED_X + 140, y=1200, slot=(70, -62), blanket=True),
+        "living": dict(head_x=565, y=1110, slot=(0, 0), blanket=False)}
+SLEEP_MIN = 2.5
+BED_EASE = 0.6
 ACTOR_DY = {"me": -40, "bo": 0, "mia": 30, "noc": 100}
 SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.05, "noc": 1.05}
 BATH_SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.15, "noc": 1.25}
@@ -79,7 +86,8 @@ AUDIT_RULES = [
     ("toy car", r"xe đồ chơi|xe hơi", {"car"}, 0),
     ("duck", r"con vịt", {"duck"}, 0),
     ("blocks", r"xếp hình|khối gỗ", {"blocks"}, 0),
-    ("bedroom", r"lên giường", {"set:bedroom"}, 1),
+    ("bedroom", r"lên giường|giường", {"set:bedroom"}, 1),
+    ("garden", r"\bvườn\b|ngoài sân|ra sân|\bsân\b|ra ngoài chơi|tưới cây|tưới hoa", {"set:garden"}, 0),
 ]
 TOY_Y = 1735                 # where floor toys sit (just in front of the sofa, behind people's feet)
 TOY_FLY = 0.55               # seconds a toy takes to fly into the toy box
@@ -204,6 +212,15 @@ class Episode:
                         out.append(f"scene {si + 1}: \"{text}\" talks about {label}, but there is no "
                                    f"{' / '.join(sorted(need))} on screen")
                     break   # one finding per line is enough
+        # sleeping must happen in a bed or on the sofa (a short nod-off standing up is fine)
+        if "bed" not in ok:
+            for si, sc in enumerate(self.scenes):
+                for ev in sc.get("events", []):
+                    if len(ev) > 2 and ev[2] == "sleep" and ev[1] != "noc":
+                        dur = float(ev[3]) if len(ev) > 3 else 3
+                        if dur >= SLEEP_MIN and sc.get("set") not in BEDS:
+                            out.append(f"scene {si + 1}: {ev[1]} sleeps {dur:g}s in the {sc.get('set')}, where "
+                                       f"there is no bed or sofa (use set bedroom or living)")
         return out
 
     def check(self, with_voice=True):
@@ -338,7 +355,7 @@ class Actor:
         self.name = name
         self.s = dict(x=540, face=1, pose="stand", eyes="sleepy" if name == "bo" else "open", mood="smile",
                       hold=None, brow=0.0, sweat=False, crown=False, chin=0.0, lie=0.0, point=False,
-                      visible=True, dy=0.0, teeth=False, sit=False)
+                      visible=True, dy=0.0, teeth=False, sit=False, inbed=False)
         self.s.update(start)
         self.set_name = set_name
         self.events = []
@@ -346,6 +363,8 @@ class Actor:
     def state(self, t):
         s = dict(self.s)
         s.update(move=None, shake=0.0, step=0.0, jump=0.0, brushing=False, talk=0.0, eating=False, sleeping=False)
+        can_bed = self.set_name in BEDS and self.name != "noc"
+        bed = 1.0 if (s["inbed"] and can_bed) else 0.0
         for ev in self.events:
             et, verb, args = ev[0], ev[2], ev[3:]
             if et > t:
@@ -368,6 +387,9 @@ class Actor:
             elif verb == "face":
                 s["face"] = 1 if args[0] in (1, "right") else -1
             elif verb == "set":
+                if "inbed" in args[0] and can_bed:   # get into / out of bed smoothly
+                    b0, b1 = bed, 1.0 if args[0]["inbed"] else 0.0
+                    bed = lerp(b0, b1, ease(seg(t, et, et + BED_EASE)))
                 s.update(args[0])
             elif verb == "shake":
                 if t < et + float(args[0] if args else 0.6):
@@ -388,8 +410,13 @@ class Actor:
                 if t < et + float(args[0] if args else 3):
                     s["eating"] = True
             elif verb == "sleep":
-                if t < et + float(args[0] if args else 3):
+                dur = float(args[0] if args else 3)
+                if t < et + dur:
                     s["sleeping"] = True
+                if can_bed and dur >= SLEEP_MIN and not s["inbed"]:
+                    u_in = 1.0 if et < 0.05 else ease(seg(t, et, et + BED_EASE))
+                    u_out = 1 - ease(seg(t, et + dur, et + dur + BED_EASE))
+                    bed = max(bed, min(u_in, u_out))
             elif verb == "point":
                 s["point"] = t < et + float(args[0] if args else 2)
             elif verb == "wave":
@@ -400,6 +427,7 @@ class Actor:
                 s["visible"] = False
             elif verb == "show":
                 s["visible"] = True
+        s["bed"] = bed if s["visible"] else 0.0
         return s
 
 
@@ -660,7 +688,8 @@ class Renderer:
             night = sc.get("night", True)
             {"living": lambda: C.living_room(c, False, night), "living_door": lambda: C.living_room(c, True, night),
              "bathroom": lambda: C.bathroom(c), "kitchen": lambda: C.kitchen(c, night),
-             "bedroom": lambda: C.bedroom(c, night), "tooth": lambda: C.mouth_bg(c)}[sc["set"]]()
+             "bedroom": lambda: C.bedroom(c, night), "garden": lambda: C.garden(c, night),
+             "tooth": lambda: C.mouth_bg(c)}[sc["set"]]()
             self.bg[key] = s
         return self.bg[key]
 
@@ -707,6 +736,36 @@ class Renderer:
             u, side = abs(s["lie"]), (1 if s["lie"] > 0 else -1)
             hx, hy = lerp(hx, x - side * HEAD[a.name] * scale * 0.95, u), lerp(hy, y - 90 * scale, u)
         return hx, hy
+
+    def placed(self, a, t, set_name):
+        """An actor's state with the bed/sofa move applied (for marks, zzz and the camera)."""
+        frame = getattr(self, "_frame", None)
+        if frame and frame[0] == (t, set_name) and a.name in frame[1]:
+            return frame[1][a.name]
+        return a.state(t)
+
+    def to_bed(self, states, order, set_name):
+        """Move everyone who is in bed (or getting in) onto the bed / sofa. Returns them back-to-front."""
+        bed = BEDS.get(set_name)
+        who = [n for n in order if states[n].get("bed", 0) > 0]
+        if not bed or not who:
+            return []
+        out = []
+        for k, n in enumerate(who):
+            st, u = states[n], states[n]["bed"]
+            scale = SCALE[n] * st.get("scale", 1.0)
+            hx = bed["head_x"] + bed["slot"][0] * k
+            by = bed["y"] + bed["slot"][1] * k
+            fx = hx + HEAD[n] * scale * 0.95
+            st["x"] = lerp(st["x"], fx, u)
+            st["dy"] = lerp(st["dy"], by - FLOOR[set_name] - ACTOR_DY[n], u)
+            st["lie"] = lerp(st["lie"], 1.0, u)
+            st["face"] = 1
+            st["by"] = by
+            st["pose"] = "stand"
+            st["move"] = None
+            out.append((k, n))
+        return [n for k, n in sorted(out, reverse=True)]
 
     def draw_actor(self, cr, a: Actor, s, t, abs_t, set_name, feed=None, fed=False):
         if not s["visible"]:
@@ -763,7 +822,7 @@ class Renderer:
             ey = {"sleepy": "closed", "smug": "open"}.get(eyes, eyes)
             C.me(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brow=s["brow"],
                  brush=spoon_ang, hold=hold, item_s=spoon_s, hips=s["pose"] == "hips" and not s["move"] and not hold,
-                 step=s["step"], sweat=s["sweat"], **common)
+                 step=s["step"], sweat=s["sweat"], lie=s["lie"], **common)
         elif a.name == "mia":
             ey = {"sleepy": "closed", "smug": "happy"}.get(eyes, eyes)
             C.mia(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brush=ang,
@@ -814,7 +873,7 @@ class Renderer:
                 tx, ty = target
             else:
                 a = actors[target]
-                tx, ty = self.head(a, a.state(t), set_name)
+                tx, ty = self.head(a, self.placed(a, t, set_name), set_name)
                 ty += 120
             z, cx, cy = lerp(z0, max(zz, z0), u), lerp(cx0, tx, u), lerp(cy0, ty, u)
         cr.translate(540, 960)
@@ -858,7 +917,7 @@ class Renderer:
             if who not in actors:
                 continue
             ac = actors[who]
-            st = ac.state(t)
+            st = self.placed(ac, t, set_name)
             if not st["visible"]:
                 continue
             hx, hy = self.head(ac, st, set_name)
@@ -994,6 +1053,9 @@ class Renderer:
             si = max(i for i, st in enumerate(ep.starts) if st <= abs_t)
             sc, actors, order, other = self.scenes[si]
             t = abs_t - ep.starts[si]
+            states = {n: actors[n].state(t) for n in order}
+            in_bed = self.to_bed(states, order, sc["set"])
+            self._frame = ((t, sc["set"]), states)
             cr.save()
             self.camera(cr, other, actors, t, sc["set"])
             cr.set_source_surface(self.background(sc))
@@ -1002,10 +1064,9 @@ class Renderer:
             if sc["set"] == "tooth":
                 self.draw_tooth(cr, sc, t)
             self.draw_toys(cr, sc, other, t)
-            states = {n: actors[n].state(t) for n in order}
             for n in order:   # fall away from the nearest person
                 st = states[n]
-                if st["lie"]:
+                if st["lie"] and n not in in_bed:
                     others = [states[m]["x"] for m in order if m != n and states[m]["visible"]]
                     # room on each side (frame edge counts as a wall)
                     left = min([st["x"] - ox for ox in others if ox < st["x"]] + [st["x"] - SAFE_X[0] + 120])
@@ -1013,7 +1074,17 @@ class Renderer:
                     if right > left:
                         st["lie"] = -st["lie"]
             feeds = self.feeding(actors, states, sc["set"])
+            bed = BEDS.get(sc["set"])
+            for n in in_bed:      # sleepers first (back of the bed first), then the blanket over them
+                self.draw_actor(cr, actors[n], states[n], t, abs_t, sc["set"])
+            if in_bed and bed["blanket"]:
+                for n in in_bed:
+                    st = states[n]
+                    hx, hy = self.head(actors[n], st, sc["set"])
+                    C.blanket(cr, hx + 70, C.BED_RIGHT, st["by"] - 75, min(1.0, st["bed"] * 1.6))
             for n in order:
+                if n in in_bed:
+                    continue
                 feed = None
                 if n in feeds:
                     e = feeds[n]
