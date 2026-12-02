@@ -24,7 +24,8 @@
     "me": {
      "x": 680,
      "face": -1,
-     "pose": "hips"
+     "pose": "hold",
+     "hold": "bowl"
     }
    },
    "events": [

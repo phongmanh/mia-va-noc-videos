@@ -1,0 +1,554 @@
+{
+ "id": "bm11-goi-vo-nha",
+ "series": "bo-hay-me",
+ "title": "Gọi Mía vô nhà",
+ "caption": "Trời tối rồi mà con chưa chịu vô nhà: Bố thì rủ thi chạy, Mẹ thì rủ \"chào vườn\" 🌙 Nhà bạn gọi bé vô nhà kiểu Bố hay kiểu Mẹ? 👇\n#MiaVaNoc #BoHayMe #hoathinh #daycon #nuoicon",
+ "question": "Gọi bé vô nhà: kiểu Bố hay kiểu Mẹ?",
+ "audit_ok": {
+  "flower": "the garden set has a row of flowers along the fence; Mía says goodnight to those"
+ },
+ "scenes": [
+  {
+   "set": "garden",
+   "night": true,
+   "length": 7.5,
+   "cast": {
+    "mia": {
+     "x": 380,
+     "face": 1,
+     "hold": "ball",
+     "pose": "hold",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 640,
+     "face": -1
+    },
+    "me": {
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "noc",
+     "jump",
+     0.5
+    ],
+    [
+     0.3,
+     "me",
+     "say",
+     "Mía ơi, tối rồi! Vô nhà tắm nè!",
+     "Mía, it's dark! Come in for your bath!"
+    ],
+    [
+     2.7,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     2.8,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     2.9,
+     "mia",
+     "say",
+     "Hông! Mía chơi với Nóc nữa!",
+     "No! I want to play with Nóc more!"
+    ],
+    [
+     5.6,
+     "fx",
+     "title",
+     "Bố gọi con vô...",
+     1.7
+    ]
+   ]
+  },
+  {
+   "set": "garden",
+   "night": true,
+   "length": 17,
+   "cast": {
+    "mia": {
+     "x": 300,
+     "face": 1,
+     "hold": "ball",
+     "pose": "hold"
+    },
+    "noc": {
+     "x": 520,
+     "face": 1,
+     "sit": true
+    },
+    "bo": {
+     "x": 1350,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.1,
+     "bo",
+     "walk",
+     760,
+     1.2
+    ],
+    [
+     1.4,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     1.5,
+     "bo",
+     "say",
+     "Thi chạy! Ai vô nhà trước là thắng!",
+     "A race! First one inside wins!"
+    ],
+    [
+     4.0,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     4.1,
+     "mia",
+     "say",
+     "Mía thắng cho coi!",
+     "I'm gonna win!"
+    ],
+    [
+     5.6,
+     "bo",
+     "say",
+     "Một, hai... ba!",
+     "One, two... three!"
+    ],
+    [
+     7.2,
+     "mia",
+     "run",
+     1350,
+     1.0
+    ],
+    [
+     7.3,
+     "noc",
+     "set",
+     {
+      "sit": false
+     }
+    ],
+    [
+     7.4,
+     "noc",
+     "run",
+     1350,
+     1.0
+    ],
+    [
+     7.6,
+     "bo",
+     "face",
+     1
+    ],
+    [
+     7.7,
+     "bo",
+     "walk",
+     820,
+     1.2
+    ],
+    [
+     9.0,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "eyes": "sleepy",
+      "mood": "flat"
+     }
+    ],
+    [
+     9.2,
+     "bo",
+     "say",
+     "Hộc... hộc... Bố thua rồi.",
+     "Huff... huff... I lost."
+    ],
+    [
+     11.2,
+     "mia",
+     "run",
+     240,
+     1.0
+    ],
+    [
+     12.3,
+     "bo",
+     "face",
+     -1
+    ],
+    [
+     12.4,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     12.4,
+     "mia",
+     "say",
+     "Vô rồi! Giờ thi lại nha Bố!",
+     "I was inside! Let's race again, Daddy!"
+    ],
+    [
+     14.6,
+     "bo",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     14.6,
+     "fx",
+     "mark",
+     "bo",
+     "!?",
+     1.0
+    ],
+    [
+     14.8,
+     "bo",
+     "fall"
+    ],
+    [
+     15.5,
+     "fx",
+     "title",
+     "Mẹ gọi con vô...",
+     1.5
+    ]
+   ]
+  },
+  {
+   "set": "garden",
+   "night": true,
+   "length": 21,
+   "cast": {
+    "noc": {
+     "x": 200,
+     "face": 1,
+     "sit": true
+    },
+    "mia": {
+     "x": 430,
+     "face": 1,
+     "hold": "ball",
+     "pose": "hold"
+    },
+    "me": {
+     "x": 1350,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.1,
+     "me",
+     "walk",
+     700,
+     1.2
+    ],
+    [
+     1.4,
+     "me",
+     "say",
+     "Trời tối rồi. Mình chào vườn rồi vô nha?",
+     "It's dark now. Let's say goodnight to the garden?"
+    ],
+    [
+     4.2,
+     "mia",
+     "set",
+     {
+      "eyes": "open"
+     }
+    ],
+    [
+     4.3,
+     "mia",
+     "say",
+     "Chào vườn là sao Mẹ?",
+     "Say goodnight to the garden?"
+    ],
+    [
+     6.2,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     6.3,
+     "me",
+     "wave",
+     1.6
+    ],
+    [
+     6.4,
+     "me",
+     "say",
+     "Cây ơi, ngủ ngon nha!",
+     "Goodnight, tree!"
+    ],
+    [
+     8.2,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     8.4,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     8.5,
+     "mia",
+     "say",
+     "Cây ơi, ngủ ngon! Hoa ơi, ngủ ngon!",
+     "Goodnight, tree! Goodnight, flowers!"
+    ],
+    [
+     11.0,
+     "noc",
+     "set",
+     {
+      "sit": false
+     }
+    ],
+    [
+     11.1,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     11.3,
+     "noc",
+     "say",
+     "Cỏ cũng ngủ ngon.",
+     "Goodnight, grass too."
+    ],
+    [
+     13.0,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     13.2,
+     "mia",
+     "say",
+     "Còn bóng... ngủ với Mía nha?",
+     "And the ball... sleeps with me?"
+    ],
+    [
+     15.4,
+     "me",
+     "say",
+     "Ừ, bóng vô nhà với con.",
+     "Yes, the ball comes in with you."
+    ],
+    [
+     17.4,
+     "fx",
+     "hearts",
+     "mia",
+     1.6
+    ],
+    [
+     17.6,
+     "me",
+     "face",
+     1
+    ],
+    [
+     17.8,
+     "me",
+     "walk",
+     1350,
+     2.2
+    ],
+    [
+     18.0,
+     "mia",
+     "walk",
+     1350,
+     2.4
+    ],
+    [
+     18.3,
+     "noc",
+     "walk",
+     1350,
+     2.4
+    ]
+   ]
+  },
+  {
+   "set": "garden",
+   "night": true,
+   "length": 13,
+   "cast": {
+    "bo": {
+     "x": 820,
+     "face": -1,
+     "lie": 1,
+     "eyes": "closed",
+     "mood": "flat",
+     "sweat": true
+    },
+    "mia": {
+     "x": 1350,
+     "face": -1
+    },
+    "me": {
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "fx",
+     "zzz",
+     "bo",
+     2.0
+    ],
+    [
+     0.3,
+     "sfx",
+     "snore"
+    ],
+    [
+     2.3,
+     "me",
+     "say",
+     "Anh ơi! Chào vườn rồi vô nhà nha!",
+     "Honey! Say goodnight and come inside!"
+    ],
+    [
+     4.9,
+     "bo",
+     "set",
+     {
+      "eyes": "sleepy"
+     }
+    ],
+    [
+     5.0,
+     "bo",
+     "say",
+     "Cỏ ơi... ngủ ngon...",
+     "Goodnight... grass..."
+    ],
+    [
+     6.6,
+     "mia",
+     "run",
+     900,
+     0.9
+    ],
+    [
+     7.6,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     7.7,
+     "mia",
+     "say",
+     "Bố ơi! Thi chạy vô nhà nè!",
+     "Daddy! Race you inside!"
+    ],
+    [
+     9.7,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     9.8,
+     "mia",
+     "run",
+     1350,
+     0.8
+    ],
+    [
+     9.9,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": false
+     }
+    ],
+    [
+     10.0,
+     "bo",
+     "getup"
+    ],
+    [
+     10.6,
+     "bo",
+     "say",
+     "Ê! Chờ Bố với!",
+     "Hey! Wait for me!"
+    ],
+    [
+     11.9,
+     "bo",
+     "face",
+     1
+    ],
+    [
+     12.0,
+     "bo",
+     "run",
+     1350,
+     1.0
+    ]
+   ]
+  }
+ ]
+}
