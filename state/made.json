@@ -115,5 +115,23 @@
     "video_id": "1887328595784613",
     "cover": true,
     "youtube_id": "22FXl9W0d3Y"
+  },
+  "hn07-do-nong": {
+    "slot": "2026-12-05T07:00:00+07:00",
+    "video_id": "2207229066816898",
+    "cover": true,
+    "youtube_id": "HLW2up7Dt-s"
+  },
+  "fn07-ai-lam-do": {
+    "slot": "2026-12-05T12:00:00+07:00",
+    "video_id": "1912272389951454",
+    "cover": true,
+    "youtube_id": "V1KhmU_3oYc"
+  },
+  "bm08-mia-tu-dau-ra": {
+    "slot": "2026-12-05T18:00:00+07:00",
+    "video_id": "1703191904722899",
+    "cover": true,
+    "youtube_id": "LgCYJnXmNWM"
   }
 }
