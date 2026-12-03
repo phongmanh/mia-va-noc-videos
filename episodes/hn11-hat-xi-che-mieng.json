@@ -1,0 +1,520 @@
+{
+ "id": "hn11-hat-xi-che-mieng",
+ "series": "hoc-ngoan",
+ "title": "Hắt xì, che khuỷu tay",
+ "lesson": "When you cough or sneeze, germs fly far and can make others sick. Cover your mouth and nose with your elbow (not your hand), then wash your hands with soap.",
+ "caption": "Bé sổ mũi là hắt xì thẳng vào chén cơm của cả nhà 🤧 Một cái hắt xì bay xa hơn mình nghĩ, nên dạy bé che vào khuỷu tay, không che bằng bàn tay. Bé nhà bạn đã biết che khi ho, hắt xì chưa? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #daycon #suckhoe",
+ "question": "Bé nhà bạn đã biết che khi ho, hắt xì chưa?",
+ "scenes": [
+  {
+   "set": "kitchen",
+   "night": false,
+   "length": 11,
+   "cast": {
+    "me": {
+     "x": 200,
+     "face": 1
+    },
+    "mia": {
+     "x": 440,
+     "face": 1,
+     "eyes": "sleepy",
+     "mood": "flat"
+    },
+    "bo": {
+     "x": 830,
+     "face": -1,
+     "pose": "hold",
+     "hold": "bowl",
+     "eyes": "happy"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "bo",
+     "eat",
+     1.8
+    ],
+    [
+     0.4,
+     "mia",
+     "set",
+     {
+      "eyes": "closed",
+      "mood": "grin"
+     }
+    ],
+    [
+     0.5,
+     "mia",
+     "say",
+     "Hắt... hắt...",
+     "Ah... ah..."
+    ],
+    [
+     2.2,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     2.2,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     2.3,
+     "mia",
+     "say",
+     "Hắt xì!",
+     "Achoo!"
+    ],
+    [
+     2.5,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true
+     }
+    ],
+    [
+     2.5,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     1.2
+    ],
+    [
+     3.6,
+     "bo",
+     "say",
+     "Ngay chén cơm của Bố luôn!",
+     "Right into my rice bowl!"
+    ],
+    [
+     5.6,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     5.7,
+     "mia",
+     "say",
+     "Hắt xì thì nó bay ra mà...",
+     "Sneezes just fly out..."
+    ],
+    [
+     7.6,
+     "me",
+     "set",
+     {
+      "brow": 0.7
+     }
+    ],
+    [
+     7.7,
+     "me",
+     "say",
+     "Con sổ mũi, nhớ che lại nha.",
+     "You've got a runny nose, cover it."
+    ],
+    [
+     9.6,
+     "mia",
+     "shake",
+     0.5
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 30,
+   "toys": [
+    {
+     "item": "blocks",
+     "x": 390
+    },
+    {
+     "item": "teddy",
+     "x": 640
+    }
+   ],
+   "cast": {
+    "me": {
+     "x": 220,
+     "face": 1
+    },
+    "mia": {
+     "x": 510,
+     "face": 1
+    },
+    "bo": {
+     "x": 800,
+     "face": -1,
+     "eyes": "sleepy",
+     "sweat": true,
+     "mood": "flat"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Hai ngày sau...",
+     1.6
+    ],
+    [
+     1.8,
+     "bo",
+     "set",
+     {
+      "eyes": "closed"
+     }
+    ],
+    [
+     1.9,
+     "bo",
+     "say",
+     "Hắt xì! Hắt xì!",
+     "Achoo! Achoo!"
+    ],
+    [
+     3.6,
+     "bo",
+     "set",
+     {
+      "eyes": "sleepy"
+     }
+    ],
+    [
+     3.8,
+     "mia",
+     "say",
+     "Bố cũng hắt xì giống Mía!",
+     "Daddy sneezes like me!"
+    ],
+    [
+     5.8,
+     "me",
+     "say",
+     "Vi trùng từ con bay qua Bố đó.",
+     "Your germs flew over to Daddy."
+    ],
+    [
+     8.0,
+     "me",
+     "say",
+     "Hắt xì một cái, bay xa lắm.",
+     "One sneeze flies really far."
+    ],
+    [
+     10.2,
+     "mia",
+     "set",
+     {
+      "mood": "sad",
+      "eyes": "open"
+     }
+    ],
+    [
+     10.3,
+     "mia",
+     "say",
+     "Tại Mía hả...",
+     "Is it my fault..."
+    ],
+    [
+     12.2,
+     "me",
+     "set",
+     {
+      "pose": "hug",
+      "mood": "smile"
+     }
+    ],
+    [
+     12.3,
+     "me",
+     "say",
+     "Con đâu có biết. Giờ biết rồi nè.",
+     "You didn't know. Now you do."
+    ],
+    [
+     14.6,
+     "me",
+     "set",
+     {
+      "pose": "cheek"
+     }
+    ],
+    [
+     14.7,
+     "me",
+     "say",
+     "Muốn hắt xì, che vô khuỷu tay.",
+     "Need to sneeze? Cover with your elbow."
+    ],
+    [
+     17.0,
+     "mia",
+     "set",
+     {
+      "mood": "smile"
+     }
+    ],
+    [
+     17.1,
+     "mia",
+     "say",
+     "Sao hông che bằng bàn tay?",
+     "Why not with my hand?"
+    ],
+    [
+     19.0,
+     "me",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     19.1,
+     "me",
+     "say",
+     "Tay cầm đồ chơi, vi trùng dính lên đó.",
+     "Hands touch toys, germs stick there."
+    ],
+    [
+     21.6,
+     "fx",
+     "tip",
+     "Ho, hắt xì: che vào khuỷu tay",
+     "rồi rửa tay với xà phòng",
+     4.5
+    ],
+    [
+     22.0,
+     "mia",
+     "set",
+     {
+      "pose": "cheek",
+      "eyes": "closed"
+     }
+    ],
+    [
+     22.2,
+     "mia",
+     "say",
+     "Như vầy hả Mẹ? Hắt xì!",
+     "Like this, Mom? Achoo!"
+    ],
+    [
+     24.6,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     24.6,
+     "fx",
+     "sparkle",
+     "mia",
+     1.4
+    ],
+    [
+     25.0,
+     "me",
+     "say",
+     "Đúng rồi! Giỏi quá!",
+     "That's it! Well done!"
+    ],
+    [
+     26.8,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "smile"
+     }
+    ],
+    [
+     26.9,
+     "bo",
+     "say",
+     "Bố cũng học nữa.",
+     "I'm learning too."
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 17,
+   "cast": {
+    "mia": {
+     "x": 260,
+     "face": 1
+    },
+    "noc": {
+     "x": 520,
+     "face": 1,
+     "sit": true
+    },
+    "bo": {
+     "x": 790,
+     "face": -1,
+     "eyes": "open"
+    }
+   },
+   "events": [
+    [
+     0.3,
+     "bo",
+     "set",
+     {
+      "eyes": "closed",
+      "mood": "grin"
+     }
+    ],
+    [
+     0.4,
+     "bo",
+     "say",
+     "Hắt... hắt...",
+     "Ah... ah..."
+    ],
+    [
+     1.9,
+     "mia",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     1.9,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     1.0
+    ],
+    [
+     2.1,
+     "mia",
+     "point",
+     1.5
+    ],
+    [
+     2.2,
+     "mia",
+     "say",
+     "Bố! Khuỷu tay!",
+     "Daddy! Your elbow!"
+    ],
+    [
+     3.8,
+     "bo",
+     "set",
+     {
+      "pose": "cheek"
+     }
+    ],
+    [
+     4.0,
+     "bo",
+     "say",
+     "Xì!",
+     "Choo!"
+    ],
+    [
+     5.0,
+     "bo",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     5.2,
+     "noc",
+     "set",
+     {
+      "sit": false,
+      "eyes": "smug",
+      "chin": 0.8
+     }
+    ],
+    [
+     5.3,
+     "noc",
+     "say",
+     "Boss che bằng tai.",
+     "Boss covers with his ears."
+    ],
+    [
+     7.4,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     7.5,
+     "bo",
+     "say",
+     "Che xong, mình đi rửa tay nha.",
+     "Covered. Now let's wash hands."
+    ],
+    [
+     10.0,
+     "mia",
+     "say",
+     "Bố rửa trước! Mía đếm!",
+     "You first, Daddy! I'll count!"
+    ],
+    [
+     12.4,
+     "bo",
+     "walk",
+     1350,
+     2.2
+    ],
+    [
+     12.6,
+     "mia",
+     "run",
+     1350,
+     1.8
+    ],
+    [
+     13.0,
+     "noc",
+     "exit",
+     1350,
+     2.0
+    ]
+   ]
+  }
+ ]
+}

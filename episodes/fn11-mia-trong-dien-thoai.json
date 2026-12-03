@@ -1,0 +1,468 @@
+{
+ "id": "fn11-mia-trong-dien-thoai",
+ "series": "funny",
+ "title": "Mía trồng điện thoại",
+ "caption": "Bố dạy: \"Trồng một cái, mai ra nhiều cái\". Mía nghe rất kỹ… rồi đem điện thoại của Bố ra vườn trồng 😂 Con nhà bạn đã \"áp dụng\" lời bố mẹ kiểu này chưa? Tag ông bố hay nói vui vào đây! 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #treem",
+ "question": "Tag ông bố hay nói vui nhà bạn!",
+ "scenes": [
+  {
+   "set": "garden",
+   "night": false,
+   "length": 13,
+   "toys": [
+    {
+     "item": "flower",
+     "x": 560,
+     "hidden": true
+    }
+   ],
+   "cast": {
+    "noc": {
+     "x": 175,
+     "face": 1,
+     "sit": true
+    },
+    "mia": {
+     "x": 400,
+     "face": 1
+    },
+    "bo": {
+     "x": 700,
+     "face": -1,
+     "pose": "hold",
+     "hold": "flower",
+     "eyes": "happy"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "bo",
+     "say",
+     "Mía coi nè, Bố trồng hoa.",
+     "Look, Mía, I'm planting a flower."
+    ],
+    [
+     2.3,
+     "bo",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     2.3,
+     "toys",
+     "mess",
+     0
+    ],
+    [
+     2.9,
+     "bo",
+     "say",
+     "Mai mốt ra thêm nhiều bông!",
+     "Soon it'll grow lots more!"
+    ],
+    [
+     5.0,
+     "mia",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     5.1,
+     "mia",
+     "say",
+     "Trồng một cái, ra nhiều cái hả Bố?",
+     "Plant one, get lots?"
+    ],
+    [
+     7.6,
+     "bo",
+     "set",
+     {
+      "pose": "raise",
+      "mood": "grin"
+     }
+    ],
+    [
+     7.7,
+     "bo",
+     "say",
+     "Đúng rồi! Đất giỏi lắm con.",
+     "That's right! The soil is clever."
+    ],
+    [
+     9.8,
+     "bo",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     9.9,
+     "mia",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "grin"
+     }
+    ],
+    [
+     9.9,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     1.2
+    ],
+    [
+     10.2,
+     "sfx",
+     "ting"
+    ],
+    [
+     10.6,
+     "noc",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "garden",
+   "night": false,
+   "length": 34,
+   "toys": [
+    {
+     "item": "flower",
+     "x": 560
+    },
+    {
+     "item": "phone",
+     "x": 340,
+     "hidden": true
+    },
+    {
+     "item": "remote",
+     "x": 440,
+     "hidden": true
+    }
+   ],
+   "cast": {
+    "mia": {
+     "x": 200,
+     "face": 1,
+     "eyes": "happy"
+    },
+    "noc": {
+     "x": 1350,
+     "face": -1
+    },
+    "bo": {
+     "x": 1350,
+     "face": -1,
+     "eyes": "open"
+    },
+    "me": {
+     "x": 1450,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Chiều hôm đó...",
+     1.5
+    ],
+    [
+     1.4,
+     "bo",
+     "walk",
+     640,
+     1.4
+    ],
+    [
+     1.8,
+     "bo",
+     "say",
+     "Ủa, điện thoại Bố đâu rồi?",
+     "Huh, where's my phone?"
+    ],
+    [
+     3.4,
+     "me",
+     "walk",
+     905,
+     1.2
+    ],
+    [
+     3.8,
+     "me",
+     "set",
+     {
+      "brow": 0.8
+     }
+    ],
+    [
+     4.0,
+     "me",
+     "say",
+     "Cái điều khiển cũng mất luôn!",
+     "The remote is gone too!"
+    ],
+    [
+     6.1,
+     "mia",
+     "set",
+     {
+      "mood": "grin"
+     }
+    ],
+    [
+     6.1,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     6.5,
+     "mia",
+     "say",
+     "Mía trồng rồi! Ngay đây nè!",
+     "I planted them! Right here!"
+    ],
+    [
+     8.3,
+     "mia",
+     "point",
+     1.4
+    ],
+    [
+     8.4,
+     "toys",
+     "mess",
+     [
+      1,
+      2
+     ],
+     0.3
+    ],
+    [
+     9.0,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true
+     }
+    ],
+    [
+     9.0,
+     "me",
+     "set",
+     {
+      "eyes": "shock",
+      "brow": 0
+     }
+    ],
+    [
+     9.0,
+     "fx",
+     "mark",
+     "bo",
+     "!?",
+     1.2
+    ],
+    [
+     9.0,
+     "sfx",
+     "boing"
+    ],
+    [
+     9.6,
+     "bo",
+     "say",
+     "Trồng... điện thoại hả con?",
+     "You... planted my phone?"
+    ],
+    [
+     11.6,
+     "mia",
+     "say",
+     "Trồng một cái, mai ra nhiều cái!",
+     "Plant one, get lots tomorrow!"
+    ],
+    [
+     14.0,
+     "bo",
+     "walk",
+     450,
+     0.8
+    ],
+    [
+     14.8,
+     "toys",
+     "tidy",
+     1
+    ],
+    [
+     14.9,
+     "bo",
+     "set",
+     {
+      "hold": "phone",
+      "pose": "hold"
+     }
+    ],
+    [
+     15.1,
+     "bo",
+     "say",
+     "Còn chạy... hú hồn!",
+     "Still works... phew!"
+    ],
+    [
+     16.9,
+     "bo",
+     "walk",
+     640,
+     0.6
+    ],
+    [
+     17.6,
+     "bo",
+     "face",
+     -1
+    ],
+    [
+     17.0,
+     "me",
+     "say",
+     "Điện thoại hông mọc đâu con.",
+     "Phones don't grow, sweetie."
+    ],
+    [
+     19.0,
+     "me",
+     "say",
+     "Chỉ có cây mới mọc thôi.",
+     "Only plants grow."
+    ],
+    [
+     21.0,
+     "mia",
+     "set",
+     {
+      "mood": "flat",
+      "eyes": "open"
+     }
+    ],
+    [
+     21.1,
+     "mia",
+     "say",
+     "Vậy mai Mía trồng tiền cho Bố!",
+     "Then I'll plant money for Daddy!"
+    ],
+    [
+     23.4,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "sweat": false
+     }
+    ],
+    [
+     23.4,
+     "bo",
+     "jump",
+     0.4
+    ],
+    [
+     23.8,
+     "bo",
+     "say",
+     "Ý hay! Trồng nhiều nhiều nha con!",
+     "Great idea! Plant lots!"
+    ],
+    [
+     26.0,
+     "me",
+     "set",
+     {
+      "brow": 1,
+      "mood": "flat",
+      "eyes": "open"
+     }
+    ],
+    [
+     26.0,
+     "camera",
+     "zoom",
+     "me",
+     1.6,
+     1.6
+    ],
+    [
+     26.3,
+     "me",
+     "say",
+     "Anh!",
+     "Honey!"
+    ],
+    [
+     27.8,
+     "bo",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile",
+      "sweat": true
+     }
+    ],
+    [
+     27.9,
+     "bo",
+     "say",
+     "Dạ... cây hông mọc ra tiền đâu con.",
+     "Uh... money doesn't grow on plants."
+    ],
+    [
+     30.4,
+     "noc",
+     "enter",
+     430,
+     1.0
+    ],
+    [
+     31.0,
+     "noc",
+     "set",
+     {
+      "eyes": "smug",
+      "chin": 0.8
+     }
+    ],
+    [
+     31.2,
+     "fx",
+     "mark",
+     "noc",
+     "?",
+     1.2
+    ]
+   ]
+  }
+ ]
+}

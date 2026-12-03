@@ -1,0 +1,443 @@
+{
+ "id": "bm12-mia-tu-xuc-com",
+ "series": "bo-hay-me",
+ "title": "Mía đòi tự xúc cơm",
+ "caption": "Con đòi tự xúc: Bố đút cho nhanh, sạch sẽ, năm phút xong. Mẹ ngồi chờ con tự ăn, rơi vãi, nửa tiếng mới hết chén 🍚 Nhà bạn giống Bố hay giống Mẹ? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
+ "question": "Nhà bạn giống Bố hay giống Mẹ?",
+ "scenes": [
+  {
+   "set": "kitchen",
+   "night": false,
+   "length": 15,
+   "cast": {
+    "mia": {
+     "x": 330,
+     "face": 1,
+     "pose": "hold",
+     "hold": "spoon",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "bo": {
+     "x": 720,
+     "face": -1,
+     "pose": "hold",
+     "hold": "bowl",
+     "eyes": "open"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "say",
+     "Mía tự xúc! Mía lớn rồi!",
+     "I'll feed myself! I'm big now!"
+    ],
+    [
+     2.4,
+     "bo",
+     "say",
+     "Để Bố đút cho nhanh, khỏi dơ.",
+     "Let me feed you, quicker and cleaner."
+    ],
+    [
+     4.6,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand",
+      "mood": "flat",
+      "eyes": "open"
+     }
+    ],
+    [
+     4.6,
+     "bo",
+     "set",
+     {
+      "hold": "spoon"
+     }
+    ],
+    [
+     4.7,
+     "bo",
+     "walk",
+     560,
+     0.7
+    ],
+    [
+     5.6,
+     "mia",
+     "eat",
+     2.4
+    ],
+    [
+     8.2,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     8.2,
+     "fx",
+     "sparkle",
+     "bo",
+     1.2
+    ],
+    [
+     8.4,
+     "bo",
+     "say",
+     "Năm phút, hết chén! Sạch bong!",
+     "Five minutes, all gone! Spotless!"
+    ],
+    [
+     10.8,
+     "mia",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     10.9,
+     "mia",
+     "say",
+     "Nhưng Mía muốn tự xúc mà...",
+     "But I wanted to do it myself..."
+    ]
+   ]
+  },
+  {
+   "set": "kitchen",
+   "night": true,
+   "length": 25,
+   "cast": {
+    "me": {
+     "x": 250,
+     "face": 1,
+     "eyes": "open",
+     "mood": "smile"
+    },
+    "mia": {
+     "x": 520,
+     "face": -1,
+     "pose": "hold",
+     "hold": "spoon",
+     "eyes": "happy"
+    },
+    "noc": {
+     "x": 800,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Bữa tối, Mẹ cho Mía tự xúc",
+     1.8
+    ],
+    [
+     2.0,
+     "me",
+     "say",
+     "Con tự xúc đi, Mẹ chờ.",
+     "Go ahead, I'll wait."
+    ],
+    [
+     3.8,
+     "mia",
+     "eat",
+     3.0
+    ],
+    [
+     7.0,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     7.1,
+     "mia",
+     "say",
+     "Rớt cơm rồi Mẹ ơi...",
+     "I dropped some rice..."
+    ],
+    [
+     8.9,
+     "me",
+     "say",
+     "Hông sao. Từ từ thôi con.",
+     "That's okay. Take your time."
+    ],
+    [
+     11.0,
+     "noc",
+     "set",
+     {
+      "sit": false,
+      "eyes": "happy"
+     }
+    ],
+    [
+     11.0,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     11.4,
+     "noc",
+     "say",
+     "Boss dọn cơm rớt!",
+     "Boss cleans up the rice!"
+    ],
+    [
+     13.4,
+     "fx",
+     "title",
+     "Ba mươi phút sau...",
+     1.6
+    ],
+    [
+     13.6,
+     "me",
+     "set",
+     {
+      "eyes": "sleepy",
+      "sweat": true
+     }
+    ],
+    [
+     15.2,
+     "mia",
+     "eat",
+     2.0
+    ],
+    [
+     17.4,
+     "mia",
+     "set",
+     {
+      "pose": "raise",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     17.4,
+     "fx",
+     "sparkle",
+     "mia",
+     1.4
+    ],
+    [
+     17.6,
+     "mia",
+     "say",
+     "Mía ăn hết rồi! Mía tự ăn!",
+     "All gone! I did it myself!"
+    ],
+    [
+     20.0,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "sweat": false
+     }
+    ],
+    [
+     20.0,
+     "fx",
+     "hearts",
+     "me",
+     2.0
+    ],
+    [
+     20.2,
+     "me",
+     "say",
+     "Giỏi quá! Mà... cơm Mẹ nguội hết.",
+     "Great job! But... my food's cold."
+    ]
+   ]
+  },
+  {
+   "set": "kitchen",
+   "night": false,
+   "length": 22,
+   "cast": {
+    "me": {
+     "x": 220,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 480,
+     "face": 1,
+     "pose": "hold",
+     "hold": "spoon",
+     "eyes": "open"
+    },
+    "bo": {
+     "x": 760,
+     "face": -1,
+     "eyes": "open",
+     "mood": "smile"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "bo",
+     "say",
+     "Hôm nay con tự xúc. Bố chờ.",
+     "Today you feed yourself. I'll wait."
+    ],
+    [
+     2.4,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     2.6,
+     "mia",
+     "eat",
+     2.5
+    ],
+    [
+     5.2,
+     "fx",
+     "title",
+     "Mười phút sau...",
+     1.4
+    ],
+    [
+     5.8,
+     "bo",
+     "set",
+     {
+      "eyes": "sleepy"
+     }
+    ],
+    [
+     6.4,
+     "bo",
+     "sleep",
+     1.8
+    ],
+    [
+     8.4,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     8.5,
+     "mia",
+     "say",
+     "Bố! Mía mới ăn ba muỗng à!",
+     "Daddy! I've only had three spoons!"
+    ],
+    [
+     10.7,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true
+     }
+    ],
+    [
+     10.7,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     1.0
+    ],
+    [
+     10.9,
+     "bo",
+     "say",
+     "Hả? Bố đâu có ngủ!",
+     "Huh? I wasn't sleeping!"
+    ],
+    [
+     12.8,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     12.9,
+     "me",
+     "say",
+     "Giờ anh biết em chờ sao rồi đó.",
+     "Now you know how I wait."
+    ],
+    [
+     15.2,
+     "me",
+     "say",
+     "Mà công nhận, anh đút nhanh thiệt.",
+     "But it's true, you're fast."
+    ],
+    [
+     17.4,
+     "mia",
+     "set",
+     {
+      "pose": "raise",
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     17.5,
+     "mia",
+     "say",
+     "Vậy sáng Bố đút, tối Mía tự xúc!",
+     "Daddy feeds me mornings, I feed myself nights!"
+    ],
+    [
+     20.2,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "sweat": false
+     }
+    ],
+    [
+     20.2,
+     "fx",
+     "hearts",
+     "mia",
+     1.8
+    ]
+   ]
+  }
+ ]
+}
