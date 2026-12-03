@@ -133,5 +133,23 @@
     "video_id": "1703191904722899",
     "cover": true,
     "youtube_id": "LgCYJnXmNWM"
+  },
+  "hn08-go-cua": {
+    "slot": "2026-12-06T07:00:00+07:00",
+    "video_id": "1507644568177594",
+    "cover": true,
+    "youtube_id": "A-dDjfa4cvE"
+  },
+  "fn08-bo-tap-the-duc": {
+    "slot": "2026-12-06T12:00:00+07:00",
+    "video_id": "1927101965367649",
+    "cover": true,
+    "youtube_id": "nZmcsPGAsYg"
+  },
+  "bm09-mia-so-toi": {
+    "slot": "2026-12-06T18:00:00+07:00",
+    "video_id": "2424442861426694",
+    "cover": true,
+    "youtube_id": "KTkPcUqVtTk"
   }
 }
