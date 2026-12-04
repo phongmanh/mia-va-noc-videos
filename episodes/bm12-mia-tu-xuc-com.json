@@ -200,8 +200,8 @@
      11.4,
      "noc",
      "say",
-     "Boss dọn cơm rớt!",
-     "Boss cleans up the rice!"
+     "Cơm rớt! Của Nóc!",
+     "Dropped rice! Mine!"
     ],
     [
      13.4,
@@ -278,7 +278,7 @@
   {
    "set": "kitchen",
    "night": false,
-   "length": 22,
+   "length": 24,
    "cast": {
     "me": {
      "x": 220,
@@ -334,54 +334,53 @@
      "bo",
      "set",
      {
-      "eyes": "sleepy"
+      "pose": "hold",
+      "hold": "spoon",
+      "sweat": true
      }
     ],
     [
-     6.4,
+     6.1,
      "bo",
-     "sleep",
-     1.8
+     "walk",
+     700,
+     0.6
     ],
     [
-     8.4,
+     6.9,
+     "bo",
+     "say",
+     "Mười phút... mới ba muỗng hả con?",
+     "Ten minutes... only three spoons?"
+    ],
+    [
+     9.2,
+     "bo",
+     "say",
+     "Để Bố đút phụ một muỗng thôi.",
+     "Let me help with just one spoon."
+    ],
+    [
+     11.4,
      "mia",
      "face",
      1
     ],
     [
-     8.5,
+     11.4,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     11.5,
      "mia",
      "say",
-     "Bố! Mía mới ăn ba muỗng à!",
-     "Daddy! I've only had three spoons!"
+     "Hông! Bố chờ mà!",
+     "No! You said you'd wait!"
     ],
     [
-     10.7,
-     "bo",
-     "set",
-     {
-      "eyes": "shock",
-      "sweat": true
-     }
-    ],
-    [
-     10.7,
-     "fx",
-     "mark",
-     "bo",
-     "!",
-     1.0
-    ],
-    [
-     10.9,
-     "bo",
-     "say",
-     "Hả? Bố đâu có ngủ!",
-     "Huh? I wasn't sleeping!"
-    ],
-    [
-     12.8,
+     14.2,
      "me",
      "set",
      {
@@ -390,21 +389,21 @@
      }
     ],
     [
-     12.9,
+     14.3,
      "me",
      "say",
      "Giờ anh biết em chờ sao rồi đó.",
      "Now you know how I wait."
     ],
     [
-     15.2,
+     16.6,
      "me",
      "say",
      "Mà công nhận, anh đút nhanh thiệt.",
      "But it's true, you're fast."
     ],
     [
-     17.4,
+     18.8,
      "mia",
      "set",
      {
@@ -414,14 +413,14 @@
      }
     ],
     [
-     17.5,
+     18.9,
      "mia",
      "say",
      "Vậy sáng Bố đút, tối Mía tự xúc!",
      "Daddy feeds me mornings, I feed myself nights!"
     ],
     [
-     20.2,
+     21.6,
      "bo",
      "set",
      {
@@ -431,7 +430,7 @@
      }
     ],
     [
-     20.2,
+     21.6,
      "fx",
      "hearts",
      "mia",

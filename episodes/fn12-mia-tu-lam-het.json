@@ -1,0 +1,411 @@
+{
+ "id": "fn12-mia-tu-lam-het",
+ "series": "funny",
+ "title": "Sáng thứ Hai, Mía tự làm hết",
+ "caption": "7 giờ sáng thứ Hai, Bố trễ làm… còn Mía thì nhất định \"Mía tự làm!\" 😅 Tự đánh răng từng cái, tự đi từng bước, còn phải chào từng bông hoa. Sáng nhà bạn có bé \"tự làm\" vào đúng lúc gấp nhất hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #nuoiday",
+ "question": "Sáng nhà bạn có bé \"tự làm\" hông?",
+ "audit_ok": {
+  "flower": "scene 2 is the garden, which has a flower bed along the fence; Mía waves at those flowers"
+ },
+ "scenes": [
+  {
+   "set": "bathroom",
+   "night": false,
+   "length": 12.5,
+   "cast": {
+    "mia": {
+     "x": 520,
+     "face": 1,
+     "hold": "toothbrush",
+     "pose": "hold",
+     "eyes": "happy"
+    },
+    "noc": {
+     "x": 780,
+     "face": -1
+    },
+    "bo": {
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "mia",
+     "brush",
+     10
+    ],
+    [
+     0.4,
+     "bo",
+     "say",
+     "Bảy giờ rồi! Xong chưa con?",
+     "It's seven! Done yet?"
+    ],
+    [
+     2.4,
+     "mia",
+     "set",
+     {
+      "eyes": "open"
+     }
+    ],
+    [
+     2.6,
+     "mia",
+     "say",
+     "Chưa! Còn răng này…",
+     "Not yet! Still this tooth…"
+    ],
+    [
+     4.8,
+     "mia",
+     "say",
+     "…răng này… răng này nữa.",
+     "…this one… and this one."
+    ],
+    [
+     6.8,
+     "noc",
+     "set",
+     {
+      "sit": true,
+      "eyes": "sleepy"
+     }
+    ],
+    [
+     7.2,
+     "bo",
+     "say",
+     "Để Bố đánh giùm cho lẹ!",
+     "Let me brush them, it's faster!"
+    ],
+    [
+     9.6,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     9.8,
+     "mia",
+     "say",
+     "Hông! Mía tự đánh!",
+     "No! I brush by myself!"
+    ]
+   ]
+  },
+  {
+   "set": "garden",
+   "night": false,
+   "length": 24,
+   "cast": {
+    "bo": {
+     "x": 395,
+     "face": 1,
+     "hold": "phone",
+     "pose": "hold",
+     "sweat": true
+    },
+    "noc": {
+     "x": 175,
+     "face": 1,
+     "sit": true
+    },
+    "mia": {
+     "x": 900,
+     "face": -1,
+     "eyes": "happy"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "bo",
+     "say",
+     "Bảy giờ năm phút rồi con ơi!",
+     "It's five past seven, sweetie!"
+    ],
+    [
+     0.4,
+     "mia",
+     "walk",
+     820,
+     2.0
+    ],
+    [
+     2.6,
+     "bo",
+     "say",
+     "Để Bố bế ra xe cho nhanh!",
+     "Let me carry you to the bike!"
+    ],
+    [
+     4.8,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     5.0,
+     "mia",
+     "say",
+     "Hông! Mía tự đi!",
+     "No! I walk by myself!"
+    ],
+    [
+     6.8,
+     "mia",
+     "walk",
+     700,
+     3.0
+    ],
+    [
+     7.0,
+     "mia",
+     "say",
+     "Một bước… hai bước…",
+     "One step… two steps…"
+    ],
+    [
+     9.8,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     10.0,
+     "mia",
+     "wave",
+     1.4
+    ],
+    [
+     10.0,
+     "mia",
+     "say",
+     "Hoa ơi, Mía đi học nha!",
+     "Bye flowers, I'm off to school!"
+    ],
+    [
+     12.4,
+     "bo",
+     "set",
+     {
+      "pose": "shrug",
+      "mood": "flat"
+     }
+    ],
+    [
+     12.4,
+     "camera",
+     "zoom",
+     "bo",
+     1.6,
+     1.8
+    ],
+    [
+     12.6,
+     "bo",
+     "say",
+     "Bố trễ làm rồi con ơi…",
+     "Daddy's late for work…"
+    ],
+    [
+     14.6,
+     "mia",
+     "walk",
+     620,
+     1.6
+    ],
+    [
+     16.6,
+     "fx",
+     "sparkle",
+     "mia",
+     1.4
+    ],
+    [
+     16.6,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     16.8,
+     "mia",
+     "say",
+     "Tới rồi! Mía tự đi hết!",
+     "Made it! I did it all myself!"
+    ],
+    [
+     19.2,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     19.6,
+     "bo",
+     "say",
+     "Giỏi… mười phút cho một cái sân.",
+     "Great… ten minutes for one yard."
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": true,
+   "length": 17,
+   "cast": {
+    "me": {
+     "x": 240,
+     "face": 1,
+     "pose": "hips"
+    },
+    "bo": {
+     "x": 480,
+     "face": -1,
+     "mood": "flat"
+    },
+    "mia": {
+     "x": 730,
+     "face": -1
+    },
+    "noc": {
+     "x": 1350,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Tối hôm đó…",
+     1.3
+    ],
+    [
+     1.4,
+     "me",
+     "say",
+     "Nghe nói sáng nay hai bố con trễ hả?",
+     "I heard you two were late this morning?"
+    ],
+    [
+     3.8,
+     "bo",
+     "set",
+     {
+      "sweat": true
+     }
+    ],
+    [
+     4.0,
+     "bo",
+     "say",
+     "Con tự làm… hết đó em.",
+     "She did… everything herself."
+    ],
+    [
+     6.0,
+     "me",
+     "set",
+     {
+      "brow": 0.7
+     }
+    ],
+    [
+     6.2,
+     "me",
+     "say",
+     "Vậy mai dậy sớm mười lăm phút.",
+     "Then tomorrow, up fifteen minutes earlier."
+    ],
+    [
+     8.6,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "pose": "raise"
+     }
+    ],
+    [
+     8.8,
+     "mia",
+     "say",
+     "Mai Mía tự dậy luôn!",
+     "Tomorrow I'll wake up by myself too!"
+    ],
+    [
+     10.6,
+     "bo",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     10.6,
+     "fx",
+     "mark",
+     "bo",
+     "!?",
+     1.2
+    ],
+    [
+     10.8,
+     "bo",
+     "say",
+     "Tự dậy… lúc mấy giờ con?",
+     "By yourself… at what time?"
+    ],
+    [
+     12.8,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     13.0,
+     "mia",
+     "say",
+     "Lúc Mía thức dậy!",
+     "When I wake up!"
+    ],
+    [
+     14.6,
+     "noc",
+     "enter",
+     900,
+     1.0
+    ],
+    [
+     15.0,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "brow": 0
+     }
+    ],
+    [
+     15.0,
+     "bo",
+     "set",
+     {
+      "eyes": "closed",
+      "mood": "flat"
+     }
+    ]
+   ]
+  }
+ ]
+}

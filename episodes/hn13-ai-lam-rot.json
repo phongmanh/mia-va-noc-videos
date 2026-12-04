@@ -1,0 +1,527 @@
+{
+ "id": "hn13-ai-lam-rot",
+ "series": "hoc-ngoan",
+ "title": "Ai làm rớt?",
+ "lesson": "Tell the truth when you break or drop something",
+ "caption": "Lần đầu Mía nói dối: \"Nóc làm rớt!\" 🐶 Nói dối ở tuổi 2–4 là bình thường. Bé hay giấu khi sợ bị la nặng; khi được cảm ơn vì nói thật, bé dễ nói thật hơn. Bé nhà bạn đã từng \"đổ thừa\" ai chưa? 👇\n#MiaVaNoc #MiaHocNgoan #nuoiday #giadinh #treem",
+ "question": "Bé nhà bạn đã từng \"đổ thừa\" ai chưa?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": false,
+   "length": 12.5,
+   "toys": [
+    {
+     "item": "remote",
+     "x": 640,
+     "hidden": true
+    }
+   ],
+   "cast": {
+    "mia": {
+     "x": 520,
+     "face": 1,
+     "hold": "remote",
+     "pose": "raise",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 860,
+     "face": -1,
+     "sit": true
+    },
+    "me": {
+     "x": -250,
+     "face": 1
+    }
+   },
+   "events": [
+    [
+     0.5,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     1.0,
+     "sfx",
+     "thud"
+    ],
+    [
+     1.0,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand",
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     1.0,
+     "toys",
+     "mess",
+     0
+    ],
+    [
+     1.1,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     1.0
+    ],
+    [
+     2.2,
+     "mia",
+     "tiptoe",
+     420,
+     1.0
+    ],
+    [
+     3.0,
+     "me",
+     "walk",
+     195,
+     1.0
+    ],
+    [
+     3.2,
+     "me",
+     "say",
+     "Ai làm rớt cái điều khiển?",
+     "Who dropped the remote?"
+    ],
+    [
+     5.4,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     5.6,
+     "mia",
+     "say",
+     "Nóc!",
+     "Nóc did!"
+    ],
+    [
+     6.6,
+     "noc",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     6.6,
+     "fx",
+     "mark",
+     "noc",
+     "?",
+     1.2
+    ],
+    [
+     7.6,
+     "me",
+     "set",
+     {
+      "brow": 0.7
+     }
+    ],
+    [
+     7.8,
+     "me",
+     "say",
+     "Nóc cầm sao được con?",
+     "How could Nóc hold it?"
+    ],
+    [
+     9.8,
+     "mia",
+     "say",
+     "Nóc… cầm bằng miệng.",
+     "Nóc… held it in his mouth."
+    ],
+    [
+     11.6,
+     "me",
+     "set",
+     {
+      "brow": 1,
+      "eyes": "smug"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 33,
+   "toys": [
+    {
+     "item": "remote",
+     "x": 640
+    }
+   ],
+   "cast": {
+    "me": {
+     "x": 195,
+     "face": 1,
+     "brow": 0.6
+    },
+    "mia": {
+     "x": 420,
+     "face": 1,
+     "mood": "flat"
+    },
+    "noc": {
+     "x": 860,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "me",
+     "say",
+     "Vậy Nóc hư nha!",
+     "Then Nóc was naughty!"
+    ],
+    [
+     1.8,
+     "noc",
+     "set",
+     {
+      "mood": "sad",
+      "sit": false
+     }
+    ],
+    [
+     2.0,
+     "sfx",
+     "sad"
+    ],
+    [
+     2.4,
+     "noc",
+     "exit",
+     1350,
+     3.0
+    ],
+    [
+     3.0,
+     "mia",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     3.4,
+     "mia",
+     "say",
+     "Nóc buồn rồi…",
+     "Nóc is sad…"
+    ],
+    [
+     5.4,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     5.6,
+     "mia",
+     "say",
+     "Mẹ ơi… Mẹ la hông?",
+     "Mommy… will you scold me?"
+    ],
+    [
+     7.6,
+     "me",
+     "set",
+     {
+      "brow": 0,
+      "mood": "smile"
+     }
+    ],
+    [
+     7.8,
+     "me",
+     "say",
+     "Nói thật thì Mẹ hông la.",
+     "If you tell the truth, I won't."
+    ],
+    [
+     10.0,
+     "mia",
+     "say",
+     "Mía làm rớt. Hông phải Nóc.",
+     "I dropped it. Not Nóc."
+    ],
+    [
+     12.4,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     12.6,
+     "me",
+     "say",
+     "Cảm ơn con nói thật.",
+     "Thank you for telling the truth."
+    ],
+    [
+     14.6,
+     "me",
+     "walk",
+     640,
+     1.0
+    ],
+    [
+     15.8,
+     "toys",
+     "tidy",
+     0
+    ],
+    [
+     15.8,
+     "me",
+     "set",
+     {
+      "hold": "remote",
+      "pose": "hold"
+     }
+    ],
+    [
+     16.2,
+     "me",
+     "face",
+     -1
+    ],
+    [
+     16.4,
+     "me",
+     "say",
+     "Còn Nóc… mình đi xin lỗi nha.",
+     "And Nóc… let's go say sorry."
+    ],
+    [
+     18.8,
+     "noc",
+     "enter",
+     860,
+     1.4
+    ],
+    [
+     19.0,
+     "noc",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     19.6,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     18.8,
+     "me",
+     "walk",
+     195,
+     0.9
+    ],
+    [
+     19.8,
+     "mia",
+     "walk",
+     640,
+     0.8
+    ],
+    [
+     20.8,
+     "mia",
+     "say",
+     "Nóc ơi, Mía xin lỗi.",
+     "Nóc, I'm sorry."
+    ],
+    [
+     22.8,
+     "mia",
+     "set",
+     {
+      "pose": "hug",
+      "mood": "smile"
+     }
+    ],
+    [
+     23.0,
+     "noc",
+     "set",
+     {
+      "mood": "smile",
+      "eyes": "happy"
+     }
+    ],
+    [
+     23.0,
+     "fx",
+     "hearts",
+     "noc",
+     1.8
+    ],
+    [
+     24.4,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     25.0,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     26.0,
+     "fx",
+     "tip",
+     "Lỡ làm rớt, làm vỡ: nói thật với Bố Mẹ",
+     "Bé nói thật: cảm ơn bé, đừng la",
+     6.0
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": true,
+   "length": 15,
+   "cast": {
+    "me": {
+     "x": 200,
+     "face": 1
+    },
+    "bo": {
+     "x": 430,
+     "face": 1,
+     "hold": "remote",
+     "pose": "hold",
+     "eyes": "shock"
+    },
+    "mia": {
+     "x": 660,
+     "face": -1
+    },
+    "noc": {
+     "x": 900,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Tối hôm đó…",
+     1.3
+    ],
+    [
+     1.4,
+     "bo",
+     "say",
+     "Ủa, cái điều khiển nứt nè…",
+     "Huh, the remote is cracked…"
+    ],
+    [
+     3.6,
+     "mia",
+     "set",
+     {
+      "pose": "raise",
+      "eyes": "happy"
+     }
+    ],
+    [
+     3.8,
+     "mia",
+     "say",
+     "Bố làm hả? Nói thật đi, Mẹ hông la!",
+     "Did you do it? Tell the truth, Mom won't scold!"
+    ],
+    [
+     6.6,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     6.8,
+     "bo",
+     "say",
+     "…Hôm qua Bố ngồi lên.",
+     "…I sat on it yesterday."
+    ],
+    [
+     8.8,
+     "me",
+     "set",
+     {
+      "brow": 1,
+      "pose": "hips"
+     }
+    ],
+    [
+     8.8,
+     "camera",
+     "zoom",
+     "me",
+     1.6,
+     1.8
+    ],
+    [
+     9.0,
+     "me",
+     "say",
+     "Con thì Mẹ hông la. Anh thì…",
+     "Her, I don't scold. You…"
+    ],
+    [
+     11.6,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "mood": "grin"
+     }
+    ],
+    [
+     11.8,
+     "mia",
+     "say",
+     "Bố! Cảm ơn Bố nói thật!",
+     "Daddy! Thank you for telling the truth!"
+    ]
+   ]
+  }
+ ]
+}

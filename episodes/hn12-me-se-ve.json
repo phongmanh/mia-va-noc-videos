@@ -1,0 +1,446 @@
+{
+ "id": "hn12-me-se-ve",
+ "series": "hoc-ngoan",
+ "title": "Mẹ đi rồi Mẹ sẽ về",
+ "lesson": "Say a clear goodbye and tell your child exactly when you'll be back",
+ "caption": "Sáng nào cũng khóc lúc Mẹ đi… Bé 3 tuổi chưa chắc \"Mẹ đi rồi Mẹ sẽ về\". Đi lén làm bé sợ hơn; chào rõ ràng và nói bé biết khi nào Bố Mẹ đón (theo việc trong ngày: ngủ trưa, ăn xế…) giúp bé yên tâm. Nhiều bé quen lớp sau khoảng 2 tuần đến 1 tháng. Bé nhà bạn đi học khóc mấy ngày? 👇\n#MiaVaNoc #MiaHocNgoan #mamnon #nuoiday #giadinh",
+ "question": "Bé nhà bạn đi học khóc mấy ngày?",
+ "scenes": [
+  {
+   "set": "garden",
+   "night": false,
+   "length": 11,
+   "cast": {
+    "me": {
+     "x": 230,
+     "face": 1,
+     "mood": "smile"
+    },
+    "mia": {
+     "x": 450,
+     "face": -1,
+     "mood": "cry",
+     "pose": "hug"
+    },
+    "bo": {
+     "x": 890,
+     "face": -1
+    },
+    "noc": {
+     "x": 670,
+     "face": -1,
+     "sit": true,
+     "mood": "sad"
+    }
+   },
+   "events": [
+    [
+     0.1,
+     "mia",
+     "say",
+     "Mía hông đi học! Mía ở nhà với Nóc!",
+     "I'm not going to school! I'll stay with Nóc!"
+    ],
+    [
+     3.0,
+     "me",
+     "say",
+     "Con sợ Mẹ đi luôn hả?",
+     "Are you scared I won't come back?"
+    ],
+    [
+     5.0,
+     "mia",
+     "say",
+     "Hôm qua Mẹ đi mất tiêu…",
+     "Yesterday you just disappeared…"
+    ],
+    [
+     7.0,
+     "me",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     7.2,
+     "me",
+     "say",
+     "Hôm qua Mẹ đi lén. Mẹ xin lỗi con.",
+     "Yesterday I sneaked off. I'm sorry."
+    ]
+   ]
+  },
+  {
+   "set": "garden",
+   "night": false,
+   "length": 10.5,
+   "cast": {
+    "me": {
+     "visible": false
+    },
+    "mia": {
+     "x": 430,
+     "face": 1,
+     "mood": "cry"
+    },
+    "noc": {
+     "x": 660,
+     "face": -1,
+     "sit": true,
+     "mood": "sad"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Vì sao bé khóc?",
+     1.5
+    ],
+    [
+     1.6,
+     "me",
+     "say",
+     "Ba tuổi, bé chưa chắc Mẹ đi rồi sẽ về.",
+     "At three, she isn't sure Mom will come back."
+    ],
+    [
+     4.6,
+     "me",
+     "say",
+     "Mẹ đi lén, bé càng sợ hơn.",
+     "Sneaking off makes her more scared."
+    ],
+    [
+     7.0,
+     "me",
+     "say",
+     "Nên mình nói rõ khi nào Mẹ về.",
+     "So say clearly when Mom comes back."
+    ]
+   ]
+  },
+  {
+   "set": "garden",
+   "night": false,
+   "length": 22,
+   "cast": {
+    "me": {
+     "x": 230,
+     "face": 1
+    },
+    "mia": {
+     "x": 450,
+     "face": -1,
+     "mood": "cry"
+    },
+    "bo": {
+     "x": 890,
+     "face": -1
+    },
+    "noc": {
+     "x": 670,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "me",
+     "say",
+     "Con ngủ trưa dậy, ăn xế xong, Mẹ đón.",
+     "After your nap and snack, I'll pick you up."
+    ],
+    [
+     3.0,
+     "mia",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     3.2,
+     "mia",
+     "say",
+     "Ngủ trưa… ăn xế… rồi Mẹ?",
+     "Nap… snack… then Mommy?"
+    ],
+    [
+     5.4,
+     "me",
+     "say",
+     "Đúng rồi. Ôm một cái, vẫy tay, rồi Mẹ đi.",
+     "Right. One hug, a wave, then I go."
+    ],
+    [
+     8.4,
+     "mia",
+     "say",
+     "Ôm hai cái!",
+     "Two hugs!"
+    ],
+    [
+     9.8,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     9.9,
+     "me",
+     "say",
+     "Hai cái thì hai cái.",
+     "Two hugs it is."
+    ],
+    [
+     12.2,
+     "mia",
+     "set",
+     {
+      "pose": "hug"
+     }
+    ],
+    [
+     12.2,
+     "me",
+     "set",
+     {
+      "pose": "hug"
+     }
+    ],
+    [
+     12.3,
+     "fx",
+     "hearts",
+     "me",
+     1.8
+    ],
+    [
+     14.2,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     14.2,
+     "me",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     15.0,
+     "me",
+     "wave",
+     1.5
+    ],
+    [
+     15.0,
+     "mia",
+     "wave",
+     1.5
+    ],
+    [
+     16.6,
+     "me",
+     "walk",
+     -250,
+     1.8
+    ],
+    [
+     16.8,
+     "mia",
+     "set",
+     {
+      "mood": "cry"
+     }
+    ],
+    [
+     17.0,
+     "mia",
+     "say",
+     "Ngủ trưa… ăn xế… rồi Mẹ…",
+     "Nap… snack… then Mommy…"
+    ],
+    [
+     19.6,
+     "noc",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     20.0,
+     "bo",
+     "set",
+     {
+      "mood": "smile"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "living_door",
+   "night": false,
+   "length": 23,
+   "cast": {
+    "bo": {
+     "x": 680,
+     "face": -1
+    },
+    "mia": {
+     "x": -250,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "me": {
+     "x": -300,
+     "face": 1
+    },
+    "noc": {
+     "x": 900,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Bốn giờ chiều…",
+     1.4
+    ],
+    [
+     1.2,
+     "mia",
+     "run",
+     460,
+     0.8
+    ],
+    [
+     1.4,
+     "me",
+     "walk",
+     240,
+     1.4
+    ],
+    [
+     2.0,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     2.2,
+     "mia",
+     "say",
+     "Mẹ đón đúng lúc ăn xế xong luôn!",
+     "You came right after snack!"
+    ],
+    [
+     4.6,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     4.8,
+     "mia",
+     "say",
+     "Mai Mía khóc ít hơn nha Mẹ.",
+     "Tomorrow I'll cry a bit less."
+    ],
+    [
+     7.0,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     7.0,
+     "fx",
+     "hearts",
+     "mia",
+     1.6
+    ],
+    [
+     8.6,
+     "bo",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "grin"
+     }
+    ],
+    [
+     8.8,
+     "bo",
+     "say",
+     "Mà sáng nay ai khóc ở cổng vậy?",
+     "So who cried at the gate this morning?"
+    ],
+    [
+     11.0,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     11.0,
+     "mia",
+     "point",
+     1.6
+    ],
+    [
+     11.2,
+     "me",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true
+     }
+    ],
+    [
+     11.2,
+     "fx",
+     "mark",
+     "me",
+     "!",
+     1.0
+    ],
+    [
+     12.4,
+     "me",
+     "say",
+     "Mẹ… bụi bay vô mắt.",
+     "Mom… got dust in her eyes."
+    ],
+    [
+     14.6,
+     "fx",
+     "tip",
+     "Chào tạm biệt rõ ràng, đừng đi lén",
+     "Nói bé biết khi nào Bố Mẹ đón",
+     5.5
+    ]
+   ]
+  }
+ ]
+}

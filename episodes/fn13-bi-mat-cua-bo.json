@@ -1,0 +1,416 @@
+{
+ "id": "fn13-bi-mat-cua-bo",
+ "series": "funny",
+ "title": "Bí mật của Bố",
+ "caption": "Bố dặn: \"Bí mật nha con!\" Mía hứa: \"Mía hông nói!\"… rồi chạy ra cửa khai hết 😂 Trẻ 3 tuổi chưa hiểu \"bí mật\" là gì đâu, nên đừng giao nhiệm vụ khó vậy nha các bố! Bé nhà bạn giữ bí mật được mấy giây? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #treem",
+ "question": "Bé nhà bạn giữ bí mật được mấy giây?",
+ "audit_ok": {
+  "flower": "scene 2: the flower is hidden in the bedroom (the 'Phòng ngủ' door is on screen and Mía points at it); keeping it hidden is the joke"
+ },
+ "scenes": [
+  {
+   "set": "garden",
+   "night": false,
+   "length": 14,
+   "cast": {
+    "noc": {
+     "x": 175,
+     "face": 1,
+     "sit": true
+    },
+    "mia": {
+     "x": 410,
+     "face": 1
+    },
+    "bo": {
+     "x": 660,
+     "face": -1,
+     "hold": "flower",
+     "pose": "hold",
+     "eyes": "smug",
+     "mood": "grin"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "bo",
+     "say",
+     "Mai sinh nhật Mẹ. Bí mật nha con!",
+     "Tomorrow is Mom's birthday. It's a secret!"
+    ],
+    [
+     2.6,
+     "mia",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     2.8,
+     "mia",
+     "say",
+     "Bí mật là sao Bố?",
+     "What's a secret, Daddy?"
+    ],
+    [
+     4.6,
+     "bo",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     4.8,
+     "bo",
+     "say",
+     "Là hông cho Mẹ biết.",
+     "It means Mom can't know."
+    ],
+    [
+     6.6,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "pose": "raise"
+     }
+    ],
+    [
+     6.8,
+     "mia",
+     "say",
+     "Dạ! Mía hông nói!",
+     "Okay! I won't tell!"
+    ],
+    [
+     8.4,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     8.6,
+     "bo",
+     "say",
+     "Bố giấu hoa trong phòng ngủ nha.",
+     "I'll hide the flower in the bedroom."
+    ],
+    [
+     10.8,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     11.2,
+     "bo",
+     "tiptoe",
+     1350,
+     2.0
+    ]
+   ]
+  },
+  {
+   "set": "living_door",
+   "night": true,
+   "length": 17,
+   "cast": {
+    "me": {
+     "x": -250,
+     "face": 1
+    },
+    "mia": {
+     "x": 600,
+     "face": 1
+    },
+    "bo": {
+     "x": 860,
+     "face": -1
+    },
+    "noc": {
+     "x": 1350,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "me",
+     "walk",
+     240,
+     1.2
+    ],
+    [
+     0.4,
+     "me",
+     "say",
+     "Mẹ về rồi nè!",
+     "Mommy's home!"
+    ],
+    [
+     1.8,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     2.0,
+     "mia",
+     "run",
+     470,
+     0.5
+    ],
+    [
+     2.6,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     2.6,
+     "mia",
+     "say",
+     "Mẹ ơi! Mía hông nói cái hoa đâu!",
+     "Mommy! I didn't tell about the flower!"
+    ],
+    [
+     5.2,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true
+     }
+    ],
+    [
+     5.2,
+     "sfx",
+     "boing"
+    ],
+    [
+     5.2,
+     "camera",
+     "zoom",
+     "bo",
+     1.6,
+     1.6
+    ],
+    [
+     7.0,
+     "me",
+     "set",
+     {
+      "brow": 0.8,
+      "mood": "smile"
+     }
+    ],
+    [
+     7.2,
+     "me",
+     "say",
+     "Hoa gì vậy con?",
+     "What flower, sweetie?"
+    ],
+    [
+     8.8,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     9.0,
+     "mia",
+     "point",
+     1.6
+    ],
+    [
+     9.0,
+     "mia",
+     "say",
+     "Hoa trong phòng ngủ á. Bí mật mà!",
+     "The one in the bedroom. It's a secret!"
+    ],
+    [
+     11.8,
+     "mia",
+     "say",
+     "Mía giữ giỏi hông Bố?",
+     "Did I keep it well, Daddy?"
+    ],
+    [
+     13.8,
+     "bo",
+     "set",
+     {
+      "mood": "smile",
+      "eyes": "closed"
+     }
+    ],
+    [
+     14.0,
+     "bo",
+     "say",
+     "Giỏi… giỏi quá trời.",
+     "Great… really great."
+    ],
+    [
+     15.6,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": true,
+   "length": 16,
+   "cast": {
+    "me": {
+     "x": 200,
+     "face": 1
+    },
+    "bo": {
+     "x": 420,
+     "face": -1,
+     "hold": "flower",
+     "pose": "hold",
+     "mood": "grin"
+    },
+    "mia": {
+     "x": 640,
+     "face": -1,
+     "eyes": "happy"
+    },
+    "noc": {
+     "x": 880,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Sinh nhật Mẹ",
+     1.6
+    ],
+    [
+     1.8,
+     "bo",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     1.8,
+     "me",
+     "set",
+     {
+      "hold": "flower",
+      "pose": "hold",
+      "eyes": "shock",
+      "mood": "grin"
+     }
+    ],
+    [
+     1.9,
+     "fx",
+     "hearts",
+     "me",
+     2.0
+    ],
+    [
+     2.0,
+     "me",
+     "say",
+     "Trời ơi! Bất ngờ quá!",
+     "Oh my! What a surprise!"
+    ],
+    [
+     4.4,
+     "mia",
+     "say",
+     "Bố ơi, Mẹ quên rồi hả?",
+     "Daddy, did Mommy forget?"
+    ],
+    [
+     6.6,
+     "me",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "smile"
+     }
+    ],
+    [
+     6.8,
+     "me",
+     "say",
+     "Ừ, Mẹ quên sạch rồi.",
+     "Yep, I forgot all about it."
+    ],
+    [
+     8.6,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     8.8,
+     "mia",
+     "say",
+     "Vậy năm sau Mía nói nữa nha!",
+     "Then next year I'll tell again!"
+    ],
+    [
+     11.2,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "mood": "smile"
+     }
+    ],
+    [
+     11.4,
+     "bo",
+     "say",
+     "Năm sau… Bố giấu luôn cả con.",
+     "Next year… I'll hide you too."
+    ],
+    [
+     13.6,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     13.8,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ]
+   ]
+  }
+ ]
+}

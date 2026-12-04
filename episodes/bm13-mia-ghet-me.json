@@ -1,0 +1,459 @@
+{
+ "id": "bm13-mia-ghet-me",
+ "series": "bo-hay-me",
+ "title": "\"Mía ghét Mẹ!\"",
+ "caption": "Mẹ cất điện thoại, Mía hét: \"Mía ghét Mẹ!\" 💔 Bố pha trò, con hết giận liền… nhưng con chưa biết mình đang giận. Mẹ ngồi gọi tên cảm xúc với con… mất thêm nửa tiếng và con khóc lại. Bé 3 tuổi chưa có chữ cho cơn giận nên hay chọn chữ \"to\" nhất. Nhà bạn giống Bố hay giống Mẹ? 👇\n#MiaVaNoc #BoHayMe #nuoiday #giadinh #camxuc",
+ "question": "Bé nói \"ghét Mẹ\", nhà bạn giống Bố hay giống Mẹ?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": true,
+   "length": 21,
+   "cast": {
+    "noc": {
+     "x": 175,
+     "face": 1,
+     "sit": true
+    },
+    "me": {
+     "x": 400,
+     "face": 1
+    },
+    "mia": {
+     "x": 640,
+     "face": -1,
+     "hold": "phone",
+     "pose": "hold",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "bo": {
+     "x": 1350,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "me",
+     "say",
+     "Hết giờ rồi con. Đưa Mẹ nha.",
+     "Time's up. Give it to me, please."
+    ],
+    [
+     2.4,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     2.6,
+     "mia",
+     "say",
+     "Một bài nữa!",
+     "One more song!"
+    ],
+    [
+     4.0,
+     "me",
+     "walk",
+     420,
+     0.4
+    ],
+    [
+     4.5,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     4.5,
+     "me",
+     "set",
+     {
+      "hold": "phone",
+      "pose": "hold"
+     }
+    ],
+    [
+     4.7,
+     "mia",
+     "set",
+     {
+      "mood": "cry",
+      "eyes": "open"
+     }
+    ],
+    [
+     4.9,
+     "mia",
+     "say",
+     "Mía ghét Mẹ!",
+     "I hate Mommy!"
+    ],
+    [
+     6.5,
+     "sfx",
+     "sad"
+    ],
+    [
+     6.5,
+     "me",
+     "set",
+     {
+      "mood": "flat"
+     }
+    ],
+    [
+     6.5,
+     "camera",
+     "zoom",
+     "me",
+     1.6,
+     1.8
+    ],
+    [
+     6.8,
+     "noc",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     8.6,
+     "bo",
+     "walk",
+     870,
+     1.0
+    ],
+    [
+     9.6,
+     "bo",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "grin"
+     }
+    ],
+    [
+     9.8,
+     "bo",
+     "say",
+     "Ghét Mẹ hả? Vậy Mẹ thương Bố một mình nha!",
+     "Hate Mommy? Then Mommy loves only me!"
+    ],
+    [
+     12.6,
+     "mia",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     12.8,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     12.8,
+     "mia",
+     "say",
+     "Hông! Mẹ của Mía!",
+     "No! Mommy is mine!"
+    ],
+    [
+     15.0,
+     "mia",
+     "set",
+     {
+      "pose": "hug",
+      "mood": "flat"
+     }
+    ],
+    [
+     15.0,
+     "me",
+     "set",
+     {
+      "pose": "hug",
+      "hold": null
+     }
+    ],
+    [
+     15.0,
+     "fx",
+     "hearts",
+     "me",
+     1.6
+    ],
+    [
+     15.4,
+     "bo",
+     "say",
+     "Thấy chưa? Hết ghét liền.",
+     "See? No more hate."
+    ],
+    [
+     17.4,
+     "me",
+     "set",
+     {
+      "mood": "flat"
+     }
+    ],
+    [
+     17.6,
+     "me",
+     "say",
+     "Hết ghét… mà giận thì vẫn còn đó anh.",
+     "No more 'hate'… but she's still angry."
+    ]
+   ]
+  },
+  {
+   "set": "bedroom",
+   "night": true,
+   "length": 18,
+   "cast": {
+    "mia": {
+     "x": 450,
+     "face": 1,
+     "inbed": true,
+     "mood": "sad"
+    },
+    "me": {
+     "x": 870,
+     "face": -1,
+     "hold": "phone",
+     "pose": "hold"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "me",
+     "say",
+     "Hồi chiều con giận vì Mẹ cất điện thoại hả?",
+     "Earlier you were angry because I took the phone?"
+    ],
+    [
+     3.2,
+     "mia",
+     "say",
+     "Dạ… Mía muốn xem nữa.",
+     "Yes… I wanted to watch more."
+    ],
+    [
+     5.4,
+     "me",
+     "say",
+     "Giận thì nói 'Mía giận'. Mẹ vẫn thương con.",
+     "When you're angry, say 'I'm angry'. I still love you."
+    ],
+    [
+     8.6,
+     "mia",
+     "say",
+     "Mía… giận.",
+     "I'm… angry."
+    ],
+    [
+     10.0,
+     "mia",
+     "set",
+     {
+      "mood": "cry"
+     }
+    ],
+    [
+     10.2,
+     "mia",
+     "say",
+     "Nhắc tới… Mía muốn xem nữa!",
+     "Now you said it… I want to watch again!"
+    ],
+    [
+     12.6,
+     "me",
+     "set",
+     {
+      "sweat": true,
+      "mood": "flat"
+     }
+    ],
+    [
+     12.8,
+     "me",
+     "say",
+     "Ờ… vậy mình nói thêm chút.",
+     "Okay… let's talk a bit more."
+    ],
+    [
+     15.0,
+     "fx",
+     "title",
+     "Ba mươi phút sau…",
+     1.5
+    ],
+    [
+     15.2,
+     "mia",
+     "set",
+     {
+      "eyes": "closed",
+      "mood": "smile"
+     }
+    ],
+    [
+     15.2,
+     "me",
+     "set",
+     {
+      "eyes": "sleepy",
+      "sweat": false
+     }
+    ]
+   ]
+  },
+  {
+   "set": "living_door",
+   "night": true,
+   "length": 17,
+   "cast": {
+    "me": {
+     "x": 330,
+     "face": 1,
+     "mood": "sad"
+    },
+    "bo": {
+     "x": 600,
+     "face": -1
+    },
+    "mia": {
+     "x": 880,
+     "face": -1,
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "bo",
+     "say",
+     "Em buồn hả?",
+     "Are you sad?"
+    ],
+    [
+     1.8,
+     "me",
+     "say",
+     "Biết con nói vậy thôi… mà vẫn buồn.",
+     "I know she didn't mean it… still hurts."
+    ],
+    [
+     4.6,
+     "bo",
+     "set",
+     {
+      "pose": "hug"
+     }
+    ],
+    [
+     4.6,
+     "me",
+     "set",
+     {
+      "pose": "hug"
+     }
+    ],
+    [
+     6.0,
+     "mia",
+     "show"
+    ],
+    [
+     6.0,
+     "bo",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     6.0,
+     "me",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     6.2,
+     "mia",
+     "say",
+     "Mẹ ơi, Mía giận Bố!",
+     "Mommy, I'm angry at Daddy!"
+    ],
+    [
+     8.2,
+     "bo",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     8.2,
+     "bo",
+     "face",
+     1
+    ],
+    [
+     8.4,
+     "bo",
+     "say",
+     "Giận Bố? Sao vậy con?",
+     "Angry at me? Why?"
+    ],
+    [
+     10.4,
+     "mia",
+     "say",
+     "Bố nói Mẹ thương Bố một mình!",
+     "You said Mommy only loves you!"
+    ],
+    [
+     13.0,
+     "me",
+     "set",
+     {
+      "mood": "smile",
+      "eyes": "happy"
+     }
+    ],
+    [
+     13.0,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "mood": "flat"
+     }
+    ],
+    [
+     13.2,
+     "me",
+     "say",
+     "Con biết nói 'giận' rồi đó anh.",
+     "She knows how to say 'angry' now."
+    ]
+   ]
+  }
+ ]
+}
