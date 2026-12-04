@@ -139,6 +139,11 @@
       "slot": "2026-12-07T12:00:00+07:00",
       "file": "fn09-mia-nghe-dien-thoai.json",
       "video_id": "1736889991114643"
+    },
+    {
+      "slot": "2026-12-07T18:00:00+07:00",
+      "file": "bm10-doi-bong-moi.json",
+      "video_id": "1189167363793190"
     }
   ]
 }
