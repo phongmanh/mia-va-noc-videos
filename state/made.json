@@ -151,5 +151,17 @@
     "video_id": "2424442861426694",
     "cover": true,
     "youtube_id": "KTkPcUqVtTk"
+  },
+  "hn09-an-rau": {
+    "slot": "2026-12-07T07:00:00+07:00",
+    "video_id": "893632850498166",
+    "cover": true,
+    "youtube_id": "aIWdlk2KAwk"
+  },
+  "fn09-mia-nghe-dien-thoai": {
+    "slot": "2026-12-07T12:00:00+07:00",
+    "video_id": "1736889991114643",
+    "cover": true,
+    "youtube_id": "jJjaou7UITA"
   }
 }
