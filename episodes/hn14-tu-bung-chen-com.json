@@ -1,0 +1,415 @@
+{
+ "id": "hn14-tu-bung-chen-com",
+ "series": "hoc-ngoan",
+ "title": "Mía tự bưng chén cơm",
+ "lesson": "Let small children do small jobs themselves. Carry with two hands and walk slowly; if it spills, clean it up together instead of scolding.",
+ "caption": "Con 3 tuổi đòi tự bưng chén cơm: lần đầu đổ, lần hai chỉ rớt hai hột 🍚 Bé tự làm được việc nhỏ (như tự bưng, tự mặc áo rộng) thì tự tin hơn. Đổ thì cùng dọn, đừng la. Bé nhà bạn đã tự làm được việc gì? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #nuoicon",
+ "question": "Bé nhà bạn đã tự làm được việc gì?",
+ "scenes": [
+  {
+   "set": "kitchen",
+   "night": false,
+   "length": 16,
+   "cast": {
+    "bo": {
+     "x": 230,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 470,
+     "face": -1,
+     "pose": "hold",
+     "hold": "bowl",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "me": {
+     "x": 860,
+     "face": -1,
+     "eyes": "open",
+     "mood": "smile"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "say",
+     "Mía tự bưng chén cơm!",
+     "I'll carry my rice bowl myself!"
+    ],
+    [
+     2.3,
+     "bo",
+     "set",
+     {
+      "sweat": true
+     }
+    ],
+    [
+     2.4,
+     "bo",
+     "say",
+     "Để Bố. Đổ bây giờ.",
+     "Let me. You'll spill it."
+    ],
+    [
+     4.5,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     4.6,
+     "mia",
+     "say",
+     "Mía làm được mà!",
+     "I can do it!"
+    ],
+    [
+     6.5,
+     "me",
+     "say",
+     "Cho con thử đi anh. Cơm nguội, hông nóng.",
+     "Let her try. The rice is cold, not hot."
+    ],
+    [
+     9.4,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     9.5,
+     "mia",
+     "run",
+     640,
+     0.5
+    ],
+    [
+     10.0,
+     "sfx",
+     "thud"
+    ],
+    [
+     10.0,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand",
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     10.1,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     1.0
+    ],
+    [
+     11.1,
+     "mia",
+     "set",
+     {
+      "mood": "cry",
+      "eyes": "open"
+     }
+    ],
+    [
+     11.2,
+     "mia",
+     "say",
+     "Đổ rồi… Mía hư rồi…",
+     "I spilled it… I'm bad now…"
+    ],
+    [
+     13.5,
+     "bo",
+     "say",
+     "Bố nói rồi mà…",
+     "I told you so…"
+    ]
+   ]
+  },
+  {
+   "set": "kitchen",
+   "night": false,
+   "length": 15,
+   "cast": {
+    "me": {
+     "x": 300,
+     "face": 1,
+     "eyes": "open",
+     "mood": "smile"
+    },
+    "mia": {
+     "x": 540,
+     "face": -1,
+     "eyes": "open",
+     "mood": "cry"
+    },
+    "noc": {
+     "x": 1300,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.3,
+     "me",
+     "say",
+     "Đổ hông phải hư. Đổ thì mình dọn.",
+     "Spilling isn't bad. We just clean it up."
+    ],
+    [
+     2.9,
+     "noc",
+     "enter",
+     780,
+     0.8
+    ],
+    [
+     3.7,
+     "noc",
+     "set",
+     {
+      "eyes": "happy"
+     }
+    ],
+    [
+     3.8,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     3.9,
+     "fx",
+     "hearts",
+     "noc",
+     1.6
+    ],
+    [
+     4.3,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     4.4,
+     "mia",
+     "set",
+     {
+      "mood": "smile",
+      "eyes": "happy"
+     }
+    ],
+    [
+     4.5,
+     "mia",
+     "say",
+     "Nóc dọn giùm nè!",
+     "Nóc is cleaning it up for us!"
+    ],
+    [
+     6.6,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     6.8,
+     "me",
+     "say",
+     "Lần sau: hai tay, đi chậm.",
+     "Next time: two hands, walk slowly."
+    ],
+    [
+     9.2,
+     "mia",
+     "set",
+     {
+      "pose": "armsup"
+     }
+    ],
+    [
+     9.3,
+     "mia",
+     "say",
+     "Hai tay… đi chậm…",
+     "Two hands… walk slowly…"
+    ],
+    [
+     11.6,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     11.8,
+     "noc",
+     "set",
+     {
+      "sit": true,
+      "chin": 0.6
+     }
+    ]
+   ]
+  },
+  {
+   "set": "kitchen",
+   "night": false,
+   "length": 21,
+   "cast": {
+    "bo": {
+     "x": 200,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 420,
+     "face": 1,
+     "pose": "hold",
+     "hold": "bowl",
+     "eyes": "open",
+     "mood": "flat"
+    },
+    "me": {
+     "x": 860,
+     "face": -1,
+     "eyes": "open",
+     "mood": "smile"
+    },
+    "noc": {
+     "x": -300,
+     "face": 1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Lần thứ hai…",
+     1.3
+    ],
+    [
+     1.4,
+     "mia",
+     "walk",
+     580,
+     5.0
+    ],
+    [
+     1.6,
+     "mia",
+     "say",
+     "Hai tay… đi chậm… hai tay…",
+     "Two hands… walk slowly… two hands…"
+    ],
+    [
+     3.0,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "eyes": "shock"
+     }
+    ],
+    [
+     3.2,
+     "camera",
+     "zoom",
+     "bo",
+     1.6,
+     1.6
+    ],
+    [
+     6.5,
+     "me",
+     "set",
+     {
+      "pose": "hold",
+      "hold": "bowl"
+     }
+    ],
+    [
+     6.5,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "raise",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     6.6,
+     "fx",
+     "sparkle",
+     "mia",
+     1.4
+    ],
+    [
+     6.8,
+     "mia",
+     "say",
+     "Mía làm được rồi!",
+     "I did it!"
+    ],
+    [
+     8.8,
+     "noc",
+     "enter",
+     390,
+     0.8
+    ],
+    [
+     9.5,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     9.8,
+     "mia",
+     "say",
+     "Rớt có hai hột thôi!",
+     "Only two grains fell!"
+    ],
+    [
+     12.0,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     12.1,
+     "bo",
+     "say",
+     "Bố hồi hộp hơn con.",
+     "I was more nervous than you."
+    ],
+    [
+     14.4,
+     "fx",
+     "tip",
+     "Cho bé tự làm việc nhỏ",
+     "Hai tay, đi chậm. Đổ thì cùng dọn.",
+     4.5
+    ]
+   ]
+  }
+ ]
+}
