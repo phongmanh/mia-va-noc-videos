@@ -175,5 +175,17 @@
     "video_id": "1312611067689062",
     "cover": true,
     "youtube_id": "5WbeTdpL0D8"
+  },
+  "fn10-chup-hinh-ca-nha": {
+    "slot": "2026-12-08T12:00:00+07:00",
+    "video_id": "1888209072345559",
+    "cover": true,
+    "youtube_id": "dQvZkItZOJM"
+  },
+  "bm11-goi-vo-nha": {
+    "slot": "2026-12-08T18:00:00+07:00",
+    "video_id": "1679268400359261",
+    "cover": true,
+    "youtube_id": "3LDyyLlIfrU"
   }
 }
