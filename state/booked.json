@@ -164,6 +164,16 @@
       "slot": "2026-12-09T07:00:00+07:00",
       "file": "hn11-hat-xi-che-mieng.json",
       "video_id": "1685817399906980"
+    },
+    {
+      "slot": "2026-12-09T12:00:00+07:00",
+      "file": "fn11-mia-trong-dien-thoai.json",
+      "video_id": "1458114209337617"
+    },
+    {
+      "slot": "2026-12-09T18:00:00+07:00",
+      "file": "bm12-mia-tu-xuc-com.json",
+      "video_id": "1149089341446515"
     }
   ]
 }
