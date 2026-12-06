@@ -1,0 +1,528 @@
+{
+ "id": "fn14-ba-noi-noi",
+ "series": "funny",
+ "title": "Bà Nội nói…",
+ "caption": "Mẹ nói \"ăn cơm xong mới có kẹo\". Mía gọi ngay… Bà Nội 📱🍬 Và Bố bị khai luôn chuyện giấu kẹo dưới gối hồi nhỏ. Ông bà nhà bạn có \"chiều cháu\" hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #ongbachieuchau",
+ "question": "Ông bà nhà bạn có \"chiều cháu\" hông?",
+ "scenes": [
+  {
+   "set": "kitchen",
+   "night": true,
+   "length": 15,
+   "cast": {
+    "me": {
+     "x": 300,
+     "face": 1,
+     "pose": "hold",
+     "hold": "candy",
+     "eyes": "open",
+     "mood": "smile"
+    },
+    "mia": {
+     "x": 1250,
+     "face": -1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 820,
+     "face": -1,
+     "sit": true,
+     "eyes": "happy"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "mia",
+     "tiptoe",
+     560,
+     1.3
+    ],
+    [
+     1.4,
+     "mia",
+     "point",
+     1.2
+    ],
+    [
+     1.4,
+     "mia",
+     "say",
+     "Mẹ ơi, cho Mía một viên kẹo!",
+     "Mommy, can I have one candy?"
+    ],
+    [
+     3.7,
+     "me",
+     "say",
+     "Sắp ăn cơm rồi. Ăn xong mới có.",
+     "Dinner's almost ready. After you eat."
+    ],
+    [
+     6.3,
+     "mia",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     6.4,
+     "mia",
+     "say",
+     "Một viên nhỏ xíu thôi mà…",
+     "Just one teeny tiny one…"
+    ],
+    [
+     8.6,
+     "me",
+     "set",
+     {
+      "brow": 0.8
+     }
+    ],
+    [
+     8.7,
+     "me",
+     "shake",
+     0.6
+    ],
+    [
+     8.8,
+     "me",
+     "say",
+     "Ăn cơm xong. Mẹ nói rồi.",
+     "After dinner. I said so."
+    ],
+    [
+     11.2,
+     "mia",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "smile"
+     }
+    ],
+    [
+     11.3,
+     "mia",
+     "say",
+     "Vậy Mía gọi Bà Nội!",
+     "Then I'm calling Grandma!"
+    ],
+    [
+     13.4,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     13.5,
+     "mia",
+     "run",
+     1300,
+     0.9
+    ],
+    [
+     13.6,
+     "me",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     13.7,
+     "fx",
+     "mark",
+     "me",
+     "!?",
+     1.2
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": true,
+   "length": 30,
+   "cast": {
+    "noc": {
+     "x": 200,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 430,
+     "face": 1,
+     "pose": "hold",
+     "hold": "phone",
+     "eyes": "open",
+     "mood": "smile"
+    },
+    "me": {
+     "x": 1300,
+     "face": -1,
+     "pose": "hold",
+     "hold": "candy",
+     "eyes": "open",
+     "brow": 0.5
+    },
+    "bo": {
+     "x": 1350,
+     "face": -1,
+     "eyes": "open",
+     "mood": "smile"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "say",
+     "Bà ơi! Mẹ hông cho Mía ăn kẹo!",
+     "Grandma! Mommy won't give me candy!"
+    ],
+    [
+     0.6,
+     "me",
+     "walk",
+     660,
+     1.6
+    ],
+    [
+     3.0,
+     "mia",
+     "say",
+     "Dạ… dạ… Bà nói Bà cho!",
+     "Uh-huh… uh-huh… Grandma says she'll give me some!"
+    ],
+    [
+     5.8,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     5.9,
+     "me",
+     "say",
+     "Bà nói vậy hả con?",
+     "Grandma said that?"
+    ],
+    [
+     8.0,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     8.1,
+     "mia",
+     "say",
+     "Bà nói hồi nhỏ Bố ăn kẹo trước cơm hoài!",
+     "She says Daddy always ate candy before dinner!"
+    ],
+    [
+     10.8,
+     "bo",
+     "walk",
+     890,
+     1.3
+    ],
+    [
+     12.3,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     12.4,
+     "bo",
+     "say",
+     "Đâu có… ai nói?",
+     "No way… who said that?"
+    ],
+    [
+     14.4,
+     "mia",
+     "say",
+     "Bà nói Bố còn giấu kẹo dưới gối!",
+     "She says you hid candy under your pillow!"
+    ],
+    [
+     17.0,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     1.2
+    ],
+    [
+     17.2,
+     "me",
+     "face",
+     1
+    ],
+    [
+     17.3,
+     "me",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy",
+      "brow": 0.2
+     }
+    ],
+    [
+     17.4,
+     "me",
+     "say",
+     "Giấu dưới gối hả anh?",
+     "Under your pillow, honey?"
+    ],
+    [
+     19.6,
+     "bo",
+     "say",
+     "Hồi… năm tuổi thôi mà.",
+     "When I was… five, okay?"
+    ],
+    [
+     22.0,
+     "me",
+     "face",
+     -1
+    ],
+    [
+     22.1,
+     "mia",
+     "say",
+     "Bà nói Mẹ đừng khó quá. Cháu Bà mà!",
+     "Grandma says don't be so strict. I'm her grandbaby!"
+    ],
+    [
+     25.0,
+     "me",
+     "set",
+     {
+      "brow": 1.0,
+      "sweat": true,
+      "mood": "flat",
+      "eyes": "open"
+     }
+    ],
+    [
+     25.1,
+     "camera",
+     "zoom",
+     "me",
+     1.7,
+     2.0
+    ],
+    [
+     27.3,
+     "noc",
+     "jump",
+     0.4
+    ]
+   ]
+  },
+  {
+   "set": "kitchen",
+   "night": true,
+   "length": 21,
+   "cast": {
+    "bo": {
+     "x": 330,
+     "face": 1,
+     "pose": "hold",
+     "hold": "candy",
+     "eyes": "open",
+     "mood": "smile"
+    },
+    "mia": {
+     "x": 560,
+     "face": 1,
+     "pose": "hold",
+     "hold": "spoon",
+     "eyes": "open",
+     "mood": "smile"
+    },
+    "me": {
+     "x": 800,
+     "face": -1,
+     "pose": "hold",
+     "hold": "phone",
+     "eyes": "open",
+     "mood": "smile"
+    }
+   },
+   "events": [
+    [
+     0.3,
+     "me",
+     "say",
+     "Dạ Mẹ. Ăn cơm xong con cho cháu một viên.",
+     "Yes, Mom. After dinner she gets one."
+    ],
+    [
+     3.4,
+     "me",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     3.5,
+     "me",
+     "say",
+     "…Dạ? Mẹ cũng muốn một viên hả?",
+     "…What? You want one too?"
+    ],
+    [
+     6.0,
+     "bo",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     6.3,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     6.4,
+     "mia",
+     "set",
+     {
+      "pose": "hips"
+     }
+    ],
+    [
+     6.5,
+     "mia",
+     "say",
+     "Bà ơi! Ăn cơm xong mới có nha!",
+     "Grandma! After dinner, okay!"
+    ],
+    [
+     9.0,
+     "me",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     9.1,
+     "fx",
+     "hearts",
+     "me",
+     1.5
+    ],
+    [
+     10.8,
+     "mia",
+     "set",
+     {
+      "pose": "hold"
+     }
+    ],
+    [
+     10.9,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     11.0,
+     "mia",
+     "eat",
+     3
+    ],
+    [
+     11.2,
+     "bo",
+     "face",
+     -1
+    ],
+    [
+     11.4,
+     "bo",
+     "tiptoe",
+     190,
+     2.4
+    ],
+    [
+     12.5,
+     "mia",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     12.6,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     1.0
+    ],
+    [
+     14.2,
+     "mia",
+     "say",
+     "Bố! Đừng giấu dưới gối nha!",
+     "Daddy! Don't hide it under your pillow!"
+    ],
+    [
+     14.3,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     14.4,
+     "bo",
+     "face",
+     1
+    ],
+    [
+     16.7,
+     "me",
+     "set",
+     {
+      "brow": 0.9,
+      "mood": "smile"
+     }
+    ],
+    [
+     16.8,
+     "me",
+     "say",
+     "Anh! Ăn cơm xong mới có!",
+     "You too! After dinner!"
+    ]
+   ]
+  }
+ ]
+}

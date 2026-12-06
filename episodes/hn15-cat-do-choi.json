@@ -1,0 +1,618 @@
+{
+ "id": "hn15-cat-do-choi",
+ "series": "hoc-ngoan",
+ "title": "Chơi xong, cất đồ chơi",
+ "lesson": "Put toys back in the box after playing, so nothing gets lost and nobody trips at night. At 3, tidy together, one toy at a time, and let the child choose which one first.",
+ "caption": "\"Mai chơi tiếp mà!\" — tối đó cả nhà đi kiếm cuốn truyện trong đống đồ chơi, Bố còn đạp trúng khối gỗ 🧸 Bé 3 tuổi chưa tự dọn hết được: dọn cùng con, từng món, cho con chọn món nào trước. Bé nhà bạn có chịu cất đồ chơi hông? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #nuoicon",
+ "question": "Bé nhà bạn có chịu cất đồ chơi hông?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": true,
+   "length": 15,
+   "toybox": 630,
+   "toys": [
+    {
+     "item": "car",
+     "x": 170,
+     "tilt": -8,
+     "hidden": true
+    },
+    {
+     "item": "blocks",
+     "x": 340,
+     "hidden": true
+    },
+    {
+     "item": "duck",
+     "x": 540,
+     "hidden": true
+    },
+    {
+     "item": "ball",
+     "x": 815,
+     "hidden": true
+    }
+   ],
+   "cast": {
+    "mia": {
+     "x": 430,
+     "face": -1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "me": {
+     "x": -250,
+     "face": 1,
+     "eyes": "open",
+     "mood": "smile"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "toys",
+     "mess",
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     0.15
+    ],
+    [
+     0.3,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     0.9,
+     "mia",
+     "say",
+     "Đổ hết ra! Chơi nữa!",
+     "Dump them all out! More play!"
+    ],
+    [
+     2.6,
+     "me",
+     "walk",
+     210,
+     1.6
+    ],
+    [
+     4.3,
+     "me",
+     "say",
+     "Tám giờ rồi. Cất đồ chơi đi ngủ nha.",
+     "It's eight. Put the toys away, bedtime."
+    ],
+    [
+     7.0,
+     "mia",
+     "shake",
+     0.7
+    ],
+    [
+     7.0,
+     "mia",
+     "set",
+     {
+      "mood": "flat",
+      "eyes": "open"
+     }
+    ],
+    [
+     7.1,
+     "mia",
+     "say",
+     "Hông cất! Mai Mía chơi tiếp mà!",
+     "No! I'll play with them tomorrow!"
+    ],
+    [
+     9.8,
+     "me",
+     "set",
+     {
+      "eyes": "sleepy",
+      "sweat": true,
+      "mood": "flat"
+     }
+    ],
+    [
+     9.9,
+     "me",
+     "say",
+     "Thôi… Mẹ cũng mệt. Mai dọn.",
+     "Fine… I'm tired too. Tomorrow."
+    ],
+    [
+     12.4,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     12.5,
+     "mia",
+     "jump",
+     0.5
+    ]
+   ]
+  },
+  {
+   "set": "bedroom",
+   "night": true,
+   "length": 14,
+   "cast": {
+    "mia": {
+     "x": 420,
+     "face": 1,
+     "inbed": true,
+     "eyes": "open",
+     "mood": "smile"
+    },
+    "me": {
+     "x": 860,
+     "face": -1,
+     "eyes": "open",
+     "mood": "smile"
+    }
+   },
+   "events": [
+    [
+     0.3,
+     "me",
+     "say",
+     "Nằm xuống. Mẹ đọc truyện con thỏ nha.",
+     "Lie down. I'll read the bunny story."
+    ],
+    [
+     3.0,
+     "mia",
+     "say",
+     "Dạ! Truyện con thỏ đâu Mẹ?",
+     "Yay! Where's the bunny story?"
+    ],
+    [
+     5.3,
+     "me",
+     "say",
+     "Ủa… hồi chiều con để đâu?",
+     "Hmm… where did you put it today?"
+    ],
+    [
+     7.6,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     7.7,
+     "mia",
+     "say",
+     "Ở dưới… đống đồ chơi.",
+     "Under… the pile of toys."
+    ],
+    [
+     9.9,
+     "me",
+     "set",
+     {
+      "eyes": "sleepy",
+      "sweat": true
+     }
+    ],
+    [
+     10.0,
+     "me",
+     "face",
+     1
+    ],
+    [
+     10.2,
+     "me",
+     "walk",
+     1300,
+     1.6
+    ],
+    [
+     10.4,
+     "mia",
+     "set",
+     {
+      "inbed": false
+     }
+    ],
+    [
+     11.6,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     11.8,
+     "mia",
+     "run",
+     1300,
+     1.2
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": true,
+   "length": 44,
+   "toybox": 630,
+   "toys": [
+    {
+     "item": "car",
+     "x": 170,
+     "tilt": -8
+    },
+    {
+     "item": "blocks",
+     "x": 340
+    },
+    {
+     "item": "duck",
+     "x": 540
+    },
+    {
+     "item": "ball",
+     "x": 815
+    }
+   ],
+   "cast": {
+    "bo": {
+     "x": -250,
+     "face": 1,
+     "eyes": "sleepy",
+     "mood": "flat"
+    },
+    "mia": {
+     "x": 1300,
+     "face": -1,
+     "eyes": "open",
+     "mood": "flat"
+    },
+    "me": {
+     "x": 1350,
+     "face": -1,
+     "eyes": "open",
+     "mood": "flat"
+    },
+    "noc": {
+     "x": 1400,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "bo",
+     "walk",
+     310,
+     1.8
+    ],
+    [
+     1.9,
+     "sfx",
+     "thud"
+    ],
+    [
+     1.9,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "cry"
+     }
+    ],
+    [
+     2.0,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     1.0
+    ],
+    [
+     2.1,
+     "bo",
+     "say",
+     "Ui da! Khối gỗ của ai đây…",
+     "Ouch! Whose blocks are these…"
+    ],
+    [
+     4.6,
+     "bo",
+     "set",
+     {
+      "mood": "flat",
+      "eyes": "open"
+     }
+    ],
+    [
+     4.7,
+     "mia",
+     "run",
+     440,
+     1.0
+    ],
+    [
+     4.8,
+     "me",
+     "walk",
+     905,
+     1.4
+    ],
+    [
+     6.0,
+     "mia",
+     "say",
+     "Truyện ơi, truyện đâu rồi?",
+     "Storybook, where are you?"
+    ],
+    [
+     8.3,
+     "me",
+     "say",
+     "Đồ chơi bừa vậy, kiếm sao ra con?",
+     "With toys everywhere, how can we find it?"
+    ],
+    [
+     11.0,
+     "mia",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     11.1,
+     "mia",
+     "say",
+     "Truyện trốn Mía rồi…",
+     "The story is hiding from me…"
+    ],
+    [
+     13.4,
+     "noc",
+     "set",
+     {
+      "hold": "book"
+     }
+    ],
+    [
+     13.4,
+     "noc",
+     "enter",
+     660,
+     1.2
+    ],
+    [
+     14.7,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     14.9,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     15.0,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     15.1,
+     "mia",
+     "say",
+     "Nóc tìm ra rồi! Nóc giỏi quá!",
+     "Nóc found it! Good boy!"
+    ],
+    [
+     17.4,
+     "noc",
+     "set",
+     {
+      "hold": null,
+      "eyes": "happy"
+     }
+    ],
+    [
+     17.4,
+     "mia",
+     "set",
+     {
+      "hold": "book",
+      "pose": "hold"
+     }
+    ],
+    [
+     17.5,
+     "fx",
+     "hearts",
+     "mia",
+     1.4
+    ],
+    [
+     18.0,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     18.4,
+     "me",
+     "say",
+     "Đồ chơi để bừa: mất đồ, Bố còn vấp.",
+     "Toys left out: things get lost, Daddy trips."
+    ],
+    [
+     18.6,
+     "noc",
+     "exit",
+     1400,
+     1.6
+    ],
+    [
+     21.4,
+     "mia",
+     "set",
+     {
+      "mood": "flat",
+      "eyes": "sleepy"
+     }
+    ],
+    [
+     21.5,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     21.6,
+     "mia",
+     "say",
+     "Nhưng dọn mệt lắm…",
+     "But tidying is so tiring…"
+    ],
+    [
+     23.8,
+     "me",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile",
+      "sweat": false
+     }
+    ],
+    [
+     23.9,
+     "me",
+     "say",
+     "Mình dọn chung. Con cất vịt hay xe trước?",
+     "We'll do it together. Duck first, or car?"
+    ],
+    [
+     26.9,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "smile"
+     }
+    ],
+    [
+     27.0,
+     "mia",
+     "say",
+     "Vịt! Vịt ơi, về nhà ngủ nha.",
+     "Duck! Duckie, go home to sleep."
+    ],
+    [
+     29.3,
+     "toys",
+     "tidy",
+     2
+    ],
+    [
+     29.8,
+     "bo",
+     "walk",
+     200,
+     0.8
+    ],
+    [
+     30.2,
+     "bo",
+     "set",
+     {
+      "mood": "smile"
+     }
+    ],
+    [
+     30.8,
+     "bo",
+     "say",
+     "Xe ơi, ngủ ngon nha.",
+     "Good night, little car."
+    ],
+    [
+     32.4,
+     "toys",
+     "tidy",
+     0
+    ],
+    [
+     33.0,
+     "toys",
+     "tidy",
+     1
+    ],
+    [
+     33.6,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     33.7,
+     "me",
+     "say",
+     "Còn trái bóng nè con.",
+     "There's still the ball, sweetie."
+    ],
+    [
+     35.8,
+     "mia",
+     "set",
+     {
+      "eyes": "sleepy",
+      "mood": "smile"
+     }
+    ],
+    [
+     35.9,
+     "mia",
+     "say",
+     "Bóng chưa buồn ngủ. Để bóng canh nhà.",
+     "The ball isn't sleepy. It's guarding the house."
+    ],
+    [
+     38.8,
+     "me",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     38.9,
+     "fx",
+     "tip",
+     "Chơi xong, cất đồ chơi",
+     "Bé 3 tuổi: dọn cùng Bố Mẹ",
+     4.8
+    ]
+   ]
+  }
+ ]
+}

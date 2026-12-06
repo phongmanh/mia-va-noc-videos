@@ -1,0 +1,482 @@
+{
+ "id": "bm15-an-com-dien-thoai",
+ "series": "bo-hay-me",
+ "title": "Ăn cơm với điện thoại",
+ "caption": "Tối Bố trông: có điện thoại, hết chén trong nháy mắt… mà hỏi ăn gì thì con hông biết, lấy máy là khóc 📱🍚 Tối Mẹ trông: hông điện thoại, bốn mươi phút được nửa chén, cơm Mẹ nguội ngắt. Bữa tối nhà bạn giống Bố hay giống Mẹ? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon #biengan",
+ "question": "Bữa tối nhà bạn: nhanh với điện thoại, hay chậm với Mẹ?",
+ "scenes": [
+  {
+   "set": "kitchen",
+   "night": true,
+   "length": 26,
+   "cast": {
+    "bo": {
+     "x": 260,
+     "face": 1,
+     "pose": "hold",
+     "hold": "phone",
+     "eyes": "open",
+     "mood": "smile"
+    },
+    "mia": {
+     "x": 500,
+     "face": -1,
+     "pose": "hips",
+     "eyes": "open",
+     "mood": "flat"
+    },
+    "noc": {
+     "x": 780,
+     "face": -1,
+     "sit": true,
+     "eyes": "happy"
+    }
+   },
+   "events": [
+    [
+     0.1,
+     "mia",
+     "shake",
+     0.8
+    ],
+    [
+     0.2,
+     "mia",
+     "say",
+     "Hông ăn! Mía muốn xem điện thoại!",
+     "Not eating! I want the phone!"
+    ],
+    [
+     2.8,
+     "bo",
+     "set",
+     {
+      "sweat": true
+     }
+    ],
+    [
+     2.9,
+     "bo",
+     "say",
+     "Mẹ về trễ… thôi, một bài thôi nha.",
+     "Mom's late… okay, just one video."
+    ],
+    [
+     5.6,
+     "bo",
+     "set",
+     {
+      "hold": "spoon"
+     }
+    ],
+    [
+     5.6,
+     "mia",
+     "set",
+     {
+      "hold": "phone",
+      "pose": "hold",
+      "eyes": "happy",
+      "mood": "smile"
+     }
+    ],
+    [
+     5.8,
+     "fx",
+     "title",
+     "Tối thứ Ba, Bố trông",
+     1.4
+    ],
+    [
+     7.4,
+     "mia",
+     "eat",
+     4
+    ],
+    [
+     7.6,
+     "bo",
+     "say",
+     "Há miệng… nhai… há miệng…",
+     "Open… chew… open…"
+    ],
+    [
+     11.6,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "sweat": false
+     }
+    ],
+    [
+     11.7,
+     "bo",
+     "say",
+     "Hết chén! Kỷ lục luôn!",
+     "Bowl's empty! A new record!"
+    ],
+    [
+     14.0,
+     "bo",
+     "say",
+     "Nãy giờ con ăn món gì?",
+     "So what did you just eat?"
+    ],
+    [
+     16.2,
+     "mia",
+     "say",
+     "…Dạ?",
+     "…Huh?"
+    ],
+    [
+     17.4,
+     "bo",
+     "say",
+     "Cá đó con.",
+     "Fish, sweetie."
+    ],
+    [
+     18.8,
+     "mia",
+     "say",
+     "Cá hả? Mía hông thấy cá.",
+     "Fish? I didn't see any fish."
+    ],
+    [
+     21.0,
+     "bo",
+     "set",
+     {
+      "hold": "phone",
+      "mood": "smile",
+      "eyes": "open"
+     }
+    ],
+    [
+     21.0,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand",
+      "mood": "cry",
+      "eyes": "open"
+     }
+    ],
+    [
+     21.1,
+     "mia",
+     "say",
+     "Thêm một bài nữa! Hu hu!",
+     "One more video! Waah!"
+    ],
+    [
+     23.5,
+     "bo",
+     "set",
+     {
+      "sweat": true
+     }
+    ],
+    [
+     23.6,
+     "bo",
+     "say",
+     "Ăn thì nhanh… mà khóc thì lâu.",
+     "Eating was quick… the crying isn't."
+    ]
+   ]
+  },
+  {
+   "set": "kitchen",
+   "night": true,
+   "length": 44,
+   "cast": {
+    "me": {
+     "x": 200,
+     "face": 1,
+     "pose": "hold",
+     "hold": "bowl",
+     "eyes": "open",
+     "mood": "smile"
+    },
+    "mia": {
+     "x": 460,
+     "face": -1,
+     "pose": "hold",
+     "hold": "spoon",
+     "eyes": "open",
+     "mood": "flat"
+    },
+    "bo": {
+     "x": 730,
+     "face": -1,
+     "pose": "hold",
+     "hold": "phone",
+     "eyes": "open",
+     "mood": "smile"
+    },
+    "noc": {
+     "x": 1300,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Tối thứ Tư, Mẹ trông",
+     1.4
+    ],
+    [
+     1.5,
+     "me",
+     "say",
+     "Tối nay mình ăn, hông xem điện thoại nha.",
+     "Tonight we eat without the phone, okay?"
+    ],
+    [
+     4.5,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     4.6,
+     "mia",
+     "point",
+     1.4
+    ],
+    [
+     4.6,
+     "mia",
+     "say",
+     "Hông chịu! Bố có điện thoại kìa!",
+     "No fair! Daddy has the phone!"
+    ],
+    [
+     7.0,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "eyes": "shock"
+     }
+    ],
+    [
+     7.1,
+     "bo",
+     "say",
+     "Bố… coi giờ thôi.",
+     "I'm… just checking the time."
+    ],
+    [
+     9.3,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     9.4,
+     "me",
+     "say",
+     "Đố con, con cá bơi hay bay?",
+     "Riddle: does a fish swim or fly?"
+    ],
+    [
+     11.8,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     11.9,
+     "mia",
+     "say",
+     "Cá bơi! Trong chén Mía!",
+     "Fish swim! In my bowl!"
+    ],
+    [
+     14.2,
+     "mia",
+     "eat",
+     2.5
+    ],
+    [
+     17.0,
+     "mia",
+     "say",
+     "Cá ơi, bơi vô miệng Mía nè.",
+     "Fishy, swim into my mouth."
+    ],
+    [
+     19.5,
+     "mia",
+     "eat",
+     2
+    ],
+    [
+     21.8,
+     "fx",
+     "title",
+     "Bốn mươi phút sau…",
+     1.6
+    ],
+    [
+     22.0,
+     "bo",
+     "set",
+     {
+      "sweat": false,
+      "eyes": "open"
+     }
+    ],
+    [
+     23.6,
+     "me",
+     "set",
+     {
+      "eyes": "sleepy",
+      "sweat": true,
+      "mood": "flat"
+     }
+    ],
+    [
+     23.7,
+     "me",
+     "say",
+     "Được nửa chén… cơm Mẹ nguội ngắt.",
+     "Half a bowl… and my rice is stone cold."
+    ],
+    [
+     26.5,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "smile"
+     }
+    ],
+    [
+     26.6,
+     "mia",
+     "say",
+     "Mai Mía ăn nửa chén kia!",
+     "I'll eat the other half tomorrow!"
+    ],
+    [
+     29.0,
+     "noc",
+     "tiptoe",
+     910,
+     1.6
+    ],
+    [
+     30.8,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     31.3,
+     "noc",
+     "set",
+     {
+      "sit": true,
+      "eyes": "smug",
+      "chin": 0.6
+     }
+    ],
+    [
+     31.6,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     31.7,
+     "mia",
+     "point",
+     1.4
+    ],
+    [
+     31.7,
+     "mia",
+     "say",
+     "Nóc ăn cá của Bố rồi!",
+     "Nóc ate Daddy's fish!"
+    ],
+    [
+     34.2,
+     "bo",
+     "face",
+     1
+    ],
+    [
+     34.3,
+     "bo",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     34.4,
+     "fx",
+     "mark",
+     "bo",
+     "!?",
+     1.2
+    ],
+    [
+     34.5,
+     "bo",
+     "say",
+     "Hồi nào vậy?",
+     "When did that happen?"
+    ],
+    [
+     36.6,
+     "me",
+     "set",
+     {
+      "eyes": "open",
+      "brow": 0.8
+     }
+    ],
+    [
+     36.7,
+     "me",
+     "say",
+     "Hồi anh coi giờ đó.",
+     "While you were checking the time."
+    ],
+    [
+     39.2,
+     "bo",
+     "set",
+     {
+      "hold": null,
+      "pose": "shrug",
+      "mood": "flat"
+     }
+    ],
+    [
+     39.3,
+     "noc",
+     "set",
+     {
+      "eyes": "happy"
+     }
+    ]
+   ]
+  }
+ ]
+}
