@@ -45,8 +45,11 @@ Episodes already booked on Facebook are uploaded too (2 per run, soonest first).
 4. Verify the channel by phone at <https://www.youtube.com/verify> so custom covers work.
 
 Settings in `.github/workflows/schedule-posts.yml`:
-- `YT_MADE_FOR_KIDS` — `"true"` marks videos as made for kids (YouTube then turns off comments and
-  personalised ads). Set `"false"` only if the videos are aimed at parents, not children.
+- `YT_MADE_FOR_KIDS` — `"false"` (default): a family cartoon for parents. `"true"` marks videos as made
+  for kids: YouTube then turns off comments, subscriber notifications and personalised ads, and shows them
+  much less in the Shorts feed. Each run also updates older uploads to match this setting.
+- Videos longer than 3 minutes are uploaded as normal videos (no `#shorts` tag); shorter ones as Shorts.
+- The run summary shows 🔒 when uploads are still private after their publish time (locked by YouTube).
 - `YT_BACKFILL` — how many older episodes to upload per run. YouTube's free quota is about 6 uploads a day.
 
 Note: if Daily English's Google project is not audited yet, YouTube may keep API uploads **private**.

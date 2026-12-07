@@ -162,6 +162,11 @@ def main():
     remake(cfg, state, made, fb, yt, lines)
     add_covers(cfg, made, fb, lines)
     backfill_youtube(cfg, made, yt, lines, int(os.environ.get("YT_BACKFILL", "2")))
+    if yt:
+        try:
+            yt.sync_status([m["youtube_id"] for m in made.values() if m.get("youtube_id")], lines)
+        except Exception as e:
+            lines.append(f"- ⚠️ YouTube status check failed: {str(e)[:200]}")
     now = datetime.now(cfg.tz)
     slots = autopost.free_slots(cfg, {b["slot"] for b in state["booked"]}, now)[:a.max]
     ss = slot_series()

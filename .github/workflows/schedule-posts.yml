@@ -42,7 +42,7 @@ env:
   AI_LABEL: "true"
   SLOT_SERIES: "07:00=hoc-ngoan,12:00=funny,18:00=bo-hay-me"
   MAX_PER_RUN: "4"     # new episodes made per run
-  YT_MADE_FOR_KIDS: "true"   # YouTube "made for kids" (true turns off comments + personalised ads)
+  YT_MADE_FOR_KIDS: "false"  # "true" = made for kids: no notifications, no comments, much less Shorts reach
   YT_BACKFILL: "2"           # episodes already on Facebook uploaded to YouTube per run (quota: ~6 uploads/day)
 
 jobs:
