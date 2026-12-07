@@ -1,0 +1,456 @@
+{
+ "id": "fn15-mia-ke-chuyen-o-lop",
+ "series": "funny",
+ "title": "Mía kể chuyện nhà ở lớp",
+ "caption": "Cô giáo gọi điện: \"Hôm nay Mía kể chuyện nhà mình cho cả lớp nghe…\" 😳 Mẹ đếm tới ba, quỹ đen của Bố, cô nghe hết! Trẻ 3 tuổi nghe gì ở nhà là kể y chang ở lớp. Bé nhà bạn từng \"kể\" gì ở lớp chưa? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #quyden",
+ "question": "Bé nhà bạn từng \"kể\" gì ở lớp?",
+ "scenes": [
+  {
+   "set": "garden",
+   "night": false,
+   "length": 20,
+   "cast": {
+    "mia": {
+     "x": 260,
+     "face": 1,
+     "hold": "ball",
+     "pose": "hold",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 480,
+     "face": -1
+    },
+    "me": {
+     "x": 700,
+     "face": -1,
+     "hold": "phone",
+     "pose": "hold"
+    },
+    "bo": {
+     "x": 1350,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "noc",
+     "jump",
+     0.5
+    ],
+    [
+     0.1,
+     "sfx",
+     "ding"
+    ],
+    [
+     0.4,
+     "me",
+     "say",
+     "Dạ, cô Lan hả cô? Mía ngoan hông cô?",
+     "Yes, Miss Lan? Was Mía good today?"
+    ],
+    [
+     3.4,
+     "me",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     3.5,
+     "fx",
+     "mark",
+     "me",
+     "!?",
+     1.2
+    ],
+    [
+     3.6,
+     "me",
+     "say",
+     "Dạ? Mía kể chuyện nhà em cho cả lớp hả cô?",
+     "Sorry? Mía told the whole class about our home?"
+    ],
+    [
+     6.8,
+     "camera",
+     "zoom",
+     "me",
+     1.6,
+     1.6
+    ],
+    [
+     8.6,
+     "me",
+     "say",
+     "Mía! Con kể cô nghe gì vậy?",
+     "Mía! What did you tell your teacher?"
+    ],
+    [
+     11.0,
+     "mia",
+     "say",
+     "Mía kể Mẹ đếm tới ba là Bố chạy!",
+     "I said when Mommy counts to three, Daddy runs!"
+    ],
+    [
+     11.4,
+     "bo",
+     "walk",
+     910,
+     1.6
+    ],
+    [
+     14.0,
+     "bo",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     14.1,
+     "bo",
+     "say",
+     "Ha ha! Thì đúng mà!",
+     "Ha ha! Well, it's true!"
+    ],
+    [
+     16.0,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     16.2,
+     "mia",
+     "say",
+     "Với tiền Bố giấu trong cuốn truyện!",
+     "And the money Daddy hides in the storybook!"
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 36,
+   "cast": {
+    "bo": {
+     "x": 760,
+     "face": -1,
+     "eyes": "shock",
+     "mood": "flat",
+     "sweat": true
+    },
+    "me": {
+     "x": -250,
+     "face": 1,
+     "hold": "phone",
+     "pose": "hold",
+     "brow": 0.8
+    },
+    "mia": {
+     "x": -250,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin",
+     "hold": "book",
+     "pose": "hold"
+    },
+    "noc": {
+     "x": 1400,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "mia",
+     "run",
+     450,
+     0.9
+    ],
+    [
+     0.3,
+     "me",
+     "walk",
+     200,
+     1.4
+    ],
+    [
+     1.0,
+     "mia",
+     "set",
+     {
+      "pose": "raise"
+     }
+    ],
+    [
+     1.2,
+     "mia",
+     "say",
+     "Cuốn này nè! Tiền của Bố trong đây!",
+     "This one! Daddy's money is in here!"
+    ],
+    [
+     4.4,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand",
+      "eyes": "shock"
+     }
+    ],
+    [
+     4.4,
+     "bo",
+     "set",
+     {
+      "hold": "book",
+      "pose": "hold"
+     }
+    ],
+    [
+     5.0,
+     "bo",
+     "say",
+     "Truyện… của Bố mà!",
+     "That's… Daddy's book!"
+    ],
+    [
+     6.8,
+     "mia",
+     "set",
+     {
+      "mood": "flat",
+      "eyes": "open"
+     }
+    ],
+    [
+     6.9,
+     "mia",
+     "say",
+     "Hông phải! Truyện con thỏ của Mía!",
+     "No! It's my bunny book!"
+    ],
+    [
+     9.3,
+     "me",
+     "say",
+     "Tiền trong đó để làm gì anh?",
+     "What's that money for, honey?"
+    ],
+    [
+     11.6,
+     "bo",
+     "set",
+     {
+      "mood": "smile",
+      "eyes": "closed"
+     }
+    ],
+    [
+     11.7,
+     "bo",
+     "say",
+     "Để dành… mua quà cho em!",
+     "Saving… for a gift for you!"
+    ],
+    [
+     13.8,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     13.9,
+     "mia",
+     "say",
+     "Hông phải! Bố nói mua cần câu!",
+     "No! Daddy said a fishing rod!"
+    ],
+    [
+     16.4,
+     "camera",
+     "zoom",
+     "bo",
+     1.6,
+     1.5
+    ],
+    [
+     16.5,
+     "bo",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     16.6,
+     "bo",
+     "say",
+     "Cần câu… câu cá cho em ăn.",
+     "A fishing rod… to catch fish for you."
+    ],
+    [
+     19.0,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     19.2,
+     "me",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     19.3,
+     "fx",
+     "mark",
+     "me",
+     "!",
+     1.0
+    ],
+    [
+     19.5,
+     "me",
+     "say",
+     "Ủa… cô còn nghe hả cô? Nghe hết rồi hả?",
+     "Oh… you're still there? You heard everything?"
+    ],
+    [
+     22.5,
+     "bo",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     22.6,
+     "sfx",
+     "boing"
+    ],
+    [
+     22.8,
+     "me",
+     "say",
+     "Dạ… em cảm ơn cô ạ.",
+     "Um… thank you, Miss Lan."
+    ],
+    [
+     24.8,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     24.9,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "pose": "raise"
+     }
+    ],
+    [
+     25.0,
+     "mia",
+     "say",
+     "Cô ơi! Mai Mía kể vụ cần câu nữa nha!",
+     "Miss Lan! Tomorrow I'll tell about the rod!"
+    ],
+    [
+     27.7,
+     "bo",
+     "say",
+     "Hông!",
+     "No!"
+    ],
+    [
+     28.4,
+     "me",
+     "say",
+     "Hông được!",
+     "Don't!"
+    ],
+    [
+     29.6,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     29.6,
+     "noc",
+     "run",
+     920,
+     0.8
+    ],
+    [
+     30.5,
+     "bo",
+     "set",
+     {
+      "hold": null,
+      "pose": "shrug"
+     }
+    ],
+    [
+     30.5,
+     "noc",
+     "set",
+     {
+      "hold": "book"
+     }
+    ],
+    [
+     30.6,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     31.0,
+     "noc",
+     "exit",
+     1400,
+     0.9
+    ],
+    [
+     31.3,
+     "bo",
+     "say",
+     "Nóc! Trả quỹ… trả truyện đây!",
+     "Nóc! Give back my fund… my book!"
+    ],
+    [
+     33.5,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ]
+   ]
+  }
+ ]
+}

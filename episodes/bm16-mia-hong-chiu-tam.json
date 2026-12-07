@@ -1,0 +1,831 @@
+{
+ "id": "bm16-mia-hong-chiu-tam",
+ "series": "bo-hay-me",
+ "title": "Mía hông chịu tắm",
+ "caption": "Bảy rưỡi tối, con nhất định hông chịu tắm 🛁 Bố dụ \"mình tắm cho Nóc trước\": con chạy vô liền… rồi tắm cho Nóc bốn mươi phút, còn con ướt đúng cái tay. Mẹ cho con chọn \"xây xong rồi tắm hay tắm rồi xây\": hông khóc, mà Mẹ đứng chờ cái tháp hai mươi phút, chén chưa rửa. Nhà bạn dụ con đi tắm kiểu Bố hay kiểu Mẹ? 👇\n#MiaVaNoc #BoHayMe #hoathinh #daycon #nuoicon",
+ "question": "Dụ bé đi tắm: kiểu Bố hay kiểu Mẹ?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": true,
+   "length": 13,
+   "toys": [
+    {
+     "item": "duck",
+     "x": 700
+    },
+    {
+     "item": "blocks",
+     "x": 200
+    },
+    {
+     "item": "book",
+     "x": 580,
+     "tilt": 6
+    }
+   ],
+   "cast": {
+    "noc": {
+     "x": 600,
+     "face": -1,
+     "sit": true
+    },
+    "mia": {
+     "x": 370,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "smile"
+    },
+    "bo": {
+     "x": 1350,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "bo",
+     "say",
+     "Mía ơi! Đi tắm nè!",
+     "Mía! Bath time!"
+    ],
+    [
+     0.3,
+     "bo",
+     "walk",
+     830,
+     1.4
+    ],
+    [
+     1.5,
+     "noc",
+     "set",
+     {
+      "sit": false,
+      "eyes": "shock"
+     }
+    ],
+    [
+     1.5,
+     "fx",
+     "mark",
+     "noc",
+     "!",
+     0.9
+    ],
+    [
+     1.9,
+     "noc",
+     "run",
+     -300,
+     0.9
+    ],
+    [
+     1.9,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     3.0,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     3.0,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     3.1,
+     "mia",
+     "say",
+     "Hông tắm! Mía đang xây nhà cho con vịt!",
+     "No bath! I'm building a house for my duck!"
+    ],
+    [
+     6.3,
+     "mia",
+     "say",
+     "Mía sạch rồi mà!",
+     "I'm already clean!"
+    ],
+    [
+     8.2,
+     "bo",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "grin"
+     }
+    ],
+    [
+     8.3,
+     "bo",
+     "say",
+     "Vậy… mình tắm cho Nóc trước nha?",
+     "Then… shall we bathe Nóc first?"
+    ],
+    [
+     10.8,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     10.8,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     11.0,
+     "mia",
+     "say",
+     "Tắm Nóc! Tắm Nóc!",
+     "Bathe Nóc! Bathe Nóc!"
+    ]
+   ]
+  },
+  {
+   "set": "bathroom",
+   "night": true,
+   "length": 20,
+   "cast": {
+    "mia": {
+     "x": 400,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 680,
+     "face": -1,
+     "mood": "sad",
+     "eyes": "sleepy"
+    },
+    "bo": {
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "bubbles",
+     "noc",
+     3
+    ],
+    [
+     0.2,
+     "mia",
+     "say",
+     "Nóc đứng yên! Mía kỳ lưng cho Nóc nè!",
+     "Stay still, Nóc! I'll scrub your back!"
+    ],
+    [
+     3.2,
+     "noc",
+     "shake",
+     0.7
+    ],
+    [
+     3.5,
+     "bo",
+     "say",
+     "Giỏi! Giờ tới lượt Mía tắm nha.",
+     "Great! Now it's your turn, Mía."
+    ],
+    [
+     5.8,
+     "mia",
+     "shake",
+     0.5
+    ],
+    [
+     5.9,
+     "mia",
+     "say",
+     "Chưa! Nóc chưa thơm!",
+     "Not yet! Nóc doesn't smell nice yet!"
+    ],
+    [
+     8.0,
+     "fx",
+     "bubbles",
+     "noc",
+     3
+    ],
+    [
+     8.1,
+     "mia",
+     "say",
+     "Thêm xà bông… thêm nữa… thêm nữa…",
+     "More soap… more… more…"
+    ],
+    [
+     10.8,
+     "noc",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     10.9,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     10.9,
+     "noc",
+     "exit",
+     1400,
+     0.6
+    ],
+    [
+     11.4,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     11.5,
+     "mia",
+     "say",
+     "Nóc ơi! Chưa xả nước mà!",
+     "Nóc! I haven't rinsed you yet!"
+    ],
+    [
+     13.8,
+     "bo",
+     "say",
+     "Bốn mươi phút rồi… tóc con chưa ướt.",
+     "Forty minutes… your hair isn't even wet."
+    ],
+    [
+     16.6,
+     "fx",
+     "bubbles",
+     "mia",
+     1.5
+    ],
+    [
+     16.7,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     16.8,
+     "mia",
+     "say",
+     "Mía tắm chút xíu… rồi đi kiếm Nóc!",
+     "I'll wash a tiny bit… then find Nóc!"
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": true,
+   "length": 14,
+   "cast": {
+    "me": {
+     "x": 200,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 420,
+     "face": -1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "bo": {
+     "x": 640,
+     "face": -1,
+     "eyes": "sleepy",
+     "mood": "flat",
+     "sweat": true
+    },
+    "noc": {
+     "x": 1400,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "noc",
+     "run",
+     880,
+     0.6
+    ],
+    [
+     0.7,
+     "noc",
+     "face",
+     -1
+    ],
+    [
+     0.7,
+     "fx",
+     "bubbles",
+     "noc",
+     2.6
+    ],
+    [
+     0.8,
+     "noc",
+     "shake",
+     0.8
+    ],
+    [
+     3.4,
+     "noc",
+     "exit",
+     1400,
+     0.6
+    ],
+    [
+     0.9,
+     "me",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     1.0,
+     "me",
+     "say",
+     "Ủa, Nóc còn đầy bọt kìa!",
+     "Huh, Nóc is still all soapy!"
+    ],
+    [
+     3.3,
+     "me",
+     "say",
+     "Còn Mía, tắm sạch chưa con?",
+     "And Mía, did you wash properly?"
+    ],
+    [
+     5.6,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     5.7,
+     "mia",
+     "say",
+     "Mía tắm chút xíu! Mà vui lắm!",
+     "Just a tiny bit! But it was so fun!"
+    ],
+    [
+     8.2,
+     "bo",
+     "say",
+     "Anh tắm cho Nóc… bốn mươi phút.",
+     "I bathed Nóc… for forty minutes."
+    ],
+    [
+     10.6,
+     "me",
+     "set",
+     {
+      "brow": 0.9
+     }
+    ],
+    [
+     10.7,
+     "me",
+     "say",
+     "Rồi ai xả nước cho Nóc?",
+     "So who's rinsing Nóc?"
+    ],
+    [
+     12.6,
+     "fx",
+     "mark",
+     "bo",
+     "!?",
+     1.2
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": true,
+   "length": 28,
+   "toys": [
+    {
+     "item": "blocks",
+     "x": 250
+    },
+    {
+     "item": "blocks",
+     "x": 330,
+     "hidden": true
+    },
+    {
+     "item": "blocks",
+     "x": 410,
+     "hidden": true
+    },
+    {
+     "item": "blocks",
+     "x": 170,
+     "hidden": true
+    },
+    {
+     "item": "book",
+     "x": 720
+    }
+   ],
+   "cast": {
+    "mia": {
+     "x": 560,
+     "face": -1,
+     "eyes": "happy",
+     "mood": "smile"
+    },
+    "me": {
+     "x": 860,
+     "face": -1,
+     "eyes": "open",
+     "mood": "smile",
+     "hold": "bowl",
+     "pose": "hold"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Tối hôm sau, Mẹ lo",
+     1.8
+    ],
+    [
+     2.0,
+     "me",
+     "say",
+     "Mía, bảy rưỡi rồi. Tới giờ tắm.",
+     "Mía, it's half past seven. Bath time."
+    ],
+    [
+     4.6,
+     "mia",
+     "set",
+     {
+      "mood": "flat",
+      "eyes": "open"
+     }
+    ],
+    [
+     4.7,
+     "mia",
+     "say",
+     "Hông! Mía đang xây tháp!",
+     "No! I'm building a tower!"
+    ],
+    [
+     6.8,
+     "me",
+     "say",
+     "Con xây xong rồi tắm, hay tắm rồi xây tiếp?",
+     "Finish building then bath, or bath then build?"
+    ],
+    [
+     10.2,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     10.3,
+     "mia",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "grin"
+     }
+    ],
+    [
+     10.4,
+     "mia",
+     "say",
+     "Xây xong rồi tắm!",
+     "Finish building, then bath!"
+    ],
+    [
+     12.3,
+     "me",
+     "say",
+     "Được. Xây xong là đi tắm nha.",
+     "Okay. Once it's done, bath."
+    ],
+    [
+     14.4,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     14.6,
+     "toys",
+     "mess",
+     1
+    ],
+    [
+     14.7,
+     "mia",
+     "say",
+     "Thêm một khối gỗ…",
+     "One more block…"
+    ],
+    [
+     16.6,
+     "toys",
+     "mess",
+     2
+    ],
+    [
+     16.7,
+     "mia",
+     "say",
+     "Thêm nữa… cho cao bằng Mía!",
+     "More… as tall as me!"
+    ],
+    [
+     19.2,
+     "me",
+     "set",
+     {
+      "eyes": "sleepy",
+      "sweat": true,
+      "mood": "flat"
+     }
+    ],
+    [
+     19.3,
+     "me",
+     "say",
+     "Chén còn chưa rửa nữa…",
+     "And the dishes aren't done yet…"
+    ],
+    [
+     21.6,
+     "toys",
+     "mess",
+     3
+    ],
+    [
+     21.7,
+     "mia",
+     "say",
+     "Cục cuối… cục cuối cuối…",
+     "Last one… the very last one…"
+    ],
+    [
+     24.2,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     24.4,
+     "mia",
+     "say",
+     "Xong! Mía đi tắm!",
+     "Done! Bath time!"
+    ],
+    [
+     26.2,
+     "mia",
+     "run",
+     1400,
+     1.2
+    ]
+   ]
+  },
+  {
+   "set": "bathroom",
+   "night": true,
+   "length": 12,
+   "cast": {
+    "mia": {
+     "x": 480,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "smile"
+    },
+    "me": {
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "bubbles",
+     "mia",
+     3
+    ],
+    [
+     0.3,
+     "me",
+     "say",
+     "Gội đầu, kỳ tay, xả nước. Xong!",
+     "Wash hair, scrub hands, rinse. Done!"
+    ],
+    [
+     3.4,
+     "fx",
+     "sparkle",
+     "mia",
+     1.4
+    ],
+    [
+     3.5,
+     "mia",
+     "set",
+     {
+      "mood": "grin"
+     }
+    ],
+    [
+     3.6,
+     "mia",
+     "say",
+     "Nhanh ghê! Mía hông khóc luôn!",
+     "So fast! I didn't even cry!"
+    ],
+    [
+     6.0,
+     "me",
+     "say",
+     "Tại con được chọn đó.",
+     "Because you got to choose."
+    ],
+    [
+     8.0,
+     "mia",
+     "say",
+     "Mai Mía xây tháp cao hơn nha!",
+     "Tomorrow I'll build a taller tower!"
+    ],
+    [
+     10.3,
+     "me",
+     "say",
+     "…Cao hơn hả con?",
+     "…Taller, sweetie?"
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": true,
+   "length": 14,
+   "toys": [
+    {
+     "item": "blocks",
+     "x": 250
+    },
+    {
+     "item": "blocks",
+     "x": 330
+    },
+    {
+     "item": "blocks",
+     "x": 410
+    },
+    {
+     "item": "book",
+     "x": 900
+    }
+   ],
+   "cast": {
+    "bo": {
+     "x": 560,
+     "face": 1,
+     "eyes": "sleepy",
+     "mood": "smile"
+    },
+    "me": {
+     "x": 800,
+     "face": -1,
+     "eyes": "sleepy",
+     "mood": "smile"
+    },
+    "noc": {
+     "x": 200,
+     "face": 1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.3,
+     "bo",
+     "say",
+     "Hôm qua anh tắm cho Nóc bốn mươi phút.",
+     "Yesterday I bathed Nóc for forty minutes."
+    ],
+    [
+     3.4,
+     "me",
+     "say",
+     "Hôm nay em chờ cái tháp hai mươi phút.",
+     "Today I waited twenty minutes for a tower."
+    ],
+    [
+     6.6,
+     "bo",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     6.7,
+     "bo",
+     "say",
+     "Vậy mai… ai lo tắm?",
+     "So tomorrow… who does bath time?"
+    ],
+    [
+     8.9,
+     "noc",
+     "set",
+     {
+      "sit": false,
+      "eyes": "shock"
+     }
+    ],
+    [
+     9.0,
+     "fx",
+     "mark",
+     "noc",
+     "!",
+     0.8
+    ],
+    [
+     9.3,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     9.3,
+     "noc",
+     "run",
+     -300,
+     0.8
+    ],
+    [
+     10.4,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     10.4,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     10.6,
+     "me",
+     "say",
+     "Nóc trả lời rồi đó anh.",
+     "Well, Nóc just answered."
+    ]
+   ]
+  }
+ ]
+}

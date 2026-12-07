@@ -1,0 +1,636 @@
+{
+ "id": "hn16-thay-phien-nhau",
+ "series": "hoc-ngoan",
+ "title": "Chơi chung, thay phiên nhau",
+ "lesson": "Take turns when playing: one turn for me, one turn for you. Playing alone means fetching the ball yourself every time; taking turns means someone brings it back. At 3, children are just learning to wait for their turn, so practise it with family.",
+ "caption": "\"Bóng của Mía! Hông ai được đụng!\" 🏀 Chơi một mình thì ném xong phải tự lượm, lượm tới mệt. Bé 3 tuổi mới bắt đầu tập chờ lượt, nên Bố Mẹ chơi cùng, đếm \"lượt con, lượt Bố\" cho bé tập dần. Bé nhà bạn có chịu cho người khác chơi chung hông? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #daycon #nuoicon",
+ "question": "Bé nhà bạn có chịu chơi chung hông?",
+ "scenes": [
+  {
+   "set": "garden",
+   "night": false,
+   "length": 34,
+   "toys": [
+    {
+     "item": "ball",
+     "x": 860,
+     "hidden": true
+    },
+    {
+     "item": "ball",
+     "x": 470,
+     "hidden": true
+    }
+   ],
+   "cast": {
+    "noc": {
+     "x": 200,
+     "face": 1
+    },
+    "mia": {
+     "x": 430,
+     "face": -1,
+     "hold": "ball",
+     "pose": "raise",
+     "eyes": "shock",
+     "mood": "flat"
+    },
+    "bo": {
+     "x": 1350,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "noc",
+     "jump",
+     0.5
+    ],
+    [
+     0.6,
+     "noc",
+     "jump",
+     0.5
+    ],
+    [
+     0.4,
+     "mia",
+     "say",
+     "Bóng mới của Mía! Nóc hông được đụng!",
+     "My new ball! Nóc, don't touch it!"
+    ],
+    [
+     3.4,
+     "noc",
+     "set",
+     {
+      "mood": "sad",
+      "sit": true
+     }
+    ],
+    [
+     3.6,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     3.7,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "pose": "stand"
+     }
+    ],
+    [
+     3.8,
+     "mia",
+     "say",
+     "Mía chơi một mình! Ném nè!",
+     "I'll play by myself! Throw!"
+    ],
+    [
+     5.9,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "armsup"
+     }
+    ],
+    [
+     5.9,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     6.3,
+     "toys",
+     "mess",
+     0
+    ],
+    [
+     6.4,
+     "sfx",
+     "boing"
+    ],
+    [
+     6.8,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     6.9,
+     "mia",
+     "say",
+     "Ủa… bóng chạy xa quá.",
+     "Huh… the ball went so far."
+    ],
+    [
+     8.9,
+     "mia",
+     "run",
+     760,
+     1.0
+    ],
+    [
+     10.0,
+     "toys",
+     "tidy",
+     0
+    ],
+    [
+     10.0,
+     "mia",
+     "set",
+     {
+      "hold": "ball",
+      "pose": "hold"
+     }
+    ],
+    [
+     10.4,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     10.6,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "armsup"
+     }
+    ],
+    [
+     10.6,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     11.0,
+     "toys",
+     "mess",
+     1
+    ],
+    [
+     11.4,
+     "mia",
+     "walk",
+     640,
+     1.0
+    ],
+    [
+     12.5,
+     "toys",
+     "tidy",
+     1
+    ],
+    [
+     12.5,
+     "mia",
+     "set",
+     {
+      "hold": "ball",
+      "pose": "hold",
+      "sweat": true,
+      "eyes": "sleepy"
+     }
+    ],
+    [
+     12.7,
+     "mia",
+     "say",
+     "Mía ném… Mía lượm… Mía mệt.",
+     "I throw… I fetch… I'm tired."
+    ],
+    [
+     15.2,
+     "bo",
+     "walk",
+     880,
+     1.4
+    ],
+    [
+     16.7,
+     "bo",
+     "say",
+     "Cho Bố chơi chung với nha?",
+     "Can Daddy play too?"
+    ],
+    [
+     18.8,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     18.9,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     19.0,
+     "mia",
+     "say",
+     "Hông! Của Mía!",
+     "No! It's mine!"
+    ],
+    [
+     20.6,
+     "bo",
+     "set",
+     {
+      "pose": "shrug"
+     }
+    ],
+    [
+     20.8,
+     "bo",
+     "say",
+     "Vậy Bố chơi đuổi bắt với Nóc!",
+     "Then I'll play chase with Nóc!"
+    ],
+    [
+     23.0,
+     "noc",
+     "set",
+     {
+      "sit": false,
+      "mood": "smile",
+      "eyes": "happy"
+     }
+    ],
+    [
+     23.0,
+     "bo",
+     "set",
+     {
+      "pose": "stand",
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     23.1,
+     "noc",
+     "run",
+     380,
+     0.8
+    ],
+    [
+     23.2,
+     "bo",
+     "run",
+     600,
+     1.0
+    ],
+    [
+     24.0,
+     "noc",
+     "jump",
+     0.5
+    ],
+    [
+     24.3,
+     "noc",
+     "run",
+     200,
+     0.7
+    ],
+    [
+     24.4,
+     "bo",
+     "run",
+     420,
+     0.8
+    ],
+    [
+     25.1,
+     "fx",
+     "hearts",
+     "noc",
+     1.6
+    ],
+    [
+     25.3,
+     "noc",
+     "jump",
+     0.5
+    ],
+    [
+     25.8,
+     "mia",
+     "set",
+     {
+      "mood": "sad",
+      "eyes": "open",
+      "sweat": false
+     }
+    ],
+    [
+     26.0,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     26.2,
+     "mia",
+     "say",
+     "Sao Bố với Nóc vui hơn Mía…",
+     "Why are Daddy and Nóc having more fun…"
+    ]
+   ]
+  },
+  {
+   "set": "garden",
+   "night": false,
+   "length": 40,
+   "toys": [
+    {
+     "item": "ball",
+     "x": 700,
+     "hidden": true
+    }
+   ],
+   "cast": {
+    "noc": {
+     "x": 440,
+     "face": 1,
+     "eyes": "happy"
+    },
+    "bo": {
+     "x": 200,
+     "face": 1
+    },
+    "mia": {
+     "x": 860,
+     "face": -1,
+     "hold": "ball",
+     "pose": "hold",
+     "mood": "sad"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "mia",
+     "say",
+     "Mía chơi với… được hông?",
+     "Can I play… too?"
+    ],
+    [
+     2.2,
+     "bo",
+     "say",
+     "Được! Mình chơi chung, thay phiên nha.",
+     "Sure! Let's play together, taking turns."
+    ],
+    [
+     5.0,
+     "mia",
+     "set",
+     {
+      "mood": "flat"
+     }
+    ],
+    [
+     5.1,
+     "mia",
+     "say",
+     "Nhưng Nóc cắn hư bóng Mía…",
+     "But Nóc will bite my ball…"
+    ],
+    [
+     7.5,
+     "bo",
+     "say",
+     "Mình thử một lượt. Mía lăn, Nóc lượm.",
+     "Let's try one turn. You roll, Nóc fetches."
+    ],
+    [
+     10.4,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "armsup",
+      "mood": "smile"
+     }
+    ],
+    [
+     10.4,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     10.8,
+     "toys",
+     "mess",
+     0
+    ],
+    [
+     11.0,
+     "noc",
+     "run",
+     640,
+     1.0
+    ],
+    [
+     12.1,
+     "toys",
+     "tidy",
+     0
+    ],
+    [
+     12.1,
+     "noc",
+     "set",
+     {
+      "hold": "ball"
+     }
+    ],
+    [
+     12.3,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     12.6,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     12.8,
+     "noc",
+     "face",
+     1
+    ],
+    [
+     13.5,
+     "noc",
+     "set",
+     {
+      "hold": null
+     }
+    ],
+    [
+     13.5,
+     "mia",
+     "set",
+     {
+      "hold": "ball",
+      "pose": "hold",
+      "eyes": "shock"
+     }
+    ],
+    [
+     13.7,
+     "mia",
+     "say",
+     "Nóc đem về cho Mía nè!",
+     "Nóc brought it back to me!"
+    ],
+    [
+     15.8,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     15.9,
+     "mia",
+     "say",
+     "Hông hư! Nóc ngậm nhẹ ghê.",
+     "Not broken! Nóc holds it so gently."
+    ],
+    [
+     18.0,
+     "fx",
+     "hearts",
+     "mia",
+     1.6
+    ],
+    [
+     18.2,
+     "bo",
+     "say",
+     "Chơi một mình phải tự lượm hoài.",
+     "Playing alone, you fetch it every time."
+    ],
+    [
+     20.6,
+     "bo",
+     "say",
+     "Chơi chung thì có bạn chuyền lại.",
+     "Playing together, someone passes it back."
+    ],
+    [
+     23.0,
+     "noc",
+     "jump",
+     0.5
+    ],
+    [
+     23.2,
+     "mia",
+     "say",
+     "Lượt Nóc… rồi lượt Mía…",
+     "Nóc's turn… then my turn…"
+    ],
+    [
+     25.4,
+     "bo",
+     "set",
+     {
+      "pose": "raise",
+      "mood": "grin"
+     }
+    ],
+    [
+     25.5,
+     "bo",
+     "say",
+     "Rồi lượt Bố nữa!",
+     "And then Daddy's turn!"
+    ],
+    [
+     27.2,
+     "mia",
+     "set",
+     {
+      "mood": "flat",
+      "eyes": "smug"
+     }
+    ],
+    [
+     27.3,
+     "mia",
+     "say",
+     "Lượt Bố… ngắn thôi nha.",
+     "Daddy's turn… a short one."
+    ],
+    [
+     29.4,
+     "bo",
+     "set",
+     {
+      "pose": "stand",
+      "mood": "sad",
+      "sweat": true
+     }
+    ],
+    [
+     29.5,
+     "fx",
+     "mark",
+     "bo",
+     "?",
+     1.0
+    ],
+    [
+     30.0,
+     "fx",
+     "tip",
+     "Chơi chung: mỗi người một lượt",
+     "Bé 3 tuổi đang tập chờ lượt",
+     5.0
+    ],
+    [
+     35.2,
+     "mia",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     35.3,
+     "mia",
+     "say",
+     "Thôi… lượt Bố dài một chút.",
+     "Okay… Daddy's turn can be a bit long."
+    ]
+   ]
+  }
+ ]
+}
