@@ -99,7 +99,7 @@ Scene:
 
 ```json
 {
-  "set": "living",          // living | living_door (with bedroom door) | bathroom | kitchen | bedroom | garden | tooth
+  "set": "living",          // living | living_door (with bedroom door) | bathroom | kitchen | dining | bedroom | garden | tooth
   "night": true,            // window shows night (default true)
   "length": 12,             // seconds
   "cast": {                 // who is in the scene + how they start
@@ -129,7 +129,8 @@ floor is lifted so faces stay above the Facebook caption and buttons, so:
 |---|---|
 | Sleeping, bedtime, waking up, a bedtime story, scared at night | `bedroom` (there is a bed). Bố's nap can be on the sofa in `living`. |
 | Playing outside, ball games, watering flowers, running around, a neighbour at the gate | `garden` (house front, fence, tree, flowers, grass; `"night"` works too) |
-| Eating, cooking, hot things | `kitchen` |
+| A meal at the table (family dinner, eating together) | `dining`: everyone sits on a chair behind the dinner table (rice pot, fish, nước mắm, vegetables on it). Nóc stands on the floor in front of the table. People who walk in or out walk standing, then sit when they stop. Keep people ~220 px apart, between x=170 and 910. |
+| Cooking, hot things, feeding Mía with a spoon | `kitchen` |
 | Brushing teeth, washing hands, bath | `bathroom` |
 | Playing with toys, TV, the phone, someone at the door | `living` / `living_door` |
 

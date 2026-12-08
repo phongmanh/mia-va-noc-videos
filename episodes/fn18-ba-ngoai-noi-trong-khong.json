@@ -6,7 +6,7 @@
   "question": "Nhà bạn ai hay nói trống không nhất? 👇",
   "scenes": [
     {
-      "set": "kitchen", "night": true, "length": 3.2,
+      "set": "dining", "night": true, "length": 3.2,
       "cast": {
         "ba": {"x": 300, "face": 1, "hold": "bowl"},
         "mia": {"x": 600, "face": -1, "pose": "hips", "mood": "flat"}
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "set": "kitchen", "night": true, "length": 23.5,
+      "set": "dining", "night": true, "length": 23.5,
       "cast": {
         "me": {"x": 200, "face": 1},
         "ba": {"x": 430, "face": 1, "hold": "bowl"},
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "set": "kitchen", "night": true, "length": 18.0,
+      "set": "dining", "night": true, "length": 18.0,
       "cast": {
         "me": {"x": 180, "face": 1, "eyes": "happy"},
         "ba": {"x": 400, "face": 1, "hold": "bowl"},
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "set": "kitchen", "night": true, "length": 12.0,
+      "set": "dining", "night": true, "length": 12.0,
       "cast": {
         "me": {"x": 180, "face": 1},
         "ba": {"x": 400, "face": 1, "hold": "bowl"},
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "set": "kitchen", "night": true, "length": 13.4,
+      "set": "dining", "night": true, "length": 13.4,
       "cast": {
         "ba": {"x": 200, "face": 1},
         "mia": {"x": 420, "face": 1},

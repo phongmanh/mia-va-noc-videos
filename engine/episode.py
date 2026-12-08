@@ -28,9 +28,9 @@ SERIES = {
     "bo-hay-me": ("Bố hay Mẹ?", "#F08A3C"),
 }
 MAX_LENGTH = 150             # hard stop: well under YouTube's 3-minute Shorts limit
-SETS = ("living", "living_door", "bathroom", "kitchen", "bedroom", "garden", "tooth")
+SETS = ("living", "living_door", "bathroom", "kitchen", "dining", "bedroom", "garden", "tooth")
 # feet y on each set; scale per actor; head height (for camera / marks)
-FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "bedroom": 1700, "garden": 1700, "bathroom": 1540, "tooth": 1700}
+FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "dining": 1700, "bedroom": 1700, "garden": 1700, "bathroom": 1540, "tooth": 1700}
 # Where people sleep: a "sleep" of SLEEP_MIN seconds or more puts them in the bed (bedroom) or on the sofa
 # (living room). head_x = where the head rests, y = body line, slot = shift for a 2nd/3rd person.
 # A shorter "sleep" is nodding off where they stand.
@@ -38,6 +38,14 @@ BEDS = {"bedroom": dict(head_x=C.BED_X + 140, y=1200, slot=(70, -62), blanket=Tr
         "living": dict(head_x=565, y=1110, slot=(0, 0), blanket=False)}
 SLEEP_MIN = 2.5
 LAUGH_S = 1.5             # default length of a laugh on screen
+# "dining" set: everyone except Nóc sits on a chair behind the dinner table (feet y while seated).
+# Nóc stays on the floor in front of the table. Walking in/out is done standing, then they sit.
+SIT_Y = {"bo": 1622, "me": 1618, "ba": 1582, "ong": 1588, "mia": 1585}
+CHAIR_TOP = {"bo": 1209, "me": 1209, "ba": 1208, "ong": 1214, "mia": 1300}
+
+
+def seated(name, s, set_name):
+    return set_name == "dining" and name in SIT_Y and not s.get("move") and s.get("visible", True)
 BED_EASE = 0.6
 ACTOR_DY = {"me": -40, "bo": 0, "mia": 30, "noc": 100, "ba": -30, "ong": -20}
 SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.05, "noc": 1.05, "ba": 0.9, "ong": 0.92}
@@ -81,7 +89,7 @@ AUDIT_RULES = [
     ("remote", r"điều khiển|remote", {"remote"}, 0),
     ("toothbrush", r"bàn chải|đánh răng", {"toothbrush", "toothbrush_blue", "brush", "set:tooth", "set:bathroom"}, 0),
     ("book", r"\bsách\b", {"book"}, 0),
-    ("bowl / food", r"\btô\b|\bchén\b|\bcanh\b|\bcơm\b", {"bowl", "eat", "set:kitchen"}, 0),
+    ("bowl / food", r"\btô\b|\bchén\b|\bcanh\b|\bcơm\b", {"bowl", "eat", "set:kitchen", "set:dining"}, 0),
     ("spoon", r"\bmuỗng\b|\bthìa\b", {"spoon", "eat"}, 0),
     ("flower", r"bông hoa|\bhoa\b(?! hậu)", {"flower"}, 0),
     ("teddy", r"gấu bông", {"teddy"}, 0),
@@ -702,6 +710,7 @@ class Renderer:
             night = sc.get("night", True)
             {"living": lambda: C.living_room(c, False, night), "living_door": lambda: C.living_room(c, True, night),
              "bathroom": lambda: C.bathroom(c), "kitchen": lambda: C.kitchen(c, night),
+             "dining": lambda: C.kitchen(c, night, table=False),
              "bedroom": lambda: C.bedroom(c, night), "garden": lambda: C.garden(c, night),
              "tooth": lambda: C.mouth_bg(c)}[sc["set"]]()
             self.bg[key] = s
@@ -740,7 +749,10 @@ class Renderer:
 
     def pos(self, a: Actor, s, set_name):
         scale = (BATH_SCALE if set_name == "bathroom" else SCALE)[a.name] * s.get("scale", 1.0)
-        y = FLOOR[set_name] + (0 if set_name == "bathroom" else ACTOR_DY[a.name]) + s["dy"] - s["jump"]
+        if seated(a.name, s, set_name):
+            y = SIT_Y[a.name] + s["dy"] - s["jump"]
+        else:
+            y = FLOOR[set_name] + (0 if set_name == "bathroom" else ACTOR_DY[a.name]) + s["dy"] - s["jump"]
         return s["x"], y, scale
 
     def head(self, a: Actor, s, set_name):
@@ -1105,8 +1117,14 @@ class Renderer:
                     st = states[n]
                     hx, hy = self.head(actors[n], st, sc["set"])
                     C.blanket(cr, hx + 70, C.BED_RIGHT, st["by"] - 75, min(1.0, st["bed"] * 1.6))
+            dining = sc["set"] == "dining"
+            if dining:          # chair backs behind everyone who is sitting
+                for n in order:
+                    if seated(n, states[n], "dining"):
+                        C.chair_back(cr, states[n]["x"], CHAIR_TOP[n], 190 if n == "mia" else 250)
+            front = [n for n in order if dining and n == "noc"]   # Nóc stands in front of the table
             for n in order:
-                if n in in_bed:
+                if n in in_bed or n in front:
                     continue
                 feed = None
                 if n in feeds:
@@ -1116,6 +1134,10 @@ class Renderer:
                                 fed=n in feeds.values())
             if sc["set"] == "bathroom":
                 C.counter(cr)
+            if dining:
+                C.dining_table(cr, sc.get("night", True))
+                for n in front:
+                    self.draw_actor(cr, actors[n], states[n], t, abs_t, sc["set"])
             self.fx(cr, other, actors, t, sc["set"])
             cr.restore()
             self.fx(cr, other, actors, t, sc["set"], screen=True)
