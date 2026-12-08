@@ -1,0 +1,31 @@
+name: Voice laugh test
+# Throwaway: runs only on the voice-laugh branch. Commits mp3 samples to voice-laugh/out/.
+on:
+  push:
+    branches: [voice-laugh]
+    paths: ["voice-laugh/make.py", ".github/workflows/voice-laugh.yml"]
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Make clips
+        run: python voice-laugh/make.py
+      - name: Save
+        run: |
+          git config user.name "mia-va-noc-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f voice-laugh/out
+          git commit -m "Laugh samples" && git push
