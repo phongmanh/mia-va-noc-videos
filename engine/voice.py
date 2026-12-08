@@ -25,6 +25,8 @@ EDGE = {
     "bo": ("vi-VN-NamMinhNeural", "-12%", "-4Hz"),
     "mia": ("vi-VN-HoaiMyNeural", "-5%", "+30Hz"),
     "noc": ("vi-VN-NamMinhNeural", "-20%", "-25Hz"),
+    "ba": ("vi-VN-HoaiMyNeural", "-15%", "-15Hz"),
+    "ong": ("vi-VN-NamMinhNeural", "-15%", "-12Hz"),
 }
 # Main voices: Kokoro-Vietnamese (chosen Nov 2026). character -> (voice, speed, extra ffmpeg filter)
 # Mẹ and Bố are left natural; Mía is a little higher and quicker so she sounds like a small kid.
@@ -32,6 +34,9 @@ KOKORO = {
     "me": ("mai_linh", 0.97, ""),
     "bo": ("manh_dung", 0.93, ""),
     "mia": ("thuc_trinh", 1.0, "rubberband=pitch=1.12:tempo=1.06,"),
+    # Bà Ngoại / Ông Ngoại (chosen Dec 2026): slower, a little lower, so they sound older than Mẹ / Bố.
+    "ba": ("my_yen", 0.86, "rubberband=pitch=0.94:formant=preserved,"),
+    "ong": ("duc_duy", 0.86, "rubberband=pitch=0.92:formant=preserved,"),
 }
 ENGINE = os.environ.get("VOICE_ENGINE", "kokoro")   # "kokoro", "edge" or "piper"
 _kokoro_ok = None
@@ -88,6 +93,8 @@ CHARS = {
     "mia": (1.2, 1.22, 1.0, ""),
     "bo": (1.15, 0.8, 0.97, ""),
     "noc": (1.3, 0.76, 1.0, ",aecho=0.8:0.5:40:0.15"),
+    "ba": (1.2, 0.92, 1.0, ""),
+    "ong": (1.2, 0.72, 1.0, ""),
 }
 
 _voice = None
