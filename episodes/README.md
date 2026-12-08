@@ -125,6 +125,13 @@ floor is lifted so faces stay above the Facebook caption and buttons, so:
 
 **Put every moment in the place it would really happen**, with the things it needs. Viewers notice when it's wrong.
 
+**Always give a moment enough things to look real (Liam's rule).** Before writing a scene, ask: what would
+really be there? Eating together → people sitting at a table on chairs with food (`dining`); brushing → sink +
+toothbrush; a messy room → toys on the floor; a gift → the gift in someone's hands. If the engine can't draw
+something the moment needs, **don't write the scene without it**: add the drawing to the engine first (and
+check it with `preview`), or change the moment to one the engine can show. Standing people "eating" in front
+of an empty table is a mistake.
+
 | What happens | Set |
 |---|---|
 | Sleeping, bedtime, waking up, a bedtime story, scared at night | `bedroom` (there is a bed). Bố's nap can be on the sofa in `living`. |
