@@ -1,0 +1,453 @@
+{
+ "id": "fn17-dang-tren-duong-toi",
+ "series": "funny",
+ "title": "Đang trên đường tới!",
+ "caption": "Mẹ nói với bạn: \"Em đang trên đường tới!\" (dù chưa thay đồ 😅). Mười phút sau, Mía dùng y chang câu đó với cả nhà 😂 Con nít học từng chữ mình nói đó nha. Câu \"cửa miệng\" nào của bạn bị con học lại? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #conbatchuoc",
+ "question": "Câu nào của bạn bị con học lại?",
+ "scenes": [
+  {
+   "set": "garden",
+   "night": false,
+   "length": 13,
+   "toys": [
+    {
+     "item": "ball",
+     "x": 570
+    }
+   ],
+   "cast": {
+    "me": {
+     "x": 220,
+     "face": 1,
+     "pose": "hold",
+     "hold": "phone",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "mia": {
+     "x": 450,
+     "face": -1
+    },
+    "noc": {
+     "x": 680,
+     "face": -1,
+     "sit": true
+    },
+    "bo": {
+     "x": 900,
+     "face": -1,
+     "eyes": "open"
+    }
+   },
+   "events": [
+    [
+     0.1,
+     "me",
+     "say",
+     "Dạ chị! Em đang trên đường tới!",
+     "Yes! I'm on my way!"
+    ],
+    [
+     2.8,
+     "bo",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "smile"
+     }
+    ],
+    [
+     2.9,
+     "bo",
+     "say",
+     "Em còn chưa thay đồ mà.",
+     "You haven't even changed yet."
+    ],
+    [
+     5.0,
+     "me",
+     "face",
+     1
+    ],
+    [
+     5.1,
+     "me",
+     "set",
+     {
+      "eyes": "smug"
+     }
+    ],
+    [
+     5.2,
+     "me",
+     "say",
+     "Nói vậy cho người ta yên tâm.",
+     "It just makes people feel better."
+    ],
+    [
+     7.8,
+     "fx",
+     "mark",
+     "mia",
+     "?",
+     1.2
+    ],
+    [
+     7.9,
+     "mia",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     8.6,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     8.7,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     8.8,
+     "mia",
+     "say",
+     "Đang… trên… đường… tới…",
+     "On… my… way…"
+    ],
+    [
+     11.6,
+     "noc",
+     "jump",
+     0.4
+    ]
+   ]
+  },
+  {
+   "set": "garden",
+   "night": false,
+   "length": 38,
+   "cast": {
+    "me": {
+     "x": 220,
+     "face": 1,
+     "pose": "hold",
+     "hold": "phone"
+    },
+    "noc": {
+     "x": 450,
+     "face": 1
+    },
+    "mia": {
+     "x": 680,
+     "face": -1,
+     "pose": "hold",
+     "hold": "ball",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "bo": {
+     "x": 1350,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "title",
+     "Mười phút sau…",
+     1.2
+    ],
+    [
+     0.3,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     0.8,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     1.2,
+     "bo",
+     "walk",
+     900,
+     1.0
+    ],
+    [
+     2.3,
+     "bo",
+     "say",
+     "Mía ơi! Vô nhà rửa tay!",
+     "Mía! Come in and wash your hands!"
+    ],
+    [
+     4.8,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     4.9,
+     "mia",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "smile"
+     }
+    ],
+    [
+     5.0,
+     "mia",
+     "say",
+     "Mía đang trên đường tới!",
+     "I'm on my way!"
+    ],
+    [
+     7.0,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     7.1,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     7.2,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     7.8,
+     "bo",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "grin"
+     }
+    ],
+    [
+     7.8,
+     "camera",
+     "zoom",
+     "me",
+     1.6,
+     1.0
+    ],
+    [
+     7.9,
+     "me",
+     "set",
+     {
+      "sweat": true,
+      "eyes": "shock"
+     }
+    ],
+    [
+     9.0,
+     "me",
+     "set",
+     {
+      "sweat": false,
+      "eyes": "open",
+      "pose": "hips",
+      "brow": 0.8,
+      "mood": "flat"
+     }
+    ],
+    [
+     9.1,
+     "me",
+     "say",
+     "Đường gì mà đứng yên một chỗ?",
+     "What way? You haven't moved!"
+    ],
+    [
+     11.8,
+     "mia",
+     "point",
+     1.6
+    ],
+    [
+     11.8,
+     "mia",
+     "say",
+     "Mẹ cũng đứng yên mà!",
+     "You haven't moved either!"
+    ],
+    [
+     13.6,
+     "me",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true
+     }
+    ],
+    [
+     13.6,
+     "fx",
+     "mark",
+     "me",
+     "!",
+     1.0
+    ],
+    [
+     13.6,
+     "sfx",
+     "boing"
+    ],
+    [
+     15.0,
+     "sfx",
+     "ding"
+    ],
+    [
+     15.2,
+     "me",
+     "set",
+     {
+      "pose": "hold",
+      "brow": 0.0
+     }
+    ],
+    [
+     15.4,
+     "me",
+     "say",
+     "Chết, chị Lan gọi nữa!",
+     "Oh no, Lan's calling again!"
+    ],
+    [
+     17.6,
+     "me",
+     "say",
+     "Dạ chị… em ra khỏi nhà rồi!",
+     "Yes… I've left the house!"
+    ],
+    [
+     20.2,
+     "me",
+     "run",
+     -250,
+     0.9
+    ],
+    [
+     21.4,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     21.5,
+     "mia",
+     "say",
+     "Mẹ đang trên đường tới hả Bố?",
+     "Is Mommy on her way, Daddy?"
+    ],
+    [
+     24.0,
+     "bo",
+     "say",
+     "Ừ. Trên đường tới… tủ quần áo.",
+     "Yep. On her way… to the closet."
+    ],
+    [
+     26.8,
+     "bo",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     26.9,
+     "bo",
+     "say",
+     "Còn con?",
+     "And you?"
+    ],
+    [
+     28.0,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     28.1,
+     "mia",
+     "say",
+     "Mía tới thiệt nè!",
+     "I'm really coming!"
+    ],
+    [
+     29.6,
+     "mia",
+     "run",
+     1350,
+     1.0
+    ],
+    [
+     31.0,
+     "bo",
+     "face",
+     -1
+    ],
+    [
+     31.1,
+     "bo",
+     "say",
+     "Nóc! Vô nhà!",
+     "Nóc! Inside!"
+    ],
+    [
+     32.6,
+     "noc",
+     "set",
+     {
+      "sit": true,
+      "eyes": "closed"
+     }
+    ],
+    [
+     33.4,
+     "bo",
+     "set",
+     {
+      "eyes": "closed",
+      "mood": "smile"
+     }
+    ],
+    [
+     33.5,
+     "bo",
+     "say",
+     "Nóc cũng đang trên đường tới hả?",
+     "You're on your way too, huh?"
+    ]
+   ]
+  }
+ ]
+}

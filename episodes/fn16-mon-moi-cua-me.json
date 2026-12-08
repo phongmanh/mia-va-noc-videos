@@ -1,0 +1,532 @@
+{
+ "id": "fn16-mon-moi-cua-me",
+ "series": "funny",
+ "title": "Món mới của Mẹ",
+ "caption": "Bố dặn: \"Mẹ nấu gì cũng khen nha con.\" Mía khen y chang Bố… luôn cả chữ \"em\" 😂 Con nít là nhà phê bình ẩm thực thật thà nhất nhà. Nhà bạn ai dám chê đồ ăn của Mẹ? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #bataobep",
+ "question": "Nhà bạn ai dám chê đồ ăn của Mẹ?",
+ "scenes": [
+  {
+   "set": "kitchen",
+   "night": true,
+   "length": 17,
+   "cast": {
+    "me": {
+     "x": 220,
+     "face": 1,
+     "pose": "hold",
+     "hold": "bowl",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "bo": {
+     "x": 450,
+     "face": -1,
+     "pose": "hold",
+     "hold": "spoon"
+    },
+    "mia": {
+     "x": 890,
+     "face": -1,
+     "eyes": "open"
+    },
+    "noc": {
+     "x": 670,
+     "face": -1,
+     "sit": true,
+     "eyes": "happy"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "bo",
+     "eat",
+     1.2
+    ],
+    [
+     1.3,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true,
+      "mood": "flat"
+     }
+    ],
+    [
+     1.3,
+     "sfx",
+     "boing"
+    ],
+    [
+     1.3,
+     "camera",
+     "zoom",
+     "bo",
+     1.6,
+     1.2
+    ],
+    [
+     2.6,
+     "me",
+     "say",
+     "Canh chua kiểu mới! Ngon hông anh?",
+     "New-style sour soup! Is it good, honey?"
+    ],
+    [
+     5.2,
+     "bo",
+     "set",
+     {
+      "mood": "smile",
+      "eyes": "open"
+     }
+    ],
+    [
+     5.3,
+     "bo",
+     "say",
+     "Ngon… ngon lắm em!",
+     "Good… really good, dear!"
+    ],
+    [
+     7.4,
+     "me",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     7.4,
+     "me",
+     "walk",
+     -250,
+     1.0
+    ],
+    [
+     8.6,
+     "bo",
+     "face",
+     1
+    ],
+    [
+     9.0,
+     "bo",
+     "say",
+     "Mẹ nấu gì cũng khen nha con.",
+     "Whatever Mom cooks, we say it's yummy."
+    ],
+    [
+     11.6,
+     "mia",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     11.7,
+     "mia",
+     "say",
+     "Dạ!",
+     "Okay!"
+    ],
+    [
+     12.8,
+     "noc",
+     "set",
+     {
+      "sit": false
+     }
+    ],
+    [
+     12.9,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     13.5,
+     "noc",
+     "eat",
+     0.8
+    ],
+    [
+     14.4,
+     "noc",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     14.4,
+     "fx",
+     "mark",
+     "noc",
+     "!",
+     0.8
+    ],
+    [
+     14.5,
+     "noc",
+     "face",
+     1
+    ],
+    [
+     15.2,
+     "noc",
+     "set",
+     {
+      "sit": true,
+      "mood": "sad",
+      "eyes": "open"
+     }
+    ],
+    [
+     15.4,
+     "mia",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "kitchen",
+   "night": true,
+   "length": 34,
+   "cast": {
+    "me": {
+     "x": 470,
+     "face": 1,
+     "pose": "hold",
+     "hold": "spoon",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "mia": {
+     "x": 690,
+     "face": -1,
+     "eyes": "open"
+    },
+    "bo": {
+     "x": 230,
+     "face": 1,
+     "pose": "hold",
+     "hold": "bowl",
+     "sweat": true
+    },
+    "noc": {
+     "x": 910,
+     "face": 1,
+     "sit": true,
+     "mood": "sad"
+    }
+   },
+   "events": [
+    [
+     0.2,
+     "me",
+     "say",
+     "Mía ăn thử nè!",
+     "Mía, have a taste!"
+    ],
+    [
+     1.6,
+     "mia",
+     "eat",
+     1.4
+    ],
+    [
+     3.1,
+     "mia",
+     "set",
+     {
+      "eyes": "closed",
+      "mood": "flat",
+      "sweat": true
+     }
+    ],
+    [
+     3.1,
+     "camera",
+     "zoom",
+     "mia",
+     1.6,
+     1.2
+    ],
+    [
+     4.5,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     4.6,
+     "mia",
+     "say",
+     "Ngon… ngon lắm em!",
+     "Good… really good, dear!"
+    ],
+    [
+     6.6,
+     "me",
+     "set",
+     {
+      "brow": 1.0,
+      "mood": "smile",
+      "eyes": "open"
+     }
+    ],
+    [
+     6.6,
+     "bo",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     6.7,
+     "fx",
+     "mark",
+     "me",
+     "!?",
+     1.0
+    ],
+    [
+     7.0,
+     "me",
+     "say",
+     "Em?",
+     "Dear?"
+    ],
+    [
+     8.0,
+     "me",
+     "say",
+     "Thiệt hông con?",
+     "Really, sweetie?"
+    ],
+    [
+     9.6,
+     "mia",
+     "set",
+     {
+      "sweat": false
+     }
+    ],
+    [
+     9.7,
+     "mia",
+     "say",
+     "Bố nói Mẹ nấu gì cũng phải khen.",
+     "Daddy said we have to say yummy."
+    ],
+    [
+     12.4,
+     "bo",
+     "shake",
+     0.8
+    ],
+    [
+     12.4,
+     "camera",
+     "zoom",
+     "bo",
+     1.6,
+     1.0
+    ],
+    [
+     13.6,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     13.7,
+     "mia",
+     "point",
+     1.6
+    ],
+    [
+     13.7,
+     "mia",
+     "say",
+     "Nóc còn hông thèm ăn kìa!",
+     "Even Nóc won't eat it!"
+    ],
+    [
+     16.0,
+     "noc",
+     "face",
+     -1
+    ],
+    [
+     16.1,
+     "noc",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     16.2,
+     "noc",
+     "face",
+     1
+    ],
+    [
+     16.8,
+     "me",
+     "eat",
+     1.2
+    ],
+    [
+     18.1,
+     "me",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true,
+      "brow": 0.0,
+      "mood": "flat"
+     }
+    ],
+    [
+     18.1,
+     "sfx",
+     "boing"
+    ],
+    [
+     18.3,
+     "me",
+     "say",
+     "Trời! Mẹ bỏ muối hai lần!",
+     "Oh no! I salted it twice!"
+    ],
+    [
+     20.8,
+     "me",
+     "set",
+     {
+      "pose": "cheek",
+      "eyes": "closed",
+      "mood": "grin",
+      "sweat": false
+     }
+    ],
+    [
+     20.9,
+     "me",
+     "jump",
+     0.3
+    ],
+    [
+     21.6,
+     "me",
+     "face",
+     -1
+    ],
+    [
+     21.7,
+     "me",
+     "set",
+     {
+      "pose": "hold",
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     21.8,
+     "me",
+     "say",
+     "Sao anh hông nói?",
+     "Why didn't you tell me?"
+    ],
+    [
+     23.6,
+     "bo",
+     "set",
+     {
+      "sweat": false,
+      "mood": "smile",
+      "eyes": "open"
+     }
+    ],
+    [
+     23.7,
+     "bo",
+     "say",
+     "Anh sợ em buồn.",
+     "I didn't want you to be sad."
+    ],
+    [
+     25.6,
+     "fx",
+     "hearts",
+     "me",
+     1.6
+    ],
+    [
+     25.7,
+     "me",
+     "say",
+     "Mặn thì nói. Mẹ thêm nước là xong.",
+     "Too salty? Say so. I'll add water."
+    ],
+    [
+     28.6,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     28.7,
+     "mia",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "grin"
+     }
+    ],
+    [
+     28.8,
+     "mia",
+     "say",
+     "Mặn thì nói nha em!",
+     "Too salty? Say so, dear!"
+    ],
+    [
+     30.8,
+     "bo",
+     "set",
+     {
+      "eyes": "closed",
+      "mood": "grin"
+     }
+    ],
+    [
+     30.9,
+     "bo",
+     "say",
+     "Dạ.",
+     "Yes, ma'am."
+    ],
+    [
+     31.8,
+     "noc",
+     "jump",
+     0.4
+    ]
+   ]
+  }
+ ]
+}
