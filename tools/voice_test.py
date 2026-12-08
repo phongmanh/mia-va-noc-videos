@@ -26,7 +26,7 @@ def old_way(who, text):
     """The old path: the whole line straight to Kokoro (it glues the pieces with no pause)."""
     v, speed, extra = voice.KOKORO[who]
     voice.speak(who, "Xin chào.")            # loads the model + voicepack
-    voice._kokoro_tts.voicepack = voice._kokoro_packs.get(v) or voice._kokoro_tts.voicepack
+    voice._kokoro_tts.voicepack = voice._kokoro_packs[v]
     a, _ = voice._kokoro_tts.synthesize(text, speed=speed)
     raw, wav = OUT / "_raw.wav", OUT / "_old.wav"
     sf.write(str(raw), a, 24000)
