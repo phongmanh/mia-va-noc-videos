@@ -1,0 +1,31 @@
+name: Voice Ong Ba audition
+# Throwaway: runs only on the voice-ong-ba branch. Commits mp3 samples to voice-ong-ba/out/.
+on:
+  push:
+    branches: [voice-ong-ba]
+    paths: ["voice-ong-ba/make.py", ".github/workflows/voice-ong-ba.yml"]
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Make clips
+        run: python voice-ong-ba/make.py
+      - name: Save
+        run: |
+          git config user.name "mia-va-noc-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f voice-ong-ba/out
+          git commit -m "Ong Ba voice samples" && git push
