@@ -429,6 +429,253 @@ def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
     cr.restore()
 
 
+# ------------------------------------------------------------------ Bà Ngoại / Ông Ngoại (Mẹ's parents, Southern grandparents)
+GREY = hexc("#D6D2CC")
+GREY_D = hexc("#A8A29B")
+BA_TOP = hexc("#A4507F")      # plum áo bà ba with little flowers
+BA_FLOWER = hexc("#F7D3E4")
+BA_PANTS = hexc("#2F2B35")
+JADE = hexc("#56C08C")
+ONG_TOP = hexc("#EFE4C8")     # cream áo bà ba
+ONG_PANTS = hexc("#7B5D46")
+KHAN = hexc("#2B2A30")         # khăn rằn: black + white checks
+
+
+def old_eye(cr, x, y, r, mode="open"):
+    """Grandparent eye: smaller, with smile wrinkles; 'smug' = half-closed lid."""
+    if mode == "smug":
+        eye(cr, x, y, r, "open")
+        cr.save()
+        cr.rectangle(x - r * 1.4, y - r * 1.5, r * 2.8, r * 1.45)
+        cr.clip()
+        ell(cr, x, y, r * 0.95, r * 1.15, SKIN, 0)
+        cr.restore()
+        line(cr, [(x - r * 1.0, y - r * 0.05), (x + r * 1.0, y - r * 0.05)], 5)
+        return
+    if mode == "shock":
+        ell(cr, x, y, r * 1.35, r * 1.5, (1, 1, 1), 4)
+        eye(cr, x, y, r * 0.8, "open")
+        return
+    eye(cr, x, y, r, {"sleepy": "closed"}.get(mode, mode))
+
+
+def crows_feet(cr, ex, hy):
+    for sgn in (-1, 1):
+        x0 = sgn * (ex + 24)
+        line(cr, [(x0, hy - 4), (x0 + sgn * 12, hy - 10)], 3, GREY_D)
+        line(cr, [(x0, hy + 4), (x0 + sgn * 12, hy + 9)], 3, GREY_D)
+
+
+def _grand(cr, x, y, s, face, lie, step, t, body, head, sx, sh0, length, col, arm_l, arm_r, hips, hold, brush,
+           item_s, bracelet=None):
+    cr.save()
+    cr.translate(x, y)
+    cr.rotate(lie * -math.pi / 2)
+    cr.scale(s * face, s)
+    bob = math.sin(t * 2.2 + 2) * 2.5
+    lx = math.sin(step) * 18
+    sh_y = sh0 + bob
+    arm_l, arm_r = rest_arms(arm_l, arm_r)
+    body("legs", bob, lx)
+    hl = hr = None
+    r_behind = abs(arm_r) < 0.6 and not hold and not hips
+    if hips:
+        for sgn in (-1,):
+            pts = [(sgn * sx, sh_y), (sgn * (sx + 48), sh_y + 78), (sgn * (sx - 2), sh_y + 136)]
+            line(cr, pts, 42)
+            line(cr, pts, 30, col)
+    else:
+        hl = parent_arm(cr, -sx, sh_y, arm_l, length, col, thumb=1)
+        if r_behind:
+            hr = parent_arm(cr, sx, sh_y, arm_r, length, col, thumb=-1)
+    body("top", bob, lx)
+    if hips:
+        pts = [(sx, sh_y), (sx + 48, sh_y + 78), (sx - 2, sh_y + 136)]
+        line(cr, pts, 42)
+        line(cr, pts, 30, col)
+        if bracelet:
+            ell(cr, sx + 2, sh_y + 128, 17, 7, bracelet, 4)
+    else:
+        if bracelet:
+            ell(cr, hl[0], hl[1] - 6, 17, 7, bracelet, 4)
+        mitten(cr, hl[0], hl[1], arm_l, thumb=1)
+        if not r_behind:
+            hr = parent_arm(cr, sx, sh_y, arm_r, length, col, thumb=-1)
+        if hold:
+            item(cr, hold, hr[0], hr[1] + 10, brush or 0.0, s=item_s)
+        mitten(cr, hr[0], hr[1], arm_r, thumb=-1)
+    head(bob)
+    cr.restore()
+
+
+def ba(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
+       arm_l=0.2, arm_r=-0.2, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0, lie=0.0):
+    """Bà Ngoại: grey bun with a hairpin, plum áo bà ba with little flowers, jade bracelet."""
+    def body(part, bob, lx):
+        if part == "legs":
+            for dx, sgn in ((-28, 1), (28, -1)):
+                rrect(cr, dx - 21 + lx * sgn, -165, 42, 165, 14)
+                shape(cr, BA_PANTS)
+                ell(cr, dx + lx * sgn + 6, -8, 30, 13, hexc("#B07A4F"))
+            return
+        top = -372 + bob
+        rrect(cr, -86, top, 172, 232, 44)
+        cr.save()
+        cr.clip_preserve()
+        cr.set_source_rgb(*BA_TOP)
+        cr.fill_preserve()
+        cr.new_path()
+        for i, fy in enumerate(range(int(top) + 40, int(top) + 230, 46)):
+            for fx in range(-70 + (i % 2) * 28, 90, 56):
+                for k in range(5):
+                    a = k * 2 * math.pi / 5
+                    cr.arc(fx + math.cos(a) * 6, fy + math.sin(a) * 6, 4.5, 0, 2 * math.pi)
+                    cr.new_sub_path()
+        cr.set_source_rgb(*BA_FLOWER)
+        cr.fill()
+        cr.restore()
+        cr.set_source_rgb(*OUT)
+        cr.set_line_width(7)
+        cr.stroke()
+        # áo bà ba: buttons down the middle + two low pockets
+        line(cr, [(0, top + 18), (0, top + 228)], 4, hexc("#7E3A61"))
+        for by in (top + 50, top + 100, top + 150):
+            ell(cr, 0, by, 6, 6, (1, 1, 1), 3)
+        for sgn in (-1, 1):
+            rrect(cr, sgn * 52 - 24, top + 165, 48, 38, 8)
+            shape(cr, BA_TOP, 4)
+
+    def head(bob):
+        hy = -468 + bob
+        ell(cr, 0, hy - 112, 50, 42, GREY, 6)                 # bun
+        line(cr, [(-62, hy - 128), (64, hy - 100)], 7, hexc("#8C5A3C"))   # hairpin
+        ell(cr, 66, hy - 100, 8, 8, JADE, 3)
+        for sgn in (-1, 1):
+            ell(cr, sgn * 98, hy + 14, 15, 19, SKIN, 6)        # ears
+            ell(cr, sgn * 99, hy + 36, 5, 5, hexc("#F5C542"), 2)  # small gold earrings
+        ell(cr, 0, hy, 100, 96, SKIN)
+        # grey hair combed back with a middle part
+        cr.arc(0, hy - 6, 102, math.pi * 1.03, math.pi * 1.97)
+        cr.curve_to(85, hy - 40, 40, hy - 62, 0, hy - 66)
+        cr.curve_to(-40, hy - 62, -85, hy - 40, -101, hy - 10)
+        cr.close_path()
+        shape(cr, GREY, 6)
+        line(cr, [(0, hy - 98), (0, hy - 68)], 4, GREY_D)
+        for sgn in (-1, 1):
+            line(cr, [(sgn * 18, hy - 92), (sgn * 52, hy - 62)], 3, GREY_D)
+        ex = 36
+        old_eye(cr, -ex, hy + 6, 12, eyes)
+        old_eye(cr, ex, hy + 6, 12, eyes)
+        crows_feet(cr, ex, hy + 6)
+        for sgn in (-1, 1):  # thin grey brows
+            line(cr, [(sgn * (ex + 16), hy - 18), (sgn * ex, hy - 25), (sgn * (ex - 16), hy - 20)], 5, GREY_D)
+        ell(cr, -58, hy + 40, 15, 9, CHEEK, 0)
+        ell(cr, 58, hy + 40, 15, 9, CHEEK, 0)
+        for sgn in (-1, 1):   # smile lines
+            cr.arc(sgn * 34, hy + 50, 14, (0.6 if sgn < 0 else -0.1) * math.pi, (1.1 if sgn < 0 else 0.4) * math.pi)
+            cr.set_source_rgb(*GREY_D)
+            cr.set_line_width(3)
+            cr.stroke()
+        mouth(cr, 0, hy + 56, 38, mouth_op, mood)
+        if sweat:
+            cr.move_to(96, hy - 56)
+            cr.curve_to(76, hy - 16, 116, hy - 16, 96, hy - 56)
+            shape(cr, (0.6, 0.85, 1.0), 4)
+
+    _grand(cr, x, y, s, face, lie, step, t, body, head, 78, -352, 140, BA_TOP, arm_l, arm_r, hips, hold, brush,
+           item_s, bracelet=JADE)
+
+
+def ong(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
+        arm_l=0.2, arm_r=-0.2, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0, lie=0.0):
+    """Ông Ngoại: bald top, white side hair, bushy white brows + moustache, cream áo bà ba, khăn rằn."""
+    def body(part, bob, lx):
+        if part == "legs":
+            for dx, sgn in ((-32, 1), (32, -1)):
+                rrect(cr, dx - 22 + lx * sgn, -160, 44, 160, 14)
+                shape(cr, ONG_PANTS)
+                ell(cr, dx + lx * sgn + 6, -8, 32, 14, hexc("#4A3A30"))
+            return
+        top = -365 + bob
+        rrect(cr, -92, top, 184, 222, 52)
+        shape(cr, ONG_TOP)
+        line(cr, [(0, top + 20), (0, top + 218)], 4, hexc("#C9B98F"))
+        for by in (top + 60, top + 110, top + 160):
+            ell(cr, 0, by, 6, 6, hexc("#8C6A4A"), 3)
+        for sgn in (-1, 1):
+            rrect(cr, sgn * 56 - 25, top + 158, 50, 40, 8)
+            shape(cr, ONG_TOP, 4)
+        # khăn rằn around the neck, one end hanging on his chest
+        cr.save()
+        rrect(cr, -70, top - 8, 140, 34, 16)
+        cr.move_to(30, top + 14)
+        cr.line_to(68, top + 14)
+        cr.line_to(62, top + 120)
+        cr.line_to(34, top + 120)
+        cr.close_path()
+        cr.clip_preserve()
+        cr.set_source_rgb(*KHAN)
+        cr.fill_preserve()
+        cr.new_path()
+        for i, xx in enumerate(range(-80, 80, 16)):
+            for j, yy in enumerate(range(int(top) - 10, int(top) + 130, 16)):
+                if (i + j) % 2 == 0:
+                    cr.rectangle(xx, yy, 9, 9)
+        cr.set_source_rgb(0.95, 0.95, 0.93)
+        cr.fill()
+        cr.restore()
+        rrect(cr, -70, top - 8, 140, 34, 16)
+        cr.set_source_rgb(*OUT); cr.set_line_width(5); cr.stroke()
+        cr.move_to(30, top + 26); cr.line_to(34, top + 120); cr.line_to(62, top + 120); cr.line_to(68, top + 26)
+        cr.stroke()
+        for fx in range(38, 62, 7):   # fringe
+            line(cr, [(fx, top + 122), (fx, top + 134)], 3, KHAN)
+
+    def head(bob):
+        hy = -462 + bob
+        for sgn in (-1, 1):
+            ell(cr, sgn * 100, hy + 12, 16, 20, SKIN, 6)        # ears
+        ell(cr, 0, hy, 104, 98, SKIN)
+        # white hair on the sides only (bald top)
+        for sgn in (-1, 1):
+            cr.move_to(sgn * 104, hy + 6)
+            cr.curve_to(sgn * 112, hy - 40, sgn * 96, hy - 66, sgn * 66, hy - 72)
+            cr.curve_to(sgn * 76, hy - 46, sgn * 84, hy - 20, sgn * 84, hy + 10)
+            cr.close_path()
+            shape(cr, GREY, 6)
+        cr.arc(-24, hy - 70, 16, 1.15 * math.pi, 1.85 * math.pi)   # shine + forehead lines
+        cr.set_source_rgba(1, 1, 1, 0.7); cr.set_line_width(6); cr.stroke()
+        for k in range(2):
+            cr.arc(0, hy + 60 - k * 12, 120, 1.38 * math.pi, 1.62 * math.pi)
+            cr.set_source_rgb(*GREY_D); cr.set_line_width(3); cr.stroke()
+        ex = 38
+        old_eye(cr, -ex, hy + 6, 12, eyes)
+        old_eye(cr, ex, hy + 6, 12, eyes)
+        crows_feet(cr, ex, hy + 6)
+        brow_up = 10 if eyes == "shock" else 0
+        for sgn in (-1, 1):   # bushy white brows: three fluffy puffs, outer end lower
+            for k, (dx, dy, r) in enumerate(((-16, 2, 10), (0, -3, 12), (16, 3, 10))):
+                ell(cr, sgn * (ex + dx * sgn * -1), hy - 30 - brow_up + dy + (k - 1) * sgn * 0,
+                    r * 1.1, r * 0.85, (0.97, 0.97, 0.95), 4)
+        ell(cr, -60, hy + 38, 14, 8, CHEEK, 0)
+        ell(cr, 60, hy + 38, 14, 8, CHEEK, 0)
+        mouth(cr, 0, hy + 60, 38, mouth_op, mood)
+        # white moustache over the top lip
+        for sgn in (-1, 1):
+            cr.move_to(0, hy + 36)
+            cr.curve_to(sgn * 20, hy + 30, sgn * 46, hy + 34, sgn * 54, hy + 52)
+            cr.curve_to(sgn * 36, hy + 50, sgn * 16, hy + 50, 0, hy + 46)
+            cr.close_path()
+            shape(cr, (0.97, 0.97, 0.95), 5)
+        if sweat:
+            cr.move_to(100, hy - 52)
+            cr.curve_to(80, hy - 12, 120, hy - 12, 100, hy - 52)
+            shape(cr, (0.6, 0.85, 1.0), 4)
+
+    _grand(cr, x, y, s, face, lie, step, t, body, head, 84, -345, 145, ONG_TOP, arm_l, arm_r, hips, hold, brush,
+           item_s)
+
+
 # ------------------------------------------------------------------ Mía (girl) — matches the page profile picture
 HAIR = hexc("#3B2A27")
 MIA_GREEN = hexc("#8DD27E")

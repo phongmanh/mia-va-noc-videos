@@ -33,9 +33,13 @@ ball that isn't there; a tip card with numbers for the wrong age (Mía is 3).
 | **Mẹ Heo** (Mom, 31) | `me` | Runs the house, strict about money and rules, loving underneath. Her raised eyebrow stops everyone | normal |
 | **Mía** (little girl, 3 — mẫu giáo) | `mia` | Naughty, fast, curious, copies Dad. Two pigtail buns with pink bows, one front tooth, green striped onesie (looks like the page profile picture) | high, cute |
 | **Nóc** (brown toy poodle) | `noc` | Tiny but acts like the boss of the house. **Never talks — only barks.** Teddy-bear face, pom-pom ears, red collar + gold bell | barks |
+| **Bà Ngoại** (Mẹ's mother, ~65) | `ba` | Southern grandma ("hông", "nè"). Teaches Mía manners ("Nói trống không là hư nha!") but calls Ông short and plain herself. Warm, a little bossy. Grey bun with a hairpin, plum áo bà ba with little flowers, jade bracelet | Mỹ Yến, slow, older |
+| **Ông Ngoại** (Mẹ's father, ~68) | `ong` | Easy-going Southern grandpa ("tui", "hả"), a bit afraid of Bà, spoils Mía. Bald top, white side hair, bushy white brows + moustache, cream áo bà ba, khăn rằn scarf | Đức Duy, slow, low |
 
-Voices: Microsoft Edge neural voices on GitHub (Mẹ + Mía = HoàiMy, Bố = NamMinh, with different speed
-and pitch); offline Piper voices are the backup.
+Voices: Kokoro-Vietnamese on GitHub (Mẹ = Mai Linh, Bố = Mạnh Dũng, Mía = Thục Trinh, Bà = Mỹ Yến,
+Ông = Đức Duy); Edge neural voices and offline Piper voices are the backups.
+Bà and Ông live in their own house: use the `living` / `kitchen` sets with a `"Nhà Bà Ngoại"` title, and
+don't put them in every episode — they are guests, not the main family.
 
 **Nóc only barks.** A `say` line for `noc` becomes 2–3 small barks, and the subtitle shows "Gâu! Gâu!" with
 what he means underneath (write that meaning as his line, max ~6 words, e.g. "Để boss cho xem."). Anything

@@ -19,8 +19,9 @@ from . import voice
 
 FPS, W, H, SR = 30, 1080, 1920, 48000
 END_CARD = 3.5
-ACTORS = ("bo", "me", "mia", "noc")
-NAMES = {"me": ("Mẹ Heo", "#3FA36B"), "mia": ("Mía", "#FF5C9A"), "bo": ("Bố Ỉn", "#3D6FE0"), "noc": ("Nóc", "#A86B3C")}
+ACTORS = ("bo", "me", "mia", "noc", "ba", "ong")
+NAMES = {"me": ("Mẹ Heo", "#3FA36B"), "mia": ("Mía", "#FF5C9A"), "bo": ("Bố Ỉn", "#3D6FE0"), "noc": ("Nóc", "#A86B3C"),
+         "ba": ("Bà Ngoại", "#A4507F"), "ong": ("Ông Ngoại", "#8C6A4A")}
 SERIES = {
     "hoc-ngoan": ("Mía học ngoan", "#FF7FB0"),
     "funny": ("Nhà có Nóc", "#3FB5A8"),
@@ -37,17 +38,17 @@ BEDS = {"bedroom": dict(head_x=C.BED_X + 140, y=1200, slot=(70, -62), blanket=Tr
         "living": dict(head_x=565, y=1110, slot=(0, 0), blanket=False)}
 SLEEP_MIN = 2.5
 BED_EASE = 0.6
-ACTOR_DY = {"me": -40, "bo": 0, "mia": 30, "noc": 100}
-SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.05, "noc": 1.05}
-BATH_SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.15, "noc": 1.25}
-HEAD = {"me": 485, "bo": 475, "mia": 240, "noc": 215}
+ACTOR_DY = {"me": -40, "bo": 0, "mia": 30, "noc": 100, "ba": -30, "ong": -20}
+SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.05, "noc": 1.05, "ba": 0.9, "ong": 0.92}
+BATH_SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.15, "noc": 1.25, "ba": 0.9, "ong": 0.92}
+HEAD = {"me": 485, "bo": 475, "mia": 240, "noc": 215, "ba": 468, "ong": 462}
 # Default camera: zoom in a little and lift the floor, so faces stay above the Reels caption/buttons
 # (bottom ~350 px of the phone screen is covered by the page name, caption and buttons).
 BASE_ZOOM = 1.15
 FEET_ON_SCREEN = 1560
 SAFE_X = (170, 910)          # stand inside this so nobody is cut by the zoomed edges
-HALF_W = {"bo": 105, "me": 115, "mia": 105, "noc": 100}   # body half-width (x scale) for overlap checks
-SHOULDER = {"bo": (82, -355, 150), "me": (80, -365, 145)}  # local shoulder x, y, arm length
+HALF_W = {"bo": 105, "me": 115, "mia": 105, "noc": 100, "ba": 110, "ong": 115}   # body half-width (x scale) for overlap checks
+SHOULDER = {"bo": (82, -355, 150), "me": (80, -365, 145), "ba": (78, -352, 140), "ong": (84, -345, 145)}  # local shoulder x, y, arm length
 SPOON = 92
 POSES = {  # (arm_l, arm_r, item angle)
     "stand": (0.25, -0.25, 0.0),
@@ -136,7 +137,7 @@ class Episode:
                 if len(ev) > 4 and ev[1] in ACTORS and ev[2] in ("walk", "run", "tiptoe", "enter"):
                     spots.setdefault(ev[1], []).append((ev[0] + float(ev[4]), float(ev[3])))
             for ev in sc.get("events", []):
-                if len(ev) > 2 and ev[1] in ("bo", "me", "mia") and ev[2] == "fall":
+                if len(ev) > 2 and ev[1] in ("bo", "me", "mia", "ba", "ong") and ev[2] == "fall":
                     xs = [max([p for p in spots[o] if p[0] <= ev[0] + 0.01], default=spots[o][0])[1]
                           for o in spots]
                     me_x = max([p for p in spots[ev[1]] if p[0] <= ev[0] + 0.01], default=spots[ev[1]][0])[1]
@@ -823,6 +824,12 @@ class Renderer:
             C.me(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brow=s["brow"],
                  brush=spoon_ang, hold=hold, item_s=spoon_s, hips=s["pose"] == "hips" and not s["move"] and not hold,
                  step=s["step"], sweat=s["sweat"], lie=s["lie"], **common)
+        elif a.name in ("ba", "ong"):
+            ey = {"sleepy": "closed"}.get(eyes, eyes)
+            (C.ba if a.name == "ba" else C.ong)(
+                cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brush=spoon_ang, hold=hold,
+                item_s=spoon_s, hips=s["pose"] == "hips" and not s["move"] and not hold, step=s["step"],
+                sweat=s["sweat"], lie=s["lie"], **common)
         elif a.name == "mia":
             ey = {"sleepy": "closed", "smug": "happy"}.get(eyes, eyes)
             C.mia(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brush=ang,
