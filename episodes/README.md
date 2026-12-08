@@ -178,6 +178,7 @@ In `bathroom` everyone stands behind the sink counter (only the top half shows) 
 | `[t, "mia", "face", -1]` | Turn around. |
 | `[t, "mia", "shake", 0.6]` | Shake head "no". |
 | `[t, "noc", "jump", 0.5]` | Happy hop. |
+| `[t, "ba", "laugh", 1.5]` | Laugh: eyes shut, big grin, little bounce, and their own laugh voice (Bố "Ha ha ha!", Mía "Hí hí hí!", Ông "Hà hà hà!", Bà "Hì hì hì!"; Mẹ and Nóc laugh silently). Optional 5th item = other laugh words, e.g. `[t, "ong", "laugh", 1.5, "Khà khà khà!"]`. No subtitle. Use it for real laughs, not after every line. |
 | `[t, "bo", "fall"]` / `"getup"` | Flop on the floor (tired / shocked) / get back up. |
 | `[t, "mia", "brush", 4]` | Brush teeth for 4 s (toothbrush + bubbles + sound). |
 | `[t, "mia", "eat", 3]` | Eat with a spoon for 3 s. |

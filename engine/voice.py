@@ -99,6 +99,25 @@ CHARS = {
 
 _voice = None
 
+# Laughs (Dec 2026): each character's own voice says a short laugh, a little faster than talking.
+# Liam picked these from a listening test. Mẹ has none yet (her laugh stays silent on screen).
+LAUGH = {"bo": "Ha ha ha!", "mia": "Hí hí hí!", "ong": "Hà hà hà!", "ba": "Hì hì hì!"}
+LAUGH_SPEED = 1.15
+for _w in list(KOKORO):
+    _v, _sp, _ex = KOKORO[_w]
+    KOKORO[_w + "_laugh"] = (_v, round(_sp * LAUGH_SPEED, 2), _ex)
+for _d in (EDGE, CHARS):
+    for _w in list(_d):
+        _d[_w + "_laugh"] = _d[_w]
+
+
+def laugh(who: str, text: str | None = None):
+    """Laugh audio for one character, or None if they have no laugh voice."""
+    text = text or LAUGH.get(who)
+    if not text or who + "_laugh" not in KOKORO:
+        return None
+    return speak(who + "_laugh", text)
+
 
 def ensure_model():
     if MODEL_DIR.exists():

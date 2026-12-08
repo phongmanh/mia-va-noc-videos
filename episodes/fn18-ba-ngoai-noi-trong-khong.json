@@ -121,13 +121,14 @@
         [7.6, "ba", "set", {"mood": "smile"}],
         [7.6, "ong", "set", {"sweat": false, "eyes": "happy", "mood": "grin"}],
         [7.9, "ba", "say", "Vậy mới ngoan.", "That's a good boy."],
-        [9.6, "me", "set", {"pose": "cheek", "eyes": "closed", "mood": "grin"}],
-        [9.6, "me", "jump", 0.5],
-        [9.6, "camera", "zoom", "me", 1.5, 1.6]
+        [9.6, "me", "set", {"pose": "cheek"}],
+        [9.6, "me", "laugh", 1.8],
+        [9.6, "camera", "zoom", "me", 1.5, 1.6],
+        [9.8, "ba", "laugh", 1.5]
       ]
     },
     {
-      "set": "kitchen", "night": true, "length": 12.0,
+      "set": "kitchen", "night": true, "length": 13.4,
       "cast": {
         "ba": {"x": 200, "face": 1},
         "mia": {"x": 420, "face": 1},
@@ -152,7 +153,9 @@
         [9.0, "mia", "face", 1],
         [9.0, "mia", "set", {"pose": "hips"}],
         [9.0, "camera", "zoom", "mia", 1.5, 2.6],
-        [9.1, "mia", "say", "Nóc! Nói trống không là hư nha!", "Nóc! Talking short is naughty!"]
+        [9.1, "mia", "say", "Nóc! Nói trống không là hư nha!", "Nóc! Talking short is naughty!"],
+        [11.8, "ong", "laugh", 1.5],
+        [11.9, "ba", "laugh", 1.4]
       ]
     }
   ]
