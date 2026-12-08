@@ -28,15 +28,24 @@ SERIES = {
     "bo-hay-me": ("Bố hay Mẹ?", "#F08A3C"),
 }
 MAX_LENGTH = 150             # hard stop: well under YouTube's 3-minute Shorts limit
-SETS = ("living", "living_door", "bathroom", "kitchen", "bedroom", "garden", "tooth")
+SETS = ("living", "living_door", "bathroom", "kitchen", "dining", "bedroom", "garden", "tooth")
 # feet y on each set; scale per actor; head height (for camera / marks)
-FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "bedroom": 1700, "garden": 1700, "bathroom": 1540, "tooth": 1700}
+FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "dining": 1700, "bedroom": 1700, "garden": 1700, "bathroom": 1540, "tooth": 1700}
 # Where people sleep: a "sleep" of SLEEP_MIN seconds or more puts them in the bed (bedroom) or on the sofa
 # (living room). head_x = where the head rests, y = body line, slot = shift for a 2nd/3rd person.
 # A shorter "sleep" is nodding off where they stand.
 BEDS = {"bedroom": dict(head_x=C.BED_X + 140, y=1200, slot=(70, -62), blanket=True),
         "living": dict(head_x=565, y=1110, slot=(0, 0), blanket=False)}
 SLEEP_MIN = 2.5
+LAUGH_S = 1.5             # default length of a laugh on screen
+# "dining" set: everyone except Nóc sits on a chair behind the dinner table (feet y while seated).
+# Nóc stays on the floor in front of the table. Walking in/out is done standing, then they sit.
+SIT_Y = {"bo": 1622, "me": 1618, "ba": 1582, "ong": 1588, "mia": 1585}
+CHAIR_TOP = {"bo": 1209, "me": 1209, "ba": 1208, "ong": 1214, "mia": 1300}
+
+
+def seated(name, s, set_name):
+    return set_name == "dining" and name in SIT_Y and not s.get("move") and s.get("visible", True)
 BED_EASE = 0.6
 ACTOR_DY = {"me": -40, "bo": 0, "mia": 30, "noc": 100, "ba": -30, "ong": -20}
 SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.05, "noc": 1.05, "ba": 0.9, "ong": 0.92}
@@ -65,7 +74,7 @@ EYES = {"open", "happy", "shock", "sleepy", "smug", "closed"}
 MOODS = {"smile", "grin", "sad", "flat", "cry"}
 TOOTH_MOODS = {"happy", "worried", "hurt"}
 ITEMS = {"toothbrush", "toothbrush_blue", "bowl", "phone", "book", "ball", "candy", "remote", "flower", "spoon"}
-VERBS = {"say", "walk", "run", "tiptoe", "face", "set", "shake", "jump", "fall", "getup", "brush", "point",
+VERBS = {"say", "laugh", "walk", "run", "tiptoe", "face", "set", "shake", "jump", "fall", "getup", "brush", "point",
          "enter", "exit", "eat", "sleep", "wave", "hide", "show"}
 FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title"}
 SFX_NAMES = set(sound.SFX)
@@ -80,7 +89,7 @@ AUDIT_RULES = [
     ("remote", r"điều khiển|remote", {"remote"}, 0),
     ("toothbrush", r"bàn chải|đánh răng", {"toothbrush", "toothbrush_blue", "brush", "set:tooth", "set:bathroom"}, 0),
     ("book", r"\bsách\b", {"book"}, 0),
-    ("bowl / food", r"\btô\b|\bchén\b|\bcanh\b|\bcơm\b", {"bowl", "eat", "set:kitchen"}, 0),
+    ("bowl / food", r"\btô\b|\bchén\b|\bcanh\b|\bcơm\b", {"bowl", "eat", "set:kitchen", "set:dining"}, 0),
     ("spoon", r"\bmuỗng\b|\bthìa\b", {"spoon", "eat"}, 0),
     ("flower", r"bông hoa|\bhoa\b(?! hậu)", {"flower"}, 0),
     ("teddy", r"gấu bông", {"teddy"}, 0),
@@ -121,6 +130,7 @@ class Episode:
         self.body = t
         self.length = t + END_CARD
         self.lines = []      # (abs_t, who, vn, en, audio)
+        self.laughs = []     # same shape, no subtitle
         self.events = []     # (abs_t, scene_idx, ev)
 
     def layout_warnings(self):
@@ -347,6 +357,13 @@ class Episode:
                 if len(e) > 2 and e[2] == "say":
                     self.lines.append((self.starts[si] + e[0], e[1], e[3], e[4], audio_of[id(e)]))
         self.lines.sort(key=lambda x: x[0])
+        self.laughs = []
+        for si, sc in enumerate(self.scenes):
+            for e in sc.get("events", []):
+                if len(e) > 2 and e[2] == "laugh" and e[1] in ACTORS:
+                    audio = voice.laugh(e[1], e[4] if len(e) > 4 else None)
+                    if audio is not None:
+                        self.laughs.append((self.starts[si] + e[0], e[1], "", "", audio))
         return err, warn
 
 
@@ -363,7 +380,8 @@ class Actor:
 
     def state(self, t):
         s = dict(self.s)
-        s.update(move=None, shake=0.0, step=0.0, jump=0.0, brushing=False, talk=0.0, eating=False, sleeping=False)
+        s.update(move=None, shake=0.0, step=0.0, jump=0.0, brushing=False, talk=0.0, eating=False, sleeping=False,
+                 laughing=False)
         can_bed = self.set_name in BEDS and self.name != "noc"
         bed = 1.0 if (s["inbed"] and can_bed) else 0.0
         for ev in self.events:
@@ -399,6 +417,9 @@ class Actor:
                 dur = float(args[0]) if args else 0.5
                 if t < et + dur:
                     s["jump"] = math.sin(seg(t, et, et + dur) * math.pi) * 90
+            elif verb == "laugh":
+                if t < et + (float(args[0]) if args else LAUGH_S):
+                    s["laughing"] = True
             elif verb == "fall":
                 s["lie"] = ease(seg(t, et, et + 0.5)) * (1 if self.name != "noc" else 0.3)
                 s["sweat"] = True
@@ -518,7 +539,7 @@ class Renderer:
         self.ep = ep
         self.bg = {}
         self.env = []   # (start, who, envelope)
-        for st, who, vn, en, audio in ep.lines:
+        for st, who, vn, en, audio in ep.lines + ep.laughs:
             hop = SR // FPS
             r = np.array([np.sqrt((audio[i:i + hop] ** 2).mean()) for i in range(0, len(audio), hop)])
             self.env.append((st, who, np.clip(r / (r.max() + 1e-6) * 1.4, 0, 1)))
@@ -689,6 +710,7 @@ class Renderer:
             night = sc.get("night", True)
             {"living": lambda: C.living_room(c, False, night), "living_door": lambda: C.living_room(c, True, night),
              "bathroom": lambda: C.bathroom(c), "kitchen": lambda: C.kitchen(c, night),
+             "dining": lambda: C.kitchen(c, night, table=False),
              "bedroom": lambda: C.bedroom(c, night), "garden": lambda: C.garden(c, night),
              "tooth": lambda: C.mouth_bg(c)}[sc["set"]]()
             self.bg[key] = s
@@ -727,7 +749,10 @@ class Renderer:
 
     def pos(self, a: Actor, s, set_name):
         scale = (BATH_SCALE if set_name == "bathroom" else SCALE)[a.name] * s.get("scale", 1.0)
-        y = FLOOR[set_name] + (0 if set_name == "bathroom" else ACTOR_DY[a.name]) + s["dy"] - s["jump"]
+        if seated(a.name, s, set_name):
+            y = SIT_Y[a.name] + s["dy"] - s["jump"]
+        else:
+            y = FLOOR[set_name] + (0 if set_name == "bathroom" else ACTOR_DY[a.name]) + s["dy"] - s["jump"]
         return s["x"], y, scale
 
     def head(self, a: Actor, s, set_name):
@@ -807,6 +832,9 @@ class Renderer:
             spoon_ang = math.atan2(rx, -ry)
             spoon_s = max(0.6, min(1.8, math.hypot(rx, ry) / SPOON))
             hold = "spoon"
+        if s["laughing"]:     # eyes shut, big grin, little bounce
+            s = dict(s, eyes="closed" if a.name != "noc" else "happy", mood="grin")
+            y -= abs(math.sin(t * 13)) * 12 * scale
         mood_draw = "sad" if s["mood"] == "cry" else s["mood"]
         mouth = self.talk(a.name, abs_t)
         if s["eating"] and fed:
@@ -1089,8 +1117,14 @@ class Renderer:
                     st = states[n]
                     hx, hy = self.head(actors[n], st, sc["set"])
                     C.blanket(cr, hx + 70, C.BED_RIGHT, st["by"] - 75, min(1.0, st["bed"] * 1.6))
+            dining = sc["set"] == "dining"
+            if dining:          # chair backs behind everyone who is sitting
+                for n in order:
+                    if seated(n, states[n], "dining"):
+                        C.chair_back(cr, states[n]["x"], CHAIR_TOP[n], 190 if n == "mia" else 250)
+            front = [n for n in order if dining and n == "noc"]   # Nóc stands in front of the table
             for n in order:
-                if n in in_bed:
+                if n in in_bed or n in front:
                     continue
                 feed = None
                 if n in feeds:
@@ -1100,6 +1134,10 @@ class Renderer:
                                 fed=n in feeds.values())
             if sc["set"] == "bathroom":
                 C.counter(cr)
+            if dining:
+                C.dining_table(cr, sc.get("night", True))
+                for n in front:
+                    self.draw_actor(cr, actors[n], states[n], t, abs_t, sc["set"])
             self.fx(cr, other, actors, t, sc["set"])
             cr.restore()
             self.fx(cr, other, actors, t, sc["set"], screen=True)
@@ -1126,7 +1164,7 @@ class Renderer:
             mix[i:j] += x[:j - i] * g
 
         vmask = np.zeros(n, np.float32)
-        for st, who, vn, en, audio in ep.lines:
+        for st, who, vn, en, audio in ep.lines + ep.laughs:
             add(audio, st, 0.95)
             i, j = int((st - 0.1) * SR), min(n, int((st + len(audio) / SR + 0.15) * SR))
             vmask[max(0, i):j] = 1

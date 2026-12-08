@@ -99,7 +99,7 @@ Scene:
 
 ```json
 {
-  "set": "living",          // living | living_door (with bedroom door) | bathroom | kitchen | bedroom | garden | tooth
+  "set": "living",          // living | living_door (with bedroom door) | bathroom | kitchen | dining | bedroom | garden | tooth
   "night": true,            // window shows night (default true)
   "length": 12,             // seconds
   "cast": {                 // who is in the scene + how they start
@@ -125,11 +125,19 @@ floor is lifted so faces stay above the Facebook caption and buttons, so:
 
 **Put every moment in the place it would really happen**, with the things it needs. Viewers notice when it's wrong.
 
+**Always give a moment enough things to look real (Liam's rule).** Before writing a scene, ask: what would
+really be there? Eating together → people sitting at a table on chairs with food (`dining`); brushing → sink +
+toothbrush; a messy room → toys on the floor; a gift → the gift in someone's hands. If the engine can't draw
+something the moment needs, **don't write the scene without it**: add the drawing to the engine first (and
+check it with `preview`), or change the moment to one the engine can show. Standing people "eating" in front
+of an empty table is a mistake.
+
 | What happens | Set |
 |---|---|
 | Sleeping, bedtime, waking up, a bedtime story, scared at night | `bedroom` (there is a bed). Bố's nap can be on the sofa in `living`. |
 | Playing outside, ball games, watering flowers, running around, a neighbour at the gate | `garden` (house front, fence, tree, flowers, grass; `"night"` works too) |
-| Eating, cooking, hot things | `kitchen` |
+| A meal at the table (family dinner, eating together) | `dining`: everyone sits on a chair behind the dinner table (rice pot, fish, nước mắm, vegetables on it). Nóc stands on the floor in front of the table. People who walk in or out walk standing, then sit when they stop. Keep people ~220 px apart, between x=170 and 910. |
+| Cooking, hot things, feeding Mía with a spoon | `kitchen` |
 | Brushing teeth, washing hands, bath | `bathroom` |
 | Playing with toys, TV, the phone, someone at the door | `living` / `living_door` |
 
@@ -178,6 +186,7 @@ In `bathroom` everyone stands behind the sink counter (only the top half shows) 
 | `[t, "mia", "face", -1]` | Turn around. |
 | `[t, "mia", "shake", 0.6]` | Shake head "no". |
 | `[t, "noc", "jump", 0.5]` | Happy hop. |
+| `[t, "ba", "laugh", 1.5]` | Laugh: eyes shut, big grin, little bounce, and their own laugh voice (Bố "Ha ha ha!", Mía "Hí hí hí!", Ông "Hà hà hà!", Bà "Hì hì hì!"; Mẹ and Nóc laugh silently). Optional 5th item = other laugh words, e.g. `[t, "ong", "laugh", 1.5, "Khà khà khà!"]`. No subtitle. Use it for real laughs, not after every line. |
 | `[t, "bo", "fall"]` / `"getup"` | Flop on the floor (tired / shocked) / get back up. |
 | `[t, "mia", "brush", 4]` | Brush teeth for 4 s (toothbrush + bubbles + sound). |
 | `[t, "mia", "eat", 3]` | Eat with a spoon for 3 s. |

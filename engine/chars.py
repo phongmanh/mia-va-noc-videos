@@ -1046,7 +1046,55 @@ def counter(cr):
     line(cr, [(540, 1490), (540, 1440), (600, 1440)], 16, hexc("#AAB4BE"))
 
 
-def kitchen(cr, night=False):
+DINING_TOP = 1470          # dining set: world y of the table top (people sit behind it)
+
+
+def chair_back(cr, x, top, w=150):
+    """Wooden chair back behind a seated person (drawn before them)."""
+    for sx in (x - w / 2 + 14, x + w / 2 - 14):
+        rrect(cr, sx - 12, top, 24, DINING_TOP - top + 20, 8)
+        shape(cr, hexc("#A86F44"), 6)
+    rrect(cr, x - w / 2, top, w, 46, 14)
+    shape(cr, hexc("#C08552"), 6)
+    rrect(cr, x - w / 2 + 16, top + 70, w - 32, 22, 8)
+    shape(cr, hexc("#C08552"), 5)
+
+
+def dining_table(cr, night=False):
+    """Front of the family dinner table, with dinner on it (drawn over the seated people)."""
+    y = DINING_TOP
+    # food on the table top (back half shows above the edge)
+    ell(cr, 540, y - 8, 95, 30, hexc("#FFFFFF"), 6)                       # fish plate
+    cr.move_to(470, y - 14); cr.curve_to(510, y - 46, 590, y - 46, 615, y - 14)
+    cr.curve_to(590, y + 6, 510, y + 6, 470, y - 14); cr.close_path()
+    shape(cr, hexc("#E8A65C"), 5)
+    cr.move_to(615, y - 14); cr.line_to(640, y - 34); cr.line_to(640, y + 4); cr.close_path()
+    shape(cr, hexc("#E8A65C"), 5)
+    ell(cr, 495, y - 18, 5, 5, OUT, 0)
+    ell(cr, 690, y - 4, 34, 14, hexc("#FFFFFF"), 5)                        # nước mắm bowl
+    ell(cr, 690, y - 8, 24, 8, hexc("#C8862F"), 0)
+    rrect(cr, 300, y - 70, 110, 66, 24)                                    # rice pot
+    shape(cr, hexc("#E9E4DA"), 6)
+    ell(cr, 355, y - 72, 52, 14, hexc("#D9D2C6"), 5)
+    ell(cr, 355, y - 84, 14, 8, hexc("#5A5A6A"), 4)
+    ell(cr, 800, y - 6, 44, 16, hexc("#8FCFB8"), 5)                        # vegetable dish
+    for k in range(5):
+        ell(cr, 780 + k * 10, y - 12 + (k % 2) * 4, 9, 6, hexc("#62AD5F"), 0)
+    # table edge + tablecloth front
+    rrect(cr, 80, y, 920, 34, 14)
+    shape(cr, hexc("#C99466"), 7)
+    rrect(cr, 100, y + 30, 880, 230, 18)
+    shape(cr, hexc("#F6E7C8"), 7)
+    for k in range(9):
+        cr.rectangle(118 + k * 96, y + 34, 48, 222)
+    cr.set_source_rgba(*hexc("#F1D9A8"), 0.8)
+    cr.fill()
+    for px in (150, 930):
+        rrect(cr, px - 14, y + 250, 28, 120, 8)
+        shape(cr, hexc("#B9845A"), 6)
+
+
+def kitchen(cr, night=False, table=True):
     cr.set_source_rgb(*hexc("#FFF4D6"))
     cr.paint()
     cr.set_source_rgb(*hexc("#FBE6B5"))
@@ -1083,6 +1131,8 @@ def kitchen(cr, night=False):
                 cr.rectangle(i, j, 110, 110)
     cr.set_source_rgb(*hexc("#DCC6A8"))
     cr.fill()
+    if not table:
+        return
     # small dining table
     rrect(cr, 300, 1380, 480, 40, 14)
     shape(cr, hexc("#C99466"), 7)
