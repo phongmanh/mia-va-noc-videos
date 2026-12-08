@@ -4,6 +4,7 @@ import glob
 import hashlib
 import io
 import os
+import re
 import subprocess
 import wave
 from pathlib import Path
@@ -39,6 +40,47 @@ _kokoro_packs = {}
 TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
         "silenceremove=start_periods=1:start_threshold=-45dB,areverse,adelay=60,apad=pad_dur=0.08")
 _edge_ok = None
+
+# "…" handling (Dec 2026). Kokoro cuts a line at every "…", makes each piece alone and glues them with
+# a 50 ms blend and no pause, so "…" sounded like a jump, and tiny pieces ("ạ.", "Bà…") came out broken.
+# Now we cut the line ourselves, drop the "…", join 1-word pieces to a neighbour with a comma,
+# and put real silence between the pieces.
+VOICE_VERSION = "v2"          # bump to remake cached voices
+ELLIPSIS = re.compile(r"\s*(?:…|\.{3,})\s*")
+PAUSE_S = 0.35                # silence for one "…"
+MIN_WORDS = 2                 # pieces shorter than this are joined to a neighbour
+
+
+def ellipsis_pieces(text: str) -> list[str]:
+    """Split a line at "…" / "..." into pieces to speak with a pause between them.
+    A "…" at the start or end of the line is dropped. Each piece ends with punctuation."""
+    parts = [p.strip() for p in ELLIPSIS.split(text.strip())]
+    parts = [p for p in parts if p]
+    if not parts:
+        return []
+    merged: list[str] = []
+    for p in parts:
+        if merged and len(merged[-1].split()) < MIN_WORDS:      # "Bà…" + "mời tui hả?"
+            merged[-1] = merged[-1].rstrip(".,!?") + ", " + p
+        elif merged and len(p.split()) < MIN_WORDS:             # "…cơm" + "…ạ."
+            merged[-1] = merged[-1].rstrip(".,") + ", " + p
+        else:
+            merged.append(p)
+    out = []
+    for i, p in enumerate(merged):
+        if not re.search(r"[.!?,]$", p):
+            p += "." if i == len(merged) - 1 else ","
+        out.append(p)
+    return out
+
+
+def _trim_edges(a: np.ndarray, sr: int, thr: float = 0.006, keep: float = 0.03) -> np.ndarray:
+    """Cut silence at both ends of one piece (keep a few ms), so the pause between pieces is exact."""
+    idx = np.flatnonzero(np.abs(a) > thr)
+    if len(idx) == 0:
+        return a
+    k = int(keep * sr)
+    return a[max(0, idx[0] - k): idx[-1] + k]
 
 # Backup voices (offline): Piper + pitch change. character -> (length_scale, pitch ratio, tempo, extra filter)
 CHARS = {
@@ -88,7 +130,16 @@ def _kokoro(who, text, out):
             path = hf_hub_download(DEFAULT_HF_REPO_ID, VOICES[v]["filename"])
             _kokoro_packs[v] = torch.load(path, map_location="cpu", weights_only=True)
         _kokoro_tts.voicepack = _kokoro_packs[v]
-        audio, _ = _kokoro_tts.synthesize(text, speed=speed)
+        pieces = ellipsis_pieces(text) or [text]
+        chunks = []
+        for i, p in enumerate(pieces):
+            a, _ = _kokoro_tts.synthesize(p, speed=speed)
+            if len(pieces) > 1:
+                a = _trim_edges(np.asarray(a, np.float32), 24000)
+                if i:
+                    chunks.append(np.zeros(int(24000 * PAUSE_S), np.float32))
+            chunks.append(np.asarray(a, np.float32))
+        audio = np.concatenate(chunks)
         raw = out.with_name(out.stem + "_raw.wav")
         sf.write(str(raw), audio, 24000)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af",
@@ -165,7 +216,7 @@ def speak(who: str, text: str) -> np.ndarray:
         return bark_line(text)
     CACHE.mkdir(parents=True, exist_ok=True)
     if ENGINE == "kokoro":
-        key = hashlib.sha1(f"kokoro|{who}|{text}|{KOKORO[who]}".encode()).hexdigest()[:16]
+        key = hashlib.sha1(f"kokoro|{VOICE_VERSION}|{who}|{text}|{KOKORO[who]}|{PAUSE_S}".encode()).hexdigest()[:16]
         out = CACHE / f"{key}.wav"
         if out.exists() or _kokoro(who, text, out):
             w = wave.open(str(out))
@@ -184,7 +235,7 @@ def speak(who: str, text: str) -> np.ndarray:
         from piper import SynthesisConfig
         buf = io.BytesIO()
         with wave.open(buf, "wb") as w:
-            _piper().synthesize_wav(text, w, syn_config=SynthesisConfig(length_scale=ls))
+            _piper().synthesize_wav(", ".join(ellipsis_pieces(text)) or text, w, syn_config=SynthesisConfig(length_scale=ls))
         raw = CACHE / f"{key}_raw.wav"
         raw.write_bytes(buf.getvalue())
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af",

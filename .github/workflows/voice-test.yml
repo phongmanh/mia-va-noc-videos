@@ -1,0 +1,35 @@
+name: Voice test
+
+# Manual listen test for voice changes. Makes out/voice_test/*.mp3 (each line: BEFORE, then AFTER)
+# and keeps them as a downloadable artifact. Changes nothing in the repo or on the page.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Make test clips
+        run: python tools/voice_test.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-test
+          path: out/voice_test/*.mp3
