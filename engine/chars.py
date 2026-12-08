@@ -713,7 +713,7 @@ def mia_bow(cr, x, y, ang):
 
 def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         arm_l=0.3, arm_r=-0.3, brush=None, head_rot=0.0, step=0.0, teeth=False, point=False, hold=None,
-        lie=0.0, sweat=False, hold_l=None, brushing=False):
+        lie=0.0, sweat=False, hold_l=None, brushing=False, hips=False):
     cr.save()
     cr.translate(x, y)
     cr.rotate(lie * -math.pi / 2)
@@ -757,9 +757,17 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         shape(cr, (1, 1, 1), 6)
         ell(cr, 0, -30, 55, 12, hexc("#FFE6A8"), 6)
         cr.restore()
+    elif hips:   # hands on hips, elbows out (copying a grown-up)
+        for sgn in (-1, 1):
+            if sgn == 1 and (point or brushing):
+                continue
+            pts = [(sgn * 58, sh_y), (sgn * 104, sh_y + 34), (sgn * 70, sh_y + 66)]
+            line(cr, pts, 40)
+            line(cr, pts, 28, MIA_GREEN)
+            ell(cr, sgn * 70, sh_y + 66, 17, 17, SKIN, 5)
     else:
         arm(cr, -60, sh_y, arm_l, 70, MIA_GREEN, lw=28)
-    if not point and not brushing:
+    if not point and not brushing and not hips:
         hr = arm(cr, 60, sh_y, arm_r, 70, MIA_GREEN, lw=28)
         if hold:
             item(cr, hold, hr[0], hr[1] + 8, brush or 0.0, s=0.8)

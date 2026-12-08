@@ -1,0 +1,159 @@
+{
+  "id": "fn18-ba-ngoai-noi-trong-khong",
+  "series": "funny",
+  "title": "Bà Ngoại nói trống không",
+  "caption": "Bà dạy cháu nói đủ cho lễ phép… rồi bị cháu bắt lỗi ngay bữa cơm 😅 Bốn mươi năm Ông mới được Bà \"mời\" ăn cơm! Nhà bạn ai hay nói trống không nhất? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #ongbanoi",
+  "question": "Nhà bạn ai hay nói trống không nhất? 👇",
+  "scenes": [
+    {
+      "set": "kitchen", "night": true, "length": 3.2,
+      "cast": {
+        "ba": {"x": 300, "face": 1, "hold": "bowl"},
+        "mia": {"x": 600, "face": -1, "pose": "hips", "mood": "flat"}
+      },
+      "events": [
+        [0.0, "camera", "zoom", "mia", 1.6, 1.9],
+        [0.2, "mia", "say", "Bà! Nói trống không là hư nha!", "Grandma! Talking short is naughty!"],
+        [2.0, "ba", "set", {"eyes": "shock", "sweat": true}],
+        [2.0, "camera", "zoom", "ba", 1.7, 1.2]
+      ]
+    },
+    {
+      "set": "living", "night": false, "length": 10.0,
+      "cast": {
+        "ba": {"x": 330, "face": 1},
+        "mia": {"x": 1300, "face": -1}
+      },
+      "events": [
+        [0.0, "mia", "run", 620, 1.1],
+        [0.7, "mia", "say", "Nước!", "Water!"],
+        [1.3, "ba", "set", {"pose": "hips", "eyes": "smug"}],
+        [1.4, "ba", "say", "Ai uống nước? Nói sao con?", "Who wants water? How do you ask?"],
+        [3.6, "ba", "say", "Nói trống không là hư nha!", "Talking short is naughty!"],
+        [5.4, "mia", "set", {"eyes": "happy", "mood": "grin"}],
+        [5.5, "mia", "say", "Bà ơi cho con xin ly nước ạ… ạ… ạ!", "Grandma, may I have water please… please… please!"],
+        [7.9, "ba", "set", {"pose": "stand", "eyes": "happy", "mood": "grin"}],
+        [7.9, "fx", "hearts", "mia", 2],
+        [8.0, "ba", "say", "Một chữ 'ạ' thôi con.", "Just one 'please', dear."]
+      ]
+    },
+    {
+      "set": "kitchen", "night": true, "length": 23.5,
+      "cast": {
+        "me": {"x": 200, "face": 1},
+        "ba": {"x": 430, "face": 1, "hold": "bowl"},
+        "mia": {"x": 680, "face": -1, "hold": "spoon"},
+        "ong": {"visible": false}
+      },
+      "events": [
+        [0.2, "ba", "say", "Ăn cơm!", "Dinner!"],
+        [1.3, "ong", "say", "Ờ!", "Yeah!"],
+        [2.0, "mia", "set", {"eyes": "shock"}],
+        [2.0, "fx", "mark", "mia", "!", 1.0],
+        [2.0, "camera", "zoom", "mia", 1.6, 1.2],
+        [3.3, "mia", "set", {"hold": null, "pose": "hips", "eyes": "open", "mood": "flat"}],
+        [3.4, "mia", "say", "Bà! Nói trống không là hư nha!", "Grandma! Talking short is naughty!"],
+        [5.7, "ba", "set", {"eyes": "shock", "sweat": true, "mood": "flat"}],
+        [5.7, "camera", "zoom", "ba", 1.7, 1.2],
+        [7.0, "mia", "say", "Ai ăn cơm? Nói sao Bà?", "Who's eating? How do you ask, Grandma?"],
+        [9.2, "me", "set", {"pose": "cheek", "eyes": "happy", "mood": "grin"}],
+        [9.2, "camera", "zoom", "me", 1.6, 1.2],
+        [10.6, "ba", "set", {"sweat": false, "eyes": "open", "mood": "smile"}],
+        [10.6, "ba", "say", "Ông ơi, ăn cơm!", "Grandpa, dinner!"],
+        [12.4, "mia", "shake", 0.8],
+        [12.4, "mia", "say", "Nói đủ mới ngoan!", "Say it all to be good!"],
+        [14.4, "ba", "say", "Ông ơi… xuống ăn cơm.", "Grandpa… come down to eat."],
+        [16.7, "camera", "zoom", "mia", 1.5, 1.2],
+        [18.0, "ba", "set", {"eyes": "closed"}],
+        [18.0, "ba", "say", "Ông ơi… mời Ông xuống ăn cơm… ạ.", "Grandpa… please come down to eat… dear."],
+        [21.2, "mia", "set", {"pose": "stand", "eyes": "happy", "mood": "grin"}],
+        [21.2, "fx", "sparkle", "mia", 1.2],
+        [21.3, "mia", "say", "Một chữ 'ạ' thôi Bà!", "Just one 'please', Grandma!"]
+      ]
+    },
+    {
+      "set": "kitchen", "night": true, "length": 18.0,
+      "cast": {
+        "me": {"x": 180, "face": 1, "eyes": "happy"},
+        "ba": {"x": 400, "face": 1, "hold": "bowl"},
+        "mia": {"x": 620, "face": -1},
+        "ong": {"x": 1300, "face": -1}
+      },
+      "events": [
+        [0.0, "ong", "tiptoe", 850, 2.0],
+        [2.2, "ong", "say", "Bà… mời tui hả? Có khách hả?", "You… invited me? Do we have guests?"],
+        [4.6, "ong", "set", {"eyes": "shock", "sweat": true, "mood": "flat"}],
+        [4.6, "camera", "zoom", "ong", 1.6, 2.2],
+        [4.7, "ong", "say", "Hay… tui quên ngày kỷ niệm?", "Or… did I forget our anniversary?"],
+        [7.1, "ba", "set", {"eyes": "smug"}],
+        [7.1, "camera", "zoom", "ba", 1.6, 1.0],
+        [8.3, "mia", "face", 1],
+        [8.4, "mia", "say", "Bà ngoan rồi đó Ông!", "Grandma is good now, Grandpa!"],
+        [10.5, "ong", "set", {"sweat": false, "eyes": "happy", "mood": "grin"}],
+        [10.6, "ong", "say", "Bốn mươi năm… giờ mới được Bà mời.", "Forty years… first time she's invited me."],
+        [13.6, "ba", "set", {"eyes": "happy", "mood": "grin"}],
+        [13.7, "ba", "say", "Thôi ăn đi.", "Just eat."],
+        [14.9, "mia", "face", -1],
+        [14.9, "mia", "set", {"mood": "flat"}],
+        [14.9, "camera", "zoom", "mia", 1.5, 1.0],
+        [16.0, "ba", "set", {"eyes": "open", "mood": "smile", "sweat": true}],
+        [16.1, "ba", "say", "…Ông ăn đi Ông.", "…Please eat, Grandpa."]
+      ]
+    },
+    {
+      "set": "kitchen", "night": true, "length": 12.0,
+      "cast": {
+        "me": {"x": 180, "face": 1},
+        "ba": {"x": 400, "face": 1, "hold": "bowl"},
+        "mia": {"x": 620, "face": -1},
+        "ong": {"x": 850, "face": -1}
+      },
+      "events": [
+        [0.3, "ong", "set", {"pose": "raise"}],
+        [0.4, "ong", "say", "Bà! Nước mắm!", "Fish sauce!"],
+        [1.9, "mia", "face", 1],
+        [1.9, "mia", "set", {"mood": "flat"}],
+        [1.9, "camera", "zoom", "mia", 1.5, 1.1],
+        [3.1, "ba", "set", {"eyes": "smug", "mood": "grin"}],
+        [3.1, "camera", "zoom", "ba", 1.5, 1.1],
+        [4.3, "ong", "set", {"pose": "stand", "eyes": "shock", "sweat": true, "mood": "flat"}],
+        [4.4, "ong", "say", "…Bà ơi, cho tui xin chén nước mắm… ạ.", "…Dear, may I have the fish sauce… please."],
+        [7.6, "ba", "set", {"mood": "smile"}],
+        [7.6, "ong", "set", {"sweat": false, "eyes": "happy", "mood": "grin"}],
+        [7.9, "ba", "say", "Vậy mới ngoan.", "That's a good boy."],
+        [9.6, "me", "set", {"pose": "cheek", "eyes": "closed", "mood": "grin"}],
+        [9.6, "me", "jump", 0.5],
+        [9.6, "camera", "zoom", "me", 1.5, 1.6]
+      ]
+    },
+    {
+      "set": "kitchen", "night": true, "length": 12.0,
+      "cast": {
+        "ba": {"x": 200, "face": 1},
+        "mia": {"x": 420, "face": 1},
+        "noc": {"x": 645, "face": -1},
+        "ong": {"x": 880, "face": -1}
+      },
+      "events": [
+        [0.1, "noc", "jump", 0.6],
+        [0.2, "ba", "set", {"eyes": "shock"}],
+        [0.3, "ba", "say", "Nóc!", "Nóc!"],
+        [1.1, "ong", "say", "Xuống!", "Down!"],
+        [2.0, "mia", "face", -1],
+        [2.0, "mia", "set", {"mood": "flat"}],
+        [2.0, "camera", "zoom", "mia", 1.5, 1.1],
+        [3.2, "ong", "set", {"sweat": true}],
+        [3.3, "ong", "say", "…Nóc ơi…", "…Nóc, dear…"],
+        [4.6, "ba", "set", {"sweat": true, "eyes": "open"}],
+        [4.7, "ba", "say", "…mời Nóc xuống ạ.", "…please get down."],
+        [6.4, "noc", "set", {"sit": true}],
+        [6.4, "fx", "mark", "noc", "?", 1.2],
+        [7.8, "noc", "say", "Ờ!", "Yeah!"],
+        [9.0, "mia", "face", 1],
+        [9.0, "mia", "set", {"pose": "hips"}],
+        [9.0, "camera", "zoom", "mia", 1.5, 2.6],
+        [9.1, "mia", "say", "Nóc! Nói trống không là hư nha!", "Nóc! Talking short is naughty!"]
+      ]
+    }
+  ]
+}
