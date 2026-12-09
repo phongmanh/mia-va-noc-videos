@@ -1,0 +1,738 @@
+{
+ "id": "hn18-de-noc-ngu-yen",
+ "series": "hoc-ngoan",
+ "title": "Để Nóc ngủ yên",
+ "lesson": "Pet a dog gently on its back, never squeeze it or pull its ears or tail, and leave it alone while it is sleeping or eating. A dog that is startled awake gets scared and may snap, even the family dog that loves you.",
+ "caption": "\"Ôm chặt chặt là thương nhiều mà!\" 🐶 Bé 3 tuổi thương cún theo kiểu… siết thật chặt. Phần lớn trẻ bị chó cắn là do chó quen trong nhà, hay nhất là lúc chó đang ngủ, đang ăn mà bị giựt mình. Dạy bé: vuốt nhẹ trên lưng, chó đang ngủ hay đang ăn thì để yên. Bé nhà bạn có hay ôm chặt cún cưng hông? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #daycon #nuoicon",
+ "question": "Bé nhà bạn có hay ôm chặt cún cưng hông?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": false,
+   "length": 27,
+   "cast": {
+    "noc": {
+     "x": 600,
+     "face": -1,
+     "sit": true,
+     "eyes": "closed"
+    },
+    "mia": {
+     "x": 1300,
+     "face": -1
+    },
+    "me": {
+     "x": 220,
+     "face": 1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "zzz",
+     "noc",
+     2.0
+    ],
+    [
+     0.0,
+     "mia",
+     "run",
+     800,
+     0.9
+    ],
+    [
+     0.4,
+     "mia",
+     "say",
+     "Nóc ơi! Mía đi học về rồi nè!",
+     "Nóc! I'm home from school!"
+    ],
+    [
+     1.0,
+     "mia",
+     "set",
+     {
+      "pose": "hug",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     2.8,
+     "sfx",
+     "boing"
+    ],
+    [
+     2.8,
+     "noc",
+     "set",
+     {
+      "eyes": "shock",
+      "sit": false
+     }
+    ],
+    [
+     2.8,
+     "fx",
+     "mark",
+     "noc",
+     "!",
+     0.8
+    ],
+    [
+     3.0,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     3.4,
+     "mia",
+     "say",
+     "Ôm chặt chặt là thương nhiều!",
+     "A tight, tight hug means lots of love!"
+    ],
+    [
+     5.8,
+     "noc",
+     "run",
+     450,
+     0.6
+    ],
+    [
+     6.0,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "mood": "flat",
+      "eyes": "open"
+     }
+    ],
+    [
+     6.6,
+     "me",
+     "say",
+     "Nhẹ thôi con. Nóc nhỏ xíu à.",
+     "Gently, sweetie. Nóc is tiny."
+    ],
+    [
+     9.0,
+     "mia",
+     "set",
+     {
+      "eyes": "smug"
+     }
+    ],
+    [
+     9.1,
+     "mia",
+     "say",
+     "Mía ôm nhẹ rồi mà!",
+     "I did hug gently!"
+    ],
+    [
+     11.0,
+     "me",
+     "set",
+     {
+      "brow": 1
+     }
+    ],
+    [
+     11.0,
+     "camera",
+     "zoom",
+     "me",
+     1.5,
+     1.0
+    ],
+    [
+     12.4,
+     "noc",
+     "set",
+     {
+      "sit": true,
+      "eyes": "closed"
+     }
+    ],
+    [
+     12.4,
+     "me",
+     "set",
+     {
+      "brow": 0
+     }
+    ],
+    [
+     12.6,
+     "me",
+     "say",
+     "Để Nóc ngủ nha con. Đừng phá.",
+     "Let Nóc sleep, okay? Don't bother him."
+    ],
+    [
+     13.0,
+     "fx",
+     "zzz",
+     "noc",
+     3.0
+    ],
+    [
+     15.2,
+     "me",
+     "walk",
+     -300,
+     1.4
+    ],
+    [
+     16.4,
+     "mia",
+     "tiptoe",
+     650,
+     1.2
+    ],
+    [
+     17.8,
+     "mia",
+     "say",
+     "Nóc ngủ hoài… Mía muốn chơi!",
+     "Nóc sleeps forever… I want to play!"
+    ],
+    [
+     20.0,
+     "mia",
+     "set",
+     {
+      "pose": "armsup",
+      "mood": "grin"
+     }
+    ],
+    [
+     20.1,
+     "mia",
+     "say",
+     "Dậy dậy! Dậy chơi với Mía!",
+     "Wake up, wake up! Play with me!"
+    ],
+    [
+     21.9,
+     "sfx",
+     "thud"
+    ],
+    [
+     21.9,
+     "noc",
+     "set",
+     {
+      "sit": false,
+      "eyes": "shock"
+     }
+    ],
+    [
+     21.9,
+     "noc",
+     "jump",
+     0.5
+    ],
+    [
+     21.9,
+     "fx",
+     "mark",
+     "noc",
+     "!",
+     1.0
+    ],
+    [
+     22.4,
+     "noc",
+     "say",
+     "Giựt cả mình!",
+     "What a fright!"
+    ],
+    [
+     23.6,
+     "noc",
+     "exit",
+     -300,
+     1.0
+    ],
+    [
+     23.8,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "shock",
+      "mood": "sad"
+     }
+    ],
+    [
+     24.6,
+     "mia",
+     "say",
+     "Nóc… Nóc chạy đâu rồi?",
+     "Nóc… where did you run?"
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 43,
+   "cast": {
+    "mia": {
+     "x": 600,
+     "face": -1,
+     "mood": "sad"
+    },
+    "me": {
+     "x": -300,
+     "face": 1
+    },
+    "noc": {
+     "x": 1300,
+     "face": -1,
+     "visible": false
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "me",
+     "walk",
+     300,
+     1.2
+    ],
+    [
+     0.3,
+     "mia",
+     "say",
+     "Mẹ ơi, Nóc giận Mía rồi…",
+     "Mommy, Nóc is mad at me…"
+    ],
+    [
+     2.6,
+     "me",
+     "say",
+     "Con làm Nóc giựt mình hả?",
+     "Did you give Nóc a fright?"
+    ],
+    [
+     4.6,
+     "mia",
+     "say",
+     "Mía kêu Nóc dậy chơi thôi mà.",
+     "I just woke Nóc up to play."
+    ],
+    [
+     7.0,
+     "me",
+     "say",
+     "Đang ngủ mà bị giựt mình, chó sợ lắm.",
+     "Woken with a fright, a dog gets very scared."
+    ],
+    [
+     9.8,
+     "me",
+     "say",
+     "Sợ quá, có khi nó cắn, dù là Nóc.",
+     "Too scared, it may bite, even Nóc."
+    ],
+    [
+     12.6,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     12.6,
+     "mia",
+     "say",
+     "Nóc hông cắn! Nóc thương Mía!",
+     "Nóc doesn't bite! Nóc loves me!"
+    ],
+    [
+     15.2,
+     "me",
+     "say",
+     "Nóc thương con. Mà lúc sợ, Nóc hông kịp nghĩ.",
+     "Nóc loves you. But when scared, he can't stop to think."
+    ],
+    [
+     18.4,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     18.5,
+     "mia",
+     "say",
+     "Nóc ơi! Ra chơi đi!",
+     "Nóc! Come out and play!"
+    ],
+    [
+     20.0,
+     "noc",
+     "enter",
+     880,
+     1.0
+    ],
+    [
+     20.0,
+     "noc",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     21.2,
+     "mia",
+     "run",
+     650,
+     0.5
+    ],
+    [
+     21.8,
+     "noc",
+     "exit",
+     1300,
+     0.8
+    ],
+    [
+     22.8,
+     "mia",
+     "set",
+     {
+      "mood": "cry"
+     }
+    ],
+    [
+     23.0,
+     "mia",
+     "say",
+     "Nóc hông chơi với Mía nữa…",
+     "Nóc won't play with me anymore…"
+    ],
+    [
+     25.0,
+     "me",
+     "walk",
+     420,
+     0.8
+    ],
+    [
+     25.4,
+     "me",
+     "say",
+     "Mình đứng yên, chìa tay thấp, chờ Nóc tới.",
+     "Stand still, hand down low, wait for Nóc."
+    ],
+    [
+     28.4,
+     "mia",
+     "set",
+     {
+      "pose": "hold",
+      "mood": "sad"
+     }
+    ],
+    [
+     28.6,
+     "noc",
+     "enter",
+     880,
+     2.0
+    ],
+    [
+     30.8,
+     "fx",
+     "mark",
+     "noc",
+     "?",
+     0.8
+    ],
+    [
+     31.0,
+     "me",
+     "say",
+     "Cho Nóc ngửi tay. Rồi vuốt nhẹ trên lưng.",
+     "Let Nóc sniff your hand. Then stroke his back gently."
+    ],
+    [
+     34.0,
+     "mia",
+     "say",
+     "Nhẹ nhẹ… nhẹ nhẹ…",
+     "Gently… gently…"
+    ],
+    [
+     35.6,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     35.6,
+     "noc",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "smile"
+     }
+    ],
+    [
+     35.8,
+     "fx",
+     "hearts",
+     "mia",
+     2.0
+    ],
+    [
+     36.0,
+     "mia",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     36.2,
+     "mia",
+     "say",
+     "Nóc hết sợ Mía rồi!",
+     "Nóc isn't scared of me anymore!"
+    ],
+    [
+     38.2,
+     "fx",
+     "tip",
+     "Vuốt nhẹ trên lưng, hông kéo tai, đuôi",
+     "Chó đang ngủ, đang ăn: để yên",
+     5.0
+    ]
+   ]
+  },
+  {
+   "set": "living_door",
+   "night": true,
+   "length": 23,
+   "cast": {
+    "noc": {
+     "x": 560,
+     "face": -1,
+     "sit": true,
+     "eyes": "closed"
+    },
+    "mia": {
+     "x": 860,
+     "face": -1
+    },
+    "bo": {
+     "x": -300,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "fx",
+     "zzz",
+     "noc",
+     2.2
+    ],
+    [
+     0.0,
+     "bo",
+     "enter",
+     300,
+     1.0
+    ],
+    [
+     0.4,
+     "bo",
+     "say",
+     "Nóc ơi! Bố về nè! Bố bế cái coi!",
+     "Nóc! Daddy's home! Let me pick you up!"
+    ],
+    [
+     2.8,
+     "bo",
+     "set",
+     {
+      "pose": "hug"
+     }
+    ],
+    [
+     3.0,
+     "mia",
+     "run",
+     780,
+     0.4
+    ],
+    [
+     3.2,
+     "mia",
+     "set",
+     {
+      "pose": "hips"
+     }
+    ],
+    [
+     3.2,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     0.8
+    ],
+    [
+     3.4,
+     "mia",
+     "say",
+     "Bố! Nóc đang ngủ! Để Nóc yên!",
+     "Daddy! Nóc is sleeping! Leave him be!"
+    ],
+    [
+     6.0,
+     "bo",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "shock",
+      "mood": "flat",
+      "sweat": true
+     }
+    ],
+    [
+     6.0,
+     "camera",
+     "zoom",
+     "bo",
+     1.5,
+     1.0
+    ],
+    [
+     7.2,
+     "bo",
+     "tiptoe",
+     220,
+     1.0
+    ],
+    [
+     7.3,
+     "bo",
+     "say",
+     "Dạ… dạ… Bố nhón chân.",
+     "Yes… yes… tiptoeing."
+    ],
+    [
+     9.6,
+     "bo",
+     "set",
+     {
+      "sweat": false,
+      "eyes": "open"
+     }
+    ],
+    [
+     9.7,
+     "bo",
+     "say",
+     "Ủa… ai dạy con vậy?",
+     "Huh… who taught you that?"
+    ],
+    [
+     11.6,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "smug",
+      "mood": "smile"
+     }
+    ],
+    [
+     11.7,
+     "mia",
+     "say",
+     "Mẹ dạy. Hồi chiều Mía mới học.",
+     "Mommy did. I learned it this afternoon."
+    ],
+    [
+     14.6,
+     "mia",
+     "set",
+     {
+      "eyes": "happy"
+     }
+    ],
+    [
+     14.6,
+     "mia",
+     "tiptoe",
+     740,
+     1.0
+    ],
+    [
+     14.8,
+     "mia",
+     "say",
+     "Mà… Mía ôm Nóc một xíu thôi…",
+     "But… just a teeny hug for Nóc…"
+    ],
+    [
+     17.4,
+     "bo",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "grin"
+     }
+    ],
+    [
+     17.5,
+     "bo",
+     "say",
+     "Ê! Để Nóc yên!",
+     "Hey! Leave him be!"
+    ],
+    [
+     19.0,
+     "mia",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     19.0,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     0.8
+    ],
+    [
+     20.0,
+     "mia",
+     "laugh",
+     1.5
+    ],
+    [
+     20.2,
+     "fx",
+     "zzz",
+     "noc",
+     2.5
+    ]
+   ]
+  }
+ ]
+}

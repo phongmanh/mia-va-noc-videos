@@ -1,0 +1,925 @@
+{
+ "id": "bm18-nhuong-hay-choi-thiet",
+ "series": "bo-hay-me",
+ "title": "Nhường hay chơi thiệt?",
+ "caption": "Bố nhường: con thắng \"một trăm lần\", vui cả buổi, nhưng thua một trái là khóc 😅 Mẹ chơi thiệt: con khóc trước, rồi tự ném vô được. Mà nhường bao nhiêu mới vừa, cả Bố lẫn Mẹ đều chưa biết. Chơi với con, nhà bạn nhường hay chơi thiệt? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
+ "question": "Chơi với con, nhà bạn nhường hay chơi thiệt?",
+ "scenes": [
+  {
+   "set": "living",
+   "night": true,
+   "length": 18,
+   "toybox": 800,
+   "toys": [
+    {
+     "item": "ball",
+     "x": 520
+    },
+    {
+     "item": "ball",
+     "x": 330
+    }
+   ],
+   "cast": {
+    "bo": {
+     "x": 220,
+     "face": 1
+    },
+    "mia": {
+     "x": 450,
+     "face": 1
+    },
+    "noc": {
+     "x": 670,
+     "face": -1,
+     "sit": true
+    },
+    "me": {
+     "x": 1300,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "mia",
+     "set",
+     {
+      "pose": "armsup"
+     }
+    ],
+    [
+     0.0,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     0.1,
+     "toys",
+     "tidy",
+     0
+    ],
+    [
+     1.0,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     1.0,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     1.1,
+     "mia",
+     "say",
+     "Vô rồi! Mía thắng nữa!",
+     "It's in! I win again!"
+    ],
+    [
+     3.0,
+     "bo",
+     "set",
+     {
+      "pose": "armsup",
+      "eyes": "smug",
+      "mood": "grin"
+     }
+    ],
+    [
+     3.0,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     3.1,
+     "toys",
+     "roll",
+     1,
+     1000,
+     1.2
+    ],
+    [
+     3.4,
+     "bo",
+     "say",
+     "Ui da! Trật! Bố dở quá!",
+     "Oops! Missed! Daddy's so bad!"
+    ],
+    [
+     3.6,
+     "noc",
+     "set",
+     {
+      "sit": false
+     }
+    ],
+    [
+     3.6,
+     "noc",
+     "face",
+     1
+    ],
+    [
+     3.8,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     5.4,
+     "bo",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     5.6,
+     "mia",
+     "set",
+     {
+      "pose": "raise"
+     }
+    ],
+    [
+     5.7,
+     "mia",
+     "say",
+     "Mía thắng một trăm lần rồi!",
+     "I've won a hundred times!"
+    ],
+    [
+     6.0,
+     "me",
+     "walk",
+     900,
+     1.4
+    ],
+    [
+     8.0,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     8.0,
+     "me",
+     "face",
+     -1
+    ],
+    [
+     8.1,
+     "me",
+     "say",
+     "Anh nhường con hoài vậy?",
+     "You always let her win?"
+    ],
+    [
+     10.1,
+     "bo",
+     "face",
+     1
+    ],
+    [
+     10.2,
+     "bo",
+     "say",
+     "Con nít mà em. Con vui là được.",
+     "She's little. As long as she's happy."
+    ],
+    [
+     12.8,
+     "bo",
+     "set",
+     {
+      "eyes": "smug"
+     }
+    ],
+    [
+     12.9,
+     "bo",
+     "say",
+     "Bố ném giỏi lắm. Bố giấu nghề thôi.",
+     "I'm a great thrower. I just hide it."
+    ],
+    [
+     15.4,
+     "me",
+     "set",
+     {
+      "brow": 1
+     }
+    ],
+    [
+     15.5,
+     "me",
+     "say",
+     "Để em chơi với con một ván.",
+     "Let me play one round with her."
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": true,
+   "length": 28,
+   "toybox": 680,
+   "toys": [
+    {
+     "item": "ball",
+     "x": 320
+    },
+    {
+     "item": "ball",
+     "x": 520
+    },
+    {
+     "item": "ball",
+     "x": 560,
+     "hidden": true
+    }
+   ],
+   "cast": {
+    "me": {
+     "x": 210,
+     "face": 1
+    },
+    "mia": {
+     "x": 430,
+     "face": 1
+    },
+    "bo": {
+     "x": 900,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "me",
+     "set",
+     {
+      "pose": "armsup"
+     }
+    ],
+    [
+     0.0,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     0.1,
+     "toys",
+     "tidy",
+     0
+    ],
+    [
+     0.9,
+     "me",
+     "set",
+     {
+      "pose": "stand",
+      "mood": "smile"
+     }
+    ],
+    [
+     1.0,
+     "me",
+     "say",
+     "Mẹ vô nè!",
+     "Mine's in!"
+    ],
+    [
+     2.4,
+     "mia",
+     "set",
+     {
+      "pose": "armsup"
+     }
+    ],
+    [
+     2.4,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     2.5,
+     "toys",
+     "roll",
+     1,
+     1000,
+     1.2
+    ],
+    [
+     3.4,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "shock",
+      "mood": "sad"
+     }
+    ],
+    [
+     3.6,
+     "mia",
+     "say",
+     "Trật… Sao trật?",
+     "Missed… why did it miss?"
+    ],
+    [
+     5.4,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     5.5,
+     "mia",
+     "set",
+     {
+      "mood": "cry",
+      "eyes": "open"
+     }
+    ],
+    [
+     5.6,
+     "mia",
+     "say",
+     "Mẹ ăn gian! Mía phải thắng!",
+     "You cheated! I have to win!"
+    ],
+    [
+     8.4,
+     "me",
+     "say",
+     "Thua thì chơi lại. Hông sao hết.",
+     "If you lose, you play again. It's okay."
+    ],
+    [
+     11.0,
+     "mia",
+     "shake",
+     0.8
+    ],
+    [
+     11.0,
+     "mia",
+     "say",
+     "Hông chơi với Mẹ nữa! Hu hu!",
+     "I'm not playing with you! Waah!"
+    ],
+    [
+     13.8,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "mood": "sad"
+     }
+    ],
+    [
+     13.9,
+     "bo",
+     "say",
+     "Thấy chưa… con khóc rồi.",
+     "See… now she's crying."
+    ],
+    [
+     16.0,
+     "me",
+     "say",
+     "Khóc vì thua. Lâu lâu phải thua chứ anh.",
+     "Crying over losing. She has to lose sometimes."
+    ],
+    [
+     19.0,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     19.0,
+     "mia",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     19.1,
+     "me",
+     "say",
+     "Đứng gần hơn chút. Ném lại nha.",
+     "Stand a bit closer. Try again."
+    ],
+    [
+     21.2,
+     "toys",
+     "mess",
+     2
+    ],
+    [
+     21.4,
+     "mia",
+     "walk",
+     470,
+     0.4
+    ],
+    [
+     22.2,
+     "mia",
+     "set",
+     {
+      "pose": "armsup"
+     }
+    ],
+    [
+     22.2,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     22.3,
+     "toys",
+     "tidy",
+     2
+    ],
+    [
+     23.2,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     23.2,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     23.3,
+     "fx",
+     "sparkle",
+     "mia",
+     1.2
+    ],
+    [
+     23.5,
+     "mia",
+     "say",
+     "Vô rồi! Mía tự ném vô!",
+     "It went in! I threw it in myself!"
+    ],
+    [
+     25.6,
+     "bo",
+     "set",
+     {
+      "sweat": false,
+      "mood": "smile"
+     }
+    ],
+    [
+     25.7,
+     "me",
+     "set",
+     {
+      "mood": "grin"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": true,
+   "length": 33,
+   "toybox": 660,
+   "toys": [
+    {
+     "item": "ball",
+     "x": 330
+    },
+    {
+     "item": "ball",
+     "x": 330,
+     "hidden": true
+    },
+    {
+     "item": "ball",
+     "x": 330,
+     "hidden": true
+    },
+    {
+     "item": "ball",
+     "x": 540
+    }
+   ],
+   "cast": {
+    "bo": {
+     "x": 200,
+     "face": 1
+    },
+    "mia": {
+     "x": 450,
+     "face": -1,
+     "pose": "hips"
+    },
+    "me": {
+     "x": 890,
+     "face": -1
+    },
+    "noc": {
+     "x": 1300,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "mia",
+     "say",
+     "Bố! Hông được nhường! Ném thiệt đi!",
+     "Daddy! No letting me win! Throw for real!"
+    ],
+    [
+     2.8,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     2.8,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     2.8,
+     "bo",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "grin"
+     }
+    ],
+    [
+     2.9,
+     "bo",
+     "say",
+     "Ném thiệt hả? Coi nè!",
+     "For real? Watch this!"
+    ],
+    [
+     4.6,
+     "bo",
+     "set",
+     {
+      "pose": "armsup"
+     }
+    ],
+    [
+     4.6,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     4.7,
+     "toys",
+     "tidy",
+     0
+    ],
+    [
+     5.4,
+     "bo",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     5.5,
+     "toys",
+     "mess",
+     1
+    ],
+    [
+     5.9,
+     "bo",
+     "set",
+     {
+      "pose": "armsup"
+     }
+    ],
+    [
+     5.9,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     6.0,
+     "toys",
+     "tidy",
+     1
+    ],
+    [
+     6.7,
+     "bo",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     6.8,
+     "toys",
+     "mess",
+     2
+    ],
+    [
+     7.2,
+     "bo",
+     "set",
+     {
+      "pose": "armsup"
+     }
+    ],
+    [
+     7.2,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     7.3,
+     "toys",
+     "tidy",
+     2
+    ],
+    [
+     8.1,
+     "bo",
+     "set",
+     {
+      "pose": "raise"
+     }
+    ],
+    [
+     8.2,
+     "bo",
+     "say",
+     "Ba trái! Hồi xưa Bố vô địch đó!",
+     "Three in a row! I used to be a champion!"
+    ],
+    [
+     10.8,
+     "bo",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     11.0,
+     "mia",
+     "set",
+     {
+      "pose": "armsup"
+     }
+    ],
+    [
+     11.0,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     11.1,
+     "toys",
+     "roll",
+     3,
+     1000,
+     1.2
+    ],
+    [
+     12.0,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "mood": "cry"
+     }
+    ],
+    [
+     12.1,
+     "mia",
+     "say",
+     "Bố thắng hoài… hu hu…",
+     "Daddy keeps winning… waah…"
+    ],
+    [
+     14.4,
+     "bo",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "sad",
+      "sweat": true
+     }
+    ],
+    [
+     14.5,
+     "bo",
+     "say",
+     "Giờ sao em? Nhường hay hông?",
+     "Now what? Let her win or not?"
+    ],
+    [
+     17.0,
+     "me",
+     "set",
+     {
+      "mood": "flat"
+     }
+    ],
+    [
+     17.1,
+     "me",
+     "say",
+     "Thì nhường… một chút.",
+     "Well… let her win… a little."
+    ],
+    [
+     19.2,
+     "bo",
+     "set",
+     {
+      "hold": "ball",
+      "pose": "hold"
+     }
+    ],
+    [
+     19.3,
+     "bo",
+     "say",
+     "Một chút là mấy trái?",
+     "How many balls is 'a little'?"
+    ],
+    [
+     21.4,
+     "me",
+     "set",
+     {
+      "pose": "shrug"
+     }
+    ],
+    [
+     21.5,
+     "me",
+     "say",
+     "…Em cũng hông biết.",
+     "…I don't know either."
+    ],
+    [
+     23.0,
+     "me",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     23.0,
+     "noc",
+     "run",
+     330,
+     1.0
+    ],
+    [
+     24.1,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     24.2,
+     "bo",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand",
+      "eyes": "shock"
+     }
+    ],
+    [
+     24.2,
+     "noc",
+     "set",
+     {
+      "hold": "ball"
+     }
+    ],
+    [
+     24.2,
+     "sfx",
+     "boing"
+    ],
+    [
+     24.2,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     0.8
+    ],
+    [
+     25.0,
+     "mia",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     25.0,
+     "mia",
+     "laugh",
+     1.5
+    ],
+    [
+     25.0,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     26.7,
+     "mia",
+     "say",
+     "Nóc ăn gian! Nóc thắng rồi!",
+     "Nóc cheated! Nóc wins!"
+    ],
+    [
+     28.7,
+     "noc",
+     "exit",
+     1300,
+     1.2
+    ],
+    [
+     28.8,
+     "mia",
+     "run",
+     1300,
+     1.0
+    ],
+    [
+     29.4,
+     "me",
+     "set",
+     {
+      "mood": "smile"
+     }
+    ],
+    [
+     29.5,
+     "me",
+     "say",
+     "Thua Nóc thì cười…",
+     "She loses to Nóc and laughs…"
+    ],
+    [
+     31.2,
+     "bo",
+     "set",
+     {
+      "sweat": false,
+      "eyes": "sleepy",
+      "mood": "flat"
+     }
+    ],
+    [
+     31.3,
+     "bo",
+     "say",
+     "…Thua Bố thì khóc.",
+     "…loses to Daddy and cries."
+    ]
+   ]
+  }
+ ]
+}
