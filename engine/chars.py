@@ -265,6 +265,24 @@ def parent_arm(cr, sx, sy, ang, length, col, thumb, lw=30):
     return ex, ey
 
 
+def elbow_cover(cr, sx, sy, hy, r, mouth_dy, col, lw=36):
+    """Sneeze/cough the right way: right arm bent, the inside of the elbow pressed over nose and mouth.
+    Local coords of the character (head centre at (0, hy), head radius r, mouth at hy + mouth_dy)."""
+    elbow = (r * 0.98, hy + mouth_dy + 34)
+    crook = (r * 0.25, hy + mouth_dy - 6)          # inside of the elbow over the mouth
+    hand = (-r * 0.62, hy + mouth_dy - 26)         # hand ends by the far cheek
+    upper = [(sx, sy), elbow]
+    fore = [elbow, crook, hand]
+    line(cr, upper, lw + 12)
+    line(cr, upper, lw, col)
+    line(cr, fore, lw + 14)
+    line(cr, fore, lw + 2, col)
+    # sleeve fold at the crook
+    line(cr, [(crook[0] + 10, crook[1] - lw * 0.35), (crook[0] - 6, crook[1] + lw * 0.3)], 4,
+         tuple(c * 0.8 for c in col))
+    ell(cr, hand[0] - 6, hand[1] - 4, lw * 0.5, lw * 0.45, SKIN, 6)
+
+
 REST = 0.2   # parents' arms hang a little outward, so both hands show beside the body
 
 
@@ -280,7 +298,8 @@ def rest_arms(arm_l, arm_r):
 
 # ------------------------------------------------------------------ Bố Ỉn
 def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile",
-       arm_l=0.25, arm_r=-0.25, lie=0.0, brush=None, sweat=False, step=0.0, tilt=0.0, hold=None, item_s=1.0):
+       arm_l=0.25, arm_r=-0.25, lie=0.0, brush=None, sweat=False, step=0.0, tilt=0.0, hold=None, item_s=1.0,
+       cover=False):
     cr.save()
     cr.translate(x, y)
     cr.rotate(lie * -math.pi / 2 + tilt)
@@ -301,7 +320,7 @@ def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile"
     # left arm always behind the body; right arm behind too while it just hangs
     hl = parent_arm(cr, -82, sh_y, arm_l, 150, blue, thumb=1)
     r_behind = abs(arm_r) < 0.6 and not hold
-    if r_behind:
+    if r_behind and not cover:
         hr = parent_arm(cr, 82, sh_y, arm_r, 150, blue, thumb=-1)
     # body polo
     rrect(cr, -95, -375 + bob, 190, 200, 50)
@@ -311,11 +330,12 @@ def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile"
     ell(cr, 70, -190, 16, 14, hexc("#FF9EB5"), 4)
     ell(cr, 70, -187, 7, 5, hexc("#FF7A9C"), 3)
     mitten(cr, hl[0], hl[1], arm_l, thumb=1)
-    if not r_behind:
-        hr = parent_arm(cr, 82, sh_y, arm_r, 150, blue, thumb=-1)
-    if hold:
-        item(cr, hold, hr[0], hr[1] + 10, brush or 0.0, s=item_s)
-    mitten(cr, hr[0], hr[1], arm_r, thumb=-1)
+    if not cover:
+        if not r_behind:
+            hr = parent_arm(cr, 82, sh_y, arm_r, 150, blue, thumb=-1)
+        if hold:
+            item(cr, hold, hr[0], hr[1] + 10, brush or 0.0, s=item_s)
+        mitten(cr, hr[0], hr[1], arm_r, thumb=-1)
     # head
     hy = -475 + bob
     ell(cr, 0, hy, 112, 105, SKIN)
@@ -356,13 +376,15 @@ def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile"
         cr.move_to(105, hy - 70)
         cr.curve_to(85, hy - 30, 125, hy - 30, 105, hy - 70)
         shape(cr, (0.6, 0.85, 1.0), 4)
+    if cover:
+        elbow_cover(cr, 82, sh_y, hy, 112, 55, blue)
     cr.restore()
 
 
 # ------------------------------------------------------------------ Mẹ Heo
 def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
        arm_l=0.2, arm_r=-0.2, brow=0.0, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0,
-       lie=0.0):
+       lie=0.0, cover=False):
     cr.save()
     cr.translate(x, y)
     cr.rotate(lie * -math.pi / 2)
@@ -383,7 +405,7 @@ def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         line(cr, [(-80, sh_y), (-130, sh_y + 80), (-78, sh_y + 140)], 30, green)
     else:
         hl = parent_arm(cr, -80, sh_y, arm_l, 145, green, thumb=1)
-        if r_behind:
+        if r_behind and not cover:
             hr = parent_arm(cr, 80, sh_y, arm_r, 145, green, thumb=-1)
     rrect(cr, -88, -385 + bob, 176, 225, 50)
     shape(cr, green)
@@ -392,11 +414,12 @@ def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         line(cr, [(80, sh_y), (130, sh_y + 80), (78, sh_y + 140)], 30, green)
     else:
         mitten(cr, hl[0], hl[1], arm_l, thumb=1)
-        if not r_behind:
-            hr = parent_arm(cr, 80, sh_y, arm_r, 145, green, thumb=-1)
-        if hold:
-            item(cr, hold, hr[0], hr[1] + 10, brush or 0.0, s=item_s)
-        mitten(cr, hr[0], hr[1], arm_r, thumb=-1)
+        if not cover:
+            if not r_behind:
+                hr = parent_arm(cr, 80, sh_y, arm_r, 145, green, thumb=-1)
+            if hold:
+                item(cr, hold, hr[0], hr[1] + 10, brush or 0.0, s=item_s)
+            mitten(cr, hr[0], hr[1], arm_r, thumb=-1)
     hy = -485 + bob
     # bun
     ell(cr, 0, hy - 125, 52, 46, (0.12, 0.1, 0.1), 6)
@@ -426,6 +449,8 @@ def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         cr.move_to(100, hy - 60)
         cr.curve_to(80, hy - 20, 120, hy - 20, 100, hy - 60)
         shape(cr, (0.6, 0.85, 1.0), 4)
+    if cover:
+        elbow_cover(cr, 80, sh_y, hy, 108, 55, green)
     cr.restore()
 
 
@@ -467,7 +492,7 @@ def crows_feet(cr, ex, hy):
 
 
 def _grand(cr, x, y, s, face, lie, step, t, body, head, sx, sh0, length, col, arm_l, arm_r, hips, hold, brush,
-           item_s, bracelet=None):
+           item_s, bracelet=None, cover=False, mouth_dy=58):
     cr.save()
     cr.translate(x, y)
     cr.rotate(lie * -math.pi / 2)
@@ -486,7 +511,7 @@ def _grand(cr, x, y, s, face, lie, step, t, body, head, sx, sh0, length, col, ar
             line(cr, pts, 30, col)
     else:
         hl = parent_arm(cr, -sx, sh_y, arm_l, length, col, thumb=1)
-        if r_behind:
+        if r_behind and not cover:
             hr = parent_arm(cr, sx, sh_y, arm_r, length, col, thumb=-1)
     body("top", bob, lx)
     if hips:
@@ -499,17 +524,21 @@ def _grand(cr, x, y, s, face, lie, step, t, body, head, sx, sh0, length, col, ar
         if bracelet:
             ell(cr, hl[0], hl[1] - 6, 17, 7, bracelet, 4)
         mitten(cr, hl[0], hl[1], arm_l, thumb=1)
-        if not r_behind:
-            hr = parent_arm(cr, sx, sh_y, arm_r, length, col, thumb=-1)
-        if hold:
-            item(cr, hold, hr[0], hr[1] + 10, brush or 0.0, s=item_s)
-        mitten(cr, hr[0], hr[1], arm_r, thumb=-1)
+        if not cover:
+            if not r_behind:
+                hr = parent_arm(cr, sx, sh_y, arm_r, length, col, thumb=-1)
+            if hold:
+                item(cr, hold, hr[0], hr[1] + 10, brush or 0.0, s=item_s)
+            mitten(cr, hr[0], hr[1], arm_r, thumb=-1)
     head(bob)
+    if cover:
+        elbow_cover(cr, sx, sh_y, sh0 - 116 + bob, 105, mouth_dy, col)
     cr.restore()
 
 
 def ba(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
-       arm_l=0.2, arm_r=-0.2, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0, lie=0.0):
+       arm_l=0.2, arm_r=-0.2, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0, lie=0.0,
+       cover=False):
     """Bà Ngoại: grey bun with a hairpin, plum áo bà ba with little flowers, jade bracelet."""
     def body(part, bob, lx):
         if part == "legs":
@@ -583,11 +612,12 @@ def ba(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
             shape(cr, (0.6, 0.85, 1.0), 4)
 
     _grand(cr, x, y, s, face, lie, step, t, body, head, 78, -352, 140, BA_TOP, arm_l, arm_r, hips, hold, brush,
-           item_s, bracelet=JADE)
+           item_s, bracelet=JADE, cover=cover, mouth_dy=56)
 
 
 def ong(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
-        arm_l=0.2, arm_r=-0.2, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0, lie=0.0):
+        arm_l=0.2, arm_r=-0.2, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0, lie=0.0,
+       cover=False):
     """Ông Ngoại: bald top, white side hair, bushy white brows + moustache, cream áo bà ba, khăn rằn."""
     def body(part, bob, lx):
         if part == "legs":
@@ -673,7 +703,7 @@ def ong(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
             shape(cr, (0.6, 0.85, 1.0), 4)
 
     _grand(cr, x, y, s, face, lie, step, t, body, head, 84, -345, 145, ONG_TOP, arm_l, arm_r, hips, hold, brush,
-           item_s)
+           item_s, cover=cover, mouth_dy=60)
 
 
 # ------------------------------------------------------------------ Mía (girl) — matches the page profile picture
@@ -713,7 +743,7 @@ def mia_bow(cr, x, y, ang):
 
 def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         arm_l=0.3, arm_r=-0.3, brush=None, head_rot=0.0, step=0.0, teeth=False, point=False, hold=None,
-        lie=0.0, sweat=False, hold_l=None, brushing=False, hips=False):
+        lie=0.0, sweat=False, hold_l=None, brushing=False, hips=False, cover=False):
     cr.save()
     cr.translate(x, y)
     cr.rotate(lie * -math.pi / 2)
@@ -767,7 +797,7 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
             ell(cr, sgn * 70, sh_y + 66, 17, 17, SKIN, 5)
     else:
         arm(cr, -60, sh_y, arm_l, 70, MIA_GREEN, lw=28)
-    if not point and not brushing and not hips:
+    if not point and not brushing and not hips and not cover:
         hr = arm(cr, 60, sh_y, arm_r, 70, MIA_GREEN, lw=28)
         if hold:
             item(cr, hold, hr[0], hr[1] + 8, brush or 0.0, s=0.8)
@@ -827,6 +857,8 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         ddx, ddy = tx - hx, ty - hy2
         toothbrush(cr, hx, hy2, math.atan2(ddx, -ddy), hexc("#FF8FB8"),
                    length=max(30.0, math.hypot(ddx, ddy) - 17), wet=True)
+    if cover:
+        elbow_cover(cr, 60, sh_y, hy, 98, my - hy, MIA_GREEN, lw=30)
     cr.restore()
 
 

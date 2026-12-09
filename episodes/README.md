@@ -24,6 +24,11 @@ ball that isn't there; a tip card with numbers for the wrong age (Mía is 3).
 2. `audit` also saves `out/<id>_audit.png`: one frame for every spoken line and title, with the line under it.
    **Look at every frame** and ask: does the picture show what this line says? Is the right person doing it?
    Is a fact on a tip card true for a 3-year-old? Fix anything that doesn't match, then audit again.
+3. **Actions count too, not only things.** If the story teaches an action (cover a sneeze, wash hands,
+   brush teeth), the "right way" moment must show that action for real. Never swap in a pose that only
+   looks close (`cheek` is not a cover). The audit checks sneezes and coughs: after a line or tip teaches
+   "khuỷu tay" / "che miệng", every "Hắt xì!" / "Xì!" / "Khụ!" needs pose `elbow` set before the line.
+   If the engine can't draw an action, add the drawing to the engine first, or rewrite the beat.
 
 ## The family (never change these)
 
@@ -169,7 +174,8 @@ In `bathroom` everyone stands behind the sink counter (only the top half shows) 
 ### Start state / `set` values
 
 `x`, `face` (1 = looks right, -1 = left), `pose` (`stand`, `hold`, `raise`, `armsup`, `shrug`, `hips`,
-`wave`, `hug`, `cheek` = hand on cheek (toothache)), `hold` (`toothbrush`, `toothbrush_blue`, `bowl`, `spoon`, `phone`, `book`, `ball`, `candy`,
+`wave`, `hug`, `cheek` = hand on cheek (toothache) — **never** a stand-in for covering the mouth,
+`elbow` = sneeze/cough into the elbow, right sleeve over nose and mouth (all people, not Nóc)), `hold` (`toothbrush`, `toothbrush_blue`, `bowl`, `spoon`, `phone`, `book`, `ball`, `candy`,
 `remote`, `flower`, or `null`), `eyes` (`open`, `happy`, `shock`, `sleepy`, `smug`, `closed`),
 `mood` (`smile`, `grin`, `sad`, `flat`, `cry` = tears), `brow` (Mẹ only, 0–1: the raised eyebrow), `sweat` (true/false),
 `crown` (Nóc), `chin` (Nóc 0–1, proud), `mood: sad` also works for Nóc (frown), `teeth` (show teeth with `grin`), `visible`, `dy` (move up/down px),

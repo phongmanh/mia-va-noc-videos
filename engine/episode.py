@@ -69,6 +69,7 @@ POSES = {  # (arm_l, arm_r, item angle)
     "wave": (0.25, 2.5, 0.0),
     "hug": (-1.4, 1.4, 0.0),
     "cheek": (0.25, 3.0, 0.0),
+    "elbow": (0.25, -0.25, 0.0),   # cough/sneeze into the elbow: right sleeve over nose and mouth
 }
 EYES = {"open", "happy", "shock", "sleepy", "smug", "closed"}
 MOODS = {"smile", "grin", "sad", "flat", "cry"}
@@ -223,6 +224,44 @@ class Episode:
                         out.append(f"scene {si + 1}: \"{text}\" talks about {label}, but there is no "
                                    f"{' / '.join(sorted(need))} on screen")
                     break   # one finding per line is enough
+        # actions, not only things: a cough/sneeze shown as the right way must really cover nose and mouth.
+        # "cheek" is a hand on the cheek, never a cover. Once a line or tip teaches covering, every later
+        # sneeze/cough needs pose "elbow"; before that (the "wrong way" part of the story) it may be uncovered.
+        if "sneeze" not in ok:
+            sneeze_rx = r"(hắt xì|hắt hơi|(^|[\s.,…])xì|khụ)\s*!"   # the sneeze/cough itself, not talk about it
+            teach_rx = r"khuỷu tay|che (miệng|mũi)"
+            taught = False
+            for si, sc in enumerate(self.scenes):
+                pose = {n: (c or {}).get("pose", "stand") for n, c in sc.get("cast", {}).items()}
+                elbow_here = any(p == "elbow" for p in pose.values()) or any(
+                    len(e) > 3 and e[2] == "set" and isinstance(e[3], dict) and e[3].get("pose") == "elbow"
+                    for sc2 in self.scenes[si:si + 2] for e in sc2.get("events", []))
+                for ev in sorted(sc.get("events", []), key=lambda e: e[0]):
+                    if len(ev) < 4:
+                        continue
+                    if ev[2] == "set" and isinstance(ev[3], dict) and "pose" in ev[3]:
+                        pose[ev[1]] = ev[3]["pose"]
+                        continue
+                    if ev[2] == "say" and ev[1] in ACTORS:
+                        text = str(ev[3])
+                    elif ev[1] == "fx" and ev[2] in ("title", "tip"):
+                        text = " ".join(str(x) for x in ev[3:] if isinstance(x, str))
+                    else:
+                        continue
+                    low = text.lower()
+                    if ev[2] == "say" and ev[1] != "noc" and re.search(sneeze_rx, low):
+                        p = pose.get(ev[1], "stand")
+                        if p == "cheek":
+                            out.append(f"scene {si + 1}: {ev[1]} says \"{text}\" with pose cheek; a hand on the "
+                                       f"cheek does not cover the mouth (use pose elbow)")
+                        elif taught and p != "elbow":
+                            out.append(f"scene {si + 1}: {ev[1]} says \"{text}\" after covering was taught, but "
+                                       f"is not covering (set pose elbow before the line)")
+                    if re.search(teach_rx, low):
+                        taught = True
+                        if "khuỷu tay" in low and not elbow_here:
+                            out.append(f"scene {si + 1}: \"{text}\" talks about the elbow, but nobody uses "
+                                       f"pose elbow in this scene or the next")
         # sleeping must happen in a bed or on the sofa (a short nod-off standing up is fine)
         if "bed" not in ok:
             for si, sc in enumerate(self.scenes):
@@ -843,6 +882,8 @@ class Renderer:
             mouth = max(mouth, abs(math.sin(t * 6)) * 0.6)
         eyes = "sleepy" if s["sleeping"] else s["eyes"]
         common = dict(t=t, mouth_op=mouth)
+        if a.name != "noc":
+            common["cover"] = s["pose"] == "elbow" and not s["move"] and not s["brushing"] and not s["eating"]
         if a.name == "bo":
             ey = {"closed": "sleepy", "smug": "happy"}.get(eyes, eyes)
             C.bo(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, lie=s["lie"],
