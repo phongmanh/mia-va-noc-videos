@@ -259,5 +259,17 @@
     "video_id": "2092701318344095",
     "cover": true,
     "youtube_id": "NG1XbPr2KKY"
+  },
+  "hn15-cat-do-choi": {
+    "slot": "2026-12-13T07:00:00+07:00",
+    "video_id": "2138296577561731",
+    "cover": true,
+    "youtube_id": "zj6akXi43Ns"
+  },
+  "fn15-mia-ke-chuyen-o-lop": {
+    "slot": "2026-12-13T12:00:00+07:00",
+    "video_id": "2095383297700750",
+    "cover": true,
+    "youtube_id": "kIQN9YFpEc0"
   }
 }
