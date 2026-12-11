@@ -271,5 +271,17 @@
     "video_id": "2095383297700750",
     "cover": true,
     "youtube_id": "kIQN9YFpEc0"
+  },
+  "bm16-mia-hong-chiu-tam": {
+    "slot": "2026-12-13T18:00:00+07:00",
+    "video_id": "1145423251658117",
+    "cover": true,
+    "youtube_id": "6L7HL2M6U54"
+  },
+  "hn16-thay-phien-nhau": {
+    "slot": "2026-12-14T07:00:00+07:00",
+    "video_id": "1648621399605733",
+    "cover": true,
+    "youtube_id": "-MGhQW3Sha0"
   }
 }
