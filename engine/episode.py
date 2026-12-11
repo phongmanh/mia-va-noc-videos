@@ -1198,9 +1198,8 @@ class Renderer:
             self.subtitles(cr, abs_t)
         for st in ep.starts[1:] + [ep.body]:
             self.iris(cr, abs_t, st)
-        if abs_t < 0.25:
-            cr.set_source_rgba(0.18, 0.13, 0.13, 1 - abs_t / 0.25)
-            cr.paint()
+        # No fade-in at the start: Shorts/Reels show frame 0 as the preview while swiping,
+        # so the very first frame must already be the opening scene (a dark fade looked gray there).
         return s
 
     # -------------------------------------------------------------- audio
