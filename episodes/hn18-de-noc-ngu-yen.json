@@ -29,6 +29,14 @@
    "events": [
     [
      0.0,
+     "camera",
+     "zoom",
+     "noc",
+     1.6,
+     1.6
+    ],
+    [
+     0.0,
      "fx",
      "zzz",
      "noc",
@@ -280,7 +288,7 @@
   {
    "set": "living",
    "night": false,
-   "length": 43,
+   "length": 45.3,
    "cast": {
     "mia": {
      "x": 600,
@@ -330,58 +338,74 @@
      7.0,
      "me",
      "say",
-     "Đang ngủ mà bị giựt mình, chó sợ lắm.",
-     "Woken with a fright, a dog gets very scared."
+     "Con đang ngủ, ai la lớn bên tai, con sao?",
+     "If you're asleep and someone shouts by your ear?"
     ],
     [
-     9.8,
+     9.6,
+     "mia",
+     "set",
+     {
+      "mood": "cry",
+      "eyes": "open"
+     }
+    ],
+    [
+     9.7,
+     "mia",
+     "say",
+     "Mía giựt mình! Mía khóc!",
+     "I'd jump! I'd cry!"
+    ],
+    [
+     11.9,
      "me",
      "say",
-     "Sợ quá, có khi nó cắn, dù là Nóc.",
-     "Too scared, it may bite, even Nóc."
+     "Nóc cũng vậy. Mà chó sợ quá thì có khi cắn.",
+     "Nóc too. And a very scared dog may bite."
     ],
     [
-     12.6,
+     14.9,
      "mia",
      "shake",
      0.6
     ],
     [
-     12.6,
+     14.9,
      "mia",
      "say",
      "Nóc hông cắn! Nóc thương Mía!",
      "Nóc doesn't bite! Nóc loves me!"
     ],
     [
-     15.2,
+     17.4,
      "me",
      "say",
-     "Nóc thương con. Mà lúc sợ, Nóc hông kịp nghĩ.",
-     "Nóc loves you. But when scared, he can't stop to think."
+     "Thương mà. Lúc sợ, Nóc hông kịp nghĩ.",
+     "He does. But when scared, he can't stop to think."
     ],
     [
-     18.4,
+     20.1,
      "mia",
      "face",
      1
     ],
     [
-     18.5,
+     20.2,
      "mia",
      "say",
      "Nóc ơi! Ra chơi đi!",
      "Nóc! Come out and play!"
     ],
     [
-     20.0,
+     21.7,
      "noc",
      "enter",
      880,
      1.0
     ],
     [
-     20.0,
+     21.7,
      "noc",
      "set",
      {
@@ -389,21 +413,21 @@
      }
     ],
     [
-     21.2,
+     22.9,
      "mia",
      "run",
      650,
      0.5
     ],
     [
-     21.8,
+     23.5,
      "noc",
      "exit",
      1300,
      0.8
     ],
     [
-     22.8,
+     24.5,
      "mia",
      "set",
      {
@@ -411,28 +435,28 @@
      }
     ],
     [
-     23.0,
+     24.7,
      "mia",
      "say",
      "Nóc hông chơi với Mía nữa…",
      "Nóc won't play with me anymore…"
     ],
     [
-     25.0,
+     26.7,
      "me",
      "walk",
      420,
      0.8
     ],
     [
-     25.4,
+     27.1,
      "me",
      "say",
      "Mình đứng yên, chìa tay thấp, chờ Nóc tới.",
      "Stand still, hand down low, wait for Nóc."
     ],
     [
-     28.4,
+     30.1,
      "mia",
      "set",
      {
@@ -441,14 +465,14 @@
      }
     ],
     [
-     28.6,
+     30.3,
      "noc",
      "enter",
      880,
      2.0
     ],
     [
-     30.8,
+     32.5,
      "fx",
      "mark",
      "noc",
@@ -456,27 +480,27 @@
      0.8
     ],
     [
-     31.0,
+     32.7,
      "me",
      "say",
      "Cho Nóc ngửi tay. Rồi vuốt nhẹ trên lưng.",
      "Let Nóc sniff your hand. Then stroke his back gently."
     ],
     [
-     34.0,
+     35.7,
      "mia",
      "say",
      "Nhẹ nhẹ… nhẹ nhẹ…",
      "Gently… gently…"
     ],
     [
-     35.6,
+     37.3,
      "noc",
      "jump",
      0.4
     ],
     [
-     35.6,
+     37.3,
      "noc",
      "set",
      {
@@ -485,14 +509,14 @@
      }
     ],
     [
-     35.8,
+     37.5,
      "fx",
      "hearts",
      "mia",
      2.0
     ],
     [
-     36.0,
+     37.7,
      "mia",
      "set",
      {
@@ -501,14 +525,14 @@
      }
     ],
     [
-     36.2,
+     37.9,
      "mia",
      "say",
      "Nóc hết sợ Mía rồi!",
      "Nóc isn't scared of me anymore!"
     ],
     [
-     38.2,
+     39.9,
      "fx",
      "tip",
      "Chó ngủ, chó ăn: để yên",

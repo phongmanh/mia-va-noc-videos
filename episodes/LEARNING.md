@@ -22,6 +22,18 @@ Keep it short: merge old log entries into rules instead of letting the log grow 
 - Ban for now: Bố sleeping/snoring as the joke, "Năm phút nữa", Nóc saying "boss", "Cách của Bố / Cách của Mẹ" title cards in every bo-hay-me.
 - Bố hay Mẹ?: both ways work a bit and both cost something; end on the cost or a shared moment, never a winner.
 - Teaching: consequence happens the same day and is small; no "vài tuần sau".
+- **First 10 seconds (YouTube Studio, 11 Dec 2026: 63% swipe at the start, every hit loses 25–35% between 3 s and 10 s):**
+  - Start with `[0.0, "camera", "zoom", "<who>", 1.5–1.6, ~2]` on the face that matters (Mía, or the person/dog the problem is about).
+  - Real words in the first 0.5 s, best from Mía. Never open with a sound alone ("Hắt… hắt…", knocks with no line).
+  - Seconds 3–10 = an action: Mía acts on her want and it starts to go wrong (runs, grabs, hides, spills). Not an adult asking a question.
+  - No full-screen `fx title` before 15 s. A time jump is said in a line ("Một tiếng rồi đó Mía!") or is a plain cut.
+- **Explanations must be realistic and reasonable (Liam, 11 Dec)**, not shorter but truer:
+  - Said by a parent to Mía in the moment, the way a real Vietnamese parent talks to a 3-year-old. No invisible narrator lecturing viewers, no "Vì sao…?" card with Mẹ talking to the camera.
+  - The reason is true and makes sense to a 3-year-old: link it to something she has felt ("Con đang ngủ, ai la lớn bên tai, con sao?") or to the consequence she just saw on screen (lost book, Bố tripping, choking).
+  - Mía pushes back with kid logic, and the parent's answer handles that objection ("Nóc hông cắn! Nóc thương Mía!" → "Thương mà. Lúc sợ, Nóc hông kịp nghĩ.").
+  - A parent admits their own part when it's true ("Tại Mẹ rượt con chạy. Mẹ cũng sai."). Facts on tip cards must be correct for age 3.
+  - Length = whatever the reason needs; cut only repeats.
+- **Topic test:** write one line "What is a mom of a 3-year-old worried about here?" before the script. Health, safety, separation, school mornings broke out (800–950 views); cute moments with nothing at risk got 1–5.
 
 ## Story Bank 2 progress
 - [ ] R1 Bí mật của Bố (funny)

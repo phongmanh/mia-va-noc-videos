@@ -25,6 +25,14 @@
    },
    "events": [
     [
+     0.6,
+     "camera",
+     "zoom",
+     "mia",
+     1.6,
+     2.0
+    ],
+    [
      0.0,
      "me",
      "tiptoe",
@@ -125,7 +133,7 @@
   {
    "set": "bedroom",
    "night": true,
-   "length": 21,
+   "length": 19.5,
    "cast": {
     "mia": {
      "x": 620,
@@ -140,21 +148,14 @@
    },
    "events": [
     [
-     0.0,
-     "fx",
-     "title",
-     "Tối thứ Hai: Bố trực",
-     1.6
-    ],
-    [
-     1.8,
+     0.3,
      "mia",
      "say",
      "Mía ngủ với Bố nha?",
      "Can I sleep with you, Daddy?"
     ],
     [
-     3.6,
+     2.1,
      "bo",
      "set",
      {
@@ -163,14 +164,14 @@
      }
     ],
     [
-     3.7,
+     2.2,
      "bo",
      "say",
      "Lên đây! Giường Bố rộng mà!",
      "Hop in! Daddy's bed is big!"
     ],
     [
-     6.2,
+     4.7,
      "mia",
      "set",
      {
@@ -180,7 +181,7 @@
      }
     ],
     [
-     6.4,
+     4.9,
      "bo",
      "set",
      {
@@ -189,13 +190,13 @@
      }
     ],
     [
-     7.4,
+     5.9,
      "mia",
      "sleep",
      12
     ],
     [
-     7.6,
+     6.1,
      "bo",
      "set",
      {
@@ -203,19 +204,19 @@
      }
     ],
     [
-     7.7,
+     6.2,
      "bo",
      "say",
      "Một phút là ngủ. Dễ ợt!",
      "Asleep in a minute. Easy!"
     ],
     [
-     10.4,
+     8.9,
      "sfx",
      "thud"
     ],
     [
-     10.4,
+     8.9,
      "bo",
      "set",
      {
@@ -225,7 +226,7 @@
      }
     ],
     [
-     10.5,
+     9.0,
      "fx",
      "mark",
      "bo",
@@ -233,7 +234,7 @@
      0.8
     ],
     [
-     11.2,
+     9.7,
      "bo",
      "set",
      {
@@ -241,14 +242,14 @@
      }
     ],
     [
-     12.4,
+     10.9,
      "bo",
      "say",
      "Con ngủ… hình chữ X.",
      "She sleeps… in an X shape."
     ],
     [
-     14.8,
+     13.3,
      "bo",
      "set",
      {
@@ -257,14 +258,14 @@
      }
     ],
     [
-     15.0,
+     13.5,
      "bo",
      "say",
      "Bố còn đúng một tấc giường.",
      "I get exactly one hand of bed."
     ],
     [
-     17.8,
+     16.3,
      "fx",
      "zzz",
      "mia",
