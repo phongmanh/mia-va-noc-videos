@@ -253,5 +253,29 @@
     "video_id": "1038927775180576",
     "cover": true,
     "youtube_id": "KMJjgafLGA4"
+  },
+  "bm15-an-com-dien-thoai": {
+    "slot": "2026-12-12T18:00:00+07:00",
+    "video_id": "1931400604515302",
+    "cover": true,
+    "youtube_id": "Y5d-qd5MVgs"
+  },
+  "hn15-cat-do-choi": {
+    "slot": "2026-12-13T07:00:00+07:00",
+    "video_id": "1183430737467714",
+    "cover": true,
+    "youtube_id": "KgVHyFVzjA8"
+  },
+  "fn15-mia-ke-chuyen-o-lop": {
+    "slot": "2026-12-13T12:00:00+07:00",
+    "video_id": "1158548186570731",
+    "cover": true,
+    "youtube_id": "TdWld2hNSMg"
+  },
+  "bm16-mia-hong-chiu-tam": {
+    "slot": "2026-12-13T18:00:00+07:00",
+    "video_id": "989688630610642",
+    "cover": true,
+    "youtube_id": "E2zKRS21UX4"
   }
 }
