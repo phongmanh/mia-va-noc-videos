@@ -1,0 +1,547 @@
+{
+  "id": "fn19-chu-nhat-day-som",
+  "series": "funny",
+  "title": "Chủ nhật dậy sớm",
+  "caption": "Ngày đi học gọi mười lần hông dậy, chủ nhật sáu giờ đã đòi đá bóng 😅 Bố than \"ông mặt trời đi làm ca sáng\"… rồi sáng thứ Hai nghe lại y chang từ con gái. Chủ nhật bé nhà bạn dậy mấy giờ? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #nuoicon",
+  "question": "Chủ nhật bé nhà bạn dậy mấy giờ? 👇",
+  "scenes": [
+    {
+      "set": "bedroom",
+      "night": false,
+      "length": 21,
+      "cast": {
+        "bo": {
+          "x": 330,
+          "face": 1,
+          "inbed": true,
+          "eyes": "closed"
+        },
+        "me": {
+          "visible": false
+        },
+        "mia": {
+          "x": 1300,
+          "face": -1,
+          "hold": "ball"
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "run",
+          860,
+          0.7
+        ],
+        [
+          0.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          0.6,
+          "mia",
+          "set",
+          {
+            "pose": "raise",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          0.7,
+          "mia",
+          "say",
+          "Bố ơi! Sáng rồi! Dậy đá bóng!",
+          "Daddy! It's morning! Get up, let's play ball!"
+        ],
+        [
+          0.7,
+          "camera",
+          "zoom",
+          "mia",
+          1.5,
+          1.6
+        ],
+        [
+          2.9,
+          "bo",
+          "set",
+          {
+            "eyes": "sleepy",
+            "mood": "flat"
+          }
+        ],
+        [
+          3.0,
+          "bo",
+          "say",
+          "Chủ nhật mà con… mới sáu giờ…",
+          "It's Sunday, sweetie… it's only six…"
+        ],
+        [
+          5.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          5.5,
+          "mia",
+          "say",
+          "Tối qua Bố hứa sáng chủ nhật mà!",
+          "Last night you promised Sunday morning!"
+        ],
+        [
+          7.9,
+          "mia",
+          "set",
+          {
+            "pose": "hold"
+          }
+        ],
+        [
+          7.9,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          8.0,
+          "mia",
+          "point",
+          1.6
+        ],
+        [
+          8.0,
+          "mia",
+          "say",
+          "Ông mặt trời dậy rồi kìa!",
+          "Look, Mr. Sun is up already!"
+        ],
+        [
+          10.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          10.1,
+          "bo",
+          "set",
+          {
+            "eyes": "closed"
+          }
+        ],
+        [
+          10.2,
+          "bo",
+          "say",
+          "Ông mặt trời… đi làm ca sáng.",
+          "Mr. Sun… works the morning shift."
+        ],
+        [
+          12.7,
+          "me",
+          "say",
+          "Ngày đi học gọi mười lần hông dậy.",
+          "On school days I call ten times and you won't get up."
+        ],
+        [
+          15.3,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          15.4,
+          "mia",
+          "say",
+          "Tại ngày đi học là ngày buồn ngủ!",
+          "Because school days are sleepy days!"
+        ],
+        [
+          17.7,
+          "me",
+          "say",
+          "Anh hứa thì anh dậy đi.",
+          "You promised, so you get up."
+        ],
+        [
+          19.6,
+          "bo",
+          "set",
+          {
+            "inbed": false,
+            "eyes": "sleepy"
+          }
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 21,
+      "toys": [
+        {
+          "item": "ball",
+          "x": 420
+        }
+      ],
+      "cast": {
+        "bo": {
+          "x": 230,
+          "face": 1,
+          "eyes": "sleepy",
+          "mood": "flat"
+        },
+        "mia": {
+          "x": 600,
+          "face": -1
+        },
+        "noc": {
+          "x": 850,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "bo",
+          "say",
+          "Rồi. Coi Bố nè, Nóc!",
+          "Okay. Watch me, Nóc!"
+        ],
+        [
+          1.8,
+          "bo",
+          "set",
+          {
+            "pose": "armsup",
+            "eyes": "open",
+            "mood": "grin"
+          }
+        ],
+        [
+          1.8,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          1.9,
+          "toys",
+          "roll",
+          0,
+          1000,
+          1.2
+        ],
+        [
+          2.0,
+          "noc",
+          "face",
+          1
+        ],
+        [
+          2.1,
+          "noc",
+          "exit",
+          1300,
+          1.0
+        ],
+        [
+          2.6,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          2.8,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          2.9,
+          "mia",
+          "say",
+          "Nóc chạy lượm bóng kìa!",
+          "Nóc is running to get the ball!"
+        ],
+        [
+          5.0,
+          "noc",
+          "enter",
+          850,
+          1.2
+        ],
+        [
+          5.0,
+          "noc",
+          "set",
+          {
+            "hold": "ball"
+          }
+        ],
+        [
+          6.3,
+          "noc",
+          "face",
+          -1
+        ],
+        [
+          6.4,
+          "noc",
+          "jump",
+          0.5
+        ],
+        [
+          6.9,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          6.9,
+          "mia",
+          "laugh",
+          1.4
+        ],
+        [
+          8.4,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin",
+            "pose": "raise"
+          }
+        ],
+        [
+          8.5,
+          "bo",
+          "say",
+          "Bố dạy Nóc lượm bóng đó. Giỏi hông?",
+          "I taught Nóc to fetch. Good, huh?"
+        ],
+        [
+          11.1,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          11.2,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          11.3,
+          "mia",
+          "say",
+          "Mai mình chơi nữa nha Bố!",
+          "Let's play again tomorrow, Daddy!"
+        ],
+        [
+          13.5,
+          "bo",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "smile"
+          }
+        ],
+        [
+          13.6,
+          "bo",
+          "say",
+          "Mai thứ Hai. Con đi học.",
+          "Tomorrow's Monday. You have school."
+        ],
+        [
+          15.7,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          15.8,
+          "mia",
+          "say",
+          "Thứ Hai là… ngày buồn ngủ hả?",
+          "Monday is… a sleepy day?"
+        ],
+        [
+          18.1,
+          "bo",
+          "set",
+          {
+            "eyes": "smug"
+          }
+        ],
+        [
+          18.2,
+          "bo",
+          "say",
+          "Để coi mai ai buồn ngủ.",
+          "We'll see who's sleepy tomorrow."
+        ]
+      ]
+    },
+    {
+      "set": "bedroom",
+      "night": false,
+      "length": 14.5,
+      "cast": {
+        "mia": {
+          "x": 560,
+          "face": 1,
+          "inbed": true,
+          "eyes": "closed"
+        },
+        "bo": {
+          "x": 1300,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "me": {
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Thứ Hai, 6 giờ 30",
+          1.4
+        ],
+        [
+          1.2,
+          "bo",
+          "run",
+          860,
+          0.6
+        ],
+        [
+          1.9,
+          "bo",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          2.0,
+          "bo",
+          "say",
+          "Mía ơi! Sáng rồi! Dậy đi học!",
+          "Mía! It's morning! Up for school!"
+        ],
+        [
+          4.2,
+          "mia",
+          "set",
+          {
+            "eyes": "sleepy",
+            "mood": "flat"
+          }
+        ],
+        [
+          4.3,
+          "mia",
+          "say",
+          "Hông… ngày đi học buồn ngủ…",
+          "No… school days are sleepy…"
+        ],
+        [
+          6.4,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          6.4,
+          "bo",
+          "point",
+          1.2
+        ],
+        [
+          6.5,
+          "bo",
+          "say",
+          "Ông mặt trời dậy rồi kìa!",
+          "Look, Mr. Sun is up already!"
+        ],
+        [
+          8.6,
+          "mia",
+          "set",
+          {
+            "eyes": "closed"
+          }
+        ],
+        [
+          8.7,
+          "mia",
+          "say",
+          "Ông mặt trời… đi làm ca sáng.",
+          "Mr. Sun… works the morning shift."
+        ],
+        [
+          10.9,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true,
+            "mood": "flat"
+          }
+        ],
+        [
+          10.9,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          1.0
+        ],
+        [
+          10.9,
+          "camera",
+          "zoom",
+          "bo",
+          1.6,
+          1.4
+        ],
+        [
+          12.0,
+          "me",
+          "say",
+          "Học ai đó, anh biết hông?",
+          "Guess who she learned that from?"
+        ]
+      ]
+    }
+  ]
+}

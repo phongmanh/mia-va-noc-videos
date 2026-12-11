@@ -110,7 +110,7 @@
     [9.7, "bo", "say", "Tắt bây giờ! Bố chơi với con.", "Off now! I'll play with you."],
     [12.0, "mia", "set", {"pose": "stand", "eyes": "happy", "mood": "grin"}],
     [12.2, "noc", "jump", 0.5],
-    [12.6, "fx", "tip", "Bé 2–4 tuổi: màn hình tối đa 1 giờ/ngày", "Ít hơn càng tốt. Bố Mẹ cất điện thoại cùng con.", 5.0],
+    [12.6, "fx", "tip", "Màn hình: tối đa 1 giờ/ngày", "Bé 2–4 tuổi. Ít hơn càng tốt.", 5.0],
     [18.0, "mia", "say", "Mai Mía xem một bài thôi.", "Tomorrow I'll watch just one song."],
     [20.2, "mia", "say", "Rồi ra đây chơi nha Bố!", "Then we come out here, okay Daddy?"],
     [22.4, "bo", "say", "Một bài thôi đó nha.", "Just one song, okay."],

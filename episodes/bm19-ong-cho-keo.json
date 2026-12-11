@@ -1,0 +1,587 @@
+{
+  "id": "bm19-ong-cho-keo",
+  "series": "bo-hay-me",
+  "title": "Ông cho kẹo trước bữa cơm",
+  "caption": "Ông Ngoại lén cho cháu kẹo ngay trước bữa cơm. Bố im cho êm nhà, thì con bỏ cơm 😅 Mẹ nói thẳng với Ông, thì con ăn được, mà Ông buồn cả buổi. Ông bà cho kẹo trước bữa cơm, nhà bạn nói hay im? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #ongbachaucon",
+  "question": "Ông bà cho kẹo trước bữa cơm, bạn nói hay im? 👇",
+  "audit_ok": {
+    "candy": "in scene 2 the candy was already eaten in scene 1; that is why Mía is full at dinner",
+    "bowl / food": "scene 3 is the goodbye at the gate: Ông and Mẹ talk about dinner later at home and the dinner Mía skipped in scene 2; no food belongs at the gate"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 17,
+      "cast": {
+        "ong": {
+          "x": 180,
+          "face": 1,
+          "hold": "candy",
+          "eyes": "smug",
+          "mood": "grin"
+        },
+        "mia": {
+          "x": 480,
+          "face": -1
+        },
+        "bo": {
+          "x": 780,
+          "face": -1
+        },
+        "me": {
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "ong",
+          "tiptoe",
+          260,
+          0.9
+        ],
+        [
+          0.2,
+          "ong",
+          "say",
+          "Suỵt… Ông Ngoại cho kẹo nè.",
+          "Shh… Grandpa's got candy for you."
+        ],
+        [
+          0.2,
+          "camera",
+          "zoom",
+          "ong",
+          1.5,
+          1.6
+        ],
+        [
+          2.3,
+          "ong",
+          "set",
+          {
+            "hold": null
+          }
+        ],
+        [
+          2.3,
+          "mia",
+          "set",
+          {
+            "hold": "candy",
+            "pose": "hold",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          2.3,
+          "sfx",
+          "ting"
+        ],
+        [
+          2.4,
+          "mia",
+          "jump",
+          0.5
+        ],
+        [
+          2.6,
+          "mia",
+          "say",
+          "Kẹo dâu! Mía cảm ơn Ông!",
+          "Strawberry candy! Thank you, Grandpa!"
+        ],
+        [
+          4.8,
+          "me",
+          "say",
+          "Mía ơi, sắp ăn cơm rồi nha!",
+          "Mía, dinner's almost ready!"
+        ],
+        [
+          7.0,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "mood": "flat"
+          }
+        ],
+        [
+          7.0,
+          "camera",
+          "zoom",
+          "bo",
+          1.6,
+          1.2
+        ],
+        [
+          8.3,
+          "ong",
+          "face",
+          1
+        ],
+        [
+          8.4,
+          "ong",
+          "say",
+          "Một cục thôi mà, hả con rể?",
+          "Just one piece, right, son-in-law?"
+        ],
+        [
+          10.7,
+          "bo",
+          "say",
+          "Dạ… dạ. Ba cho thì con ăn đi.",
+          "Y-yes… Grandpa gave it, so go ahead."
+        ],
+        [
+          13.0,
+          "mia",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          13.0,
+          "sfx",
+          "pop"
+        ],
+        [
+          13.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          13.5,
+          "mia",
+          "say",
+          "Ông ơi, còn nữa hông?",
+          "Grandpa, is there more?"
+        ],
+        [
+          15.4,
+          "ong",
+          "set",
+          {
+            "hold": "candy",
+            "pose": "hold"
+          }
+        ],
+        [
+          15.4,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          1.0
+        ]
+      ]
+    },
+    {
+      "set": "dining",
+      "night": true,
+      "length": 30,
+      "cast": {
+        "ong": {
+          "x": 200,
+          "face": 1
+        },
+        "me": {
+          "x": 420,
+          "face": 1
+        },
+        "mia": {
+          "x": 640,
+          "face": -1,
+          "hold": "spoon"
+        },
+        "bo": {
+          "x": 860,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "shake",
+          0.8
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Mía no rồi. Hông ăn cơm.",
+          "I'm full. No rice."
+        ],
+        [
+          2.2,
+          "me",
+          "set",
+          {
+            "brow": 0.6
+          }
+        ],
+        [
+          2.3,
+          "me",
+          "say",
+          "Mới ăn có hai miếng mà no?",
+          "Two bites and you're full?"
+        ],
+        [
+          4.6,
+          "mia",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          4.7,
+          "mia",
+          "say",
+          "Tại cục kẹo nó nằm trong bụng Mía.",
+          "Because the candy is lying in my tummy."
+        ],
+        [
+          9.8,
+          "me",
+          "set",
+          {
+            "brow": 1
+          }
+        ],
+        [
+          9.8,
+          "camera",
+          "zoom",
+          "me",
+          1.6,
+          1.2
+        ],
+        [
+          11.1,
+          "me",
+          "say",
+          "Ai cho con kẹo vậy?",
+          "Who gave you candy?"
+        ],
+        [
+          13.0,
+          "mia",
+          "point",
+          1.0
+        ],
+        [
+          13.1,
+          "mia",
+          "say",
+          "Ông cho. Bố thấy mà!",
+          "Grandpa did. Daddy saw!"
+        ],
+        [
+          15.2,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "mood": "flat"
+          }
+        ],
+        [
+          15.2,
+          "camera",
+          "zoom",
+          "bo",
+          1.6,
+          1.1
+        ],
+        [
+          16.4,
+          "bo",
+          "say",
+          "Anh… hông dám nói Ba.",
+          "I… didn't dare tell your dad."
+        ],
+        [
+          18.6,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "mood": "flat"
+          }
+        ],
+        [
+          18.7,
+          "me",
+          "say",
+          "Ba ơi, ăn cơm xong hãy cho cháu kẹo nha Ba.",
+          "Dad, please give her candy after dinner."
+        ],
+        [
+          21.9,
+          "ong",
+          "set",
+          {
+            "mood": "sad",
+            "eyes": "open"
+          }
+        ],
+        [
+          22.0,
+          "ong",
+          "say",
+          "Ừ… tui biết rồi.",
+          "Okay… I know."
+        ],
+        [
+          23.6,
+          "camera",
+          "zoom",
+          "ong",
+          1.6,
+          1.4
+        ],
+        [
+          25.2,
+          "bo",
+          "set",
+          {
+            "sweat": false
+          }
+        ],
+        [
+          25.3,
+          "bo",
+          "say",
+          "Ba buồn rồi đó em.",
+          "Now your dad is sad."
+        ],
+        [
+          27.3,
+          "me",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          27.4,
+          "me",
+          "say",
+          "Em biết mà…",
+          "I know…"
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": true,
+      "length": 21,
+      "cast": {
+        "ong": {
+          "x": 200,
+          "face": 1,
+          "mood": "flat"
+        },
+        "mia": {
+          "x": 430,
+          "face": 1
+        },
+        "me": {
+          "x": 650,
+          "face": -1
+        },
+        "bo": {
+          "x": 870,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "wave",
+          1.2
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Con chào Ông Ngoại!",
+          "Bye-bye, Grandpa!"
+        ],
+        [
+          1.9,
+          "ong",
+          "set",
+          {
+            "hold": "candy",
+            "pose": "hold",
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          2.3,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          2.4,
+          "ong",
+          "say",
+          "Suỵt. Về nhà ăn cơm xong mới ăn nha.",
+          "Shh. Eat it at home after dinner."
+        ],
+        [
+          4.9,
+          "ong",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          4.9,
+          "mia",
+          "set",
+          {
+            "hold": "candy",
+            "pose": "hold"
+          }
+        ],
+        [
+          4.9,
+          "sfx",
+          "ting"
+        ],
+        [
+          5.2,
+          "ong",
+          "say",
+          "Đừng nói Mẹ nha.",
+          "Don't tell Mommy."
+        ],
+        [
+          6.9,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          6.9,
+          "mia",
+          "set",
+          {
+            "pose": "raise",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          7.0,
+          "mia",
+          "say",
+          "Mẹ ơi! Ông cho kẹo, Ông nói đừng nói Mẹ!",
+          "Mommy! Grandpa gave me candy and said don't tell you!"
+        ],
+        [
+          10.3,
+          "ong",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true,
+            "mood": "flat"
+          }
+        ],
+        [
+          10.3,
+          "camera",
+          "zoom",
+          "ong",
+          1.6,
+          1.1
+        ],
+        [
+          11.4,
+          "bo",
+          "laugh",
+          1.4
+        ],
+        [
+          12.9,
+          "mia",
+          "set",
+          {
+            "pose": "hold"
+          }
+        ],
+        [
+          13.0,
+          "bo",
+          "say",
+          "Em nói rồi, Ba vẫn cho kìa.",
+          "You told him, and he still gives it."
+        ],
+        [
+          15.4,
+          "me",
+          "face",
+          1
+        ],
+        [
+          15.5,
+          "me",
+          "say",
+          "Còn anh im, thì con bỏ cơm.",
+          "And when you keep quiet, she skips dinner."
+        ],
+        [
+          18.0,
+          "bo",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          18.0,
+          "me",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          18.4,
+          "ong",
+          "set",
+          {
+            "sweat": false,
+            "eyes": "open",
+            "mood": "smile"
+          }
+        ],
+        [
+          18.4,
+          "fx",
+          "hearts",
+          "mia",
+          1.6
+        ]
+      ]
+    }
+  ]
+}

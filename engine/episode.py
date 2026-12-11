@@ -499,6 +499,16 @@ def font(cr, size, bold=True):
     cr.set_font_size(size)
 
 
+TIP_TEXT_W = 760   # widest a tip-card line may be (the box is 840 px wide)
+
+
+def fit_size(cr, txt, size, max_w, bold=True):
+    """Font size for txt: `size`, or smaller so the line is at most max_w px wide."""
+    font(cr, size, bold)
+    w = cr.text_extents(txt).width
+    return size if w <= max_w else size * max_w / w
+
+
 def center_text(cr, txt, cx, y, size, col=C.OUT, bold=True, outline=None):
     font(cr, size, bold)
     e = cr.text_extents(txt)
@@ -972,9 +982,11 @@ class Renderer:
                     cr.set_source_rgb(*C.hexc("#F5B83D"))
                     cr.set_line_width(8)
                     cr.stroke()
-                    center_text(cr, args[0], 540, 680, 54)
+                    # the box is fixed width: shrink a long line so it stays inside (~40 px margin each side)
+                    center_text(cr, args[0], 540, 680, fit_size(cr, args[0], 54, TIP_TEXT_W))
                     if len(args) > 1 and args[1]:
-                        center_text(cr, args[1], 540, 755, 46, C.hexc("#E0663A"))
+                        center_text(cr, args[1], 540, 755, fit_size(cr, args[1], 46, TIP_TEXT_W),
+                                    C.hexc("#E0663A"))
                     cr.pop_group_to_source()
                     cr.paint_with_alpha(a)
                 continue
