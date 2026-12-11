@@ -277,5 +277,17 @@
     "video_id": "989688630610642",
     "cover": true,
     "youtube_id": "E2zKRS21UX4"
+  },
+  "hn16-thay-phien-nhau": {
+    "slot": "2026-12-14T07:00:00+07:00",
+    "video_id": "979796348546040",
+    "cover": true,
+    "youtube_id": "FAtgaUhLjJ0"
+  },
+  "fn16-mon-moi-cua-me": {
+    "slot": "2026-12-14T12:00:00+07:00",
+    "video_id": "2146421522909036",
+    "cover": true,
+    "youtube_id": "_A1iH37BdIQ"
   }
 }
