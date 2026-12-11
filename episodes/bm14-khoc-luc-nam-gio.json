@@ -33,6 +33,14 @@
    "events": [
     [
      0.0,
+     "camera",
+     "zoom",
+     "mia",
+     1.6,
+     2.2
+    ],
+    [
+     0.0,
      "mia",
      "shake",
      0.8
@@ -122,13 +130,6 @@
       "pose": "stand",
       "sweat": false
      }
-    ],
-    [
-     10.5,
-     "fx",
-     "title",
-     "Bữa tối…",
-     1.3
     ],
     [
      11.9,

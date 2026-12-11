@@ -9,6 +9,66 @@
  },
  "scenes": [
   {
+   "set": "living_door",
+   "night": true,
+   "length": 3.0,
+   "cast": {
+    "me": {
+     "x": 240,
+     "face": 1
+    },
+    "mia": {
+     "x": 470,
+     "face": -1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "bo": {
+     "x": 860,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "camera",
+     "zoom",
+     "mia",
+     1.6,
+     1.7
+    ],
+    [
+     0.2,
+     "mia",
+     "say",
+     "Mẹ ơi! Mía hông nói cái hoa đâu!",
+     "Mommy! I didn't tell about the flower!"
+    ],
+    [
+     1.8,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "sweat": true
+     }
+    ],
+    [
+     1.8,
+     "sfx",
+     "boing"
+    ],
+    [
+     1.8,
+     "camera",
+     "zoom",
+     "bo",
+     1.6,
+     1.2
+    ]
+   ]
+  },
+  {
    "set": "garden",
    "night": false,
    "length": 14,

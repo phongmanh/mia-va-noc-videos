@@ -36,6 +36,14 @@
    "events": [
     [
      0.0,
+     "camera",
+     "zoom",
+     "me",
+     1.6,
+     3.2
+    ],
+    [
+     0.0,
      "noc",
      "jump",
      0.5
@@ -75,14 +83,6 @@
      "say",
      "Dạ? Mía kể chuyện nhà em cho cả lớp hả cô?",
      "Sorry? Mía told the whole class about our home?"
-    ],
-    [
-     6.8,
-     "camera",
-     "zoom",
-     "me",
-     1.6,
-     1.6
     ],
     [
      8.6,
