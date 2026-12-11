@@ -1,1 +1,5 @@
 # Episode ids to delete from Facebook and make again (one per line). Emptied after each run.
+fn13-bi-mat-cua-bo
+bm14-khoc-luc-nam-gio
+hn14-tu-bung-chen-com
+fn14-ba-noi-noi
