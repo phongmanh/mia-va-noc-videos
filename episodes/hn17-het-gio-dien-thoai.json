@@ -45,9 +45,8 @@
     "bo": {"x": 1350, "face": -1}
    },
    "events": [
-    [0.0, "fx", "title", "Một tiếng sau…", 1.4],
     [1.0, "me", "walk", 240, 1.2],
-    [2.4, "me", "say", "Mía, hết giờ rồi con.", "Mía, time's up."],
+    [2.4, "me", "say", "Một tiếng rồi đó Mía. Hết giờ rồi con.", "It's been an hour, Mía. Time's up."],
     [4.2, "mia", "face", -1],
     [4.3, "mia", "set", {"mood": "cry", "eyes": "open"}],
     [4.4, "mia", "say", "Một chút nữa thôi mà!", "Just a little more!"],
