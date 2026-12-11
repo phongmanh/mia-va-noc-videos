@@ -191,54 +191,29 @@
       "video_id": "988438227352493"
     },
     {
-      "slot": "2026-12-11T12:00:00+07:00",
-      "file": "fn13-bi-mat-cua-bo.json",
-      "video_id": "2060590827954341"
-    },
-    {
       "slot": "2026-12-11T07:00:00+07:00",
       "file": "hn13-ai-lam-rot.json",
       "video_id": "1202171769134464"
     },
     {
+      "slot": "2026-12-11T12:00:00+07:00",
+      "file": "fn13-bi-mat-cua-bo.json",
+      "video_id": "1519972350032605"
+    },
+    {
       "slot": "2026-12-11T18:00:00+07:00",
       "file": "bm14-khoc-luc-nam-gio.json",
-      "video_id": "2074807679904192"
+      "video_id": "1122732214095206"
     },
     {
       "slot": "2026-12-12T07:00:00+07:00",
       "file": "hn14-tu-bung-chen-com.json",
-      "video_id": "1477535410451189"
+      "video_id": "1555504349720292"
     },
     {
       "slot": "2026-12-12T12:00:00+07:00",
       "file": "fn14-ba-noi-noi.json",
-      "video_id": "29578871065099494"
-    },
-    {
-      "slot": "2026-12-12T18:00:00+07:00",
-      "file": "bm15-an-com-dien-thoai.json",
-      "video_id": "2092701318344095"
-    },
-    {
-      "slot": "2026-12-13T07:00:00+07:00",
-      "file": "hn15-cat-do-choi.json",
-      "video_id": "2138296577561731"
-    },
-    {
-      "slot": "2026-12-13T12:00:00+07:00",
-      "file": "fn15-mia-ke-chuyen-o-lop.json",
-      "video_id": "2095383297700750"
-    },
-    {
-      "slot": "2026-12-13T18:00:00+07:00",
-      "file": "bm16-mia-hong-chiu-tam.json",
-      "video_id": "1145423251658117"
-    },
-    {
-      "slot": "2026-12-14T07:00:00+07:00",
-      "file": "hn16-thay-phien-nhau.json",
-      "video_id": "1648621399605733"
+      "video_id": "905753775928580"
     }
   ]
 }
