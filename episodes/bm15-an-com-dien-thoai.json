@@ -34,6 +34,14 @@
    },
    "events": [
     [
+     0.0,
+     "camera",
+     "zoom",
+     "mia",
+     1.6,
+     2.2
+    ],
+    [
      0.1,
      "mia",
      "shake",
@@ -79,13 +87,6 @@
       "eyes": "happy",
       "mood": "smile"
      }
-    ],
-    [
-     5.8,
-     "fx",
-     "title",
-     "Tối thứ Ba, Bố trông",
-     1.4
     ],
     [
      7.4,
