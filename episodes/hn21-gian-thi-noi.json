@@ -1,0 +1,475 @@
+{
+  "id": "hn21-gian-thi-noi",
+  "series": "hoc-ngoan",
+  "title": "Giận thì nói, hông đánh",
+  "lesson": "When you're angry, say it with words, don't hit",
+  "caption": "Nóc chạy ngang làm đổ hết đồ xếp hình, con giận quá giơ tay định đánh 😥 Bé 3 tuổi giận là thật, chỉ chưa biết nói ra. Dạy bé nói \"Mía giận rồi!\" và hít thở thay vì đánh. Bé nhà bạn giận thì làm gì? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #nuoicon",
+  "question": "Bé nhà bạn giận thì làm gì? 👇",
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 37,
+      "toys": [
+        {
+          "item": "blocks",
+          "x": 560
+        },
+        {
+          "item": "blocks",
+          "x": 600,
+          "hidden": true
+        },
+        {
+          "item": "blocks",
+          "x": 640,
+          "hidden": true
+        }
+      ],
+      "cast": {
+        "mia": {
+          "x": 400,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1
+        },
+        "me": {
+          "x": 880,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Nhà cao nè! Mía xây cao nhất!",
+          "A tall house! I built the tallest!"
+        ],
+        [
+          2.2,
+          "noc",
+          "run",
+          640,
+          0.6
+        ],
+        [
+          2.8,
+          "toys",
+          "mess",
+          [
+            1,
+            2
+          ],
+          0.1
+        ],
+        [
+          2.8,
+          "sfx",
+          "thud"
+        ],
+        [
+          3.0,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          3.0,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          3.9,
+          "mia",
+          "set",
+          {
+            "mood": "cry",
+            "pose": "raise",
+            "eyes": "open"
+          }
+        ],
+        [
+          4.0,
+          "mia",
+          "say",
+          "Nóc làm đổ nhà Mía! Đánh Nóc!",
+          "Nóc knocked down my house! I'll hit Nóc!"
+        ],
+        [
+          6.6,
+          "me",
+          "run",
+          700,
+          0.3
+        ],
+        [
+          6.7,
+          "noc",
+          "run",
+          -250,
+          0.7
+        ],
+        [
+          6.8,
+          "me",
+          "say",
+          "Khoan! Đánh thì Nóc đau.",
+          "Wait! Hitting hurts Nóc."
+        ],
+        [
+          9.0,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          9.1,
+          "mia",
+          "say",
+          "Nóc làm trước mà! Nóc hư!",
+          "Nóc did it first! Nóc's naughty!"
+        ],
+        [
+          11.4,
+          "me",
+          "say",
+          "Ừ, Nóc làm đổ. Con giận là đúng.",
+          "Yes, Nóc knocked it over. You're right to be mad."
+        ],
+        [
+          14.2,
+          "me",
+          "say",
+          "Mà con bị đánh, con thấy sao?",
+          "But when someone hits you, how do you feel?"
+        ],
+        [
+          16.8,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "sad"
+          }
+        ],
+        [
+          16.9,
+          "mia",
+          "say",
+          "Đau… với buồn nữa.",
+          "It hurts… and makes me sad."
+        ],
+        [
+          18.8,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          18.9,
+          "mia",
+          "say",
+          "Nóc chạy trốn rồi. Nóc sợ Mía hả?",
+          "Nóc ran off to hide. Is Nóc scared of me?"
+        ],
+        [
+          21.4,
+          "me",
+          "say",
+          "Ừ. Giờ Nóc hông dám lại gần con.",
+          "Yes. Now Nóc won't come near you."
+        ],
+        [
+          24.0,
+          "me",
+          "say",
+          "Giận thì nói: Mía giận rồi! Rồi hít thở.",
+          "When mad, say: I'm mad! Then breathe."
+        ],
+        [
+          27.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          27.1,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          27.2,
+          "mia",
+          "say",
+          "Nói thôi hả? Hông đánh?",
+          "Just say it? No hitting?"
+        ],
+        [
+          29.2,
+          "me",
+          "say",
+          "Nói thôi. Rồi mình xây lại cùng nhau.",
+          "Just say it. Then we build again together."
+        ],
+        [
+          32.0,
+          "fx",
+          "tip",
+          "Giận thì nói ra, hông đánh",
+          "Hít sâu, đếm 1–2–3",
+          4.5
+        ],
+        [
+          33.2,
+          "mia",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": true,
+      "length": 24,
+      "toys": [
+        {
+          "item": "blocks",
+          "x": 560
+        },
+        {
+          "item": "blocks",
+          "x": 600
+        },
+        {
+          "item": "blocks",
+          "x": 640,
+          "hidden": true
+        },
+        {
+          "item": "blocks",
+          "x": 680,
+          "hidden": true
+        }
+      ],
+      "cast": {
+        "bo": {
+          "x": 880,
+          "face": -1
+        },
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": -250,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "say",
+          "Bố coi! Nhà cao lại rồi!",
+          "Daddy look! The tall house is back!"
+        ],
+        [
+          2.0,
+          "bo",
+          "walk",
+          760,
+          0.6
+        ],
+        [
+          2.7,
+          "toys",
+          "mess",
+          [
+            2,
+            3
+          ],
+          0.1
+        ],
+        [
+          2.7,
+          "sfx",
+          "thud"
+        ],
+        [
+          2.8,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          2.9,
+          "bo",
+          "say",
+          "Ui! Bố đụng trúng rồi!",
+          "Oops! I bumped it!"
+        ],
+        [
+          4.8,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "cry",
+            "pose": "raise"
+          }
+        ],
+        [
+          4.8,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.4
+        ],
+        [
+          5.0,
+          "mia",
+          "say",
+          "Bố!… Mía…",
+          "Daddy!… I'm…"
+        ],
+        [
+          6.6,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          6.7,
+          "mia",
+          "say",
+          "Mía GIẬN RỒI!",
+          "I'M MAD!"
+        ],
+        [
+          8.5,
+          "mia",
+          "set",
+          {
+            "eyes": "closed",
+            "mood": "flat"
+          }
+        ],
+        [
+          8.6,
+          "mia",
+          "say",
+          "Hít… thở… một, hai, ba.",
+          "Breathe in… out… one, two, three."
+        ],
+        [
+          11.3,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "pose": "stand"
+          }
+        ],
+        [
+          11.4,
+          "mia",
+          "say",
+          "Bố xây lại cho Mía đi!",
+          "Daddy, build it again for me!"
+        ],
+        [
+          13.6,
+          "bo",
+          "set",
+          {
+            "sweat": false,
+            "mood": "smile"
+          }
+        ],
+        [
+          13.7,
+          "bo",
+          "say",
+          "Dạ! Bố xin lỗi. Bố xây liền.",
+          "Yes ma'am! Sorry. Building right now."
+        ],
+        [
+          16.4,
+          "noc",
+          "enter",
+          190,
+          0.8
+        ],
+        [
+          17.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          17.1,
+          "mia",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          17.2,
+          "mia",
+          "say",
+          "Nóc ơi, lại đây. Mía hông đánh đâu.",
+          "Nóc, come here. I won't hit."
+        ],
+        [
+          20.0,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          20.2,
+          "fx",
+          "hearts",
+          "mia",
+          1.8
+        ]
+      ]
+    }
+  ]
+}

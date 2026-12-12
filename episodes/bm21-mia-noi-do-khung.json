@@ -1,0 +1,449 @@
+{
+  "id": "bm21-mia-noi-do-khung",
+  "series": "bo-hay-me",
+  "title": "Mía nói \"đồ khùng\"",
+  "caption": "Con đi học về, buột miệng một câu chưa hay. Bố bật cười, thì con nói hoài để Bố cười nữa 😅 Mẹ la, thì con hết nói trước mặt Mẹ… mà nói lén với Nóc. Con nói tục lần đầu, nhà bạn cười hay la? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
+  "question": "Con nói tục lần đầu, nhà bạn cười hay la? 👇",
+  "scenes": [
+    {
+      "set": "living",
+      "night": true,
+      "length": 21,
+      "toys": [
+        {
+          "item": "blocks",
+          "x": 640
+        }
+      ],
+      "cast": {
+        "mia": {
+          "x": 450,
+          "face": 1,
+          "mood": "flat"
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1
+        },
+        "bo": {
+          "x": 200,
+          "face": 1
+        },
+        "me": {
+          "x": -250,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "noc",
+          "run",
+          680,
+          0.6
+        ],
+        [
+          0.6,
+          "toys",
+          "mess",
+          0
+        ],
+        [
+          1.4,
+          "noc",
+          "run",
+          1300,
+          0.6
+        ],
+        [
+          0.6,
+          "sfx",
+          "thud"
+        ],
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.2
+        ],
+        [
+          0.7,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "shock"
+          }
+        ],
+        [
+          0.8,
+          "mia",
+          "say",
+          "Nóc! Đồ khùng!",
+          "Nóc! You dummy!"
+        ],
+        [
+          2.6,
+          "bo",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          2.6,
+          "fx",
+          "mark",
+          "bo",
+          "!?",
+          1.0
+        ],
+        [
+          3.6,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          3.6,
+          "bo",
+          "laugh",
+          1.6
+        ],
+        [
+          5.4,
+          "bo",
+          "say",
+          "Ha… con học đâu vậy?",
+          "Ha… where'd you learn that?"
+        ],
+        [
+          7.6,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          7.6,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin",
+            "pose": "stand"
+          }
+        ],
+        [
+          7.7,
+          "mia",
+          "say",
+          "Bạn Tũn nói! Bố cười kìa!",
+          "Tũn says it! Daddy laughed!"
+        ],
+        [
+          9.9,
+          "mia",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          10.0,
+          "mia",
+          "say",
+          "Bố đồ khùng! Bố đồ khùng!",
+          "Daddy's a dummy! Daddy's a dummy!"
+        ],
+        [
+          12.4,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          13.8,
+          "me",
+          "walk",
+          690,
+          1.4
+        ],
+        [
+          14.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          14.1,
+          "mia",
+          "say",
+          "Mẹ ơi! Mẹ đồ khùng!",
+          "Mommy! You're a dummy!"
+        ],
+        [
+          16.2,
+          "me",
+          "set",
+          {
+            "brow": 1,
+            "mood": "flat"
+          }
+        ],
+        [
+          16.2,
+          "camera",
+          "zoom",
+          "me",
+          1.6,
+          1.4
+        ],
+        [
+          16.3,
+          "bo",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat",
+            "sweat": true
+          }
+        ],
+        [
+          17.8,
+          "me",
+          "face",
+          -1
+        ],
+        [
+          17.9,
+          "me",
+          "say",
+          "Anh cười, giờ con nói ai cũng được.",
+          "You laughed, now she says it to everyone."
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": true,
+      "length": 27,
+      "toys": [
+        {
+          "item": "blocks",
+          "x": 640
+        }
+      ],
+      "cast": {
+        "bo": {
+          "x": 200,
+          "face": 1,
+          "mood": "flat"
+        },
+        "mia": {
+          "x": 450,
+          "face": 1
+        },
+        "me": {
+          "x": 690,
+          "face": -1,
+          "brow": 1
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "me",
+          "say",
+          "Mía! Nói vậy là hư! Mẹ buồn đó!",
+          "Mía! That's naughty! It makes me sad!"
+        ],
+        [
+          2.6,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          2.6,
+          "mia",
+          "shake",
+          0.6
+        ],
+        [
+          2.7,
+          "mia",
+          "say",
+          "Hu hu… Mía hông có hư…",
+          "Waah… I'm not naughty…"
+        ],
+        [
+          5.0,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "mood": "sad"
+          }
+        ],
+        [
+          5.1,
+          "me",
+          "say",
+          "Con giận thì nói: Mía giận rồi!",
+          "When you're mad, say: I'm mad!"
+        ],
+        [
+          7.8,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          7.9,
+          "mia",
+          "say",
+          "Dạ… Mía hông nói nữa.",
+          "Okay… I won't say it."
+        ],
+        [
+          10.0,
+          "me",
+          "walk",
+          1300,
+          1.2
+        ],
+        [
+          10.6,
+          "noc",
+          "enter",
+          680,
+          0.8
+        ],
+        [
+          11.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          11.7,
+          "mia",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "smile"
+          }
+        ],
+        [
+          11.8,
+          "mia",
+          "say",
+          "Nóc ơi… nhỏ nhỏ thôi nha…",
+          "Nóc… quietly, okay…"
+        ],
+        [
+          14.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          14.1,
+          "mia",
+          "say",
+          "Đồ khùng… hí hí.",
+          "Dummy… hee hee."
+        ],
+        [
+          16.0,
+          "noc",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          16.0,
+          "noc",
+          "face",
+          1
+        ],
+        [
+          16.4,
+          "bo",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          16.4,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          1.0
+        ],
+        [
+          17.6,
+          "me",
+          "enter",
+          900,
+          0.8
+        ],
+        [
+          18.6,
+          "bo",
+          "say",
+          "Em la, giờ con nói lén.",
+          "You scolded, now she says it in secret."
+        ],
+        [
+          21.0,
+          "me",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          21.1,
+          "me",
+          "say",
+          "Còn anh cười, con nói lớn.",
+          "And you laughed, so she said it out loud."
+        ],
+        [
+          23.6,
+          "bo",
+          "set",
+          {
+            "pose": "shrug"
+          }
+        ],
+        [
+          23.7,
+          "bo",
+          "say",
+          "Vậy… lần sau mình làm sao?",
+          "So… what do we do next time?"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "id": "fn21-bac-si-mia",
+  "series": "funny",
+  "title": "Bác sĩ Mía",
+  "caption": "Đi khám bệnh về, con học bác sĩ y chang: há miệng, nói A, ăn ít kẹo… Tới lượt Bố khám thì lòi ra luôn ly trà sữa Bố giấu 😅 Bé nhà bạn hay học ai nói nhất? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #nuoicon",
+  "question": "Bé nhà bạn hay học ai nói nhất? 👇",
+  "audit_ok": {
+    "candy": "Mía only repeats the doctor's advice (eat less candy); there is no candy in this scene on purpose"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": true,
+      "length": 44,
+      "cast": {
+        "mia": {
+          "x": 450,
+          "face": 1,
+          "hold": "spoon",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 680,
+          "face": -1,
+          "sit": true
+        },
+        "bo": {
+          "x": 200,
+          "face": 1
+        },
+        "me": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Nóc! Há miệng ra! Nói A!",
+          "Nóc! Open wide! Say Ahh!"
+        ],
+        [
+          2.5,
+          "noc",
+          "set",
+          {
+            "sit": false,
+            "eyes": "shock"
+          }
+        ],
+        [
+          2.6,
+          "noc",
+          "run",
+          1300,
+          0.7
+        ],
+        [
+          2.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          3.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          3.5,
+          "mia",
+          "say",
+          "Nóc sợ bác sĩ giống Mía hồi sáng!",
+          "Nóc's scared of doctors like me this morning!"
+        ],
+        [
+          6.6,
+          "mia",
+          "say",
+          "Tới Bố. Bố há miệng ra.",
+          "Your turn, Daddy. Open wide."
+        ],
+        [
+          8.6,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          8.7,
+          "bo",
+          "say",
+          "Dạ thưa bác sĩ. Aaa…",
+          "Yes, doctor. Ahh…"
+        ],
+        [
+          10.6,
+          "mia",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          10.7,
+          "mia",
+          "say",
+          "Bác sĩ nói: ăn ít kẹo.",
+          "Doctor says: eat less candy."
+        ],
+        [
+          12.8,
+          "mia",
+          "set",
+          {
+            "pose": "hold"
+          }
+        ],
+        [
+          12.9,
+          "mia",
+          "say",
+          "Bố thì… uống ít trà sữa!",
+          "And Daddy… drink less milk tea!"
+        ],
+        [
+          15.2,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat",
+            "sweat": true
+          }
+        ],
+        [
+          15.2,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          1.0
+        ],
+        [
+          15.3,
+          "camera",
+          "zoom",
+          "bo",
+          1.6,
+          1.2
+        ],
+        [
+          16.4,
+          "me",
+          "walk",
+          690,
+          1.2
+        ],
+        [
+          17.0,
+          "me",
+          "say",
+          "Trà sữa nào vậy con?",
+          "What milk tea, sweetie?"
+        ],
+        [
+          19.2,
+          "bo",
+          "say",
+          "Bác sĩ… nói đại thôi em.",
+          "The doctor… is just making things up."
+        ],
+        [
+          21.4,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          21.5,
+          "mia",
+          "say",
+          "Trà sữa Bố uống lúc đón Mía á!",
+          "The milk tea Daddy drinks when he picks me up!"
+        ],
+        [
+          24.2,
+          "mia",
+          "say",
+          "Bố nói: Đừng nói Mẹ nha.",
+          "Daddy said: Don't tell Mommy."
+        ],
+        [
+          26.4,
+          "me",
+          "set",
+          {
+            "brow": 1
+          }
+        ],
+        [
+          26.4,
+          "camera",
+          "zoom",
+          "me",
+          1.6,
+          1.4
+        ],
+        [
+          28.0,
+          "bo",
+          "set",
+          {
+            "pose": "shrug"
+          }
+        ],
+        [
+          28.1,
+          "bo",
+          "say",
+          "Ly nhỏ thôi… ít đường mà.",
+          "Just a small cup… less sugar."
+        ],
+        [
+          30.4,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          30.5,
+          "me",
+          "say",
+          "Ngày nào cũng ly nhỏ hả anh?",
+          "A small cup every day?"
+        ],
+        [
+          32.8,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          32.9,
+          "mia",
+          "set",
+          {
+            "pose": "raise",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          33.0,
+          "mia",
+          "say",
+          "Bố! Há miệng ra! Khám lại!",
+          "Daddy! Open wide! Check-up again!"
+        ],
+        [
+          35.4,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          35.5,
+          "me",
+          "say",
+          "Khám kỹ nha bác sĩ. Khám luôn cái ví.",
+          "Check him well, doctor. Check his wallet too."
+        ],
+        [
+          38.6,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "mood": "flat"
+          }
+        ],
+        [
+          38.7,
+          "bo",
+          "say",
+          "Aaa…",
+          "Ahh…"
+        ],
+        [
+          40.2,
+          "mia",
+          "laugh",
+          1.4
+        ]
+      ]
+    }
+  ]
+}

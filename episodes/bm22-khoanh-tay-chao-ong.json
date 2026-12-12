@@ -1,0 +1,415 @@
+{
+  "id": "bm22-khoanh-tay-chao-ong",
+  "series": "bo-hay-me",
+  "title": "Khoanh tay chào Ông",
+  "caption": "Ông Ngoại tới chơi, con mắc cỡ trốn sau lưng Mẹ. Bố nhắc \"chào Ông đi con\" lần một, lần hai, lần ba… con càng trốn kỹ 😅 Mẹ để con từ từ, thì Ông lại tưởng cháu hư. Con mắc cỡ hông chịu chào, nhà bạn nhắc hay chờ? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #ongbachaucon",
+  "question": "Con mắc cỡ hông chịu chào, nhà bạn nhắc hay chờ? 👇",
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 27,
+      "cast": {
+        "mia": {
+          "x": 880,
+          "face": -1,
+          "eyes": "shock",
+          "mood": "flat"
+        },
+        "me": {
+          "x": 650,
+          "face": -1
+        },
+        "bo": {
+          "x": 420,
+          "face": 1
+        },
+        "ong": {
+          "x": -250,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Ai tới vậy Mẹ?",
+          "Who's coming, Mommy?"
+        ],
+        [
+          0.6,
+          "ong",
+          "walk",
+          190,
+          1.6
+        ],
+        [
+          2.0,
+          "ong",
+          "set",
+          {
+            "pose": "wave"
+          }
+        ],
+        [
+          2.1,
+          "ong",
+          "say",
+          "Cháu Ngoại của Ông đâu rồi?",
+          "Where's Grandpa's grandbaby?"
+        ],
+        [
+          4.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          4.0,
+          "mia",
+          "run",
+          1300,
+          0.5
+        ],
+        [
+          4.6,
+          "ong",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          4.7,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          4.8,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          4.9,
+          "bo",
+          "say",
+          "Mía, khoanh tay chào Ông đi con!",
+          "Mía, fold your arms and greet Grandpa!"
+        ],
+        [
+          7.0,
+          "mia",
+          "walk",
+          880,
+          0.3
+        ],
+        [
+          7.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          7.5,
+          "mia",
+          "shake",
+          0.6
+        ],
+        [
+          7.6,
+          "mia",
+          "say",
+          "Hông… Mía mắc cỡ.",
+          "No… I'm shy."
+        ],
+        [
+          9.4,
+          "mia",
+          "run",
+          1300,
+          0.4
+        ],
+        [
+          9.6,
+          "bo",
+          "say",
+          "Chào Ông đi! Mau lên con!",
+          "Say hi to Grandpa! Hurry!"
+        ],
+        [
+          11.8,
+          "me",
+          "say",
+          "Anh nhắc ba lần rồi đó.",
+          "That's three times now."
+        ],
+        [
+          13.8,
+          "ong",
+          "set",
+          {
+            "mood": "flat",
+            "eyes": "open"
+          }
+        ],
+        [
+          13.9,
+          "ong",
+          "say",
+          "Thôi… hông chào cũng được.",
+          "Never mind… she doesn't have to."
+        ],
+        [
+          16.1,
+          "camera",
+          "zoom",
+          "ong",
+          1.6,
+          1.4
+        ],
+        [
+          17.6,
+          "me",
+          "say",
+          "Ba ơi, để con nó từ từ nha Ba.",
+          "Dad, let her warm up slowly."
+        ],
+        [
+          20.2,
+          "ong",
+          "face",
+          1
+        ],
+        [
+          20.3,
+          "ong",
+          "say",
+          "Hồi nhỏ con gặp ai cũng chào liền mà.",
+          "When you were little, you greeted everyone."
+        ],
+        [
+          23.2,
+          "me",
+          "set",
+          {
+            "sweat": true,
+            "mood": "flat"
+          }
+        ],
+        [
+          23.3,
+          "bo",
+          "set",
+          {
+            "sweat": false
+          }
+        ],
+        [
+          23.4,
+          "bo",
+          "say",
+          "Thấy chưa, Ông buồn rồi.",
+          "See, Grandpa's sad now."
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 27,
+      "cast": {
+        "ong": {
+          "x": 200,
+          "face": 1,
+          "mood": "flat"
+        },
+        "bo": {
+          "x": 900,
+          "face": -1
+        },
+        "me": {
+          "x": 680,
+          "face": -1
+        },
+        "mia": {
+          "x": 1300,
+          "face": -1,
+          "mood": "flat"
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "tiptoe",
+          440,
+          1.6
+        ],
+        [
+          1.8,
+          "mia",
+          "set",
+          {
+            "pose": "hold",
+            "hold": "flower"
+          }
+        ],
+        [
+          2.0,
+          "mia",
+          "say",
+          "Ông ơi… Mía hái bông cho Ông nè.",
+          "Grandpa… I picked a flower for you."
+        ],
+        [
+          4.4,
+          "ong",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          4.4,
+          "fx",
+          "hearts",
+          "ong",
+          1.6
+        ],
+        [
+          4.5,
+          "ong",
+          "say",
+          "Trời ơi, bông của cháu Ông!",
+          "Oh my, a flower from my grandbaby!"
+        ],
+        [
+          6.8,
+          "mia",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          6.8,
+          "ong",
+          "set",
+          {
+            "hold": "flower",
+            "pose": "hold"
+          }
+        ],
+        [
+          7.0,
+          "ong",
+          "laugh",
+          1.4
+        ],
+        [
+          8.6,
+          "bo",
+          "say",
+          "Mía, giờ khoanh tay chào Ông luôn nha!",
+          "Mía, now fold your arms and greet Grandpa!"
+        ],
+        [
+          11.2,
+          "mia",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          11.2,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          11.3,
+          "mia",
+          "run",
+          1300,
+          0.7
+        ],
+        [
+          12.0,
+          "ong",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          12.1,
+          "ong",
+          "say",
+          "Hà… lại trốn nữa rồi.",
+          "Heh… hiding again."
+        ],
+        [
+          14.4,
+          "me",
+          "face",
+          1
+        ],
+        [
+          14.5,
+          "me",
+          "say",
+          "Anh nhắc, con trốn liền.",
+          "You remind her, she hides right away."
+        ],
+        [
+          16.9,
+          "bo",
+          "say",
+          "Còn em chờ, Ông đứng đợi nãy giờ.",
+          "And you wait, Grandpa's been waiting all along."
+        ],
+        [
+          19.6,
+          "me",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          19.6,
+          "bo",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          20.3,
+          "ong",
+          "say",
+          "Thôi, bông cũng là chào rồi.",
+          "Well, a flower is a hello too."
+        ]
+      ]
+    }
+  ]
+}
