@@ -4,6 +4,16 @@
  "title": "Mía hông chịu tắm",
  "caption": "Bảy rưỡi tối, con nhất định hông chịu tắm 🛁 Bố dụ \"mình tắm cho Nóc trước\": con chạy vô liền… rồi tắm cho Nóc bốn mươi phút, còn con ướt đúng cái tay. Mẹ cho con chọn \"xây xong rồi tắm hay tắm rồi xây\": hông khóc, mà Mẹ đứng chờ cái tháp hai mươi phút, chén chưa rửa. Nhà bạn dụ con đi tắm kiểu Bố hay kiểu Mẹ? 👇\n#MiaVaNoc #BoHayMe #hoathinh #daycon #nuoicon",
  "question": "Dụ bé đi tắm: kiểu Bố hay kiểu Mẹ?",
+ "tags": ["bath", "choices", "dog-bath"],
+ "meaning": {
+  "worry": "Con không chịu đi tắm",
+  "mia_does": "không tắm vì đang xây nhà cho con vịt",
+  "why_line": "Tại con được chọn đó.",
+  "pushback_line": "Hông tắm! Mía đang xây nhà cho con vịt!",
+  "answer_line": "Vậy… mình tắm cho Nóc trước nha?",
+  "adult_caused": false,
+  "parent_takeaway": "Dụ con bằng trò chơi thì vui mà lâu; cho con chọn thì chịu mà phải chờ"
+ },
  "scenes": [
   {
    "set": "living",

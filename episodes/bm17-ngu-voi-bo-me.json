@@ -4,6 +4,16 @@
  "title": "Ai trực Mía tối nay?",
  "caption": "Bố cho ngủ chung: một phút là con ngủ, còn Bố ngủ mép giường 😅 Mẹ ngồi canh tới khi con ngủ trong phòng riêng: con quen dần, còn Mẹ mất cả buổi tối 🥱 Cho con ngủ chung hay tập ngủ riêng, nhà bạn chọn cách nào? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
  "question": "Nhà bạn cho con ngủ chung hay tập ngủ riêng?",
+ "tags": ["sleep-alone", "bedtime"],
+ "meaning": {
+  "worry": "Con không chịu ngủ riêng",
+  "mia_does": "đòi ngủ với Mẹ vì phòng tối, sợ Mẹ đi",
+  "why_line": "Mẹ ở đây tới khi con ngủ.",
+  "pushback_line": "Hông! Hông!",
+  "answer_line": "Mẹ ở đây tới khi con ngủ.",
+  "adult_caused": false,
+  "parent_takeaway": "Ngủ chung thì Bố Mẹ đau lưng, tập ngủ riêng thì ngồi chờ lâu"
+ },
  "scenes": [
   {
    "set": "bedroom",

@@ -4,11 +4,21 @@
   "title": "Cô Lan nói…",
   "caption": "Ở nhà Mẹ nói mười lần hông nghe, cô giáo nói một lần là con làm liền 😅 Tới bữa cơm, cả nhà bị \"cô Lan\" quản luôn. Bé nhà bạn nghe lời cô hơn lời Mẹ hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #maugiao",
   "question": "Bé nhà bạn nghe lời cô hơn lời Mẹ hông? 👇",
+  "tags": ["teacher-says", "veggies", "nagging"],
+  "meaning": {
+    "worry": "Con nghe lời cô giáo, ở nhà Mẹ nói hoài con không nghe",
+    "mia_does": "nghe cô vì cô nói một lần, còn Mẹ nói nhiều lần quá",
+    "why_line": "Vậy Mẹ nói một lần thôi nha: ăn rau.",
+    "pushback_line": "Mẹ nói nhiều lần quá.",
+    "answer_line": "Vậy Mẹ nói một lần thôi nha: ăn rau.",
+    "adult_caused": false,
+    "parent_takeaway": "Nói một lần, bình tĩnh và rõ, con dễ nghe hơn là nhắc mười lần"
+  },
   "scenes": [
     {
       "set": "dining",
       "night": true,
-      "length": 36,
+      "length": 49,
       "cast": {
         "me": {
           "x": 220,
@@ -313,6 +323,83 @@
             "mood": "flat",
             "eyes": "open"
           }
+        ],
+        [
+          34.2,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "mood": "smile"
+          }
+        ],
+        [
+          34.4,
+          "me",
+          "say",
+          "Vậy Mẹ nói một lần thôi nha: ăn rau.",
+          "Okay, I'll say it once: eat your veggies."
+        ],
+        [
+          37.2,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          37.3,
+          "mia",
+          "say",
+          "…Một lần thiệt hả?",
+          "…Really just once?"
+        ],
+        [
+          39.2,
+          "mia",
+          "eat",
+          1.6
+        ],
+        [
+          41.0,
+          "mia",
+          "say",
+          "Dạ… Mía ăn một cọng.",
+          "Okay… I'll eat one piece."
+        ],
+        [
+          43.2,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          43.2,
+          "fx",
+          "hearts",
+          "me",
+          1.5
+        ],
+        [
+          43.6,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "smile"
+          }
+        ],
+        [
+          43.7,
+          "bo",
+          "say",
+          "Vậy em cũng nói anh một lần thôi nha.",
+          "So you'll tell me just once too, okay?"
         ]
       ]
     }

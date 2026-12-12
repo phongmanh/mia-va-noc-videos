@@ -2,7 +2,7 @@
  "id": "fn17-dang-tren-duong-toi",
  "series": "funny",
  "title": "Đang trên đường tới!",
- "caption": "Mẹ nói với bạn: \"Em đang trên đường tới!\" (dù chưa thay đồ 😅). Mười phút sau, Mía dùng y chang câu đó với cả nhà 😂 Con nít học từng chữ mình nói đó nha. Câu \"cửa miệng\" nào của bạn bị con học lại? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #conbatchuoc",
+ "caption": "Mẹ nói với bạn: \"Em đang trên đường tới!\" (dù chưa thay đồ 😅). Mười phút sau, Mía dùng y chang câu đó với cả nhà 😂 Con nít học từng chữ mình nói, học luôn cả cách mình sửa sai. Câu \"cửa miệng\" nào của bạn bị con học lại? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #conbatchuoc",
  "question": "Câu nào của bạn bị con học lại?",
  "scenes": [
   {
@@ -141,7 +141,7 @@
   {
    "set": "garden",
    "night": false,
-   "length": 38,
+   "length": 57,
    "cast": {
     "me": {
      "x": 220,
@@ -347,9 +347,12 @@
     [
      20.2,
      "me",
-     "run",
-     -250,
-     0.9
+     "set",
+     {
+      "pose": "stand",
+      "hold": null,
+      "sweat": false
+     }
     ],
     [
      21.4,
@@ -372,7 +375,125 @@
      "Yep. On her way… to the closet."
     ],
     [
-     26.8,
+     26.5,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     26.5,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     26.6,
+     "mia",
+     "say",
+     "Mẹ nói hông thật hả Mẹ?",
+     "Mommy, you didn't say the truth?"
+    ],
+    [
+     28.8,
+     "camera",
+     "zoom",
+     "me",
+     1.6,
+     1.0
+    ],
+    [
+     28.9,
+     "me",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "flat",
+      "brow": 0.0
+     }
+    ],
+    [
+     29.0,
+     "me",
+     "say",
+     "Ừ… Mẹ nói hông thật. Mẹ sai.",
+     "Yes… I didn't tell the truth. I was wrong."
+    ],
+    [
+     31.5,
+     "mia",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "smile"
+     }
+    ],
+    [
+     31.6,
+     "mia",
+     "say",
+     "Mà Mẹ nói cho người ta yên tâm mà!",
+     "But you said it's so people don't worry!"
+    ],
+    [
+     34.4,
+     "me",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     34.5,
+     "me",
+     "say",
+     "Cô Lan tưởng Mẹ sắp tới, đứng ngoài nắng chờ đó con.",
+     "Lan thinks I'm almost there, so she's waiting in the sun."
+    ],
+    [
+     38.3,
+     "me",
+     "say",
+     "Nói thật thì cô Lan khỏi đứng chờ.",
+     "If I tell the truth, she doesn't have to stand and wait."
+    ],
+    [
+     41.0,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     41.2,
+     "me",
+     "set",
+     {
+      "pose": "hold",
+      "hold": "phone"
+     }
+    ],
+    [
+     41.4,
+     "me",
+     "say",
+     "Dạ chị, em mới thay đồ. Mười lăm phút nữa em tới nha.",
+     "Hi, I'm only just dressing. I'll be there in fifteen minutes."
+    ],
+    [
+     45.4,
+     "me",
+     "run",
+     -250,
+     0.9
+    ],
+    [
+     45.8,
      "bo",
      "set",
      {
@@ -381,14 +502,20 @@
      }
     ],
     [
-     26.9,
+     45.9,
      "bo",
      "say",
      "Còn con?",
      "And you?"
     ],
     [
-     28.0,
+     47.0,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     47.0,
      "mia",
      "set",
      {
@@ -397,34 +524,34 @@
      }
     ],
     [
-     28.1,
+     47.1,
      "mia",
      "say",
-     "Mía tới thiệt nè!",
-     "I'm really coming!"
+     "Mía tới thiệt nè! Hông nói xạo!",
+     "I'm really coming! No fibbing!"
     ],
     [
-     29.6,
+     49.4,
      "mia",
      "run",
      1350,
      1.0
     ],
     [
-     31.0,
+     50.8,
      "bo",
      "face",
      -1
     ],
     [
-     31.1,
+     50.9,
      "bo",
      "say",
      "Nóc! Vô nhà!",
      "Nóc! Inside!"
     ],
     [
-     32.6,
+     52.4,
      "noc",
      "set",
      {
@@ -433,7 +560,7 @@
      }
     ],
     [
-     33.4,
+     53.2,
      "bo",
      "set",
      {
@@ -442,7 +569,7 @@
      }
     ],
     [
-     33.5,
+     53.3,
      "bo",
      "say",
      "Nóc cũng đang trên đường tới hả?",
@@ -450,5 +577,20 @@
     ]
    ]
   }
- ]
+ ],
+ "tags": [
+  "white-lie",
+  "copying-parent",
+  "phone-call"
+ ],
+ "meaning": {
+  "worry": "Con học y chang câu nói dối nhỏ của Bố Mẹ",
+  "mia_does": "nói 'đang trên đường tới' mà đứng yên, vì Mẹ vừa nói vậy và Mẹ nói là để người ta yên tâm",
+  "why_line": "Cô Lan tưởng Mẹ sắp tới, đứng ngoài nắng chờ đó con.",
+  "pushback_line": "Mà Mẹ nói cho người ta yên tâm mà!",
+  "answer_line": "Nói thật thì cô Lan khỏi đứng chờ.",
+  "adult_caused": true,
+  "adult_owns_line": "Ừ… Mẹ nói hông thật. Mẹ sai.",
+  "parent_takeaway": "Con học cả câu nói dối nhỏ của mình; khi bị con bắt gặp, nhận sai và sửa trước mặt con"
+ }
 }

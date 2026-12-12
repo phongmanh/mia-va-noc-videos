@@ -4,6 +4,16 @@
  "title": "Mía kể chuyện nhà ở lớp",
  "caption": "Cô giáo gọi điện: \"Hôm nay Mía kể chuyện nhà mình cho cả lớp nghe…\" 😳 Trẻ 3 tuổi chưa biết chuyện nào kể được, chuyện nào làm người nhà mắc cỡ. Đừng la, nhắc con nhớ lại lúc con mắc cỡ là con hiểu liền. Bé nhà bạn từng \"kể\" gì ở lớp chưa? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #quyden",
  "question": "Bé nhà bạn từng \"kể\" gì ở lớp?",
+ "tags": ["family-story", "school", "bo-money"],
+ "meaning": {
+  "worry": "Con kể chuyện nhà cho cả lớp nghe",
+  "mia_does": "kể chuyện Bố vì cả lớp cười, con thấy vui",
+  "why_line": "Hồi con tè dầm, Mẹ có kể cả lớp hông?",
+  "pushback_line": "Mà vui mà! Cả lớp cười quá trời!",
+  "answer_line": "Đó. Chuyện làm người nhà mắc cỡ, mình giữ trong nhà.",
+  "adult_caused": false,
+  "parent_takeaway": "Chuyện làm người nhà mắc cỡ thì giữ trong nhà; chuyện vui thì kể"
+ },
  "scenes": [
   {
    "set": "garden",

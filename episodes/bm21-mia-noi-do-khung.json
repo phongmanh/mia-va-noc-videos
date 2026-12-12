@@ -2,8 +2,26 @@
   "id": "bm21-mia-noi-do-khung",
   "series": "bo-hay-me",
   "title": "Mía nói \"đồ khùng\"",
-  "caption": "Con đi học về, buột miệng một câu chưa hay. Bố bật cười, thì con nói hoài để Bố cười nữa 😅 Mẹ la, thì con hết nói trước mặt Mẹ… mà nói lén với Nóc. Con nói tục lần đầu, nhà bạn cười hay la? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
+  "caption": "Con đi học về, buột miệng một câu chưa hay. Bố bật cười, thì con nói hoài để Bố cười nữa 😅 Mẹ la, thì con hết nói trước mặt Mẹ… mà nói lén với Nóc. Có một điều giúp được: cho con thấy người nghe buồn, rồi nói ngắn \"nhà mình hông nói chữ đó\". Con nói tục lần đầu, nhà bạn cười hay la? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
   "question": "Con nói tục lần đầu, nhà bạn cười hay la? 👇",
+  "tags": [
+    "bad-word",
+    "bo-laughs",
+    "school-friend"
+  ],
+  "meaning": {
+    "worry": "Con nói câu chưa hay lần đầu, không biết nên cười hay la",
+    "mia_does": "nói 'đồ khùng' vì học bạn Tũn, rồi nói nữa vì Bố cười",
+    "why_line": "Ai nói con 'đồ khùng', con thấy sao?",
+    "pushback_line": "Mà Bố cười mà! Bố thích mà!",
+    "answer_line": "Bố cười, mà Nóc đâu có cười.",
+    "adult_caused": true,
+    "adult_owns_line": "Bố cười là Bố sai.",
+    "bad_behavior": [
+      "đồ khùng"
+    ],
+    "parent_takeaway": "Cười thì con nói hoài, la thì con nói lén; cho con thấy người nghe buồn mới là lý do con hiểu"
+  },
   "scenes": [
     {
       "set": "living",
@@ -157,8 +175,8 @@
           10.0,
           "mia",
           "say",
-          "Bố đồ khùng! Bố đồ khùng!",
-          "Daddy's a dummy! Daddy's a dummy!"
+          "Bố cười nữa đi! Đồ… đồ…!",
+          "Laugh again, Daddy! Dum… dum…!"
         ],
         [
           12.4,
@@ -183,8 +201,8 @@
           14.1,
           "mia",
           "say",
-          "Mẹ ơi! Mẹ đồ khùng!",
-          "Mommy! You're a dummy!"
+          "Mẹ ơi! Mía nói cái này, Bố cười quá trời!",
+          "Mommy! I said a thing and Daddy laughed so much!"
         ],
         [
           16.2,
@@ -223,15 +241,15 @@
           17.9,
           "me",
           "say",
-          "Anh cười, giờ con nói ai cũng được.",
-          "You laughed, now she says it to everyone."
+          "Anh cười, giờ con nói hoài cho anh cười.",
+          "You laughed, now she'll keep saying it to make you laugh."
         ]
       ]
     },
     {
       "set": "living",
       "night": true,
-      "length": 27,
+      "length": 42,
       "toys": [
         {
           "item": "blocks",
@@ -284,11 +302,26 @@
           2.7,
           "mia",
           "say",
-          "Hu hu… Mía hông có hư…",
-          "Waah… I'm not naughty…"
+          "Hu hu… Mà Bố cười mà! Bố thích mà!",
+          "Waah… But Daddy laughed! He liked it!"
         ],
         [
           5.0,
+          "noc",
+          "enter",
+          910,
+          1.2
+        ],
+        [
+          5.2,
+          "noc",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          5.4,
           "me",
           "set",
           {
@@ -297,14 +330,20 @@
           }
         ],
         [
-          5.1,
+          5.5,
           "me",
           "say",
-          "Con giận thì nói: Mía giận rồi!",
-          "When you're mad, say: I'm mad!"
+          "Bố cười, mà Nóc đâu có cười. Con coi Nóc nè.",
+          "Daddy laughed, but Nóc didn't. Look at Nóc."
         ],
         [
-          7.8,
+          8.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          8.6,
           "mia",
           "set",
           {
@@ -312,34 +351,54 @@
           }
         ],
         [
-          7.9,
+          8.8,
+          "me",
+          "say",
+          "Ai nói con 'đồ khùng', con thấy sao?",
+          "If someone called you 'dummy', how would you feel?"
+        ],
+        [
+          11.6,
+          "mia",
+          "say",
+          "Mía buồn… giống Nóc.",
+          "Sad… like Nóc."
+        ],
+        [
+          13.8,
+          "me",
+          "say",
+          "Nên nhà mình hông nói chữ đó. Giận Nóc thì nói: Mía giận rồi!",
+          "So we don't say that word. Mad at Nóc? Say: I'm mad!"
+        ],
+        [
+          17.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          17.5,
           "mia",
           "say",
           "Dạ… Mía hông nói nữa.",
           "Okay… I won't say it."
         ],
         [
-          10.0,
+          19.6,
           "me",
           "walk",
-          1300,
+          1400,
           1.2
         ],
         [
-          10.6,
-          "noc",
-          "enter",
-          680,
-          0.8
-        ],
-        [
-          11.6,
+          20.4,
           "mia",
           "face",
           1
         ],
         [
-          11.7,
+          20.4,
           "mia",
           "set",
           {
@@ -348,14 +407,21 @@
           }
         ],
         [
-          11.8,
+          20.5,
+          "mia",
+          "walk",
+          690,
+          0.8
+        ],
+        [
+          21.4,
           "mia",
           "say",
           "Nóc ơi… nhỏ nhỏ thôi nha…",
           "Nóc… quietly, okay…"
         ],
         [
-          14.0,
+          23.6,
           "camera",
           "zoom",
           "mia",
@@ -363,14 +429,20 @@
           1.6
         ],
         [
-          14.1,
+          23.7,
           "mia",
           "say",
           "Đồ khùng… hí hí.",
           "Dummy… hee hee."
         ],
         [
-          16.0,
+          25.6,
+          "noc",
+          "face",
+          1
+        ],
+        [
+          25.6,
           "noc",
           "set",
           {
@@ -378,13 +450,23 @@
           }
         ],
         [
-          16.0,
-          "noc",
-          "face",
-          1
+          26.4,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "sad"
+          }
         ],
         [
-          16.4,
+          26.5,
+          "mia",
+          "say",
+          "Ủa… Nóc buồn thiệt hả? Mía xin lỗi Nóc.",
+          "Oh… Nóc, are you really sad? I'm sorry, Nóc."
+        ],
+        [
+          29.6,
           "bo",
           "set",
           {
@@ -392,7 +474,7 @@
           }
         ],
         [
-          16.4,
+          29.6,
           "fx",
           "mark",
           "bo",
@@ -400,21 +482,21 @@
           1.0
         ],
         [
-          17.6,
+          30.0,
           "me",
           "enter",
-          900,
+          445,
           0.8
         ],
         [
-          18.6,
+          31.0,
           "bo",
           "say",
-          "Em la, giờ con nói lén.",
-          "You scolded, now she says it in secret."
+          "Bố cười là Bố sai. Mà em la, giờ con nói lén.",
+          "I was wrong to laugh. But you scolded, and now she says it in secret."
         ],
         [
-          21.0,
+          35.4,
           "me",
           "set",
           {
@@ -422,14 +504,14 @@
           }
         ],
         [
-          21.1,
+          35.5,
           "me",
           "say",
           "Còn anh cười, con nói lớn.",
-          "And you laughed, so she said it out loud."
+          "And when you laughed, she said it out loud."
         ],
         [
-          23.6,
+          38.0,
           "bo",
           "set",
           {
@@ -437,7 +519,7 @@
           }
         ],
         [
-          23.7,
+          38.1,
           "bo",
           "say",
           "Vậy… lần sau mình làm sao?",

@@ -20,6 +20,10 @@ from . import voice
 FPS, W, H, SR = 30, 1080, 1920, 48000
 END_CARD = 3.5
 ACTORS = ("bo", "me", "mia", "noc", "ba", "ong")
+ADULTS = ("bo", "me", "ba", "ong")
+# the "meaning" block every episode carries (see episodes/README.md, audit step 3)
+MEANING_TEXT = ("worry", "mia_does", "why_line", "pushback_line", "answer_line", "parent_takeaway")
+BAD_WORDS = ["đồ khùng", "đồ ngốc", "đồ điên", "đồ quỷ"]
 NAMES = {"me": ("Mẹ Heo", "#3FA36B"), "mia": ("Mía", "#FF5C9A"), "bo": ("Bố Ỉn", "#3D6FE0"), "noc": ("Nóc", "#A86B3C"),
          "ba": ("Bà Ngoại", "#A4507F"), "ong": ("Ông Ngoại", "#8C6A4A")}
 SERIES = {
@@ -273,6 +277,74 @@ class Episode:
                         if dur >= SLEEP_MIN and sc.get("set") not in BEDS:
                             out.append(f"scene {si + 1}: {ev[1]} sleeps {dur:g}s in the {sc.get('set')}, where "
                                        f"there is no bed or sofa (use set bedroom or living)")
+        return out + self.meaning_audit()
+
+    def spoken(self):
+        """Spoken lines in story order: [(scene_no, who, text)]."""
+        out = []
+        for si, sc in enumerate(self.scenes):
+            evs = [e for e in sc.get("events", []) if len(e) >= 4 and e[2] == "say" and e[1] in ACTORS]
+            for e in sorted(evs, key=lambda e: e[0]):
+                out.append((si + 1, e[1], str(e[3])))
+        return out
+
+    def meaning_audit(self):
+        """Meaning, not only pictures (Liam, 12 Dec 2026). Every episode carries a "meaning" block that quotes
+        its own lines; this checks that those lines are really in the script, said by the right person, in the
+        right order. It can't judge whether a reason is TRUE (the second reader does that), but it stops a
+        script that has no reason, no push-back from Mía, or an adult who never owns their part."""
+        import re
+        m = self.d.get("meaning")
+        if not isinstance(m, dict):
+            return ["meaning: no \"meaning\" block. Add worry, mia_does, why_line, pushback_line, answer_line, "
+                    "adult_caused, parent_takeaway (see episodes/README.md, step 3)"]
+        out = []
+        for k in MEANING_TEXT:
+            if not str(m.get(k, "")).strip():
+                out.append(f"meaning: \"{k}\" is missing or empty")
+        if not isinstance(m.get("adult_caused"), bool):
+            out.append("meaning: \"adult_caused\" must be true or false (did an adult start or model the "
+                       "thing Mía gets wrong? e.g. asked her to hide something, lied, laughed, used the phone)")
+        lines = self.spoken()
+
+        def norm(t):
+            return re.sub(r"[\s.,!?…:;\"'“”]+", " ", str(t).lower()).strip()
+
+        def find(key, who):
+            q = norm(m.get(key, ""))
+            if not q:
+                return None
+            for i, (sn, w, text) in enumerate(lines):
+                if q in norm(text):
+                    if w not in who:
+                        out.append(f"meaning: {key} \"{m[key]}\" is said by {w} (scene {sn}); "
+                                   f"it must be said by {' / '.join(who)}")
+                    return i
+            out.append(f"meaning: {key} \"{m[key]}\" is not a line in the script (quote the spoken words exactly)")
+            return None
+
+        why = find("why_line", ADULTS)
+        push = find("pushback_line", ("mia",))
+        ans = find("answer_line", ADULTS)
+        if push is not None and ans is not None and ans <= push:
+            out.append("meaning: answer_line comes before pushback_line; the parent must answer Mía's objection "
+                       "after she says it")
+        if why is not None and why == len(lines) - 1 and self.series != "bo-hay-me":
+            out.append("meaning: why_line is the very last line; let the meaning land, then show Mía using it")
+        secret_rx = r"đừng (nói|kể)( cho)? (mẹ|bố|ba|má)|hông cho (mẹ|bố) biết|giấu (mẹ|bố)"
+        hide = [(sn, w, t) for sn, w, t in lines if w in ADULTS and re.search(secret_rx, t.lower())]
+        if hide and m.get("adult_caused") is False:
+            sn, w, t = hide[0]
+            out.append(f"meaning: {w} says \"{t}\" (scene {sn}), so an adult asked Mía to keep something from a "
+                       "parent; set adult_caused true and add adult_owns_line")
+        if m.get("adult_caused") is True:
+            find("adult_owns_line", ADULTS)
+        # show the fix more than the mistake (Cingel et al. 2019: long bad behaviour + short fix = kids copy it)
+        bad = [str(b).lower() for b in m.get("bad_behavior", [])] + BAD_WORDS
+        for b in bad:
+            n = sum(1 for _, w, t in lines if w == "mia" and b in t.lower())
+            if n > 2:
+                out.append(f"meaning: Mía says \"{b}\" {n} times; show the bad behaviour at most twice")
         return out
 
     def check(self, with_voice=True):

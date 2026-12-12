@@ -5,6 +5,16 @@
  "lesson": "Put toys back in the box after playing, so nothing gets lost and nobody trips at night. At 3, tidy together, one toy at a time, and let the child choose which one first.",
  "caption": "\"Mai chơi tiếp mà!\" — tối đó cả nhà đi kiếm cuốn truyện trong đống đồ chơi, Bố còn đạp trúng khối gỗ 🧸 Bé 3 tuổi chưa tự dọn hết được: dọn cùng con, từng món, cho con chọn món nào trước. Bé nhà bạn có chịu cất đồ chơi hông? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #nuoicon",
  "question": "Bé nhà bạn có chịu cất đồ chơi hông?",
+ "tags": ["tidy-up", "toys", "bedtime"],
+ "meaning": {
+  "worry": "Con chơi xong không chịu cất đồ chơi",
+  "mia_does": "không cất vì mệt và mai còn chơi tiếp",
+  "why_line": "Đồ chơi để bừa: mất đồ, Bố còn vấp.",
+  "pushback_line": "Nhưng dọn mệt lắm…",
+  "answer_line": "Mình dọn chung. Con cất vịt hay xe trước?",
+  "adult_caused": false,
+  "parent_takeaway": "Bé 3 tuổi dọn cùng Bố Mẹ, được chọn món cất trước"
+ },
  "scenes": [
   {
    "set": "living",

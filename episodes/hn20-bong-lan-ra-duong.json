@@ -5,6 +5,16 @@
   "lesson": "When your ball rolls into the street, stop and call a grown-up — don't run after it",
   "caption": "Trái bóng lăn ra hẻm, con chạy theo trước khi kịp nghĩ… Xe máy chạy ngoài đường khó thấy một bé 3 tuổi. Dạy bé: bóng lăn ra đường thì đứng lại, gọi người lớn. Bé nhà bạn đã biết điều này chưa? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #antoanchobe",
   "question": "Bé nhà bạn đã biết điều này chưa? 👇",
+  "tags": ["street-safety", "ball", "danger"],
+  "meaning": {
+    "worry": "Con chạy theo bóng ra hẻm có xe máy",
+    "mia_does": "chạy theo bóng vì mắt chỉ nhìn bóng, và tin mình chạy nhanh",
+    "why_line": "Con nhỏ xíu. Người chạy xe hông thấy con.",
+    "pushback_line": "Mía chạy nhanh lắm mà! Lượm liền!",
+    "answer_line": "Đó. Mắt con chỉ nhìn bóng thôi.",
+    "adult_caused": false,
+    "parent_takeaway": "Bé 3 tuổi chưa tự canh xe được: dạy con đứng lại và gọi người lớn, người lớn nhìn xe"
+  },
   "scenes": [
     {
       "set": "garden",
@@ -446,8 +456,8 @@
           12.0,
           "mia",
           "say",
-          "Nhìn trái… nhìn phải… Bố coi xe nha!",
-          "Look left… look right… watch for bikes, Daddy!"
+          "Bố nhìn xe nha! Mía đứng yên!",
+          "Watch for bikes, Daddy! I'm staying still!"
         ],
         [
           15.6,
@@ -485,8 +495,8 @@
           18.9,
           "mia",
           "say",
-          "Mà… Mía chạy tới cổng một chút.",
-          "But… I ran to the gate a little."
+          "Mà… Mía lỡ chạy tới cổng rồi mới nhớ.",
+          "But… I ran to the gate before I remembered."
         ],
         [
           21.4,
@@ -500,8 +510,8 @@
           21.5,
           "bo",
           "say",
-          "Lần sau đứng xa cổng hơn nha.",
-          "Next time stay further from the gate."
+          "Lần sau bóng lăn là đứng lại liền nha.",
+          "Next time, when the ball rolls, stop right away."
         ],
         [
           23.6,

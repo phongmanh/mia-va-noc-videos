@@ -8,6 +8,17 @@
     "candy": "in scene 2 the candy was already eaten in scene 1; that is why Mía is full at dinner",
     "bowl / food": "scene 3 is the goodbye at the gate: Ông and Mẹ talk about dinner later at home and the dinner Mía skipped in scene 2; no food belongs at the gate"
   },
+  "tags": ["candy", "grandparents", "secret"],
+  "meaning": {
+    "worry": "Ông bà cho kẹo trước bữa cơm, con bỏ cơm",
+    "mia_does": "ăn kẹo vì Ông cho, rồi no không ăn cơm",
+    "why_line": "Ba ơi, ăn cơm xong hãy cho cháu kẹo nha Ba.",
+    "pushback_line": "Ông ơi, còn nữa hông?",
+    "answer_line": "Ba ơi, ăn cơm xong hãy cho cháu kẹo nha Ba.",
+    "adult_caused": true,
+    "adult_owns_line": "Anh… hông dám nói Ba.",
+    "parent_takeaway": "Nói với ông bà thì ông bà buồn, im thì con bỏ cơm"
+  },
   "scenes": [
     {
       "set": "living",

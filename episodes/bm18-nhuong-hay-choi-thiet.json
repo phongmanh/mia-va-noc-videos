@@ -4,6 +4,16 @@
  "title": "Nhường hay chơi thiệt?",
  "caption": "Bố nhường: con thắng \"một trăm lần\", vui cả buổi, nhưng thua một trái là khóc 😅 Mẹ chơi thiệt: con khóc trước, rồi tự ném vô được. Mà nhường bao nhiêu mới vừa, cả Bố lẫn Mẹ đều chưa biết. Chơi với con, nhà bạn nhường hay chơi thiệt? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
  "question": "Chơi với con, nhà bạn nhường hay chơi thiệt?",
+ "tags": ["winning-losing", "games"],
+ "meaning": {
+  "worry": "Chơi với con nên nhường hay chơi thiệt",
+  "mia_does": "đòi thắng vì quen được Bố nhường",
+  "why_line": "Khóc vì thua. Lâu lâu phải thua chứ anh.",
+  "pushback_line": "Mẹ ăn gian! Mía phải thắng!",
+  "answer_line": "Thua thì chơi lại. Hông sao hết.",
+  "adult_caused": false,
+  "parent_takeaway": "Nhường hoài thì con không quen thua; chơi thiệt thì con khóc; tìm mức vừa"
+ },
  "scenes": [
   {
    "set": "living",
