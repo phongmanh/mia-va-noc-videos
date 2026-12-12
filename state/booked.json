@@ -246,16 +246,6 @@
       "video_id": "2259160098813699"
     },
     {
-      "slot": "2026-12-15T07:00:00+07:00",
-      "file": "hn17-het-gio-dien-thoai.json",
-      "video_id": "1725905645733370"
-    },
-    {
-      "slot": "2026-12-15T12:00:00+07:00",
-      "file": "fn17-dang-tren-duong-toi.json",
-      "video_id": "1632354014868302"
-    },
-    {
       "slot": "2026-12-15T18:00:00+07:00",
       "file": "bm18-nhuong-hay-choi-thiet.json",
       "video_id": "2416988489142554"
@@ -264,6 +254,16 @@
       "slot": "2026-12-13T12:00:00+07:00",
       "file": "fn15-mia-ke-chuyen-o-lop.json",
       "video_id": "1168349799227471"
+    },
+    {
+      "slot": "2026-12-15T07:00:00+07:00",
+      "file": "hn17-het-gio-dien-thoai.json",
+      "video_id": "1672179688037929"
+    },
+    {
+      "slot": "2026-12-15T12:00:00+07:00",
+      "file": "fn17-dang-tren-duong-toi.json",
+      "video_id": "2677196889418272"
     }
   ]
 }

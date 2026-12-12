@@ -290,18 +290,6 @@
     "cover": true,
     "youtube_id": "2daQ9lXRiuc"
   },
-  "hn17-het-gio-dien-thoai": {
-    "slot": "2026-12-15T07:00:00+07:00",
-    "video_id": "1725905645733370",
-    "cover": true,
-    "youtube_id": "bwmA89-E7jQ"
-  },
-  "fn17-dang-tren-duong-toi": {
-    "slot": "2026-12-15T12:00:00+07:00",
-    "video_id": "1632354014868302",
-    "cover": true,
-    "youtube_id": "Ml-kGLcRc5E"
-  },
   "bm18-nhuong-hay-choi-thiet": {
     "slot": "2026-12-15T18:00:00+07:00",
     "video_id": "2416988489142554",
@@ -313,5 +301,17 @@
     "video_id": "1168349799227471",
     "cover": true,
     "youtube_id": "xAep8grvLtk"
+  },
+  "hn17-het-gio-dien-thoai": {
+    "slot": "2026-12-15T07:00:00+07:00",
+    "video_id": "1672179688037929",
+    "cover": true,
+    "youtube_id": "mLrznIxHmBw"
+  },
+  "fn17-dang-tren-duong-toi": {
+    "slot": "2026-12-15T12:00:00+07:00",
+    "video_id": "2677196889418272",
+    "cover": true,
+    "youtube_id": "ngaIN6FD8ZQ"
   }
 }
