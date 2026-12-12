@@ -82,7 +82,7 @@ def main():
         sys.exit(1)
     r = Renderer(ep)
     if a.cmd == "audit":
-        problems = ep.audit()
+        problems = ep.audit() + r.eating_audit()
         for p in problems:
             print(f"  AUDIT: {p}")
         out = contact_sheet(ep, r)

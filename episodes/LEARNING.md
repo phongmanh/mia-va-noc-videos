@@ -33,6 +33,9 @@ Keep it short: merge old log entries into rules instead of letting the log grow 
   - Mía pushes back with kid logic, and the parent's answer handles that objection ("Nóc hông cắn! Nóc thương Mía!" → "Thương mà. Lúc sợ, Nóc hông kịp nghĩ.").
   - A parent admits their own part when it's true ("Tại Mẹ rượt con chạy. Mẹ cũng sai."). Facts on tip cards must be correct for age 3.
   - Length = whatever the reason needs; cut only repeats.
+- **Eating = spoon in the mouth (Liam, 12 Dec).** Every `eat` must show the spoon reaching the eater's mouth. The engine
+  does it by itself, and `audit` renders every eating moment and fails if no spoon gets within ~40 px of the mouth.
+  Before 12 Dec, eating alone only waved a spoon beside the head and a feeder's spoon was hidden behind Mía's face.
 - **Topic test:** write one line "What is a mom of a 3-year-old worried about here?" before the script. Health, safety, separation, school mornings broke out (800–950 views); cute moments with nothing at risk got 1–5.
 
 ## Story Bank 2 progress

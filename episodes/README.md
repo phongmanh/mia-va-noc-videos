@@ -124,7 +124,10 @@ floor is lifted so faces stay above the Facebook caption and buttons, so:
 - **Falling / lying down** needs ~500 px of free floor on one side (the body falls toward the side with more room).
   A lying person's `x` is where their feet are.
 - **Feeding**: give the feeder `"hold": "spoon"` and stand them **within ~250 px** of the eater, then `[t, "mia", "eat", 3]`:
-  the spoon goes into the eater's mouth by itself. Someone eating alone gets a spoon + bowl.
+  the spoon goes into the eater's mouth by itself (drawn over the eater's face). The eater may hold a bowl or phone
+  in the other hand. Someone eating alone (holding nothing, or a spoon) scoops from the bowl/plate into their own
+  mouth. Someone holding something else (phone, bowl…) with no feeder next to them can't eat: `audit` reports
+  "the spoon never reaches the mouth" / "no spoon on screen" — give them a feeder or take the thing away.
 - `check` warns about all of these. Fix every warning before pushing.
 ### The right place for what happens
 

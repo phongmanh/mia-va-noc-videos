@@ -59,6 +59,8 @@ SAFE_X = (170, 910)          # stand inside this so nobody is cut by the zoomed 
 HALF_W = {"bo": 105, "me": 115, "mia": 105, "noc": 100, "ba": 110, "ong": 115}   # body half-width (x scale) for overlap checks
 SHOULDER = {"bo": (82, -355, 150), "me": (80, -365, 145), "ba": (78, -352, 140), "ong": (84, -345, 145)}  # local shoulder x, y, arm length
 SPOON = 92
+EAT_SPEED = 5.0              # spoon bowl -> mouth -> bowl, radians per second (one bite ~1.25 s)
+SPOON_REACH = 40             # audit: the spoon must get this close (world px) to the eater's mouth
 POSES = {  # (arm_l, arm_r, item angle)
     "stand": (0.25, -0.25, 0.0),
     "hold": (0.25, 1.35, 0.0),
@@ -777,7 +779,8 @@ class Renderer:
         """{feeder: eater} for everyone eating next to someone holding a spoon."""
         out = {}
         for e, se in states.items():
-            if not (se["eating"] and se["visible"]) or se["hold"]:
+            # the eater may hold a bowl/phone in the other hand and still be fed; holding a spoon = feeds herself
+            if not (se["eating"] and se["visible"]) or se["hold"] == "spoon":
                 continue
             ex = se["x"]
             best = None
@@ -842,6 +845,8 @@ class Renderer:
             out.append((k, n))
         return [n for k, n in sorted(out, reverse=True)]
 
+    on_top = []
+
     def draw_actor(self, cr, a: Actor, s, t, abs_t, set_name, feed=None, fed=False):
         if not s["visible"]:
             return
@@ -860,10 +865,15 @@ class Renderer:
             ar, ang = 2.6 + math.sin(t * 20) * 0.25, 0.0
         hold_l = None
         spoon_ang, spoon_s = ang, 1.0
-        if s["eating"] and not fed:
+        eat_k = None
+        if s["eating"] and not fed and a.name != "noc" and hold in (None, "spoon"):
+            # eating alone: the spoon really goes from the bowl into her/his own mouth (in front of the face)
+            eat_k = 0.5 - 0.5 * math.cos(t * EAT_SPEED)       # 1 = spoon in the mouth
+            hold = None
+            if a.name == "mia":
+                hold_l = "bowl"
+        elif s["eating"] and not fed:
             hold = hold or "spoon"
-            ar = 2.3 + math.sin(t * 6) * 0.35
-            hold_l = "bowl"
         if feed is not None:   # aim the spoon at the eater's mouth, in and out ("airplane")
             mx, my = feed
             k = 0.5 + 0.5 * math.sin(t * 5)          # 1 = in the mouth
@@ -881,6 +891,9 @@ class Renderer:
             spoon_ang = math.atan2(rx, -ry)
             spoon_s = max(0.6, min(1.8, math.hypot(rx, ry) / SPOON))
             hold = "spoon"
+            # the eater is often drawn after the feeder and would hide the spoon: draw it again on top later
+            self.on_top.append((x, y, scale, face, hx_, hy_, spoon_ang, spoon_s, ar))
+        C.SPOON_LOG.clear()
         if s["laughing"]:     # eyes shut, big grin, little bounce
             s = dict(s, eyes="closed" if a.name != "noc" else "happy", mood="grin")
             y -= abs(math.sin(t * 13)) * 12 * scale
@@ -888,12 +901,15 @@ class Renderer:
         mouth = self.talk(a.name, abs_t)
         if s["eating"] and fed:
             mouth = max(mouth, max(0.0, math.sin(t * 5)) * 0.7)
+        elif eat_k is not None:   # open as the spoon arrives, chew while it goes back down
+            mouth = max(mouth, max(0.0, (eat_k - 0.55) / 0.45) * 0.7, (1 - eat_k) * abs(math.sin(t * 14)) * 0.25)
         elif s["eating"]:
             mouth = max(mouth, abs(math.sin(t * 6)) * 0.6)
         eyes = "sleepy" if s["sleeping"] else s["eyes"]
         common = dict(t=t, mouth_op=mouth)
         if a.name != "noc":
             common["cover"] = s["pose"] == "elbow" and not s["move"] and not s["brushing"] and not s["eating"]
+            common["eat"] = eat_k
         if a.name == "bo":
             ey = {"closed": "sleepy", "smug": "happy"}.get(eyes, eyes)
             C.bo(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, lie=s["lie"],
@@ -921,6 +937,10 @@ class Renderer:
             C.noc(cr, x, y, scale, s["face"], eyes=ey, chin=s["chin"], step=s["step"],
                   brush=nb, hold="toothbrush" if s["brushing"] else hold, crown=s["crown"], point=s["point"],
                   sit=s["sit"], lie=s["lie"], mood=mood_draw, **common)
+        if C.SPOON_LOG and hasattr(self, "spoons"):   # where each spoon ended up, in world coords
+            m = cr.get_matrix()
+            m.invert()
+            self.spoons += [m.transform_point(*p) for p in C.SPOON_LOG]
         hx, hy = self.head(a, s, set_name)
         if s["mood"] == "cry":
             for k in range(3):
@@ -1176,6 +1196,7 @@ class Renderer:
                     if seated(n, states[n], "dining"):
                         C.chair_back(cr, states[n]["x"], CHAIR_TOP[n], 190 if n == "mia" else 250)
             front = [n for n in order if dining and n == "noc"]   # Nóc stands in front of the table
+            self.on_top = []
             for n in order:
                 if n in in_bed or n in front:
                     continue
@@ -1185,6 +1206,13 @@ class Renderer:
                     feed = self.mouth_pos(actors[e], states[e], sc["set"])
                 self.draw_actor(cr, actors[n], states[n], t, abs_t, sc["set"], feed=feed,
                                 fed=n in feeds.values())
+            for x, y, scale, face, hx_, hy_, sa, ss, ar in self.on_top:   # feeding spoons over the eater's face
+                cr.save()
+                cr.translate(x, y)
+                cr.scale(scale * face, scale)
+                C.item(cr, "spoon", hx_, hy_, sa, s=ss)
+                C.mitten(cr, hx_, hy_ - 10, ar, thumb=-1)
+                cr.restore()
             if sc["set"] == "bathroom":
                 C.counter(cr)
             if dining:
@@ -1288,6 +1316,42 @@ class Renderer:
             w.setsampwidth(2)
             w.setframerate(SR)
             w.writeframes((mix * 32767).astype(np.int16).tobytes())
+
+    def eating_audit(self, step=0.04):
+        """Everyone (not Nóc) who eats must get a spoon into their mouth: their own spoon, or the feeder's.
+        Renders the eating moments and measures the closest the spoon bowl comes to the mouth."""
+        ep, out = self.ep, []
+        for si, sc in enumerate(ep.scenes):
+            _, actors, order, _ = self.scenes[si]
+            runs = {}   # name -> [start time, closest distance, scale]
+
+            def close(n):
+                t0, best, scale = runs.pop(n)
+                if best > SPOON_REACH * scale:
+                    what = "there is no spoon on screen" if best == math.inf else \
+                        f"the spoon never reaches the mouth (closest {best / scale:.0f} px)"
+                    out.append(f"scene {si + 1}: {n} eats at {t0:.1f}s but {what}")
+            t = 0.0
+            while t < float(sc["length"]):
+                st = {n: actors[n].state(t) for n in order}
+                eaters = [n for n in order if n != "noc" and st[n]["eating"] and st[n]["visible"]]
+                if eaters:
+                    self.spoons = []
+                    self.frame(ep.starts[si] + t)
+                    states = self._frame[1]
+                    for n in eaters:
+                        mx, my = self.mouth_pos(actors[n], states[n], sc["set"])
+                        scale = self.pos(actors[n], states[n], sc["set"])[2]
+                        d = min([math.hypot(x - mx, y - my) for x, y in self.spoons] + [math.inf])
+                        r = runs.setdefault(n, [t, math.inf, scale])
+                        r[1] = min(r[1], d)
+                for n in [n for n in runs if n not in eaters]:
+                    close(n)
+                t += step
+            for n in list(runs):
+                close(n)
+        self.__dict__.pop("spoons", None)
+        return out
 
     def thumbnail(self, out_jpg):
         """Cover image = the end card (series name, episode title, question, Mía + Nóc)."""
