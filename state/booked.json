@@ -226,11 +226,6 @@
       "video_id": "1183430737467714"
     },
     {
-      "slot": "2026-12-13T12:00:00+07:00",
-      "file": "fn15-mia-ke-chuyen-o-lop.json",
-      "video_id": "1158548186570731"
-    },
-    {
       "slot": "2026-12-13T18:00:00+07:00",
       "file": "bm16-mia-hong-chiu-tam.json",
       "video_id": "989688630610642"
@@ -264,6 +259,11 @@
       "slot": "2026-12-15T18:00:00+07:00",
       "file": "bm18-nhuong-hay-choi-thiet.json",
       "video_id": "2416988489142554"
+    },
+    {
+      "slot": "2026-12-13T12:00:00+07:00",
+      "file": "fn15-mia-ke-chuyen-o-lop.json",
+      "video_id": "1168349799227471"
     }
   ]
 }
