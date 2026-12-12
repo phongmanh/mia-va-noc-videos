@@ -1,0 +1,320 @@
+{
+  "id": "fn20-co-lan-noi",
+  "series": "funny",
+  "title": "Cô Lan nói…",
+  "caption": "Ở nhà Mẹ nói mười lần hông nghe, cô giáo nói một lần là con làm liền 😅 Tới bữa cơm, cả nhà bị \"cô Lan\" quản luôn. Bé nhà bạn nghe lời cô hơn lời Mẹ hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #maugiao",
+  "question": "Bé nhà bạn nghe lời cô hơn lời Mẹ hông? 👇",
+  "scenes": [
+    {
+      "set": "dining",
+      "night": true,
+      "length": 36,
+      "cast": {
+        "me": {
+          "x": 220,
+          "face": 1
+        },
+        "mia": {
+          "x": 450,
+          "face": 1,
+          "hold": "spoon"
+        },
+        "bo": {
+          "x": 680,
+          "face": -1
+        },
+        "noc": {
+          "x": 900,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.2
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Cô Lan nói ăn rau mới giỏi!",
+          "Teacher Lan says eating veggies makes you smart!"
+        ],
+        [
+          2.3,
+          "mia",
+          "eat",
+          1.6
+        ],
+        [
+          2.4,
+          "me",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          2.4,
+          "fx",
+          "mark",
+          "me",
+          "!",
+          1.0
+        ],
+        [
+          4.1,
+          "me",
+          "say",
+          "Ở nhà Mẹ năn nỉ cả tháng nay…",
+          "At home I've begged you for a month…"
+        ],
+        [
+          6.6,
+          "mia",
+          "eat",
+          1.2
+        ],
+        [
+          7.9,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          8.0,
+          "mia",
+          "say",
+          "Mẹ đâu phải cô Lan.",
+          "You're not Teacher Lan."
+        ],
+        [
+          9.8,
+          "camera",
+          "zoom",
+          "me",
+          1.6,
+          1.2
+        ],
+        [
+          9.8,
+          "me",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          11.2,
+          "bo",
+          "eat",
+          1.2
+        ],
+        [
+          11.6,
+          "bo",
+          "say",
+          "Ừ, ăn rau ngon mà con.",
+          "Yeah, veggies are yummy, sweetie."
+        ],
+        [
+          13.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          13.6,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          13.7,
+          "mia",
+          "say",
+          "Bố! Cô Lan nói nhai xong mới nói!",
+          "Daddy! Teacher Lan says chew first, then talk!"
+        ],
+        [
+          16.2,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          16.2,
+          "camera",
+          "zoom",
+          "bo",
+          1.6,
+          1.2
+        ],
+        [
+          17.5,
+          "sfx",
+          "pop"
+        ],
+        [
+          17.6,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          17.6,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          18.0,
+          "mia",
+          "say",
+          "Bố làm rớt cơm! Cô nói rớt phải lượm!",
+          "Daddy dropped rice! Teacher says pick it up!"
+        ],
+        [
+          20.6,
+          "noc",
+          "set",
+          {
+            "eyes": "happy"
+          }
+        ],
+        [
+          20.6,
+          "sfx",
+          "boing"
+        ],
+        [
+          20.8,
+          "bo",
+          "set",
+          {
+            "pose": "shrug"
+          }
+        ],
+        [
+          20.9,
+          "bo",
+          "say",
+          "Nóc lượm rồi đó con.",
+          "Nóc already picked it up."
+        ],
+        [
+          22.7,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          22.7,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          22.8,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          23.0,
+          "me",
+          "set",
+          {
+            "brow": 0.6
+          }
+        ],
+        [
+          23.1,
+          "me",
+          "say",
+          "Sao cô nói con nghe, Mẹ nói hông nghe?",
+          "Why do you listen to her, but not me?"
+        ],
+        [
+          25.8,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          25.9,
+          "mia",
+          "say",
+          "Tại cô nói một lần à.",
+          "Because she only says it once."
+        ],
+        [
+          27.9,
+          "mia",
+          "say",
+          "Mẹ nói nhiều lần quá.",
+          "You say it too many times."
+        ],
+        [
+          29.9,
+          "bo",
+          "set",
+          {
+            "sweat": false
+          }
+        ],
+        [
+          29.9,
+          "bo",
+          "laugh",
+          1.5
+        ],
+        [
+          31.5,
+          "me",
+          "set",
+          {
+            "brow": 1
+          }
+        ],
+        [
+          31.6,
+          "me",
+          "say",
+          "Anh cười gì? Anh cũng vậy đó.",
+          "What are you laughing at? You're the same."
+        ],
+        [
+          34.0,
+          "bo",
+          "set",
+          {
+            "mood": "flat",
+            "eyes": "open"
+          }
+        ]
+      ]
+    }
+  ]
+}

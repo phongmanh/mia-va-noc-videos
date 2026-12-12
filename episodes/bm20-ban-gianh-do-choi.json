@@ -1,0 +1,442 @@
+{
+  "id": "bm20-ban-gianh-do-choi",
+  "series": "bo-hay-me",
+  "title": "Bạn giành đồ chơi",
+  "caption": "Con đi học về kể bị bạn giành đồ chơi. Bố dạy \"giành lại\": con hết khóc, mà về nhà giành luôn đồ của Nóc 😅 Mẹ dạy \"nói trả Mía, rồi báo cô\": lễ phép, mà nói rồi bạn vẫn hông trả. Con bị bạn giành đồ, nhà bạn dạy sao? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #maugiao",
+  "question": "Con bị bạn giành đồ, nhà bạn dạy sao? 👇",
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 27,
+      "cast": {
+        "mia": {
+          "x": 450,
+          "face": 1,
+          "mood": "cry"
+        },
+        "bo": {
+          "x": 230,
+          "face": 1
+        },
+        "me": {
+          "x": 680,
+          "face": -1
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.2
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bạn Bin giành đồ chơi của Mía!",
+          "Bin grabbed my toy!"
+        ],
+        [
+          2.4,
+          "mia",
+          "say",
+          "Mía khóc mà bạn hông trả! Hu hu…",
+          "I cried and he didn't give it back!"
+        ],
+        [
+          4.6,
+          "bo",
+          "set",
+          {
+            "pose": "raise",
+            "mood": "flat"
+          }
+        ],
+        [
+          4.7,
+          "bo",
+          "say",
+          "Bạn giành thì con giành lại!",
+          "If he grabs, you grab it back!"
+        ],
+        [
+          6.8,
+          "me",
+          "set",
+          {
+            "brow": 1
+          }
+        ],
+        [
+          6.9,
+          "me",
+          "say",
+          "Anh! Dạy vậy con giành hoài.",
+          "Hey! Teach that and she'll grab all the time."
+        ],
+        [
+          9.3,
+          "me",
+          "set",
+          {
+            "brow": 0
+          }
+        ],
+        [
+          9.4,
+          "me",
+          "say",
+          "Con nói: Của Mía, trả Mía! Rồi báo cô.",
+          "Say: That's mine, give it back! Then tell the teacher."
+        ],
+        [
+          12.4,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          12.5,
+          "bo",
+          "say",
+          "Báo cô hoài, bạn nói Mía mách lẻo.",
+          "Tell the teacher all the time, they'll call her a tattletale."
+        ],
+        [
+          15.0,
+          "noc",
+          "set",
+          {
+            "hold": "ball"
+          }
+        ],
+        [
+          15.2,
+          "noc",
+          "enter",
+          900,
+          0.8
+        ],
+        [
+          16.1,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          16.6,
+          "mia",
+          "set",
+          {
+            "mood": "flat",
+            "eyes": "shock"
+          }
+        ],
+        [
+          16.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          16.7,
+          "mia",
+          "say",
+          "Nóc giành bóng Mía!",
+          "Nóc grabbed my ball!"
+        ],
+        [
+          18.6,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          18.7,
+          "mia",
+          "say",
+          "Của Mía! Trả Mía!",
+          "That's mine! Give it back!"
+        ],
+        [
+          20.4,
+          "noc",
+          "face",
+          1
+        ],
+        [
+          20.5,
+          "noc",
+          "set",
+          {
+            "sit": true
+          }
+        ],
+        [
+          21.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          21.5,
+          "mia",
+          "set",
+          {
+            "mood": "cry",
+            "pose": "stand"
+          }
+        ],
+        [
+          21.6,
+          "mia",
+          "say",
+          "Mẹ ơi! Nói rồi mà Nóc hông trả!",
+          "Mommy! I said it and Nóc won't give it back!"
+        ],
+        [
+          24.4,
+          "me",
+          "set",
+          {
+            "sweat": true,
+            "mood": "flat"
+          }
+        ],
+        [
+          24.5,
+          "camera",
+          "zoom",
+          "me",
+          1.5,
+          1.2
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 20,
+      "cast": {
+        "bo": {
+          "x": 200,
+          "face": 1,
+          "eyes": "smug",
+          "mood": "grin"
+        },
+        "me": {
+          "x": 420,
+          "face": 1
+        },
+        "mia": {
+          "x": 640,
+          "face": 1
+        },
+        "noc": {
+          "x": 890,
+          "face": -1,
+          "hold": "ball",
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "bo",
+          "say",
+          "Thấy chưa? Giành lại đi con!",
+          "See? Grab it back, sweetie!"
+        ],
+        [
+          2.7,
+          "noc",
+          "set",
+          {
+            "hold": null,
+            "sit": false
+          }
+        ],
+        [
+          2.7,
+          "mia",
+          "set",
+          {
+            "hold": "ball",
+            "pose": "hold",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          2.7,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          2.8,
+          "noc",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          3.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          3.0,
+          "me",
+          "face",
+          1
+        ],
+        [
+          3.1,
+          "mia",
+          "say",
+          "Mía giành lại được rồi!",
+          "I grabbed it back!"
+        ],
+        [
+          5.2,
+          "me",
+          "set",
+          {
+            "hold": "bowl",
+            "pose": "hold"
+          }
+        ],
+        [
+          5.3,
+          "me",
+          "say",
+          "Thôi, vô ăn cơm nè con.",
+          "Okay, come in for dinner."
+        ],
+        [
+          7.3,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          7.6,
+          "mia",
+          "set",
+          {
+            "hold": "bowl",
+            "pose": "hold"
+          }
+        ],
+        [
+          7.6,
+          "me",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand",
+            "eyes": "shock"
+          }
+        ],
+        [
+          7.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          7.7,
+          "fx",
+          "mark",
+          "me",
+          "!",
+          1.0
+        ],
+        [
+          8.0,
+          "mia",
+          "say",
+          "Của Mía! Mía giành lại!",
+          "Mine! I grabbed it back!"
+        ],
+        [
+          10.2,
+          "camera",
+          "zoom",
+          "bo",
+          1.6,
+          1.2
+        ],
+        [
+          10.2,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true,
+            "mood": "flat"
+          }
+        ],
+        [
+          11.6,
+          "me",
+          "face",
+          -1
+        ],
+        [
+          11.7,
+          "me",
+          "say",
+          "Cách anh: con hết khóc, mà giành luôn.",
+          "Your way: no more crying, but she grabs everything."
+        ],
+        [
+          14.6,
+          "bo",
+          "set",
+          {
+            "sweat": false,
+            "eyes": "open"
+          }
+        ],
+        [
+          14.7,
+          "bo",
+          "say",
+          "Cách em: lễ phép, mà hông lấy lại được.",
+          "Your way: polite, but she never gets it back."
+        ],
+        [
+          17.5,
+          "me",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          17.6,
+          "noc",
+          "set",
+          {
+            "mood": "sad",
+            "sit": true
+          }
+        ]
+      ]
+    }
+  ]
+}

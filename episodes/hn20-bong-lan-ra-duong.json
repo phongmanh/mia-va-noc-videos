@@ -1,0 +1,524 @@
+{
+  "id": "hn20-bong-lan-ra-duong",
+  "series": "hoc-ngoan",
+  "title": "Bóng lăn ra đường",
+  "lesson": "When your ball rolls into the street, stop and call a grown-up — don't run after it",
+  "caption": "Trái bóng lăn ra hẻm, con chạy theo trước khi kịp nghĩ… Xe máy chạy ngoài đường khó thấy một bé 3 tuổi. Dạy bé: bóng lăn ra đường thì đứng lại, gọi người lớn. Bé nhà bạn đã biết điều này chưa? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #antoanchobe",
+  "question": "Bé nhà bạn đã biết điều này chưa? 👇",
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 30,
+      "toys": [
+        {
+          "item": "ball",
+          "x": 560
+        }
+      ],
+      "cast": {
+        "mia": {
+          "x": 330,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "me": {
+          "x": 1300,
+          "face": -1
+        },
+        "noc": {
+          "x": 760,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Nóc ơi! Bắt nè!",
+          "Nóc! Catch!"
+        ],
+        [
+          1.6,
+          "mia",
+          "set",
+          {
+            "pose": "armsup"
+          }
+        ],
+        [
+          1.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          1.7,
+          "toys",
+          "roll",
+          0,
+          1300,
+          1.4
+        ],
+        [
+          2.0,
+          "noc",
+          "face",
+          1
+        ],
+        [
+          2.2,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          2.4,
+          "mia",
+          "say",
+          "Bóng lăn ra đường rồi!",
+          "The ball rolled into the street!"
+        ],
+        [
+          4.3,
+          "mia",
+          "run",
+          860,
+          0.8
+        ],
+        [
+          4.5,
+          "noc",
+          "run",
+          230,
+          0.6
+        ],
+        [
+          4.6,
+          "me",
+          "run",
+          630,
+          0.6
+        ],
+        [
+          4.7,
+          "me",
+          "say",
+          "Mía! Đứng lại!",
+          "Mía! Stop!"
+        ],
+        [
+          5.3,
+          "me",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          5.3,
+          "sfx",
+          "ding"
+        ],
+        [
+          6.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          6.4,
+          "mia",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          6.4,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.9
+        ],
+        [
+          6.5,
+          "camera",
+          "zoom",
+          "me",
+          1.5,
+          1.4
+        ],
+        [
+          6.6,
+          "me",
+          "say",
+          "Xe máy chạy ngoài hẻm kìa con!",
+          "There are motorbikes in the alley!"
+        ],
+        [
+          8.9,
+          "me",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          8.9,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          9.0,
+          "mia",
+          "say",
+          "Mía chạy nhanh lắm mà! Lượm liền!",
+          "I run super fast! I'd grab it quick!"
+        ],
+        [
+          11.6,
+          "me",
+          "say",
+          "Con nhỏ xíu. Người chạy xe hông thấy con.",
+          "You're tiny. Drivers can't see you."
+        ],
+        [
+          14.4,
+          "me",
+          "say",
+          "Hồi nãy con có thấy xe hông?",
+          "Did you even see a bike just now?"
+        ],
+        [
+          16.6,
+          "mia",
+          "shake",
+          0.8
+        ],
+        [
+          16.7,
+          "mia",
+          "say",
+          "Hông… Mía chỉ thấy trái bóng.",
+          "No… I only saw the ball."
+        ],
+        [
+          19.0,
+          "me",
+          "say",
+          "Đó. Mắt con chỉ nhìn bóng thôi.",
+          "See? Your eyes only look at the ball."
+        ],
+        [
+          21.6,
+          "me",
+          "say",
+          "Bóng ra đường thì đứng lại, gọi Bố Mẹ.",
+          "Ball in the street: stop, and call us."
+        ],
+        [
+          24.6,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          24.7,
+          "mia",
+          "say",
+          "Vậy ai lượm bóng cho Mía?",
+          "Then who gets my ball?"
+        ],
+        [
+          26.8,
+          "me",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          26.9,
+          "me",
+          "say",
+          "Người lớn lượm. Để Mẹ đi.",
+          "A grown-up does. I'll go."
+        ],
+        [
+          28.8,
+          "me",
+          "run",
+          1300,
+          0.9
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 26,
+      "toys": [
+        {
+          "item": "ball",
+          "x": 560
+        }
+      ],
+      "cast": {
+        "bo": {
+          "x": 200,
+          "face": 1
+        },
+        "noc": {
+          "x": 420,
+          "face": 1
+        },
+        "mia": {
+          "x": 640,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "bo",
+          "set",
+          {
+            "pose": "armsup"
+          }
+        ],
+        [
+          0.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          0.1,
+          "toys",
+          "roll",
+          0,
+          1300,
+          1.4
+        ],
+        [
+          0.3,
+          "bo",
+          "say",
+          "Ui! Bố ném mạnh quá!",
+          "Oops! I threw it too hard!"
+        ],
+        [
+          1.6,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          2.2,
+          "mia",
+          "run",
+          860,
+          0.5
+        ],
+        [
+          3.0,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          3.0,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.9
+        ],
+        [
+          3.2,
+          "mia",
+          "say",
+          "Á! Mía quên… Đứng lại!",
+          "Oh! I forgot… Stop!"
+        ],
+        [
+          5.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          5.5,
+          "mia",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          5.6,
+          "mia",
+          "say",
+          "Bố ơi! Bóng ra đường! Bố lượm đi!",
+          "Daddy! Ball's in the street! You get it!"
+        ],
+        [
+          8.4,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          8.5,
+          "bo",
+          "say",
+          "Giỏi! Mía đứng yên đó nha.",
+          "Good girl! Stay right there."
+        ],
+        [
+          10.5,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          10.5,
+          "fx",
+          "sparkle",
+          "mia",
+          1.3
+        ],
+        [
+          10.6,
+          "bo",
+          "run",
+          1300,
+          0.9
+        ],
+        [
+          11.0,
+          "fx",
+          "tip",
+          "Bóng lăn ra đường: đứng lại",
+          "Gọi người lớn lượm giùm",
+          4.5
+        ],
+        [
+          11.8,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          12.0,
+          "mia",
+          "say",
+          "Nhìn trái… nhìn phải… Bố coi xe nha!",
+          "Look left… look right… watch for bikes, Daddy!"
+        ],
+        [
+          15.6,
+          "bo",
+          "enter",
+          640,
+          0.9
+        ],
+        [
+          15.6,
+          "bo",
+          "set",
+          {
+            "hold": "ball",
+            "pose": "hold"
+          }
+        ],
+        [
+          16.6,
+          "mia",
+          "say",
+          "Lần sau Mía hông chạy ra nữa.",
+          "Next time I won't run out."
+        ],
+        [
+          18.8,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          18.9,
+          "mia",
+          "say",
+          "Mà… Mía chạy tới cổng một chút.",
+          "But… I ran to the gate a little."
+        ],
+        [
+          21.4,
+          "bo",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          21.5,
+          "bo",
+          "say",
+          "Lần sau đứng xa cổng hơn nha.",
+          "Next time stay further from the gate."
+        ],
+        [
+          23.6,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          23.6,
+          "mia",
+          "jump",
+          0.5
+        ]
+      ]
+    }
+  ]
+}
