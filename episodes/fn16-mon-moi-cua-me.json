@@ -4,6 +4,17 @@
  "title": "Món mới của Mẹ",
  "caption": "Bố dặn: \"Mẹ nấu gì cũng khen nha con.\" Mía khen y chang Bố… luôn cả chữ \"em\" 😂 Con nít là nhà phê bình ẩm thực thật thà nhất nhà. Nhà bạn ai dám chê đồ ăn của Mẹ? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #bataobep",
  "question": "Nhà bạn ai dám chê đồ ăn của Mẹ?",
+ "tags": ["honesty", "cooking", "bo-advice"],
+ "meaning": {
+  "worry": "Con học khen giả để người lớn vui",
+  "mia_does": "khen 'ngon lắm em' vì Bố dặn Mẹ nấu gì cũng khen",
+  "why_line": "Mặn thì nói. Mẹ thêm nước là xong.",
+  "pushback_line": "Bố nói Mẹ nấu gì cũng phải khen.",
+  "answer_line": "Mặn thì nói. Mẹ thêm nước là xong.",
+  "adult_caused": true,
+  "adult_owns_line": "Anh sợ em buồn.",
+  "parent_takeaway": "Nói thật một cách nhẹ nhàng; con học cả lời khen giả của mình"
+ },
  "scenes": [
   {
    "set": "kitchen",

@@ -68,6 +68,31 @@ def contact_sheet(ep, r):
     return out
 
 
+def freshness(ep):
+    """Notes (not blocking): the same motif ("tags") used by a nearby episode of any series.
+    Nearby = episode number within 3 of this one (fn21 vs hn18-hn24, bm18-bm24...)."""
+    import json, re
+    tags = set(ep.d.get("tags", []))
+    if not tags:
+        return ["no \"tags\" (2-3 motifs like secret, candy, phone, bo-sleepy) - add them so repeats are caught"]
+    num = re.match(r"[a-z]+(\d+)", ep.d["id"])
+    if not num:
+        return []
+    n = int(num.group(1))
+    notes = []
+    for f in sorted((ROOT / "episodes").glob("*.json")):
+        m = re.match(r"[a-z]+(\d+)", f.stem)
+        if not m or f.stem == ep.d["id"] or abs(int(m.group(1)) - n) > 3:
+            continue
+        try:
+            other = set(json.loads(f.read_text(encoding="utf-8")).get("tags", []))
+        except Exception:
+            continue
+        if tags & other:
+            notes.append(f"{f.stem} also uses {', '.join(sorted(tags & other))}: is this story fresh enough?")
+    return notes
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["check", "preview", "render", "audit"])
@@ -85,6 +110,8 @@ def main():
         problems = ep.audit() + r.eating_audit()
         for p in problems:
             print(f"  AUDIT: {p}")
+        for n in freshness(ep):
+            print(f"  NOTE: {n}")
         out = contact_sheet(ep, r)
         print(f"  {out}  <- look at every frame: is what each line talks about really on screen?")
         sys.exit(1 if problems else 0)

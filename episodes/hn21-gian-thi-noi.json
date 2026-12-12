@@ -5,6 +5,16 @@
   "lesson": "When you're angry, say it with words, don't hit",
   "caption": "Nóc chạy ngang làm đổ hết đồ xếp hình, con giận quá giơ tay định đánh 😥 Bé 3 tuổi giận là thật, chỉ chưa biết nói ra. Dạy bé nói \"Mía giận rồi!\" và hít thở thay vì đánh. Bé nhà bạn giận thì làm gì? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #nuoicon",
   "question": "Bé nhà bạn giận thì làm gì? 👇",
+  "tags": ["anger", "hitting", "blocks"],
+  "meaning": {
+    "worry": "Con giận là đánh",
+    "mia_does": "muốn đánh Nóc vì Nóc làm đổ nhà xếp hình",
+    "why_line": "Mà con bị đánh, con thấy sao?",
+    "pushback_line": "Nóc làm trước mà! Nóc hư!",
+    "answer_line": "Ừ, Nóc làm đổ. Con giận là đúng.",
+    "adult_caused": false,
+    "parent_takeaway": "Giận là đúng, nhưng giận thì nói 'Mía giận rồi', hít thở, không đánh"
+  },
   "scenes": [
     {
       "set": "living",

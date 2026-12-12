@@ -7,6 +7,17 @@
   "audit_ok": {
     "candy": "Mía only repeats the doctor's advice (eat less candy); there is no candy in this scene on purpose"
   },
+  "tags": ["secret", "doctor-play", "bo-treat"],
+  "meaning": {
+    "worry": "Con giữ bí mật cho người lớn mà giấu Bố Mẹ",
+    "mia_does": "khai ly trà sữa vì đang chơi làm bác sĩ, lặp lại lời bác sĩ",
+    "why_line": "Quà bất ngờ thì giữ, để tặng cho vui.",
+    "pushback_line": "Mà Bố dặn đừng nói Mẹ…",
+    "answer_line": "Chuyện giấu Bố Mẹ thì con nói ra.",
+    "adult_caused": true,
+    "adult_owns_line": "Bố sai. Bố hông dặn con giấu Mẹ nữa.",
+    "parent_takeaway": "Dạy con phân biệt quà bất ngờ (giữ) với chuyện người lớn bảo giấu Bố Mẹ (nói ra)"
+  },
   "scenes": [
     {
       "set": "living",

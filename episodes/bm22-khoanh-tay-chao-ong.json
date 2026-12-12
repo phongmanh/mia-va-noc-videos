@@ -4,6 +4,16 @@
   "title": "Khoanh tay chào Ông",
   "caption": "Ông Ngoại tới chơi, con mắc cỡ trốn sau lưng Mẹ. Bố nhắc \"chào Ông đi con\" lần một, lần hai, lần ba… con càng trốn kỹ 😅 Mẹ để con từ từ, thì Ông lại tưởng cháu hư. Con mắc cỡ hông chịu chào, nhà bạn nhắc hay chờ? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #ongbachaucon",
   "question": "Con mắc cỡ hông chịu chào, nhà bạn nhắc hay chờ? 👇",
+  "tags": ["greeting", "shy", "grandparents"],
+  "meaning": {
+    "worry": "Con mắc cỡ không chịu chào ông bà",
+    "mia_does": "trốn vì mắc cỡ, bị nhắc càng trốn",
+    "why_line": "Ba ơi, để con nó từ từ nha Ba.",
+    "pushback_line": "Hông… Mía mắc cỡ.",
+    "answer_line": "Ba ơi, để con nó từ từ nha Ba.",
+    "adult_caused": false,
+    "parent_takeaway": "Nhắc nhiều thì con trốn, chờ thì ông đứng đợi; con có thể chào theo cách của con"
+  },
   "scenes": [
     {
       "set": "garden",

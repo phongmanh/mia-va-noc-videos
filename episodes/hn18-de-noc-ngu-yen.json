@@ -5,6 +5,16 @@
  "lesson": "Pet a dog gently on its back, never squeeze it or pull its ears or tail, and leave it alone while it is sleeping or eating. A dog that is startled awake gets scared and may snap, even the family dog that loves you.",
  "caption": "\"Ôm chặt chặt là thương nhiều mà!\" 🐶 Bé 3 tuổi thương cún theo kiểu… siết thật chặt. Phần lớn trẻ bị chó cắn là do chó quen trong nhà, hay nhất là lúc chó đang ngủ, đang ăn mà bị giựt mình. Dạy bé: vuốt nhẹ trên lưng, chó đang ngủ hay đang ăn thì để yên. Bé nhà bạn có hay ôm chặt cún cưng hông? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #daycon #nuoicon",
  "question": "Bé nhà bạn có hay ôm chặt cún cưng hông?",
+ "tags": ["dog-safety", "sleeping-dog"],
+ "meaning": {
+  "worry": "Con ôm chặt, đánh thức chó, sợ bị cắn",
+  "mia_does": "đánh thức Nóc vì muốn chơi, ôm chặt vì thương",
+  "why_line": "Con đang ngủ, ai la lớn bên tai, con sao?",
+  "pushback_line": "Nóc hông cắn! Nóc thương Mía!",
+  "answer_line": "Thương mà. Lúc sợ, Nóc hông kịp nghĩ.",
+  "adult_caused": false,
+  "parent_takeaway": "Chó ngủ, chó ăn thì để yên; vuốt nhẹ lưng, chờ chó tới"
+ },
  "scenes": [
   {
    "set": "living",

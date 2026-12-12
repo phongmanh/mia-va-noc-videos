@@ -27,7 +27,10 @@ ball that isn't there; a tip card with numbers for the wrong age (Mía is 3).
 3. **Meaning counts too, not only pictures.** `audit` can't judge this, so you must: if Mía does something that
    isn't okay (leaks a secret, lies, hits, says a bad word…), the episode must say **why it matters** to Mía, in the
    moment, in words a 3-year-old gets, and answer her objection — in every series, funny ones too. See
-   "Meaning test" in `LEARNING.md`.
+   "Meaning test" in `LEARNING.md`. Since 12 Dec every script must carry a `"meaning"` block that quotes its own
+   lines (the reason, Mía's push-back, the parent's answer, and the adult owning their part when an adult caused it).
+   `audit` checks those quotes are really in the script, said by the right person, in the right order; a missing or
+   wrong block **blocks booking**. Then a second reader checks that the reason is true (see `LEARNING.md`).
 4. **Actions count too, not only things.** If the story teaches an action (cover a sneeze, wash hands,
    brush teeth), the "right way" moment must show that action for real. Never swap in a pose that only
    looks close (`cheek` is not a cover). The audit checks sneezes and coughs: after a line or tip teaches

@@ -5,6 +5,8 @@ Keep it short: merge old log entries into rules instead of letting the log grow 
 
 ## Realism scorecard (score every new script before pushing; rewrite anything under 14/18)
 
+The scorecard never overrides meaning: a script that fails the `meaning` check in `audit` (below) is not pushed, whatever its score.
+
 | # | Check | 0 | 1 | 2 |
 |---|---|---|---|---|
 | 1 | **Mía's want** — she wants something specific | none | vague | clear in the first 5 s |
@@ -18,7 +20,7 @@ Keep it short: merge old log entries into rules instead of letting the log grow 
 | 9 | **Real Vietnamese life** — real time of day + a real VN detail (mẫu giáo, ông bà, quỹ đen, đếm tới ba…) | none | one | both |
 
 ## Current rules (update these when the log proves something)
-- Story source for now: episodes/STORY_BANK_2.md (10 stories). Use them before inventing new ones; mark used ones below.
+- Story banks 1 and 2 are used up. Write new stories: Topic test first, then the Meaning test.
 - Ban for now: Bố sleeping/snoring as the joke, "Năm phút nữa", Nóc saying "boss", "Cách của Bố / Cách của Mẹ" title cards in every bo-hay-me.
 - Bố hay Mẹ?: both ways work a bit and both cost something; end on the cost or a shared moment, never a winner.
 - Teaching: consequence happens the same day and is small; no "vài tuần sau".
@@ -45,19 +47,57 @@ Keep it short: merge old log entries into rules instead of letting the log grow 
   - Teach the true rule, not a vague one. Example: secrets → "quà bất ngờ thì giữ, chuyện giấu Bố Mẹ thì nói" (surprises vs secrets, the standard child-safety rule); family stories → "chuyện làm người nhà mắc cỡ thì giữ trong nhà; chuyện vui thì kể".
   - The joke can stay, but it comes after the meaning lands (a callback that shows she understood a little, not perfectly).
   - What makes short family stories land (Bluey creator Joe Brumm; research notes in the project docs): one clear want, a real cost, an emotional turn the viewer feels, and an ending that links back to the start. Cut anything that doesn't serve the meaning.
+- **The `meaning` block (since 12 Dec, checked by `audit`, blocks booking).** Every script carries
+  `"tags"` and a `"meaning"` block that quotes its own spoken lines: `worry`, `mia_does`, `why_line` (adult),
+  `pushback_line` (Mía), `answer_line` (adult, after the push-back), `adult_caused` (true/false),
+  `adult_owns_line` (adult, required when `adult_caused` is true), `parent_takeaway`, optional `bad_behavior`.
+  `audit` fails if a quote isn't really in the script, is said by the wrong person, the answer comes before the
+  push-back, an adult says "đừng nói Mẹ" while `adult_caused` is false, or Mía repeats a bad word more than twice.
+  It can't judge if the reason is TRUE: that's the second reader's job.
+- **Show the fix more than the mistake** (Cingel et al. 2019: kids copy bad behaviour that fills the screen when the
+  fix is short). The bad thing (bad word, hitting, a lie) appears once or twice; the fix gets at least as much time.
+- **One repeatable line per lesson** (Daniel Tiger strategy songs). A short phrase Mía says when she learns it and
+  again when she uses it ("Giận thì nói: Mía giận rồi!"). Put it in the caption so parents can use it at home.
+- **The adult who starts it fixes it on screen, in every series.** A lie on the phone, a hidden snack, a phone at
+  dinner, a laugh at a bad word: the adult says "Mẹ sai" / "Bố cười là Bố sai" or visibly changes what they do.
+- **Fair tests in "Bố hay Mẹ?".** Both ways are tried in the same kind of situation with the same kind of person
+  (never test one way on Nóc: a dog can't understand "trả Mía"). Role-play (Bố plays the friend) is fine.
+- **Safety lines never imply a 3-year-old can judge danger.** Mía stops and calls; the adult checks the street,
+  the stove, the stranger. No "nhìn trái, nhìn phải" from Mía.
+- **Freshness.** Give each script 2–3 `tags` (secret, candy, phone, bo-sleepy…). `audit` prints a NOTE when a nearby
+  episode (number within 3, any series) shares a tag. Don't use the same scene shape 3 times in a row in a series.
+- **Stakes in 10 seconds.** The parent's worry is visible by second 10, even if the full reason lands later.
+- **Second reader (before pushing).** After writing, read each script again *cold*, as a Vietnamese mom of a
+  3-year-old, and quote the line that answers each question; any "no" → rewrite:
+  (1) what does Mía learn, and is it the true rule for age 3 (check a parenting source: Raising Children Network,
+  AAP HealthyChildren)? (2) where is the reason said, would Mía get it? (3) does the answer handle Mía's own
+  objection? (4) if an adult caused it, where do they own it? (5) is the bad behaviour shown more than the fix?
+  (6) in "Bố hay Mẹ?", is each way tested fairly? Also compare the `lesson` field with the script: every claim in
+  it must be shown.
 - **Audit step for meaning:** after the picture check, read the script as a parent and answer: (1) what does Mía learn, (2) is the reason said on screen in words a 3-year-old gets, (3) does the parent's answer handle Mía's objection, (4) would a Vietnamese parent agree it's true and kind? Any "no" → rewrite before pushing.
 
+## Lessons from Liam (every lesson sweeps backwards)
+When Liam points out a mistake: (1) write what slipped and WHY (which check was missing), (2) add a rule above and a
+check to `audit` or the second-reader list, (3) run it on EVERY unposted episode, booked ones too, and fix or remake
+what fails (`state/remake.txt`; set the old YouTube copies to Private by hand), (4) add a row here.
+
+| Date | What Liam saw | Why it slipped | New rule / check | Episodes swept |
+|---|---|---|---|---|
+| 12 Dec | fn15, fn21: Mía leaks a family secret, nobody says why it matters | `audit` only checked pictures; the writer graded its own script; new rules didn't look back | Meaning test → `meaning` block checked by `audit`; second reader; fair tests; adult fixes it on screen | fn15, fn21 fixed; sweep fixed hn17, fn17 (remade), bm20, bm21, hn20, fn18, fn20; all 21 unposted now have a `meaning` block |
+| 12 Dec | Spoon never reached Mía's mouth | eating drew a spoon beside the head | `audit` eating check | all eating scenes |
+| 11 Dec | Explanations felt unreal | narrator lectures, instant obedience | parent in the moment, real reason, Mía pushes back | — |
+
 ## Story Bank 2 progress
-- [ ] R1 Bí mật của Bố (funny)
-- [ ] R2 Sáng thứ Hai, Mía tự làm hết (funny)
-- [ ] R3 Mía kể chuyện nhà ở lớp (funny)
-- [ ] R4 Bà Nội nói… (funny)
-- [ ] R5 Mía khóc lúc năm giờ chiều (bo-hay-me)
-- [ ] R6 Ăn cơm với điện thoại (bo-hay-me)
-- [ ] R7 Mía nói "Mía ghét Mẹ" (bo-hay-me)
-- [ ] R8 Mẹ sẽ về (hoc-ngoan)
-- [ ] R9 Tự bưng chén cơm (hoc-ngoan)
-- [ ] R10 Ai làm rớt? (hoc-ngoan)
+- [x] R1 Bí mật của Bố (funny)
+- [x] R2 Sáng thứ Hai, Mía tự làm hết (funny)
+- [x] R3 Mía kể chuyện nhà ở lớp (funny)
+- [x] R4 Bà Nội nói… (funny)
+- [x] R5 Mía khóc lúc năm giờ chiều (bo-hay-me)
+- [x] R6 Ăn cơm với điện thoại (bo-hay-me)
+- [x] R7 Mía nói "Mía ghét Mẹ" (bo-hay-me)
+- [x] R8 Mẹ sẽ về (hoc-ngoan)
+- [x] R9 Tự bưng chén cơm (hoc-ngoan)
+- [x] R10 Ai làm rớt? (hoc-ngoan)
 
 ## What viewers like (from state/stats.json)
 Not enough data yet. Compare episodes only at a similar age (e.g. 48 h after posting), and per series.

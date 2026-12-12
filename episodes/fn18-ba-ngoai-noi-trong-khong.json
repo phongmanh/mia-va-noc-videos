@@ -4,6 +4,17 @@
   "title": "Bà Ngoại nói trống không",
   "caption": "Bà dạy cháu nói đủ cho lễ phép… rồi bị cháu bắt lỗi ngay bữa cơm 😅 Sau bốn mươi năm, Ông mới được Bà \"mời\" ăn cơm! Nhà bạn ai hay nói trống không nhất? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #ongbanoi",
   "question": "Nhà bạn ai hay nói trống không nhất? 👇",
+  "tags": ["grandparents", "manners", "copying-adult"],
+  "meaning": {
+    "worry": "Người lớn dạy con lễ phép mà chính mình nói trống không",
+    "mia_does": "nhắc Bà nói trống không, vì Bà vừa dạy Mía y như vậy",
+    "why_line": "Hiểu. Mà nói đủ, nghe là biết con thương Bà.",
+    "pushback_line": "Mía khát mà! Nói 'nước' Bà cũng hiểu!",
+    "answer_line": "Hiểu. Mà nói đủ, nghe là biết con thương Bà.",
+    "adult_caused": true,
+    "adult_owns_line": "ừ, Bà cũng phải nói đủ",
+    "parent_takeaway": "Con học lễ phép từ cách người lớn nói với nhau, không chỉ từ lời dạy"
+  },
   "scenes": [
     {
       "set": "dining",
@@ -60,7 +71,7 @@
     {
       "set": "living",
       "night": false,
-      "length": 10.0,
+      "length": 16.5,
       "cast": {
         "ba": {
           "x": 330,
@@ -114,36 +125,67 @@
           "mia",
           "set",
           {
-            "eyes": "happy",
-            "mood": "grin"
+            "eyes": "smug",
+            "mood": "smile"
           }
         ],
         [
           5.5,
           "mia",
           "say",
-          "Bà ơi cho con xin ly nước ạ… ạ… ạ!",
-          "Grandma, may I have water please… please… please!"
+          "Mía khát mà! Nói 'nước' Bà cũng hiểu!",
+          "I'm thirsty! You know what 'water' means!"
         ],
         [
-          7.9,
+          8.3,
           "ba",
           "set",
           {
             "pose": "stand",
             "eyes": "happy",
+            "mood": "smile"
+          }
+        ],
+        [
+          8.4,
+          "ba",
+          "say",
+          "Hiểu. Mà nói đủ, nghe là biết con thương Bà.",
+          "I do. But when you say it all, I can hear you love me."
+        ],
+        [
+          11.8,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
             "mood": "grin"
           }
         ],
         [
-          7.9,
+          11.9,
+          "mia",
+          "say",
+          "Bà ơi cho con xin ly nước ạ… ạ… ạ!",
+          "Grandma, may I have water please… please… please!"
+        ],
+        [
+          14.3,
+          "ba",
+          "set",
+          {
+            "mood": "grin"
+          }
+        ],
+        [
+          14.3,
           "fx",
           "hearts",
           "mia",
           2
         ],
         [
-          8.0,
+          14.4,
           "ba",
           "say",
           "Một chữ 'ạ' thôi con.",
@@ -154,7 +196,7 @@
     {
       "set": "dining",
       "night": true,
-      "length": 23.5,
+      "length": 27,
       "cast": {
         "me": {
           "x": 200,
@@ -357,6 +399,22 @@
           "say",
           "Một chữ 'ạ' thôi Bà!",
           "Just one 'please', Grandma!"
+        ],
+        [
+          23.3,
+          "ba",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          23.4,
+          "ba",
+          "say",
+          "Hì hì… ừ, Bà cũng phải nói đủ.",
+          "Hee hee… yes, Grandma has to say it all too."
         ]
       ]
     },

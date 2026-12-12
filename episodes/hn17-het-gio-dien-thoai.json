@@ -5,6 +5,17 @@
  "lesson": "Children aged 2–4 should have no more than 1 hour of screen time a day, less is better. Long screen time makes eyes tired and kids cranky; give a choice before turning it off, and parents put their phones down too.",
  "caption": "\"Bố cũng xem hoài mà!\" 😅 Con nhìn điện thoại lâu thì mỏi mắt, dễ cáu, và con bắt chước Bố Mẹ nhiều hơn mình nghĩ. WHO khuyên bé 2–4 tuổi xem màn hình tối đa 1 giờ/ngày, ít hơn càng tốt. Bé nhà bạn xem điện thoại bao lâu mỗi ngày? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #nuoicon",
  "question": "Bé nhà bạn xem điện thoại bao lâu mỗi ngày?",
+ "tags": ["phone", "screen-time", "copying-parent"],
+ "meaning": {
+  "worry": "Con xem điện thoại hoài, tắt là khóc",
+  "mia_does": "xem tiếp vì con heo nhảy vui, và vì Bố cũng xem hoài",
+  "why_line": "Nhìn màn hình lâu, mắt mỏi đó con.",
+  "pushback_line": "Một chút nữa thôi mà!",
+  "answer_line": "Tắt bây giờ, hay xem hết bài này?",
+  "adult_caused": true,
+  "adult_owns_line": "Mía nói đúng. Bố cũng cất nè.",
+  "parent_takeaway": "Cho con chọn trước khi tắt; Bố Mẹ cũng cất điện thoại thì con mới chịu"
+ },
  "scenes": [
   {
    "set": "living",
@@ -26,7 +37,7 @@
     [5.9, "mia", "say", "Bố cũng xem hoài mà!", "You watch all the time too!"],
     [8.0, "bo", "set", {"eyes": "shock", "sweat": true, "hold": null, "pose": "stand"}],
     [8.0, "fx", "mark", "bo", "!", 1.0],
-    [8.2, "bo", "say", "Bố… Bố coi giờ thôi.", "I'm… just checking the time."],
+    [8.2, "bo", "say", "Ờ… Mía nói đúng. Bố cũng cất nè.", "Hm… you're right. I'm putting mine away too."],
     [10.4, "noc", "set", {"sit": false}],
     [10.5, "noc", "jump", 0.4],
     [10.6, "noc", "say", "Ra chơi bóng đi!", "Come play ball!"],
