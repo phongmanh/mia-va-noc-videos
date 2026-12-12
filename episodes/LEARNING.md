@@ -37,6 +37,15 @@ Keep it short: merge old log entries into rules instead of letting the log grow 
   does it by itself, and `audit` renders every eating moment and fails if no spoon gets within ~40 px of the mouth.
   Before 12 Dec, eating alone only waved a spoon beside the head and a feeder's spoon was hidden behind Mía's face.
 - **Topic test:** write one line "What is a mom of a 3-year-old worried about here?" before the script. Health, safety, separation, school mornings broke out (800–950 views); cute moments with nothing at risk got 1–5.
+- **Meaning test — every series, funny too (Liam, 12 Dec: fn15/fn21 had Mía leak family secrets and nobody said why it matters):**
+  - Before writing, fill in two lines: *"Mía does ___ because ___ (her real 3-year-old reason)"* and *"A parent watching learns ___"*. No second line → no episode.
+  - If Mía does something that isn't okay (leaks a secret, lies, hits, grabs, says a bad word), the story must answer **why it matters** on screen, in the same episode: a parent says it to Mía in the moment, short and true, linked to something she has felt herself ("Hồi con tè dầm, Mẹ có kể cả lớp hông?") or to a cost she can see (Bố embarrassed, Nóc hiding).
+  - Mía pushes back with her real reason ("Mà vui mà! Cả lớp cười!"); the answer handles that reason instead of just "Hông được!". A shouted "No!" is never the ending of a lesson.
+  - The adult who caused it owns their part (Bố asked her to hide something → "Bố sai."). Don't make Mía the only one who learns.
+  - Teach the true rule, not a vague one. Example: secrets → "quà bất ngờ thì giữ, chuyện giấu Bố Mẹ thì nói" (surprises vs secrets, the standard child-safety rule); family stories → "chuyện làm người nhà mắc cỡ thì giữ trong nhà; chuyện vui thì kể".
+  - The joke can stay, but it comes after the meaning lands (a callback that shows she understood a little, not perfectly).
+  - What makes short family stories land (Bluey creator Joe Brumm; research notes in the project docs): one clear want, a real cost, an emotional turn the viewer feels, and an ending that links back to the start. Cut anything that doesn't serve the meaning.
+- **Audit step for meaning:** after the picture check, read the script as a parent and answer: (1) what does Mía learn, (2) is the reason said on screen in words a 3-year-old gets, (3) does the parent's answer handle Mía's objection, (4) would a Vietnamese parent agree it's true and kind? Any "no" → rewrite before pushing.
 
 ## Story Bank 2 progress
 - [ ] R1 Bí mật của Bố (funny)

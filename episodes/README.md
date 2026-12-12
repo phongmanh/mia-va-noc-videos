@@ -24,7 +24,11 @@ ball that isn't there; a tip card with numbers for the wrong age (Mía is 3).
 2. `audit` also saves `out/<id>_audit.png`: one frame for every spoken line and title, with the line under it.
    **Look at every frame** and ask: does the picture show what this line says? Is the right person doing it?
    Is a fact on a tip card true for a 3-year-old? Fix anything that doesn't match, then audit again.
-3. **Actions count too, not only things.** If the story teaches an action (cover a sneeze, wash hands,
+3. **Meaning counts too, not only pictures.** `audit` can't judge this, so you must: if Mía does something that
+   isn't okay (leaks a secret, lies, hits, says a bad word…), the episode must say **why it matters** to Mía, in the
+   moment, in words a 3-year-old gets, and answer her objection — in every series, funny ones too. See
+   "Meaning test" in `LEARNING.md`.
+4. **Actions count too, not only things.** If the story teaches an action (cover a sneeze, wash hands,
    brush teeth), the "right way" moment must show that action for real. Never swap in a pose that only
    looks close (`cheek` is not a cover). The audit checks sneezes and coughs: after a line or tip teaches
    "khuỷu tay" / "che miệng", every "Hắt xì!" / "Xì!" / "Khụ!" needs pose `elbow` set before the line.

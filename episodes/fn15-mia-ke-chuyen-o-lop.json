@@ -2,7 +2,7 @@
  "id": "fn15-mia-ke-chuyen-o-lop",
  "series": "funny",
  "title": "Mía kể chuyện nhà ở lớp",
- "caption": "Cô giáo gọi điện: \"Hôm nay Mía kể chuyện nhà mình cho cả lớp nghe…\" 😳 Mẹ đếm tới ba, quỹ đen của Bố, cô nghe hết! Trẻ 3 tuổi nghe gì ở nhà là kể y chang ở lớp. Bé nhà bạn từng \"kể\" gì ở lớp chưa? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #quyden",
+ "caption": "Cô giáo gọi điện: \"Hôm nay Mía kể chuyện nhà mình cho cả lớp nghe…\" 😳 Trẻ 3 tuổi chưa biết chuyện nào kể được, chuyện nào làm người nhà mắc cỡ. Đừng la, nhắc con nhớ lại lúc con mắc cỡ là con hiểu liền. Bé nhà bạn từng \"kể\" gì ở lớp chưa? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #quyden",
  "question": "Bé nhà bạn từng \"kể\" gì ở lớp?",
  "scenes": [
   {
@@ -139,7 +139,7 @@
   {
    "set": "living",
    "night": false,
-   "length": 36,
+   "length": 63,
    "cast": {
     "bo": {
      "x": 760,
@@ -372,25 +372,11 @@
      25.0,
      "mia",
      "say",
-     "Cô ơi! Mai Mía kể vụ cần câu nữa nha!",
-     "Miss Lan! Tomorrow I'll tell about the rod!"
+     "Mai Mía kể vụ cần câu nữa!",
+     "Tomorrow I'll tell about the fishing rod!"
     ],
     [
-     27.7,
-     "bo",
-     "say",
-     "Hông!",
-     "No!"
-    ],
-    [
-     28.4,
-     "me",
-     "say",
-     "Hông được!",
-     "Don't!"
-    ],
-    [
-     29.6,
+     27.2,
      "mia",
      "set",
      {
@@ -398,23 +384,210 @@
      }
     ],
     [
-     29.6,
+     27.3,
+     "me",
+     "set",
+     {
+      "pose": "stand",
+      "hold": null,
+      "brow": 0,
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     27.4,
+     "me",
+     "say",
+     "Mía, chuyện của Bố, Bố chưa cho kể mà.",
+     "Mía, that's Daddy's thing. He didn't say you could tell."
+    ],
+    [
+     30.4,
+     "mia",
+     "say",
+     "Mà vui mà! Cả lớp cười quá trời!",
+     "But it's funny! The whole class laughed so much!"
+    ],
+    [
+     33.0,
+     "me",
+     "say",
+     "Cả lớp cười. Còn Bố, con nhìn Bố nè.",
+     "The class laughed. But look at Daddy."
+    ],
+    [
+     35.6,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     35.6,
+     "bo",
+     "set",
+     {
+      "mood": "sad",
+      "eyes": "open",
+      "sweat": true
+     }
+    ],
+    [
+     35.6,
+     "camera",
+     "zoom",
+     "bo",
+     1.6,
+     1.6
+    ],
+    [
+     35.8,
+     "bo",
+     "say",
+     "Bố mắc cỡ lắm đó con.",
+     "Daddy feels really embarrassed."
+    ],
+    [
+     38.0,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     38.1,
+     "me",
+     "say",
+     "Hồi con tè dầm, Mẹ có kể cả lớp hông?",
+     "When you wet the bed, did I tell your class?"
+    ],
+    [
+     41.0,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     41.0,
+     "mia",
+     "shake",
+     0.8
+    ],
+    [
+     41.1,
+     "mia",
+     "say",
+     "Hông! Kể là Mía mắc cỡ lắm!",
+     "No! I'd be so embarrassed!"
+    ],
+    [
+     43.5,
+     "me",
+     "set",
+     {
+      "mood": "smile"
+     }
+    ],
+    [
+     43.6,
+     "me",
+     "say",
+     "Đó. Chuyện làm người nhà mắc cỡ, mình giữ trong nhà.",
+     "See? Things that embarrass family stay at home."
+    ],
+    [
+     47.0,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     47.1,
+     "mia",
+     "say",
+     "Vậy… Mía kể chuyện gì được?",
+     "Then… what can I tell?"
+    ],
+    [
+     49.3,
+     "me",
+     "say",
+     "Kể Bố chơi với con, Bố nấu mì cho con.",
+     "Tell them Daddy plays with you and cooks you noodles."
+    ],
+    [
+     52.2,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "pose": "raise"
+     }
+    ],
+    [
+     52.3,
+     "mia",
+     "say",
+     "Dạ! Mai Mía kể Bố nấu mì… bị cháy!",
+     "Okay! Tomorrow I'll tell how Daddy's noodles… got burnt!"
+    ],
+    [
+     55.2,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     55.2,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     1.0
+    ],
+    [
+     55.3,
+     "bo",
+     "say",
+     "Mía!",
+     "Mía!"
+    ],
+    [
+     56.3,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     56.3,
      "noc",
      "run",
      920,
      0.8
     ],
     [
-     30.5,
+     57.2,
      "bo",
      "set",
      {
       "hold": null,
-      "pose": "shrug"
+      "pose": "shrug",
+      "sweat": false
      }
     ],
     [
-     30.5,
+     57.2,
      "noc",
      "set",
      {
@@ -422,33 +595,39 @@
      }
     ],
     [
-     30.6,
+     57.3,
      "noc",
      "jump",
      0.4
     ],
     [
-     31.0,
+     57.8,
      "noc",
-     "exit",
+     "run",
      1400,
      0.9
     ],
     [
-     31.3,
+     58.0,
      "bo",
      "say",
      "Nóc! Trả quỹ… trả truyện đây!",
      "Nóc! Give back my fund… my book!"
     ],
     [
-     33.5,
+     60.2,
      "me",
      "set",
      {
       "eyes": "happy",
       "mood": "grin"
      }
+    ],
+    [
+     60.2,
+     "me",
+     "laugh",
+     1.4
     ]
    ]
   }

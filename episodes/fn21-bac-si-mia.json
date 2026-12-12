@@ -2,8 +2,8 @@
   "id": "fn21-bac-si-mia",
   "series": "funny",
   "title": "Bác sĩ Mía",
-  "caption": "Đi khám bệnh về, con học bác sĩ y chang: há miệng, nói A, ăn ít kẹo… Tới lượt Bố khám thì lòi ra luôn ly trà sữa Bố giấu 😅 Bé nhà bạn hay học ai nói nhất? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #nuoicon",
-  "question": "Bé nhà bạn hay học ai nói nhất? 👇",
+  "caption": "Đi khám bệnh về, con học bác sĩ y chang, rồi lỡ khai luôn ly trà sữa Bố dặn \"đừng nói Mẹ\" 😅 Dạy con phân biệt: quà bất ngờ thì giữ, còn chuyện người lớn bảo giấu Bố Mẹ thì phải nói. Bé nhà bạn có biết điều này chưa? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #nuoicon",
+  "question": "Quà bất ngờ hay chuyện giấu Bố Mẹ, bé nhà bạn phân biệt được chưa? 👇",
   "audit_ok": {
     "candy": "Mía only repeats the doctor's advice (eat less candy); there is no candy in this scene on purpose"
   },
@@ -11,7 +11,7 @@
     {
       "set": "living",
       "night": true,
-      "length": 44,
+      "length": 56,
       "cast": {
         "mia": {
           "x": 450,
@@ -260,17 +260,17 @@
           "mia",
           "set",
           {
-            "pose": "raise",
-            "eyes": "happy",
-            "mood": "grin"
+            "eyes": "open",
+            "mood": "sad",
+            "pose": "stand"
           }
         ],
         [
           33.0,
           "mia",
           "say",
-          "Bố! Há miệng ra! Khám lại!",
-          "Daddy! Open wide! Check-up again!"
+          "Mía nói rồi… Mía hư hả Mẹ?",
+          "I told… am I naughty, Mommy?"
         ],
         [
           35.4,
@@ -278,38 +278,107 @@
           "set",
           {
             "brow": 0,
-            "mood": "grin",
-            "eyes": "happy"
+            "mood": "smile"
           }
         ],
         [
           35.5,
           "me",
           "say",
-          "Khám kỹ nha bác sĩ. Khám luôn cái ví.",
-          "Check him well, doctor. Check his wallet too."
+          "Hông. Con nói thật với Mẹ là giỏi.",
+          "No. Telling me the truth is good."
         ],
         [
-          38.6,
+          38.2,
+          "mia",
+          "say",
+          "Mà Bố dặn đừng nói Mẹ…",
+          "But Daddy said don't tell Mommy…"
+        ],
+        [
+          40.4,
+          "me",
+          "say",
+          "Quà bất ngờ thì giữ, để tặng cho vui.",
+          "A surprise gift, we keep, to make someone happy."
+        ],
+        [
+          43.4,
+          "me",
+          "say",
+          "Chuyện giấu Bố Mẹ thì con nói ra.",
+          "Things hidden from Mom or Dad, you tell."
+        ],
+        [
+          46.2,
           "bo",
           "set",
           {
-            "sweat": true,
-            "mood": "flat"
+            "sweat": false,
+            "mood": "sad",
+            "eyes": "open"
           }
         ],
         [
-          38.7,
+          46.3,
+          "bo",
+          "say",
+          "Bố sai. Bố hông dặn con giấu Mẹ nữa.",
+          "I was wrong. I won't ask you to hide things from Mommy again."
+        ],
+        [
+          49.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          49.7,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin",
+            "pose": "raise"
+          }
+        ],
+        [
+          49.8,
+          "mia",
+          "say",
+          "Vậy Bố há miệng ra! Khám lại!",
+          "Then Daddy, open wide! Check-up again!"
+        ],
+        [
+          52.2,
+          "bo",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          52.3,
           "bo",
           "say",
           "Aaa…",
           "Ahh…"
         ],
         [
-          40.2,
+          53.6,
           "mia",
           "laugh",
           1.4
+        ],
+        [
+          53.6,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
         ]
       ]
     }
