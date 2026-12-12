@@ -289,5 +289,23 @@
     "video_id": "2146421522909036",
     "cover": true,
     "youtube_id": "_A1iH37BdIQ"
+  },
+  "bm17-ngu-voi-bo-me": {
+    "slot": "2026-12-14T18:00:00+07:00",
+    "video_id": "2259160098813699",
+    "cover": true,
+    "youtube_id": "2daQ9lXRiuc"
+  },
+  "hn17-het-gio-dien-thoai": {
+    "slot": "2026-12-15T07:00:00+07:00",
+    "video_id": "1725905645733370",
+    "cover": true,
+    "youtube_id": "bwmA89-E7jQ"
+  },
+  "fn17-dang-tren-duong-toi": {
+    "slot": "2026-12-15T12:00:00+07:00",
+    "video_id": "1632354014868302",
+    "cover": true,
+    "youtube_id": "Ml-kGLcRc5E"
   }
 }
