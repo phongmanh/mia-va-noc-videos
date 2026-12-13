@@ -313,5 +313,17 @@
     "video_id": "2677196889418272",
     "cover": true,
     "youtube_id": "ngaIN6FD8ZQ"
+  },
+  "hn18-de-noc-ngu-yen": {
+    "slot": "2026-12-16T07:00:00+07:00",
+    "video_id": "1877781256705384",
+    "cover": true,
+    "youtube_id": "ji9hPxAX29s"
+  },
+  "fn18-ba-ngoai-noi-trong-khong": {
+    "slot": "2026-12-16T12:00:00+07:00",
+    "video_id": "2041583273487564",
+    "cover": true,
+    "youtube_id": "2THvchktqt8"
   }
 }
