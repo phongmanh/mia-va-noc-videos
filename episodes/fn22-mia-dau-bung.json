@@ -1,0 +1,493 @@
+{
+  "id": "fn22-mia-dau-bung",
+  "series": "funny",
+  "title": "Mía đau bụng… trên đầu",
+  "tags": [
+    "fake-sick",
+    "school-morning",
+    "late-night"
+  ],
+  "caption": "6 giờ 30 sáng thứ Hai: \"Mẹ ơi, Mía đau bụng!\"… chỉ lên đầu 😅 Bé 3 tuổi giả bệnh thường vì một lý do thật: mệt, sợ, hay buồn ngủ. Đừng la, hỏi con \"thiệt ra con sao?\". Câu nhà Mía: \"Buồn ngủ thì nói buồn ngủ.\" Bé nhà bạn từng giả đau để ở nhà chưa? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #maugiao",
+  "question": "Bé nhà bạn từng giả đau để ở nhà chưa? 👇",
+  "meaning": {
+    "worry": "Con giả bệnh để khỏi đi học",
+    "mia_does": "nói đau bụng vì tối qua thức khuya coi hoạt hình với Bố nên sáng buồn ngủ",
+    "why_line": "Con nói đau mà hông đau, mai đau thiệt Mẹ đâu biết.",
+    "pushback_line": "Mà Mía buồn ngủ thiệt mà!",
+    "answer_line": "Buồn ngủ thì nói buồn ngủ. Mẹ tin con.",
+    "adult_caused": true,
+    "adult_owns_line": "Tại Bố cho con thức khuya. Bố sai.",
+    "parent_takeaway": "Con giả bệnh thường có lý do thật; hỏi lý do, đừng la, và người lớn sửa phần của mình (cho con ngủ sớm)",
+    "bad_behavior": [
+      "đau bụng"
+    ]
+  },
+  "scenes": [
+    {
+      "set": "bedroom",
+      "night": false,
+      "length": 22,
+      "cast": {
+        "mia": {
+          "x": 560,
+          "face": 1,
+          "inbed": true,
+          "eyes": "sleepy",
+          "mood": "sad"
+        },
+        "bo": {
+          "x": 860,
+          "face": -1
+        },
+        "me": {
+          "x": -250,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bố ơi… Mía đau bụng!",
+          "Daddy… my tummy hurts!"
+        ],
+        [
+          2.2,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          2.3,
+          "bo",
+          "say",
+          "Đau chỗ nào? Chỉ Bố coi!",
+          "Where? Show me!"
+        ],
+        [
+          4.3,
+          "mia",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          4.4,
+          "mia",
+          "say",
+          "Chỗ này nè!",
+          "Right here!"
+        ],
+        [
+          5.8,
+          "bo",
+          "set",
+          {
+            "sweat": false,
+            "mood": "flat"
+          }
+        ],
+        [
+          5.9,
+          "bo",
+          "say",
+          "Đó là cái đầu mà con.",
+          "That's your head, sweetie."
+        ],
+        [
+          7.8,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          7.9,
+          "mia",
+          "say",
+          "Bụng… nó chạy lên đầu rồi.",
+          "My tummy… moved up to my head."
+        ],
+        [
+          10.2,
+          "bo",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          10.3,
+          "bo",
+          "say",
+          "Vậy ở nhà với Bố, ăn kem nha?",
+          "Then stay home with me and have ice cream?"
+        ],
+        [
+          12.6,
+          "mia",
+          "set",
+          {
+            "inbed": false,
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          13.2,
+          "mia",
+          "run",
+          600,
+          0.3
+        ],
+        [
+          13.6,
+          "mia",
+          "jump",
+          0.5
+        ],
+        [
+          13.7,
+          "mia",
+          "say",
+          "Hết đau rồi! Ăn kem!",
+          "All better! Ice cream!"
+        ],
+        [
+          15.8,
+          "me",
+          "walk",
+          360,
+          1.2
+        ],
+        [
+          17.1,
+          "me",
+          "set",
+          {
+            "brow": 1
+          }
+        ],
+        [
+          17.1,
+          "camera",
+          "zoom",
+          "me",
+          1.6,
+          1.2
+        ],
+        [
+          17.2,
+          "me",
+          "say",
+          "Hết đau nhanh vậy hả con?",
+          "Better that fast, sweetie?"
+        ],
+        [
+          19.4,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          19.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          19.5,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          1.0
+        ]
+      ]
+    },
+    {
+      "set": "bedroom",
+      "night": false,
+      "length": 27,
+      "cast": {
+        "me": {
+          "x": 360,
+          "face": 1
+        },
+        "mia": {
+          "x": 600,
+          "face": -1,
+          "mood": "flat"
+        },
+        "bo": {
+          "x": 860,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "me",
+          "say",
+          "Thiệt ra con sao? Nói Mẹ nghe.",
+          "What's really wrong? Tell me."
+        ],
+        [
+          2.4,
+          "mia",
+          "set",
+          {
+            "mood": "sad",
+            "eyes": "sleepy"
+          }
+        ],
+        [
+          2.5,
+          "mia",
+          "say",
+          "Mía buồn ngủ… tối qua coi hoạt hình với Bố.",
+          "I'm sleepy… I watched cartoons with Daddy last night."
+        ],
+        [
+          5.6,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "mood": "flat"
+          }
+        ],
+        [
+          5.6,
+          "camera",
+          "zoom",
+          "bo",
+          1.6,
+          1.2
+        ],
+        [
+          6.9,
+          "me",
+          "say",
+          "Con nói đau mà hông đau, mai đau thiệt Mẹ đâu biết.",
+          "If you say it hurts when it doesn't, I won't know when it really does."
+        ],
+        [
+          10.4,
+          "mia",
+          "set",
+          {
+            "mood": "cry",
+            "eyes": "open"
+          }
+        ],
+        [
+          10.5,
+          "mia",
+          "say",
+          "Mà Mía buồn ngủ thiệt mà!",
+          "But I really am sleepy!"
+        ],
+        [
+          12.6,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "mood": "smile"
+          }
+        ],
+        [
+          12.7,
+          "me",
+          "say",
+          "Buồn ngủ thì nói buồn ngủ. Mẹ tin con.",
+          "If you're sleepy, say you're sleepy. I'll believe you."
+        ],
+        [
+          15.6,
+          "bo",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          15.7,
+          "bo",
+          "say",
+          "Tại Bố cho con thức khuya. Bố sai.",
+          "It's because I let you stay up late. My fault."
+        ],
+        [
+          18.3,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          18.4,
+          "mia",
+          "say",
+          "Buồn ngủ thì nói buồn ngủ…",
+          "If I'm sleepy, I say I'm sleepy…"
+        ],
+        [
+          20.6,
+          "mia",
+          "say",
+          "Mẹ ơi, Mía buồn ngủ. Mà Mía đi học.",
+          "Mommy, I'm sleepy. But I'll go to school."
+        ],
+        [
+          23.6,
+          "me",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          23.6,
+          "fx",
+          "hearts",
+          "mia",
+          1.6
+        ]
+      ]
+    },
+    {
+      "set": "bedroom",
+      "night": true,
+      "length": 13,
+      "cast": {
+        "mia": {
+          "x": 560,
+          "face": 1,
+          "inbed": true
+        },
+        "bo": {
+          "x": 860,
+          "face": -1,
+          "hold": "phone",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "bo",
+          "say",
+          "Mía ơi, coi một tập hoạt hình nữa hông?",
+          "Mía, one more cartoon episode?"
+        ],
+        [
+          2.6,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          2.7,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          2.8,
+          "mia",
+          "say",
+          "Bố! Tắt điện thoại! Mai Mía đi học!",
+          "Daddy! Phone off! I have school tomorrow!"
+        ],
+        [
+          5.6,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          5.6,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.9
+        ],
+        [
+          6.6,
+          "bo",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand",
+            "mood": "smile",
+            "eyes": "open"
+          }
+        ],
+        [
+          6.7,
+          "bo",
+          "say",
+          "Dạ… Bố tắt liền.",
+          "Yes ma'am… turning it off."
+        ],
+        [
+          8.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "closed",
+            "mood": "smile"
+          }
+        ],
+        [
+          8.8,
+          "mia",
+          "say",
+          "Buồn ngủ thì… ngủ.",
+          "Sleepy means… sleep."
+        ],
+        [
+          10.6,
+          "fx",
+          "zzz",
+          "mia",
+          2.0
+        ]
+      ]
+    }
+  ]
+}

@@ -77,6 +77,7 @@ The scorecard never overrides meaning: a script that fails the `meaning` check i
 - **Audit step for meaning:** after the picture check, read the script as a parent and answer: (1) what does Mía learn, (2) is the reason said on screen in words a 3-year-old gets, (3) does the parent's answer handle Mía's objection, (4) would a Vietnamese parent agree it's true and kind? Any "no" → rewrite before pushing.
 
 ## Lessons from Liam (every lesson sweeps backwards)
+Standing rule (Liam, 12 Dec): "always learn and mature" — every mistake he points out becomes a rule here and a check, in every series.
 When Liam points out a mistake: (1) write what slipped and WHY (which check was missing), (2) add a rule above and a
 check to `audit` or the second-reader list, (3) run it on EVERY unposted episode, booked ones too, and fix or remake
 what fails (`state/remake.txt`; set the old YouTube copies to Private by hand), (4) add a row here.
@@ -85,6 +86,7 @@ what fails (`state/remake.txt`; set the old YouTube copies to Private by hand), 
 |---|---|---|---|---|
 | 12 Dec | fn15, fn21: Mía leaks a family secret, nobody says why it matters | `audit` only checked pictures; the writer graded its own script; new rules didn't look back | Meaning test → `meaning` block checked by `audit`; second reader; fair tests; adult fixes it on screen | fn15, fn21 fixed; sweep fixed hn17, fn17 (remade), bm20, bm21, hn20, fn18, fn20; all 21 unposted now have a `meaning` block |
 | 12 Dec | Spoon never reached Mía's mouth | eating drew a spoon beside the head | `audit` eating check | all eating scenes |
+| 11 Dec | Tip-card text ran past the yellow box | box is fixed width; nobody measured long lines | engine shrinks lines wider than 760 px; still keep tip lines short (~26 chars) and look at the tip frame in the audit picture | hn16, hn17, hn18 shortened; posted hn03/06/10/12/13 left as is (Liam) |
 | 11 Dec | Explanations felt unreal | narrator lectures, instant obedience | parent in the moment, real reason, Mía pushes back | — |
 
 ## Story Bank 2 progress
@@ -104,4 +106,5 @@ Not enough data yet. Compare episodes only at a similar age (e.g. 48 h after pos
 Look at plays, average watch time ÷ length (did people finish it?), likes and comments per 100 plays.
 
 ## Nightly log (newest first; one short entry per night)
+- 2026-12-13 — fn22 Mía đau bụng (fake-sick, Bố owns the late night), hn22 Thuốc hông phải kẹo (medicine looks like candy, Bố owns leaving it out). Both carry a meaning block; second reader passed.
 - 2026-12-04 — Notebook started. Old episodes scored: best fn06, fn11, bm07, bm10, bm12, hn07; weakest fn01–fn03, fn07, bm01–bm05, hn01, hn02, hn04, hn06 (see STORY_BANK_2.md Part 1).

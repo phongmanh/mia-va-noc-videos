@@ -1,0 +1,462 @@
+{
+  "id": "hn22-thuoc-khong-phai-keo",
+  "series": "hoc-ngoan",
+  "title": "Thuốc hông phải kẹo",
+  "lesson": "Medicine can look like candy: never eat it yourself, ask Mom or Dad first. Grown-ups keep medicine up high.",
+  "tags": [
+    "medicine",
+    "home-safety",
+    "candy-lookalike"
+  ],
+  "caption": "Viên thuốc hồng hồng nằm trên bàn, bé 3 tuổi nhìn là thấy \"kẹo dâu\" 😥 Thuốc của người lớn rất nguy hiểm cho trẻ nhỏ. Người lớn cất thuốc lên cao, khóa lại; dạy bé câu: \"Kẹo hay thuốc? Hỏi Bố Mẹ trước!\" Nhà bạn cất thuốc ở đâu? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #antoanchobe",
+  "question": "Nhà bạn cất thuốc ở đâu? 👇",
+  "meaning": {
+    "worry": "Con tưởng thuốc là kẹo rồi tự ăn",
+    "mia_does": "cầm viên thuốc của Bố định ăn vì nó hồng hồng giống kẹo dâu",
+    "why_line": "Thuốc người lớn, bé ăn vô là bụng đau, phải đi bệnh viện.",
+    "pushback_line": "Mà nó hồng hồng, giống kẹo dâu mà!",
+    "answer_line": "Ừ, giống lắm. Vì giống nên mình hỏi Bố Mẹ trước.",
+    "adult_caused": true,
+    "adult_owns_line": "Bố để thuốc trên bàn là Bố sai. Bố cất lên cao.",
+    "parent_takeaway": "Thuốc cất lên cao, xa tầm tay; dạy bé câu 'Kẹo hay thuốc? Hỏi Bố Mẹ trước!'"
+  },
+  "audit_ok": {
+    "candy": "the 'candy' Mía holds in scene 1 IS the medicine: it looking exactly like candy is the lesson; in scene 2 it is real candy"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": true,
+      "length": 38,
+      "cast": {
+        "mia": {
+          "x": 450,
+          "face": 1,
+          "hold": "candy",
+          "pose": "raise",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 1300,
+          "face": -1
+        },
+        "me": {
+          "x": -250,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Kẹo dâu! Ai bỏ quên trên bàn nè!",
+          "Strawberry candy! Someone left it on the table!"
+        ],
+        [
+          2.4,
+          "mia",
+          "set",
+          {
+            "pose": "hold"
+          }
+        ],
+        [
+          2.6,
+          "mia",
+          "say",
+          "Mía ăn một viên thôi…",
+          "I'll just eat one…"
+        ],
+        [
+          4.2,
+          "bo",
+          "run",
+          680,
+          0.6
+        ],
+        [
+          4.3,
+          "bo",
+          "say",
+          "Mía! Khoan! Đưa Bố coi!",
+          "Mía! Wait! Let me see!"
+        ],
+        [
+          5.0,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          6.4,
+          "mia",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand",
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          6.4,
+          "bo",
+          "set",
+          {
+            "hold": "candy",
+            "pose": "hold"
+          }
+        ],
+        [
+          6.5,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.9
+        ],
+        [
+          6.7,
+          "bo",
+          "say",
+          "Đây là thuốc của Bố, hông phải kẹo!",
+          "This is Daddy's medicine, not candy!"
+        ],
+        [
+          9.3,
+          "me",
+          "walk",
+          220,
+          1.2
+        ],
+        [
+          9.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          10.6,
+          "me",
+          "say",
+          "Thuốc người lớn, bé ăn vô là bụng đau, phải đi bệnh viện.",
+          "Grown-up medicine makes little kids' tummies hurt. They'd go to the hospital."
+        ],
+        [
+          14.4,
+          "mia",
+          "set",
+          {
+            "mood": "cry",
+            "eyes": "open"
+          }
+        ],
+        [
+          14.5,
+          "mia",
+          "say",
+          "Mà nó hồng hồng, giống kẹo dâu mà!",
+          "But it's pink, just like strawberry candy!"
+        ],
+        [
+          17.2,
+          "me",
+          "say",
+          "Ừ, giống lắm. Vì giống nên mình hỏi Bố Mẹ trước.",
+          "Yes, very alike. That's why we ask Mom or Dad first."
+        ],
+        [
+          20.6,
+          "me",
+          "say",
+          "Con nói: Kẹo hay thuốc? Hỏi Bố Mẹ trước!",
+          "Say: Candy or medicine? Ask Mom or Dad first!"
+        ],
+        [
+          23.4,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          23.5,
+          "mia",
+          "say",
+          "Kẹo hay thuốc… hỏi Bố Mẹ trước.",
+          "Candy or medicine… ask Mom or Dad first."
+        ],
+        [
+          26.0,
+          "bo",
+          "set",
+          {
+            "sweat": false,
+            "mood": "sad",
+            "eyes": "open"
+          }
+        ],
+        [
+          26.1,
+          "bo",
+          "say",
+          "Bố để thuốc trên bàn là Bố sai. Bố cất lên cao.",
+          "Leaving medicine on the table was my mistake. I'll put it up high."
+        ],
+        [
+          29.6,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          29.6,
+          "bo",
+          "walk",
+          1300,
+          1.2
+        ],
+        [
+          30.0,
+          "fx",
+          "tip",
+          "Kẹo hay thuốc? Hỏi Bố Mẹ!",
+          "Người lớn cất thuốc lên cao",
+          5.0
+        ],
+        [
+          31.0,
+          "me",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          31.2,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          31.3,
+          "mia",
+          "say",
+          "Bố cất cao cao nha! Cao hơn Mía!",
+          "Put it up really high, Daddy! Higher than me!"
+        ],
+        [
+          34.2,
+          "bo",
+          "say",
+          "Dạ! Cao hơn cả Mẹ luôn!",
+          "Yes! Even higher than Mommy!"
+        ],
+        [
+          36.4,
+          "me",
+          "laugh",
+          1.2
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 21,
+      "cast": {
+        "ong": {
+          "x": 220,
+          "face": 1,
+          "hold": "candy",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "mia": {
+          "x": 450,
+          "face": -1
+        },
+        "me": {
+          "x": 700,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "ong",
+          "say",
+          "Mía ơi, Ông cho cái này nè.",
+          "Mía, Grandpa has something for you."
+        ],
+        [
+          2.0,
+          "ong",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          2.0,
+          "mia",
+          "set",
+          {
+            "hold": "candy",
+            "pose": "hold",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          2.0,
+          "sfx",
+          "ting"
+        ],
+        [
+          2.3,
+          "mia",
+          "say",
+          "Hồng hồng! Kẹo dâu!",
+          "Pink! Strawberry candy!"
+        ],
+        [
+          4.2,
+          "mia",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          4.6,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat",
+            "pose": "hold"
+          }
+        ],
+        [
+          4.6,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.9
+        ],
+        [
+          4.7,
+          "mia",
+          "say",
+          "Á, khoan! Kẹo hay thuốc?",
+          "Oh, wait! Candy or medicine?"
+        ],
+        [
+          6.9,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          7.0,
+          "mia",
+          "run",
+          480,
+          0.2
+        ],
+        [
+          7.3,
+          "mia",
+          "say",
+          "Mẹ ơi! Hỏi Mẹ trước nè!",
+          "Mommy! I'm asking you first!"
+        ],
+        [
+          9.5,
+          "me",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          9.6,
+          "me",
+          "say",
+          "Kẹo thiệt đó con. Hỏi trước, giỏi lắm!",
+          "It's real candy. Asking first, so smart!"
+        ],
+        [
+          12.4,
+          "fx",
+          "sparkle",
+          "mia",
+          1.3
+        ],
+        [
+          12.6,
+          "ong",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          12.7,
+          "ong",
+          "say",
+          "Cháu Ông cẩn thận dữ ha!",
+          "My grandbaby is so careful!"
+        ],
+        [
+          15.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          15.1,
+          "mia",
+          "say",
+          "Ông ơi, thuốc của Ông cất cao chưa?",
+          "Grandpa, is your medicine up high?"
+        ],
+        [
+          17.8,
+          "ong",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          17.9,
+          "ong",
+          "say",
+          "Ờ… để Ông về cất liền.",
+          "Uh… I'll go home and put it away."
+        ]
+      ]
+    }
+  ]
+}
