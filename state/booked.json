@@ -289,6 +289,11 @@
       "slot": "2026-12-17T12:00:00+07:00",
       "file": "fn19-chu-nhat-day-som.json",
       "video_id": "1469769544698259"
+    },
+    {
+      "slot": "2026-12-17T18:00:00+07:00",
+      "file": "bm20-ban-gianh-do-choi.json",
+      "video_id": "1711470753839508"
     }
   ]
 }
