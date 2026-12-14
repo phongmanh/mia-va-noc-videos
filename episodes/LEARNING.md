@@ -107,4 +107,5 @@ Look at plays, average watch time ÷ length (did people finish it?), likes and c
 
 ## Nightly log (newest first; one short entry per night)
 - 2026-12-13 — fn22 Mía đau bụng (fake-sick, Bố owns the late night), hn22 Thuốc hông phải kẹo (medicine looks like candy, Bố owns leaving it out). Both carry a meaning block; second reader passed.
+- 2026-12-14 — hn23 Hông leo ghế (climbs sofa to see Bố, falls; "Muốn coi thì gọi Mẹ bế"; Mẹ owns the sofa by the window), fn23 Mía bận lắm (copies Bố's "bận"; Bố puts phone away), bm23 Bố bế hay tự đi (carry: back hurts + every day; flower game: half an hour late). Audit fixes: tip line said "giường" with no bed, Mẹ/Nóc overlap, Nóc picking a ball with no toybox → starts holding it, "cơm nguội" line with no food.
 - 2026-12-04 — Notebook started. Old episodes scored: best fn06, fn11, bm07, bm10, bm12, hn07; weakest fn01–fn03, fn07, bm01–bm05, hn01, hn02, hn04, hn06 (see STORY_BANK_2.md Part 1).

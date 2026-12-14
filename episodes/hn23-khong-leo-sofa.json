@@ -1,0 +1,471 @@
+{
+  "id": "hn23-khong-leo-sofa",
+  "series": "hoc-ngoan",
+  "title": "Muốn coi thì gọi Mẹ bế",
+  "lesson": "Don't climb furniture to reach a window; ask a grown-up to lift you",
+  "tags": [
+    "climbing",
+    "falls",
+    "window"
+  ],
+  "caption": "Nghe tiếng xe Bố về, con leo lên ghế ngó cửa sổ… Té từ chỗ cao là tai nạn hay gặp nhất ở trẻ nhỏ 😥 Người lớn để ghế xa cửa sổ, và dạy bé câu: \"Muốn coi thì gọi Mẹ bế!\" Bé nhà bạn có hay leo trèo hông? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #antoanchobe",
+  "question": "Bé nhà bạn có hay leo trèo hông? 👇",
+  "meaning": {
+    "worry": "Con leo ghế, leo cửa sổ rồi té",
+    "mia_does": "leo lên lưng ghế sofa để ngó cửa sổ coi Bố về chưa, vì nhớ Bố",
+    "why_line": "Té từ trên cao, đầu đụng sàn là đau lắm.",
+    "pushback_line": "Mía cao rồi mà! Mía leo giỏi lắm!",
+    "answer_line": "Ừ, con leo giỏi. Mà muốn coi thì gọi Mẹ bế.",
+    "adult_caused": true,
+    "adult_owns_line": "Mẹ để ghế sát cửa sổ là Mẹ sai.",
+    "parent_takeaway": "Kê ghế, giường xa cửa sổ; dạy bé 'Muốn coi thì gọi Mẹ bế!'"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 36,
+      "cast": {
+        "mia": {
+          "x": 560,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "me": {
+          "x": 1300,
+          "face": -1
+        },
+        "noc": {
+          "x": 330,
+          "face": 1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Tiếng xe Bố! Mía leo lên coi!",
+          "Daddy's motorbike! I'll climb up and look!"
+        ],
+        [
+          2.3,
+          "mia",
+          "set",
+          {
+            "dy": -90,
+            "pose": "armsup"
+          }
+        ],
+        [
+          2.3,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          3.0,
+          "mia",
+          "set",
+          {
+            "dy": -170
+          }
+        ],
+        [
+          3.6,
+          "mia",
+          "say",
+          "Cao quá! Bố đâu rồi ta?",
+          "So high! Where's Daddy?"
+        ],
+        [
+          5.6,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          5.6,
+          "mia",
+          "shake",
+          0.6
+        ],
+        [
+          5.8,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          6.3,
+          "mia",
+          "set",
+          {
+            "dy": 0,
+            "pose": "stand"
+          }
+        ],
+        [
+          6.3,
+          "mia",
+          "fall"
+        ],
+        [
+          6.3,
+          "sfx",
+          "thud"
+        ],
+        [
+          6.5,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          6.5,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          7.0,
+          "me",
+          "run",
+          800,
+          0.6
+        ],
+        [
+          7.6,
+          "me",
+          "say",
+          "Mía! Con có sao hông?",
+          "Mía! Are you okay?"
+        ],
+        [
+          9.6,
+          "mia",
+          "getup"
+        ],
+        [
+          9.8,
+          "mia",
+          "set",
+          {
+            "mood": "cry",
+            "eyes": "open"
+          }
+        ],
+        [
+          10.0,
+          "mia",
+          "say",
+          "Đầu Mía đụng sàn… đau…",
+          "My head bumped the floor… ouch…"
+        ],
+        [
+          12.4,
+          "me",
+          "say",
+          "Té từ trên cao, đầu đụng sàn là đau lắm.",
+          "Falling from up high, your head hits the floor. That really hurts."
+        ],
+        [
+          15.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          15.5,
+          "mia",
+          "say",
+          "Mía cao rồi mà! Mía leo giỏi lắm!",
+          "I'm big now! I'm a great climber!"
+        ],
+        [
+          18.2,
+          "me",
+          "say",
+          "Ừ, con leo giỏi. Mà muốn coi thì gọi Mẹ bế.",
+          "Yes, you climb well. But to look out, call me to lift you."
+        ],
+        [
+          21.4,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "sad"
+          }
+        ],
+        [
+          21.5,
+          "mia",
+          "say",
+          "Muốn coi… thì gọi Mẹ bế.",
+          "To look out… call Mommy to lift me."
+        ],
+        [
+          23.8,
+          "me",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          23.9,
+          "me",
+          "say",
+          "Mẹ để ghế sát cửa sổ là Mẹ sai.",
+          "Putting the sofa by the window was my mistake."
+        ],
+        [
+          26.6,
+          "me",
+          "say",
+          "Tối nay Bố với Mẹ dời ghế ra.",
+          "Tonight Daddy and I will move it away."
+        ],
+        [
+          29.0,
+          "fx",
+          "tip",
+          "Muốn coi thì gọi Mẹ bế",
+          "Ghế để xa cửa sổ",
+          5.0
+        ],
+        [
+          30.0,
+          "mia",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          30.2,
+          "noc",
+          "walk",
+          330,
+          0.3
+        ],
+        [
+          31.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          31.1,
+          "mia",
+          "say",
+          "Nóc cũng hông được leo nha!",
+          "No climbing for you either, Nóc!"
+        ],
+        [
+          33.6,
+          "noc",
+          "set",
+          {
+            "sit": true
+          }
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": true,
+      "length": 20,
+      "cast": {
+        "me": {
+          "x": 300,
+          "face": 1
+        },
+        "mia": {
+          "x": 560,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "sfx",
+          "ding"
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Tiếng xe Bố nữa kìa!",
+          "Daddy's motorbike again!"
+        ],
+        [
+          2.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          2.0,
+          "mia",
+          "set",
+          {
+            "pose": "armsup"
+          }
+        ],
+        [
+          2.4,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "pose": "stand"
+          }
+        ],
+        [
+          2.4,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          2.6,
+          "mia",
+          "say",
+          "Á… quên! Hông leo!",
+          "Oh… I forgot! No climbing!"
+        ],
+        [
+          4.8,
+          "mia",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          4.9,
+          "mia",
+          "say",
+          "Mẹ ơi! Bế Mía coi Bố về!",
+          "Mommy! Lift me to see Daddy!"
+        ],
+        [
+          7.2,
+          "me",
+          "walk",
+          340,
+          0.4
+        ],
+        [
+          7.8,
+          "me",
+          "set",
+          {
+            "pose": "hug",
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          7.8,
+          "mia",
+          "set",
+          {
+            "dy": -120,
+            "pose": "armsup",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          8.0,
+          "fx",
+          "sparkle",
+          "mia",
+          1.3
+        ],
+        [
+          8.2,
+          "me",
+          "say",
+          "Lên nè! Thấy Bố chưa?",
+          "Up you go! See Daddy?"
+        ],
+        [
+          10.4,
+          "bo",
+          "walk",
+          820,
+          1.2
+        ],
+        [
+          11.6,
+          "bo",
+          "set",
+          {
+            "pose": "wave",
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          11.7,
+          "mia",
+          "say",
+          "Bố về rồi! Mía gọi Mẹ bế đó Bố!",
+          "Daddy's home! I called Mommy to lift me!"
+        ],
+        [
+          14.6,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          14.7,
+          "bo",
+          "say",
+          "Giỏi! Tối nay mình dời ghế nha.",
+          "Good girl! Tonight we move the sofa."
+        ],
+        [
+          17.2,
+          "fx",
+          "hearts",
+          "mia",
+          1.8
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "id": "bm23-bo-be-hay-tu-di",
+  "series": "bo-hay-me",
+  "title": "Bế hay tự đi?",
+  "tags": [
+    "tired",
+    "walking",
+    "after-school"
+  ],
+  "caption": "Đón con ở mẫu giáo về, mới tới cổng đã \"Mía mỏi chân, bế Mía!\". Bố bế liền: về nhanh, mà lưng Bố đau, mai con lại đòi 😅 Mẹ chơi \"đếm bông\" cho con tự đi: con đi được, mà về trễ nửa tiếng. Con đòi bế, nhà bạn bế hay cho tự đi? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #maugiao",
+  "question": "Con đòi bế, nhà bạn bế hay cho tự đi? 👇",
+  "meaning": {
+    "worry": "Con đòi bế hoài, không chịu tự đi",
+    "mia_does": "đòi bế vì đi học về mệt và đói lúc năm giờ chiều",
+    "why_line": "Con mệt thiệt. Mà chân con khỏe, con đi được mà.",
+    "pushback_line": "Hông! Chân Mía hết pin rồi!",
+    "answer_line": "Vậy mình sạc pin: đếm bông, mỗi bông đi năm bước.",
+    "adult_caused": false,
+    "parent_takeaway": "Con mệt là thật: bế giúp con nghỉ, cho tự đi giúp con khỏe hơn; cả hai đều có cái giá"
+  },
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 27,
+      "cast": {
+        "mia": {
+          "x": 450,
+          "face": 1,
+          "mood": "cry"
+        },
+        "bo": {
+          "x": 680,
+          "face": -1
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Mía mỏi chân! Bố bế Mía!",
+          "My legs are tired! Daddy, carry me!"
+        ],
+        [
+          2.4,
+          "mia",
+          "set",
+          {
+            "pose": "armsup"
+          }
+        ],
+        [
+          2.5,
+          "bo",
+          "say",
+          "Mới tới cổng mà con.",
+          "We just got to the gate."
+        ],
+        [
+          4.4,
+          "mia",
+          "shake",
+          0.6
+        ],
+        [
+          4.5,
+          "mia",
+          "say",
+          "Đói bụng… mỏi chân… hu hu.",
+          "Hungry… tired legs… waah."
+        ],
+        [
+          6.8,
+          "bo",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          6.9,
+          "bo",
+          "say",
+          "Thôi, Bố bế. Lên nè!",
+          "Okay, I'll carry you. Up!"
+        ],
+        [
+          8.4,
+          "bo",
+          "walk",
+          540,
+          0.4
+        ],
+        [
+          8.9,
+          "bo",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          8.9,
+          "mia",
+          "set",
+          {
+            "dy": -120,
+            "pose": "hug",
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          9.2,
+          "fx",
+          "hearts",
+          "mia",
+          1.4
+        ],
+        [
+          9.4,
+          "mia",
+          "say",
+          "Bố là xe buýt của Mía!",
+          "Daddy is my bus!"
+        ],
+        [
+          11.6,
+          "noc",
+          "enter",
+          860,
+          0.8
+        ],
+        [
+          12.4,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          13.0,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "mood": "flat"
+          }
+        ],
+        [
+          13.1,
+          "bo",
+          "say",
+          "Ui… cái lưng… Con nặng rồi đó.",
+          "Oof… my back… you've gotten heavy."
+        ],
+        [
+          15.8,
+          "mia",
+          "say",
+          "Mai Bố bế nữa nha! Ngày nào cũng bế!",
+          "Carry me tomorrow too! Every day!"
+        ],
+        [
+          18.6,
+          "camera",
+          "zoom",
+          "bo",
+          1.6,
+          1.2
+        ],
+        [
+          18.7,
+          "bo",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          20.0,
+          "bo",
+          "say",
+          "Ngày… nào… cũng…",
+          "Every… single… day…"
+        ],
+        [
+          22.2,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          22.2,
+          "mia",
+          "set",
+          {
+            "dy": 0,
+            "pose": "stand"
+          }
+        ],
+        [
+          22.6,
+          "noc",
+          "walk",
+          1300,
+          0.8
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 37,
+      "cast": {
+        "me": {
+          "x": 680,
+          "face": -1
+        },
+        "mia": {
+          "x": 450,
+          "face": 1,
+          "mood": "cry"
+        },
+        "bo": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "say",
+          "Mẹ bế Mía! Mía mỏi chân!",
+          "Mommy, carry me! My legs are tired!"
+        ],
+        [
+          2.3,
+          "me",
+          "say",
+          "Con mệt thiệt. Mà chân con khỏe, con đi được mà.",
+          "You're really tired. But your legs are strong, you can walk."
+        ],
+        [
+          5.5,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          5.6,
+          "mia",
+          "say",
+          "Hông! Chân Mía hết pin rồi!",
+          "No! My legs ran out of battery!"
+        ],
+        [
+          8.0,
+          "me",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          8.1,
+          "me",
+          "say",
+          "Vậy mình sạc pin: đếm bông, mỗi bông đi năm bước.",
+          "Then let's recharge: count flowers, five steps each."
+        ],
+        [
+          11.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "flat"
+          }
+        ],
+        [
+          11.7,
+          "mia",
+          "say",
+          "Một bông… một, hai, ba, bốn, năm!",
+          "One flower… one, two, three, four, five!"
+        ],
+        [
+          14.6,
+          "mia",
+          "walk",
+          300,
+          1.2
+        ],
+        [
+          15.0,
+          "me",
+          "walk",
+          530,
+          1.2
+        ],
+        [
+          16.2,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          16.3,
+          "mia",
+          "say",
+          "Hai bông! Pin đầy rồi nè!",
+          "Two flowers! Battery's full!"
+        ],
+        [
+          18.6,
+          "mia",
+          "jump",
+          0.5
+        ],
+        [
+          19.2,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          19.3,
+          "mia",
+          "say",
+          "Ủa… bông này màu tím… đếm lại…",
+          "Wait… this one's purple… count again…"
+        ],
+        [
+          22.0,
+          "me",
+          "set",
+          {
+            "sweat": true,
+            "mood": "flat"
+          }
+        ],
+        [
+          22.1,
+          "me",
+          "say",
+          "Ba chục bông rồi con… về trễ nửa tiếng rồi.",
+          "That's thirty flowers… we're half an hour late."
+        ],
+        [
+          25.2,
+          "bo",
+          "walk",
+          820,
+          1.0
+        ],
+        [
+          26.3,
+          "bo",
+          "say",
+          "Hai mẹ con đi nửa tiếng rồi đó.",
+          "You two have been walking half an hour."
+        ],
+        [
+          28.8,
+          "me",
+          "face",
+          1
+        ],
+        [
+          28.9,
+          "me",
+          "say",
+          "Còn anh bế, mai lưng anh sao?",
+          "And you carried her, how's your back tomorrow?"
+        ],
+        [
+          31.6,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "mood": "flat"
+          }
+        ],
+        [
+          31.6,
+          "me",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          32.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          32.1,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          32.2,
+          "mia",
+          "say",
+          "Mai Bố bế nửa đường, Mẹ đếm bông nửa đường!",
+          "Tomorrow Daddy carries half, Mommy counts flowers half!"
+        ]
+      ]
+    }
+  ]
+}
