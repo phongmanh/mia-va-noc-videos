@@ -331,5 +331,17 @@
     "video_id": "1618009460094130",
     "cover": true,
     "youtube_id": "nBvMW4wOxn4"
+  },
+  "hn19-ngoi-yen-an-com": {
+    "slot": "2026-12-17T07:00:00+07:00",
+    "video_id": "1057519234033350",
+    "cover": true,
+    "youtube_id": "iGk0nqkyjCQ"
+  },
+  "fn19-chu-nhat-day-som": {
+    "slot": "2026-12-17T12:00:00+07:00",
+    "video_id": "1469769544698259",
+    "cover": true,
+    "youtube_id": "toCwnziU5Q8"
   }
 }

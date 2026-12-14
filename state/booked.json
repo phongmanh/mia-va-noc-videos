@@ -279,6 +279,16 @@
       "slot": "2026-12-16T18:00:00+07:00",
       "file": "bm19-ong-cho-keo.json",
       "video_id": "1618009460094130"
+    },
+    {
+      "slot": "2026-12-17T07:00:00+07:00",
+      "file": "hn19-ngoi-yen-an-com.json",
+      "video_id": "1057519234033350"
+    },
+    {
+      "slot": "2026-12-17T12:00:00+07:00",
+      "file": "fn19-chu-nhat-day-som.json",
+      "video_id": "1469769544698259"
     }
   ]
 }
