@@ -294,6 +294,21 @@
       "slot": "2026-12-17T18:00:00+07:00",
       "file": "bm20-ban-gianh-do-choi.json",
       "video_id": "1711470753839508"
+    },
+    {
+      "slot": "2026-12-18T07:00:00+07:00",
+      "file": "hn20-bong-lan-ra-duong.json",
+      "video_id": "1734235658490072"
+    },
+    {
+      "slot": "2026-12-18T12:00:00+07:00",
+      "file": "fn20-co-lan-noi.json",
+      "video_id": "1524045833018875"
+    },
+    {
+      "slot": "2026-12-18T18:00:00+07:00",
+      "file": "bm21-mia-noi-do-khung.json",
+      "video_id": "3638988062946614"
     }
   ]
 }
