@@ -1,0 +1,689 @@
+{
+  "id": "bm24-chich-ngua-co-dau-hong",
+  "series": "bo-hay-me",
+  "title": "Chích ngừa có đau hông?",
+  "caption": "Tối trước khi đi chích ngừa, con hỏi \"Có đau hông?\". Bố nói \"Hông đau đâu!\": con ngủ ngon, mà chích xong con khóc \"Bố xạo!\" và hết tin Bố 😅 Mẹ nói thiệt \"Đau một xíu, như kiến cắn\": con lo cả buổi tối, mà tới lúc chích con thổi phù phù, đếm tới ba là xong. Câu nhà mình tập: \"Thổi phù phù, đếm một, hai, ba!\" Con sắp chích ngừa, nhà bạn nói thiệt hay nói hông đau? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #chichngua",
+  "question": "Con sắp chích ngừa, nhà bạn nói thiệt hay nói hông đau?",
+  "tags": [
+    "vaccination",
+    "honesty",
+    "fear"
+  ],
+  "meaning": {
+    "worry": "Con sắp đi chích ngừa: nói thiệt là đau, hay nói hông đau cho con khỏi sợ",
+    "mia_does": "hỏi chích có đau hông; bị nói hông đau mà đau thiệt thì hết tin Bố",
+    "why_line": "Mẹ nói thiệt, để con biết trước, hông bị hết hồn.",
+    "pushback_line": "Hông đi! Mía sợ lắm! Hu hu!",
+    "answer_line": "Sợ thì thổi phù phù, đếm một, hai, ba. Là xong.",
+    "adult_caused": true,
+    "adult_owns_line": "Bố nói hông đau là Bố sai.",
+    "mia_uses_line": "Đau một xíu… Mía thổi phù, đếm tới ba là hết!",
+    "parent_takeaway": "Nói thật 'đau một xíu' và dạy con cách vượt qua (thổi phù phù, đếm tới ba); nói hông đau thì con yên một tối mà mất tin"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": true,
+      "length": 21,
+      "cast": {
+        "mia": {
+          "x": 430,
+          "face": 1,
+          "eyes": "open",
+          "mood": "flat"
+        },
+        "bo": {
+          "x": 680,
+          "face": -1
+        },
+        "me": {
+          "x": 1300,
+          "face": -1
+        },
+        "noc": {
+          "x": 200,
+          "face": 1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bố ơi, mai chích ngừa… có đau hông?",
+          "Daddy, tomorrow's shot… does it hurt?"
+        ],
+        [
+          2.6,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          2.7,
+          "bo",
+          "say",
+          "Hông đau đâu! Như gió thổi nè.",
+          "Doesn't hurt! Like a breeze."
+        ],
+        [
+          4.8,
+          "bo",
+          "walk",
+          620,
+          0.5
+        ],
+        [
+          5.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          5.4,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          5.5,
+          "mia",
+          "laugh",
+          1.4
+        ],
+        [
+          7.2,
+          "mia",
+          "say",
+          "Gió thổi! Vậy Mía hông sợ!",
+          "A breeze! Then I'm not scared!"
+        ],
+        [
+          9.3,
+          "me",
+          "enter",
+          880,
+          1.0
+        ],
+        [
+          10.4,
+          "me",
+          "set",
+          {
+            "brow": 0.7,
+            "mood": "flat"
+          }
+        ],
+        [
+          10.5,
+          "me",
+          "say",
+          "Anh… mai chích là con biết đó.",
+          "Honey… she'll find out tomorrow."
+        ],
+        [
+          13.0,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          13.1,
+          "bo",
+          "say",
+          "Cho con ngủ ngon cái đã em.",
+          "Let her sleep well first."
+        ],
+        [
+          15.6,
+          "mia",
+          "say",
+          "Gió thổi, gió thổi… Mía hông sợ đâu!",
+          "Breeze, breeze… I'm not scared at all!"
+        ],
+        [
+          18.6,
+          "me",
+          "set",
+          {
+            "brow": 0.3
+          }
+        ],
+        [
+          18.7,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          18.8,
+          "noc",
+          "jump",
+          0.4
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 19,
+      "cast": {
+        "bo": {
+          "x": 1300,
+          "face": -1
+        },
+        "mia": {
+          "x": 1300,
+          "face": -1,
+          "mood": "cry",
+          "eyes": "open"
+        },
+        "me": {
+          "x": 250,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "bo",
+          "enter",
+          780,
+          1.2
+        ],
+        [
+          0.2,
+          "mia",
+          "enter",
+          500,
+          1.4
+        ],
+        [
+          0.3,
+          "sfx",
+          "sad"
+        ],
+        [
+          1.7,
+          "mia",
+          "shake",
+          0.8
+        ],
+        [
+          1.8,
+          "mia",
+          "say",
+          "Bố xạo! Đau quá trời luôn! Hu hu!",
+          "Daddy lied! It hurt so much! Waah!"
+        ],
+        [
+          4.6,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "mood": "sad"
+          }
+        ],
+        [
+          4.7,
+          "bo",
+          "say",
+          "Ờ… tại bữa nay gió… mạnh.",
+          "Uh… the breeze was… strong today."
+        ],
+        [
+          7.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          7.1,
+          "mia",
+          "say",
+          "Hông tin Bố nữa! Bố nói gì cũng xạo!",
+          "I don't believe you! You always lie!"
+        ],
+        [
+          10.2,
+          "me",
+          "say",
+          "Còn mũi hai nữa đó anh. Lần này em nói.",
+          "There's a second shot, you know. This time I'll tell her."
+        ],
+        [
+          13.4,
+          "bo",
+          "set",
+          {
+            "pose": "shrug"
+          }
+        ],
+        [
+          13.5,
+          "bo",
+          "say",
+          "Ừ… giờ Bố nói gì con cũng hông tin.",
+          "Yeah… now she won't believe anything I say."
+        ],
+        [
+          16.4,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": true,
+      "length": 33,
+      "cast": {
+        "mia": {
+          "x": 430,
+          "face": 1,
+          "eyes": "open",
+          "mood": "flat"
+        },
+        "me": {
+          "x": 660,
+          "face": -1
+        },
+        "bo": {
+          "x": 890,
+          "face": -1
+        },
+        "noc": {
+          "x": 200,
+          "face": 1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Bốn tuần sau: mũi hai",
+          2.0
+        ],
+        [
+          2.2,
+          "mia",
+          "say",
+          "Mai chích nữa hả? Có đau hông Mẹ?",
+          "Another shot tomorrow? Does it hurt, Mommy?"
+        ],
+        [
+          4.8,
+          "me",
+          "say",
+          "Có. Đau một xíu, như kiến cắn.",
+          "Yes. A little bit, like an ant bite."
+        ],
+        [
+          7.0,
+          "mia",
+          "set",
+          {
+            "mood": "cry",
+            "eyes": "shock"
+          }
+        ],
+        [
+          7.0,
+          "mia",
+          "shake",
+          0.8
+        ],
+        [
+          7.1,
+          "mia",
+          "say",
+          "Hông đi! Mía sợ lắm! Hu hu!",
+          "I'm not going! I'm so scared! Waah!"
+        ],
+        [
+          9.9,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "mood": "flat"
+          }
+        ],
+        [
+          10.0,
+          "bo",
+          "say",
+          "Thấy chưa… con khóc từ tối luôn.",
+          "See… she's crying from tonight already."
+        ],
+        [
+          12.6,
+          "me",
+          "say",
+          "Mẹ nói thiệt, để con biết trước, hông bị hết hồn.",
+          "I'm telling you the truth, so you know first and don't get a shock."
+        ],
+        [
+          16.2,
+          "me",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          16.3,
+          "me",
+          "say",
+          "Sợ thì thổi phù phù, đếm một, hai, ba. Là xong.",
+          "If you're scared, blow out, phew phew, and count one, two, three. Then it's done."
+        ],
+        [
+          19.8,
+          "mia",
+          "set",
+          {
+            "mood": "sad",
+            "eyes": "open",
+            "pose": "stand"
+          }
+        ],
+        [
+          20.0,
+          "me",
+          "walk",
+          560,
+          0.4
+        ],
+        [
+          20.6,
+          "me",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          20.7,
+          "me",
+          "say",
+          "Kiến cắn nè! Thổi đi con!",
+          "Here comes the ant! Blow!"
+        ],
+        [
+          22.6,
+          "mia",
+          "say",
+          "Phù… phù… Một, hai, ba!",
+          "Phew… phew… One, two, three!"
+        ],
+        [
+          24.6,
+          "me",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          24.7,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin",
+            "pose": "hold"
+          }
+        ],
+        [
+          24.8,
+          "mia",
+          "say",
+          "Hết rồi! Kiến đi rồi!",
+          "Done! The ant's gone!"
+        ],
+        [
+          27.0,
+          "bo",
+          "set",
+          {
+            "sweat": false,
+            "mood": "smile"
+          }
+        ],
+        [
+          27.0,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          27.1,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          27.5,
+          "mia",
+          "say",
+          "Mai Mía thổi phù phù, đếm tới ba!",
+          "Tomorrow I'll go phew phew and count to three!"
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 30,
+      "cast": {
+        "me": {
+          "x": 1300,
+          "face": -1
+        },
+        "mia": {
+          "x": 1300,
+          "face": -1,
+          "mood": "smile",
+          "eyes": "open"
+        },
+        "bo": {
+          "x": 250,
+          "face": 1
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "me",
+          "enter",
+          780,
+          1.2
+        ],
+        [
+          0.2,
+          "mia",
+          "enter",
+          520,
+          1.4
+        ],
+        [
+          1.7,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          1.8,
+          "mia",
+          "say",
+          "Đau một xíu… Mía thổi phù, đếm tới ba là hết!",
+          "It hurt a little… I went phew, counted to three, and it was over!"
+        ],
+        [
+          4.8,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          5.0,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          5.1,
+          "bo",
+          "say",
+          "Giỏi dữ! Mà tối qua con khóc cả buổi đó.",
+          "Wow! But last night you cried all evening."
+        ],
+        [
+          8.0,
+          "me",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          8.1,
+          "me",
+          "say",
+          "Ừ. Nói thiệt thì con lo trước.",
+          "Yeah. With the truth, she worries ahead."
+        ],
+        [
+          10.6,
+          "bo",
+          "set",
+          {
+            "mood": "sad",
+            "eyes": "open"
+          }
+        ],
+        [
+          10.7,
+          "bo",
+          "say",
+          "Bố nói hông đau là Bố sai.",
+          "Saying it wouldn't hurt was my mistake."
+        ],
+        [
+          13.0,
+          "bo",
+          "say",
+          "Mai Bố chích ngừa cúm. Có đau một xíu.",
+          "Tomorrow I get my flu shot. It'll hurt a little."
+        ],
+        [
+          16.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          16.1,
+          "mia",
+          "say",
+          "Đau một xíu đó! Bố thổi phù phù, đếm tới ba nha!",
+          "Just a little! Go phew phew and count to three, okay!"
+        ],
+        [
+          19.4,
+          "mia",
+          "walk",
+          470,
+          0.4
+        ],
+        [
+          19.9,
+          "bo",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          20.3,
+          "bo",
+          "say",
+          "Phù… phù… Một, hai, ba! Bố hông sợ!",
+          "Phew… phew… One, two, three! I'm not scared!"
+        ],
+        [
+          22.8,
+          "mia",
+          "laugh",
+          1.4
+        ],
+        [
+          22.8,
+          "me",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          24.5,
+          "noc",
+          "enter",
+          900,
+          1.0
+        ],
+        [
+          25.6,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          25.8,
+          "fx",
+          "hearts",
+          "mia",
+          1.6
+        ]
+      ]
+    }
+  ]
+}
