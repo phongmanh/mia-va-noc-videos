@@ -1,0 +1,595 @@
+{
+  "id": "fn24-noc-oi-ngoi",
+  "series": "funny",
+  "title": "Nóc ơi, ngồi!",
+  "caption": "Mía muốn dạy Nóc làm xiếc: \"NGỒI!\" Nóc chạy vòng vòng, lăn đùng ra, rồi trốn mất 😂 Bố chỉ một chiêu: nói nhỏ, rồi khen. Nóc ngồi liền… mà ngồi luôn hông chịu đứng dậy! Bé nhà bạn la hay dỗ thú cưng? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #thucung",
+  "question": "Bé nhà bạn la hay dỗ thú cưng?",
+  "tags": [
+    "dog-training",
+    "yelling",
+    "praise"
+  ],
+  "story": {
+    "topic": "yelling-to-make-obey",
+    "shape": "mia-teaches-dog"
+  },
+  "meaning": {
+    "worry": "Con la lớn, ép thú cưng hay bạn làm theo ý mình",
+    "mia_does": "la lớn bắt Nóc ngồi vì muốn Nóc làm xiếc liền",
+    "why_line": "Con la lớn, Nóc sợ đó.",
+    "pushback_line": "Mà Mía nói nhỏ, Nóc hông nghe!",
+    "answer_line": "Nói nhỏ, rồi khen. Coi Bố nè.",
+    "adult_caused": false,
+    "mia_uses_line": "Nóc giỏi quá!",
+    "parent_takeaway": "Con (và thú cưng) làm theo khi được nói nhẹ và được khen, không phải khi bị la"
+  },
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 57,
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 650,
+          "face": -1
+        },
+        "bo": {
+          "x": 200,
+          "face": 1
+        },
+        "me": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Nóc! Ngồi! Mía dạy Nóc làm xiếc!",
+          "Nóc! Sit! I'm teaching you circus tricks!"
+        ],
+        [
+          2.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          2.4,
+          "noc",
+          "run",
+          880,
+          0.5
+        ],
+        [
+          2.9,
+          "noc",
+          "run",
+          650,
+          0.5
+        ],
+        [
+          3.5,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          3.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.8,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          3.9,
+          "mia",
+          "say",
+          "Hông phải chạy! NGỒI!",
+          "Not run! SIT!"
+        ],
+        [
+          6.0,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          6.1,
+          "sfx",
+          "thud"
+        ],
+        [
+          6.4,
+          "noc",
+          "fall"
+        ],
+        [
+          6.4,
+          "sfx",
+          "boing"
+        ],
+        [
+          7.0,
+          "bo",
+          "laugh",
+          1.4
+        ],
+        [
+          8.6,
+          "mia",
+          "say",
+          "Hông phải lăn! Ngồi mà Nóc!",
+          "Not roll over! Sit, Nóc!"
+        ],
+        [
+          10.6,
+          "noc",
+          "getup"
+        ],
+        [
+          10.6,
+          "mia",
+          "set",
+          {
+            "pose": "armsup",
+            "mood": "cry"
+          }
+        ],
+        [
+          10.7,
+          "mia",
+          "say",
+          "NGỒI!!!",
+          "SIT!!!"
+        ],
+        [
+          11.9,
+          "noc",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          11.9,
+          "noc",
+          "shake",
+          0.5
+        ],
+        [
+          12.4,
+          "noc",
+          "run",
+          1300,
+          0.7
+        ],
+        [
+          12.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          13.3,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "sad"
+          }
+        ],
+        [
+          13.4,
+          "mia",
+          "say",
+          "Nóc đi đâu? Nóc hông chơi với Mía nữa hả?",
+          "Where are you going? Don't you want to play?"
+        ],
+        [
+          16.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          16.1,
+          "bo",
+          "say",
+          "Con la lớn, Nóc sợ đó.",
+          "You yelled. Nóc got scared."
+        ],
+        [
+          18.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          18.5,
+          "mia",
+          "say",
+          "Mà Mía nói nhỏ, Nóc hông nghe!",
+          "But when I'm quiet, he doesn't listen!"
+        ],
+        [
+          21.0,
+          "bo",
+          "set",
+          {
+            "pose": "raise",
+            "mood": "smile"
+          }
+        ],
+        [
+          21.1,
+          "bo",
+          "say",
+          "Nói nhỏ, rồi khen. Coi Bố nè.",
+          "Say it softly, then praise him. Watch me."
+        ],
+        [
+          23.3,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          23.3,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          23.4,
+          "bo",
+          "say",
+          "Nóc ơi… lại đây.",
+          "Nóc… come here."
+        ],
+        [
+          24.6,
+          "noc",
+          "enter",
+          650,
+          1.0
+        ],
+        [
+          25.8,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          25.9,
+          "bo",
+          "say",
+          "Nóc… ngồi.",
+          "Nóc… sit."
+        ],
+        [
+          27.0,
+          "noc",
+          "set",
+          {
+            "sit": true,
+            "mood": "smile"
+          }
+        ],
+        [
+          27.0,
+          "sfx",
+          "pop"
+        ],
+        [
+          27.5,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          27.6,
+          "bo",
+          "say",
+          "Giỏi quá!",
+          "Good boy!"
+        ],
+        [
+          27.8,
+          "fx",
+          "hearts",
+          "noc",
+          1.6
+        ],
+        [
+          27.8,
+          "noc",
+          "set",
+          {
+            "chin": 0.6
+          }
+        ],
+        [
+          29.4,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          29.5,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          29.6,
+          "mia",
+          "say",
+          "Bố biết làm xiếc hả?",
+          "Daddy, you can do circus?"
+        ],
+        [
+          31.6,
+          "bo",
+          "laugh",
+          1.0
+        ],
+        [
+          32.8,
+          "bo",
+          "say",
+          "Tới Mía. Nói nhỏ nha.",
+          "Your turn. Softly."
+        ],
+        [
+          34.6,
+          "noc",
+          "set",
+          {
+            "sit": false,
+            "chin": 0
+          }
+        ],
+        [
+          34.6,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          35.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          35.0,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "smile"
+          }
+        ],
+        [
+          35.1,
+          "mia",
+          "say",
+          "Nóc ơi… ngồi.",
+          "Nóc… sit."
+        ],
+        [
+          36.6,
+          "noc",
+          "set",
+          {
+            "sit": true
+          }
+        ],
+        [
+          36.6,
+          "sfx",
+          "pop"
+        ],
+        [
+          37.1,
+          "mia",
+          "jump",
+          0.5
+        ],
+        [
+          37.1,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          37.2,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          37.3,
+          "mia",
+          "say",
+          "Nóc giỏi quá!",
+          "Good boy, Nóc!"
+        ],
+        [
+          39.0,
+          "fx",
+          "hearts",
+          "noc",
+          1.4
+        ],
+        [
+          39.8,
+          "me",
+          "enter",
+          870,
+          1.0
+        ],
+        [
+          41.0,
+          "me",
+          "say",
+          "Mía ơi, vô nhà nha con!",
+          "Mía, time to come in!"
+        ],
+        [
+          43.0,
+          "mia",
+          "point",
+          1.4
+        ],
+        [
+          43.1,
+          "mia",
+          "say",
+          "Nóc, đi! Vô nhà!",
+          "Nóc, come! Inside!"
+        ],
+        [
+          45.2,
+          "fx",
+          "mark",
+          "noc",
+          "?",
+          1.0
+        ],
+        [
+          45.8,
+          "mia",
+          "say",
+          "Nóc? Đứng dậy đi!",
+          "Nóc? Get up!"
+        ],
+        [
+          47.6,
+          "bo",
+          "set",
+          {
+            "pose": "shrug",
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          47.7,
+          "bo",
+          "say",
+          "Ủa… mình chưa dạy Nóc đứng dậy.",
+          "Uh… we never taught him to get up."
+        ],
+        [
+          50.0,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          50.1,
+          "mia",
+          "say",
+          "Nóc ơi… đứng dậy… giỏi quá!",
+          "Nóc… get up… good boy!"
+        ],
+        [
+          52.4,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          52.4,
+          "noc",
+          "jump",
+          0.5
+        ],
+        [
+          52.4,
+          "sfx",
+          "boing"
+        ],
+        [
+          53.0,
+          "noc",
+          "run",
+          1300,
+          0.8
+        ],
+        [
+          53.0,
+          "mia",
+          "laugh",
+          1.4
+        ],
+        [
+          53.0,
+          "bo",
+          "laugh",
+          1.4
+        ],
+        [
+          53.0,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          54.6,
+          "mia",
+          "run",
+          1300,
+          0.8
+        ]
+      ]
+    }
+  ]
+}

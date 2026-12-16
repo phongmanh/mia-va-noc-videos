@@ -5,7 +5,11 @@
   "lesson": "When your ball rolls into the street, stop and call a grown-up — don't run after it",
   "caption": "Trái bóng lăn ra hẻm, con chạy theo trước khi kịp nghĩ… Xe máy chạy ngoài đường khó thấy một bé 3 tuổi. Dạy bé: bóng lăn ra đường thì đứng lại, gọi người lớn. Bé nhà bạn đã biết điều này chưa? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #antoanchobe",
   "question": "Bé nhà bạn đã biết điều này chưa? 👇",
-  "tags": ["street-safety", "ball", "danger"],
+  "tags": [
+    "street-safety",
+    "ball",
+    "danger"
+  ],
   "meaning": {
     "worry": "Con chạy theo bóng ra hẻm có xe máy",
     "mia_does": "chạy theo bóng vì mắt chỉ nhìn bóng, và tin mình chạy nhanh",
@@ -13,6 +17,7 @@
     "pushback_line": "Mía chạy nhanh lắm mà! Lượm liền!",
     "answer_line": "Đó. Mắt con chỉ nhìn bóng thôi.",
     "adult_caused": false,
+    "mia_uses_line": "Bố ơi! Bóng ra đường! Bố lượm đi!",
     "parent_takeaway": "Bé 3 tuổi chưa tự canh xe được: dạy con đứng lại và gọi người lớn, người lớn nhìn xe"
   },
   "scenes": [

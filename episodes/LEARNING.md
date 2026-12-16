@@ -23,6 +23,38 @@ The scorecard never overrides meaning: a script that fails the `meaning` check i
 - Story banks 1 and 2 are used up. Write new stories: Topic test first, then the Meaning test.
 - Ban for now: Bố sleeping/snoring as the joke, "Năm phút nữa", Nóc saying "boss", "Cách của Bố / Cách của Mẹ" title cards in every bo-hay-me.
 - Bố hay Mẹ?: both ways work a bit and both cost something; end on the cost or a shared moment, never a winner.
+- **Bố hay Mẹ? still answers Mía (Liam, 15 Dec: bm18 "Nhường hay chơi thiệt" explanation not reasonable).**
+  "No winner" is about Bố vs Mẹ, never about the child. Even when the parents disagree:
+  - the reason is said **to Mía**, tied to her own life ("Ở lớp chơi banh, bạn có nhường con hông?"), not only
+    adult-to-adult ("Lâu lâu phải thua chứ anh" is a parent opinion, not a reason she can use);
+  - the answer replies to her exact words (she says "Mẹ ăn gian!" → "Mẹ hông ăn gian. Mẹ ném thiệt đó con.");
+  - never end on the adults not knowing ("Em cũng hông biết") or a gag that skips the lesson; `audit` now flags
+    an adult "hông biết" in the last 4 lines;
+  - the ending shows Mía using it (`mia_uses_line`), ideally the one repeatable line.
+  - When there is a real middle way that parenting sources agree on, show it; the open question for viewers stays
+    in the caption.
+- **Winning and losing — "Chơi là có thắng, có thua" (Liam, 15 Dec; read before any game / competition story).**
+  What the sources agree on (Triple P "good sport"; Unimelb Pursuit "It's OK for kids to lose"; Psychology Today
+  "Winning and losing"; VnExpress "Dạy con chấp nhận thất bại"; Raising Children Network "fair play"):
+  - Letting a 3-year-old win *sometimes* is fine; letting her win *every time* makes losing to friends much harder later.
+  - Kids learn to lose from watching adults lose well, not from lectures: the adult loses for real and says it
+    ("Bố thua rồi, hơi buồn. Mía ném hay quá! Chơi lại nha!").
+  - Name the feeling, allow it, limit the behaviour: "Thua thì buồn, Mẹ biết" — but no throwing, no "ăn gian!".
+  - Praise effort and near misses ("Suýt vô rồi!"), not only wins; level the game fairly (stand closer) instead of
+    faking a miss.
+  - The reason a 3-year-old feels: "Mía thắng hoài thì bạn thua hoài. Bạn có vui hông?" (empathy for the loser).
+  - Already told in bm18 (posted, not rewritten): a new game story needs a different situation AND a different
+    shape (see STORIES.tsv).
+- **Never repeat a story (Liam, 15 Dec).** Before writing, read `episodes/STORIES.tsv` (every episode's topic and
+  plot shape, up to 15 Dec) and the `"story"` block of every later episode, pick a topic nobody has told, and give
+  your script `"story": {"topic", "shape"}`. `audit` refuses a repeated topic, and
+  the same shape in the same series within 10 episodes (fn13/fn15/fn21 were all "Mía leaks a secret"; fn14/16/17/23
+  were all "Mía copies an adult's words and it backfires"). Changing the situation is not enough; change the engine.
+- **Funny episodes need atmosphere (Liam, 15 Dec: "tạo nó có không khí hơn").** fn01–fn08 were acted (10–38 moves a
+  minute); fn17–fn23 had become talks with people standing still for 17–24 s. For `funny`, `audit` now asks for:
+  no stretch over 10 s without a movement, gesture, sound, effect or camera move; at least 8 movements a minute;
+  2+ sound effects; at least one real laugh. Good sources of life: Nóc acting like a real poodle (runs circles,
+  rolls over, hides, steals food, barks at the door), the garden, someone walking in, a chase, a physical callback.
 - Teaching: consequence happens the same day and is small; no "vài tuần sau".
 - **First 10 seconds (YouTube Studio, 11 Dec 2026: 63% swipe at the start, every hit loses 25–35% between 3 s and 10 s):**
   - Start with `[0.0, "camera", "zoom", "<who>", 1.5–1.6, ~2]` on the face that matters (Mía, or the person/dog the problem is about).
@@ -50,7 +82,8 @@ The scorecard never overrides meaning: a script that fails the `meaning` check i
 - **The `meaning` block (since 12 Dec, checked by `audit`, blocks booking).** Every script carries
   `"tags"` and a `"meaning"` block that quotes its own spoken lines: `worry`, `mia_does`, `why_line` (adult),
   `pushback_line` (Mía), `answer_line` (adult, after the push-back), `adult_caused` (true/false),
-  `adult_owns_line` (adult, required when `adult_caused` is true), `parent_takeaway`, optional `bad_behavior`.
+  `adult_owns_line` (adult, required when `adult_caused` is true), `mia_uses_line` (Mía, after the answer:
+  she uses what she learned, since 15 Dec), `parent_takeaway`, optional `bad_behavior`.
   `audit` fails if a quote isn't really in the script, is said by the wrong person, the answer comes before the
   push-back, an adult says "đừng nói Mẹ" while `adult_caused` is false, or Mía repeats a bad word more than twice.
   It can't judge if the reason is TRUE: that's the second reader's job.
@@ -72,7 +105,8 @@ The scorecard never overrides meaning: a script that fails the `meaning` check i
   (1) what does Mía learn, and is it the true rule for age 3 (check a parenting source: Raising Children Network,
   AAP HealthyChildren)? (2) where is the reason said, would Mía get it? (3) does the answer handle Mía's own
   objection? (4) if an adult caused it, where do they own it? (5) is the bad behaviour shown more than the fix?
-  (6) in "Bố hay Mẹ?", is each way tested fairly? Also compare the `lesson` field with the script: every claim in
+  (6) in "Bố hay Mẹ?", is each way tested fairly, and is the reason said TO Mía? (7) where does Mía use it?
+  (8) is this story or its plot shape already in STORIES.tsv? (9) funny: would it still be fun with the sound off? Also compare the `lesson` field with the script: every claim in
   it must be shown.
 - **Audit step for meaning:** after the picture check, read the script as a parent and answer: (1) what does Mía learn, (2) is the reason said on screen in words a 3-year-old gets, (3) does the parent's answer handle Mía's objection, (4) would a Vietnamese parent agree it's true and kind? Any "no" → rewrite before pushing.
 
@@ -84,6 +118,8 @@ what fails (`state/remake.txt`; set the old YouTube copies to Private by hand), 
 
 | Date | What Liam saw | Why it slipped | New rule / check | Episodes swept |
 |---|---|---|---|---|
+| 15 Dec | Fun episodes feel flat; same stories again | no check for liveliness; no list of told stories, writer only compared the last 3 tags | `lively` check for funny; `STORIES.tsv` + `story` check (topic once, shape not within 10) | fn21 (3rd leaked secret) and fn23 (4th copied words) removed before posting; fn22 livened up; new fn24 "Nóc ơi, ngồi!"; posted/booked ones left (fn18, fn19 fail lively, already made) |
+| 15 Dec | bm18 "Mía muốn luôn thắng": explanation not reasonable (posted) | why was said Mẹ→Bố, not to Mía; answer "Thua thì chơi lại" ignored her "Mẹ ăn gian!"; ending "Em cũng hông biết" + Nóc gag; "no winner" rule read as "no answer" | bo-hay-me still answers Mía; `mia_uses_line` required by `audit`; `audit` flags an adult "hông biết" in the last 4 lines; win/lose research notes | bm18 left as posted (Liam: don't rewrite public episodes); bm20 already made, left as is (no remakes, Liam 16 Dec); all unmade have `mia_uses_line` |
 | 12 Dec | fn15, fn21: Mía leaks a family secret, nobody says why it matters | `audit` only checked pictures; the writer graded its own script; new rules didn't look back | Meaning test → `meaning` block checked by `audit`; second reader; fair tests; adult fixes it on screen | fn15, fn21 fixed; sweep fixed hn17, fn17 (remade), bm20, bm21, hn20, fn18, fn20; all 21 unposted now have a `meaning` block |
 | 12 Dec | Spoon never reached Mía's mouth | eating drew a spoon beside the head | `audit` eating check | all eating scenes |
 | 11 Dec | Tip-card text ran past the yellow box | box is fixed width; nobody measured long lines | engine shrinks lines wider than 760 px; still keep tip lines short (~26 chars) and look at the tip frame in the audit picture | hn16, hn17, hn18 shortened; posted hn03/06/10/12/13 left as is (Liam) |

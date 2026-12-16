@@ -21,6 +21,11 @@ FPS, W, H, SR = 30, 1080, 1920, 48000
 END_CARD = 3.5
 ACTORS = ("bo", "me", "mia", "noc", "ba", "ong")
 ADULTS = ("bo", "me", "ba", "ong")
+SERIES_SHAPES = {"two-ways", "habit-lesson", "safety-lesson", "feelings-lesson"}
+MOVES = {"walk", "run", "tiptoe", "enter", "exit", "jump", "fall", "getup", "shake", "laugh", "point", "wave",
+         "eat", "brush", "sleep", "hide", "show"}
+LIVELY_MAX_STILL = 10.0       # funny series: longest stretch (s) with no movement, gesture, sound or effect
+LIVELY_MOVES_PER_MIN = 8.0
 # the "meaning" block every episode carries (see episodes/README.md, audit step 3)
 MEANING_TEXT = ("worry", "mia_does", "why_line", "pushback_line", "answer_line", "parent_takeaway")
 BAD_WORDS = ["đồ khùng", "đồ ngốc", "đồ điên", "đồ quỷ"]
@@ -277,7 +282,91 @@ class Episode:
                         if dur >= SLEEP_MIN and sc.get("set") not in BEDS:
                             out.append(f"scene {si + 1}: {ev[1]} sleeps {dur:g}s in the {sc.get('set')}, where "
                                        f"there is no bed or sofa (use set bedroom or living)")
-        return out + self.meaning_audit()
+        return out + self.meaning_audit() + self.story_audit() + self.lively_audit()
+
+    def story_audit(self):
+        """Never repeat a story (Liam, 15 Dec 2026). episodes/STORIES.tsv lists every episode's topic (the
+        parent's worry) and shape (the plot/joke engine). A topic may be used once; a shape may not come back in
+        the same series within 10 episodes (series-wide shapes are exempt)."""
+        import re
+        path = Path(__file__).resolve().parent.parent / "episodes" / "STORIES.tsv"
+        eid = self.d.get("id", "")
+        if not path.exists():
+            return []
+        rows = {}
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                parts = line.split("\t")
+                if len(parts) >= 3:
+                    rows[parts[0].strip()] = (parts[1].strip(), parts[2].strip())
+        for f in sorted(path.parent.glob("*.json")):   # newer episodes carry "story": {"topic", "shape"}
+            try:
+                st = json.loads(f.read_text(encoding="utf-8")).get("story")
+            except Exception:
+                continue
+            if isinstance(st, dict) and st.get("topic") and st.get("shape"):
+                rows[f.stem] = (str(st["topic"]).strip(), str(st["shape"]).strip())
+        st = self.d.get("story")
+        if isinstance(st, dict) and st.get("topic") and st.get("shape"):
+            rows[eid] = (str(st["topic"]).strip(), str(st["shape"]).strip())
+        if eid not in rows:
+            return [f"story: no \"story\" block. Read episodes/STORIES.tsv and the \"story\" of every episode, check "
+                    "your story is new, then add \"story\": {\"topic\": the parent's worry, \"shape\": the plot/joke "
+                    "engine}"]
+        topic, shape = rows[eid]
+        out = []
+        for oid, (t, sh) in rows.items():
+            if oid != eid and t == topic:
+                out.append(f"story: topic \"{topic}\" is already told in {oid}; pick another story")
+        num = re.match(r"([a-z]+)(\d+)", eid)
+        if num and shape not in SERIES_SHAPES:
+            for oid, (t, sh) in rows.items():
+                m = re.match(r"([a-z]+)(\d+)", oid)
+                if (oid != eid and sh == shape and m and m.group(1) == num.group(1)
+                        and abs(int(m.group(2)) - int(num.group(2))) <= 10):
+                    out.append(f"story: shape \"{shape}\" was used by {oid} (within 10 episodes); "
+                               "change the plot engine, not just the situation")
+        return out
+
+    def lively_audit(self):
+        """Funny episodes need atmosphere (Liam, 15 Dec 2026: fn17-fn23 had grown into long talks with people
+        standing still). Counts movement, sounds and laughs, and the longest stretch where nothing moves."""
+        if self.series != "funny":
+            return []
+        out, moves, sfx, laughs, total = [], 0, 0, 0, 0.0
+        for si, sc in enumerate(self.scenes):
+            length = float(sc.get("length", 0))
+            total += length
+            beats = [0.0]
+            for ev in sc.get("events", []):
+                if len(ev) < 3:
+                    continue
+                verb = ev[2]
+                if verb in MOVES:
+                    moves += 1
+                    beats.append(float(ev[0]))
+                if ev[1] == "sfx":
+                    sfx += 1
+                    beats.append(float(ev[0]))
+                if (ev[1] == "fx" and verb != "title") or ev[1] == "camera" or verb == "face":
+                    beats.append(float(ev[0]))
+                if verb == "laugh":
+                    laughs += 1
+                if verb == "set" and len(ev) > 3 and isinstance(ev[3], dict) and "pose" in ev[3]:
+                    beats.append(float(ev[0]))
+            beats = sorted(beats) + [length]
+            gap = max((b - a for a, b in zip(beats, beats[1:])), default=0)
+            if gap > LIVELY_MAX_STILL:
+                out.append(f"lively: scene {si + 1} has {gap:.0f}s where nobody moves (max {LIVELY_MAX_STILL:g}s); "
+                           "add a real action: Nóc reacts, someone walks over, a gesture, a sound")
+        if total and moves / total * 60 < LIVELY_MOVES_PER_MIN:
+            out.append(f"lively: {moves / total * 60:.1f} movements a minute (need {LIVELY_MOVES_PER_MIN}); "
+                       "funny episodes are acted, not only talked")
+        if sfx < 2:
+            out.append("lively: fewer than 2 sound effects; add sounds the action makes (boing, whoosh, pop…)")
+        if laughs < 1:
+            out.append("lively: nobody laughs; a funny episode needs at least one real laugh")
+        return out
 
     def spoken(self):
         """Spoken lines in story order: [(scene_no, who, text)]."""
@@ -314,12 +403,15 @@ class Episode:
             q = norm(m.get(key, ""))
             if not q:
                 return None
-            for i, (sn, w, text) in enumerate(lines):
-                if q in norm(text):
-                    if w not in who:
-                        out.append(f"meaning: {key} \"{m[key]}\" is said by {w} (scene {sn}); "
-                                   f"it must be said by {' / '.join(who)}")
+            hits = [(i, sn, w) for i, (sn, w, text) in enumerate(lines) if q in norm(text)]
+            for i, sn, w in hits:      # the same words may be said by several people: take the right speaker
+                if w in who:
                     return i
+            if hits:
+                i, sn, w = hits[0]
+                out.append(f"meaning: {key} \"{m[key]}\" is said by {w} (scene {sn}); "
+                           f"it must be said by {' / '.join(who)}")
+                return i
             out.append(f"meaning: {key} \"{m[key]}\" is not a line in the script (quote the spoken words exactly)")
             return None
 
@@ -339,6 +431,22 @@ class Episode:
                        "parent; set adult_caused true and add adult_owns_line")
         if m.get("adult_caused") is True:
             find("adult_owns_line", ADULTS)
+        # Mía must use the lesson herself after the answer (Liam, 15 Dec: bm18 gave the reason to Bố, not to
+        # Mía, and ended on "Em cũng hông biết" + a Nóc gag, so the child never showed she understood)
+        if not str(m.get("mia_uses_line", "")).strip():
+            out.append("meaning: \"mia_uses_line\" is missing: quote the line where Mía uses what she learned, "
+                       "after the answer (often the one repeatable line)")
+        else:
+            use = find("mia_uses_line", ("mia",))
+            if use is not None and ans is not None and use <= ans:
+                out.append("meaning: mia_uses_line comes before answer_line; show Mía using the lesson after "
+                           "the parent answers her")
+        # no punt endings: adults ending on "we don't know" leaves the viewer and Mía with no reason
+        for sn, w, t in lines[-4:]:
+            if w in ADULTS and re.search(r"(hông|không|chả|chẳng) biết", t.lower()):
+                out.append(f"meaning: {w} says \"{t}\" (scene {sn}) near the end; don't end on the adults not "
+                           "knowing. Bố hay Mẹ? can leave the choice to viewers, but Mía still gets a real reason "
+                           "and the ending shows what she learned")
         # show the fix more than the mistake (Cingel et al. 2019: long bad behaviour + short fix = kids copy it)
         bad = [str(b).lower() for b in m.get("bad_behavior", [])] + BAD_WORDS
         for b in bad:

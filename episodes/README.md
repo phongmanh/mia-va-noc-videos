@@ -28,9 +28,14 @@ ball that isn't there; a tip card with numbers for the wrong age (Mía is 3).
    isn't okay (leaks a secret, lies, hits, says a bad word…), the episode must say **why it matters** to Mía, in the
    moment, in words a 3-year-old gets, and answer her objection — in every series, funny ones too. See
    "Meaning test" in `LEARNING.md`. Since 12 Dec every script must carry a `"meaning"` block that quotes its own
-   lines (the reason, Mía's push-back, the parent's answer, and the adult owning their part when an adult caused it).
+   lines (the reason, Mía's push-back, the parent's answer, the adult owning their part when an adult caused it,
+   and since 15 Dec `mia_uses_line`: Mía using the lesson herself after the answer).
    `audit` checks those quotes are really in the script, said by the right person, in the right order; a missing or
    wrong block **blocks booking**. Then a second reader checks that the reason is true (see `LEARNING.md`).
+3b. **New story, lively telling.** Read `episodes/STORIES.tsv` and the `"story"` of every episode first, then give
+   yours `"story": {"topic": "<the parent's worry>", "shape": "<the plot/joke engine>"}`. `audit` refuses a topic
+   that was already told and a plot shape reused in the same series within 10 episodes.
+   Funny episodes are also checked for life (moves, sounds, a laugh, no 10 s of standing still); see `LEARNING.md`.
 4. **Actions count too, not only things.** If the story teaches an action (cover a sneeze, wash hands,
    brush teeth), the "right way" moment must show that action for real. Never swap in a pose that only
    looks close (`cheek` is not a cover). The audit checks sneezes and coughs: after a line or tip teaches

@@ -17,6 +17,7 @@
     "answer_line": "Buồn ngủ thì nói buồn ngủ. Mẹ tin con.",
     "adult_caused": true,
     "adult_owns_line": "Tại Bố cho con thức khuya. Bố sai.",
+    "mia_uses_line": "Mẹ ơi, Mía buồn ngủ. Mà Mía đi học.",
     "parent_takeaway": "Con giả bệnh thường có lý do thật; hỏi lý do, đừng la, và người lớn sửa phần của mình (cho con ngủ sớm)",
     "bad_behavior": [
       "đau bụng"
@@ -68,6 +69,11 @@
             "eyes": "shock",
             "sweat": true
           }
+        ],
+        [
+          2.2,
+          "sfx",
+          "boing"
         ],
         [
           2.3,
@@ -166,6 +172,12 @@
           "say",
           "Hết đau rồi! Ăn kem!",
           "All better! Ice cream!"
+        ],
+        [
+          15.6,
+          "bo",
+          "laugh",
+          1.2
         ],
         [
           15.8,
@@ -283,11 +295,27 @@
           1.2
         ],
         [
+          5.7,
+          "bo",
+          "set",
+          {
+            "pose": "shrug"
+          }
+        ],
+        [
           6.9,
           "me",
           "say",
           "Con nói đau mà hông đau, mai đau thiệt Mẹ đâu biết.",
           "If you say it hurts when it doesn't, I won't know when it really does."
+        ],
+        [
+          7.0,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
         ],
         [
           10.4,
@@ -299,11 +327,29 @@
           }
         ],
         [
+          10.4,
+          "mia",
+          "shake",
+          0.8
+        ],
+        [
           10.5,
           "mia",
           "say",
           "Mà Mía buồn ngủ thiệt mà!",
           "But I really am sleepy!"
+        ],
+        [
+          10.5,
+          "sfx",
+          "thud"
+        ],
+        [
+          12.5,
+          "me",
+          "walk",
+          380,
+          0.4
         ],
         [
           12.6,
@@ -330,11 +376,27 @@
           }
         ],
         [
+          15.6,
+          "bo",
+          "set",
+          {
+            "pose": "shrug"
+          }
+        ],
+        [
           15.7,
           "bo",
           "say",
           "Tại Bố cho con thức khuya. Bố sai.",
           "It's because I let you stay up late. My fault."
+        ],
+        [
+          17.6,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
         ],
         [
           18.3,
@@ -345,11 +407,29 @@
           }
         ],
         [
+          18.3,
+          "mia",
+          "face",
+          1
+        ],
+        [
           18.4,
           "mia",
           "say",
           "Buồn ngủ thì nói buồn ngủ…",
           "If I'm sleepy, I say I'm sleepy…"
+        ],
+        [
+          20.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          20.5,
+          "mia",
+          "jump",
+          0.4
         ],
         [
           20.6,
@@ -373,6 +453,17 @@
           "hearts",
           "mia",
           1.6
+        ],
+        [
+          23.6,
+          "sfx",
+          "ting"
+        ],
+        [
+          23.8,
+          "mia",
+          "laugh",
+          1.2
         ]
       ]
     },
@@ -446,6 +537,12 @@
           0.9
         ],
         [
+          5.6,
+          "bo",
+          "jump",
+          0.3
+        ],
+        [
           6.6,
           "bo",
           "set",
@@ -455,6 +552,11 @@
             "mood": "smile",
             "eyes": "open"
           }
+        ],
+        [
+          6.6,
+          "sfx",
+          "pop"
         ],
         [
           6.7,
@@ -479,6 +581,13 @@
           "say",
           "Buồn ngủ thì… ngủ.",
           "Sleepy means… sleep."
+        ],
+        [
+          10.4,
+          "bo",
+          "tiptoe",
+          1300,
+          2.0
         ],
         [
           10.6,

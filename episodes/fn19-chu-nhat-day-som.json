@@ -4,7 +4,11 @@
   "title": "Chủ nhật dậy sớm",
   "caption": "Ngày đi học gọi mười lần hông dậy, chủ nhật sáu giờ đã đòi đá bóng 😅 Bố than \"ông mặt trời đi làm ca sáng\"… rồi sáng thứ Hai nghe lại y chang từ con gái. Chủ nhật bé nhà bạn dậy mấy giờ? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #nuoicon",
   "question": "Chủ nhật bé nhà bạn dậy mấy giờ? 👇",
-  "tags": ["early-riser", "promise", "bo-copied"],
+  "tags": [
+    "early-riser",
+    "promise",
+    "bo-copied"
+  ],
   "meaning": {
     "worry": "Ngày nghỉ con dậy sớm, ngày đi học gọi hoài không dậy",
     "mia_does": "dậy 6 giờ chủ nhật vì Bố hứa đá bóng",
@@ -12,6 +16,7 @@
     "pushback_line": "Tại ngày đi học là ngày buồn ngủ!",
     "answer_line": "Anh hứa thì anh dậy đi.",
     "adult_caused": false,
+    "mia_uses_line": "Mai mình chơi nữa nha Bố!",
     "parent_takeaway": "Con dậy được khi có điều con mong; hứa với con thì giữ lời"
   },
   "scenes": [

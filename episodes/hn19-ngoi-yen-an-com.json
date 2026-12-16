@@ -5,7 +5,11 @@
   "lesson": "Sit down while you eat: running with food in your mouth can make you choke",
   "caption": "Mẹ cầm chén chạy theo đút, con vừa chạy vừa ăn… tới khi bị sặc mới giật mình 😥 Bé 3 tuổi chưa nhai nuốt khéo, ngồi yên một chỗ khi ăn là an toàn nhất. Bé nhà bạn ngồi ăn hay chạy ăn? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #nuoicon",
   "question": "Bé nhà bạn ngồi ăn hay chạy ăn? 👇",
-  "tags": ["eating", "choking", "running"],
+  "tags": [
+    "eating",
+    "choking",
+    "running"
+  ],
   "meaning": {
     "worry": "Con vừa chạy vừa ăn, sợ hóc",
     "mia_does": "chạy vì Mẹ rượt đút, rồi vì muốn chơi với Nóc",
@@ -14,6 +18,7 @@
     "answer_line": "Con ngồi đây, nói chuyện với Nóc được.",
     "adult_caused": true,
     "adult_owns_line": "Tại Mẹ rượt con chạy. Mẹ cũng sai.",
+    "mia_uses_line": "Ăn là ngồi. Mía ngồi lại nè.",
     "parent_takeaway": "Ăn thì ngồi một chỗ; đừng rượt con đút cơm"
   },
   "scenes": [

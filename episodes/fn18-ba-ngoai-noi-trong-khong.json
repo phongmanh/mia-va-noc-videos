@@ -4,7 +4,11 @@
   "title": "Bà Ngoại nói trống không",
   "caption": "Bà dạy cháu nói đủ cho lễ phép… rồi bị cháu bắt lỗi ngay bữa cơm 😅 Sau bốn mươi năm, Ông mới được Bà \"mời\" ăn cơm! Nhà bạn ai hay nói trống không nhất? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #ongbanoi",
   "question": "Nhà bạn ai hay nói trống không nhất? 👇",
-  "tags": ["grandparents", "manners", "copying-adult"],
+  "tags": [
+    "grandparents",
+    "manners",
+    "copying-adult"
+  ],
   "meaning": {
     "worry": "Người lớn dạy con lễ phép mà chính mình nói trống không",
     "mia_does": "nhắc Bà nói trống không, vì Bà vừa dạy Mía y như vậy",
@@ -13,6 +17,7 @@
     "answer_line": "Hiểu. Mà nói đủ, nghe là biết con thương Bà.",
     "adult_caused": true,
     "adult_owns_line": "ừ, Bà cũng phải nói đủ",
+    "mia_uses_line": "Bà ơi cho con xin ly nước ạ… ạ… ạ!",
     "parent_takeaway": "Con học lễ phép từ cách người lớn nói với nhau, không chỉ từ lời dạy"
   },
   "scenes": [
