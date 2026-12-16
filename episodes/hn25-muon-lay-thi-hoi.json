@@ -1,0 +1,417 @@
+{
+  "id": "hn25-muon-lay-thi-hoi",
+  "series": "hoc-ngoan",
+  "title": "Muốn lấy thì hỏi trước",
+  "lesson": "Ask before you take something, even at home: 'Can I borrow it?'",
+  "tags": [
+    "asking",
+    "grabbing-at-home",
+    "dog-takes-ball"
+  ],
+  "story": {
+    "topic": "ask-before-taking",
+    "shape": "habit-lesson"
+  },
+  "caption": "Bị Nóc giật banh, con bực lắm… rồi quay qua giật luôn bông của Mẹ 😅 Bé 3 tuổi thấy thích là lấy, chưa biết hỏi. Cách dễ nhất: cho bé nhớ lại cảm giác bị lấy đồ, rồi tập câu \"Cho con mượn nha?\". Bé nhà bạn đã biết hỏi trước khi lấy chưa? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #nuoicon",
+  "question": "Bé nhà bạn đã biết hỏi trước khi lấy chưa? 👇",
+  "meaning": {
+    "worry": "Con thích gì là giật, kể cả đồ của Bố Mẹ",
+    "mia_does": "giật bông của Mẹ vì đang bực bị Nóc lấy banh",
+    "why_line": "Con lấy bông hông hỏi, Mẹ cũng bực vậy đó.",
+    "pushback_line": "Mà bông của nhà mình mà!",
+    "answer_line": "Của nhà mình cũng hỏi trước. Hỏi: Cho con mượn nha?",
+    "adult_caused": false,
+    "mia_uses_line": "Mẹ ơi… cho Mía mượn bông nha?",
+    "parent_takeaway": "Nối với cảm giác của con lúc bị giật đồ, rồi tập một câu ngắn: 'Cho con mượn nha?'",
+    "bad_behavior": [
+      "mía lấy bông"
+    ]
+  },
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 40,
+      "cast": {
+        "mia": {
+          "x": 480,
+          "face": 1,
+          "hold": "ball",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "me": {
+          "x": 230,
+          "face": 1,
+          "hold": "flower",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 740,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Nóc! Coi nè! Banh mới của Mía!",
+          "Nóc! Look! My new ball!"
+        ],
+        [
+          2.3,
+          "noc",
+          "run",
+          620,
+          0.4
+        ],
+        [
+          2.7,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          2.8,
+          "mia",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand",
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          2.8,
+          "noc",
+          "set",
+          {
+            "hold": "ball"
+          }
+        ],
+        [
+          2.8,
+          "sfx",
+          "pop"
+        ],
+        [
+          3.1,
+          "noc",
+          "run",
+          1300,
+          0.7
+        ],
+        [
+          3.1,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          3.9,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "cry"
+          }
+        ],
+        [
+          4.0,
+          "mia",
+          "say",
+          "Nóc lấy banh Mía! Hông hỏi Mía gì hết!",
+          "Nóc took my ball! He didn't even ask!"
+        ],
+        [
+          6.8,
+          "mia",
+          "shake",
+          0.6
+        ],
+        [
+          7.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          7.0,
+          "mia",
+          "walk",
+          460,
+          0.3
+        ],
+        [
+          7.4,
+          "me",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand",
+            "eyes": "shock"
+          }
+        ],
+        [
+          7.4,
+          "mia",
+          "set",
+          {
+            "hold": "flower",
+            "pose": "hold"
+          }
+        ],
+        [
+          7.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          7.6,
+          "mia",
+          "say",
+          "Mía buồn! Mía lấy bông!",
+          "I'm upset! I'm taking the flower!"
+        ],
+        [
+          9.7,
+          "me",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat",
+            "brow": 0.7
+          }
+        ],
+        [
+          9.8,
+          "me",
+          "say",
+          "Nóc lấy hông hỏi, con thấy sao?",
+          "When Nóc took it without asking, how did you feel?"
+        ],
+        [
+          12.2,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          12.3,
+          "mia",
+          "say",
+          "Bực! Bực lắm!",
+          "Mad! Really mad!"
+        ],
+        [
+          13.9,
+          "me",
+          "say",
+          "Con lấy bông hông hỏi, Mẹ cũng bực vậy đó.",
+          "You took the flower without asking. I feel mad like that too."
+        ],
+        [
+          16.9,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          17.0,
+          "mia",
+          "say",
+          "Mà bông của nhà mình mà!",
+          "But it's our family's flower!"
+        ],
+        [
+          19.2,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "mood": "smile"
+          }
+        ],
+        [
+          19.3,
+          "me",
+          "say",
+          "Của nhà mình cũng hỏi trước. Hỏi: Cho con mượn nha?",
+          "Even at home, ask first. Say: Can I borrow it?"
+        ],
+        [
+          22.6,
+          "mia",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          22.6,
+          "me",
+          "set",
+          {
+            "hold": "flower",
+            "pose": "hold"
+          }
+        ],
+        [
+          22.6,
+          "sfx",
+          "pop"
+        ],
+        [
+          23.0,
+          "mia",
+          "say",
+          "Mẹ ơi… cho Mía mượn bông nha?",
+          "Mommy… can I borrow the flower?"
+        ],
+        [
+          25.4,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          25.5,
+          "me",
+          "say",
+          "Ừ! Hỏi vậy là Mẹ cho liền!",
+          "Yes! When you ask like that, I'll say yes!"
+        ],
+        [
+          27.6,
+          "me",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          27.6,
+          "mia",
+          "set",
+          {
+            "hold": "flower",
+            "pose": "hold",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          27.6,
+          "sfx",
+          "ting"
+        ],
+        [
+          27.7,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          28.0,
+          "fx",
+          "tip",
+          "Muốn lấy thì hỏi trước",
+          "Cho con mượn nha?",
+          5.0
+        ],
+        [
+          28.2,
+          "noc",
+          "enter",
+          740,
+          1.0
+        ],
+        [
+          29.4,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          29.6,
+          "noc",
+          "say",
+          "Gâu! Cho Nóc mượn banh nha?",
+          "Woof! Can I borrow the ball?"
+        ],
+        [
+          31.8,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          33.2,
+          "mia",
+          "say",
+          "Nóc biết hỏi rồi kìa! Ừ, cho Nóc mượn!",
+          "Nóc learned to ask! Okay, you can borrow it!"
+        ],
+        [
+          35.8,
+          "noc",
+          "jump",
+          0.5
+        ],
+        [
+          35.9,
+          "fx",
+          "hearts",
+          "noc",
+          1.4
+        ],
+        [
+          36.8,
+          "noc",
+          "run",
+          1300,
+          0.9
+        ],
+        [
+          37.4,
+          "mia",
+          "run",
+          1300,
+          0.8
+        ],
+        [
+          37.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          37.6,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ]
+      ]
+    }
+  ]
+}

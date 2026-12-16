@@ -1,0 +1,705 @@
+{
+  "id": "bm25-ban-hong-choi-voi-mia",
+  "series": "bo-hay-me",
+  "title": "Bạn hông chơi với Mía",
+  "tags": [
+    "left-out",
+    "school-friend",
+    "feelings"
+  ],
+  "story": {
+    "topic": "left-out-by-friend",
+    "shape": "two-ways"
+  },
+  "caption": "Đón con về, con khóc: \"Bin hông chơi với Mía!\" 😢 Bố: \"Thôi kệ, về Bố chơi với con!\" Con cười liền, mà tối nằm lại nhắc, đòi nghỉ học. Mẹ ngồi hỏi từng chút, tập câu \"Cho Mía chơi chung với\": lâu ghê, con ngủ trễ. Con bị bạn không cho chơi, nhà bạn làm sao? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #maugiao",
+  "question": "Con bị bạn không cho chơi, nhà bạn làm sao?",
+  "meaning": {
+    "worry": "Con bị bạn không cho chơi chung, về nhà buồn, đòi nghỉ học",
+    "mia_does": "đòi nghỉ học vì nghĩ Bin ghét mình",
+    "why_line": "Bin hông ghét con đâu. Bin đang mải xây cát đó.",
+    "pushback_line": "Lỡ Bin nói hông thì sao?",
+    "answer_line": "Thì buồn chút, rồi chơi với bạn khác. Lớp con nhiều bạn lắm.",
+    "adult_caused": false,
+    "mia_uses_line": "Mía hỏi: Cho Mía xây chung với! Bin cho liền!",
+    "parent_takeaway": "Vui chơi giúp con hết buồn nhanh; hỏi chuyện và tập câu xin chơi chung giúp con tự làm được ở lớp"
+  },
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 26,
+      "toys": [
+        {
+          "item": "ball",
+          "x": 320
+        }
+      ],
+      "cast": {
+        "mia": {
+          "x": 440,
+          "face": 1,
+          "mood": "cry",
+          "eyes": "open"
+        },
+        "bo": {
+          "x": 210,
+          "face": 1
+        },
+        "me": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bin hông chơi với Mía! Bin chơi với Na hà!",
+          "Bin won't play with me! He only plays with Na!"
+        ],
+        [
+          2.8,
+          "mia",
+          "shake",
+          0.6
+        ],
+        [
+          2.8,
+          "sfx",
+          "sad"
+        ],
+        [
+          3.4,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin",
+            "pose": "armsup"
+          }
+        ],
+        [
+          3.5,
+          "bo",
+          "say",
+          "Bin hông chơi thì thôi! Về Bố chơi với con!",
+          "If Bin won't play, forget it! Play with me!"
+        ],
+        [
+          6.0,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          6.2,
+          "bo",
+          "say",
+          "Coi nè! Bố đá banh siêu cong!",
+          "Watch! My super curve kick!"
+        ],
+        [
+          8.0,
+          "bo",
+          "walk",
+          240,
+          0.3
+        ],
+        [
+          8.4,
+          "sfx",
+          "boing"
+        ],
+        [
+          8.5,
+          "toys",
+          "roll",
+          0,
+          1000,
+          1.2
+        ],
+        [
+          9.0,
+          "mia",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          9.0,
+          "mia",
+          "jump",
+          0.5
+        ],
+        [
+          9.2,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          10.6,
+          "mia",
+          "say",
+          "Bố đá lại đi! Lần nữa!",
+          "Kick it again! Again!"
+        ],
+        [
+          12.4,
+          "mia",
+          "run",
+          1300,
+          0.6
+        ],
+        [
+          12.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          13.6,
+          "me",
+          "enter",
+          860,
+          1.0
+        ],
+        [
+          14.6,
+          "me",
+          "set",
+          {
+            "brow": 0.6,
+            "mood": "flat"
+          }
+        ],
+        [
+          14.7,
+          "me",
+          "say",
+          "Anh, con còn buồn chuyện Bin đó.",
+          "Honey, she's still sad about Bin."
+        ],
+        [
+          17.2,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          17.2,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          17.3,
+          "bo",
+          "say",
+          "Đâu có! Con cười tít mắt kìa!",
+          "No way! Listen to her laughing!"
+        ],
+        [
+          19.8,
+          "mia",
+          "enter",
+          620,
+          0.6
+        ],
+        [
+          19.8,
+          "mia",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          20.5,
+          "mia",
+          "say",
+          "Bố! Đá nữa! Mía hết buồn rồi!",
+          "Daddy! Kick again! I'm not sad anymore!"
+        ],
+        [
+          23.0,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          23.0,
+          "me",
+          "set",
+          {
+            "mood": "smile",
+            "brow": 0
+          }
+        ]
+      ]
+    },
+    {
+      "set": "bedroom",
+      "night": true,
+      "length": 46,
+      "cast": {
+        "mia": {
+          "x": 560,
+          "face": 1,
+          "inbed": true,
+          "eyes": "open",
+          "mood": "sad"
+        },
+        "me": {
+          "x": 860,
+          "face": -1
+        },
+        "bo": {
+          "x": 1300,
+          "face": -1,
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.5,
+          1.8
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Mẹ ơi… mai Mía hông đi học.",
+          "Mommy… I'm not going to school tomorrow."
+        ],
+        [
+          2.6,
+          "mia",
+          "say",
+          "Bin ghét Mía rồi.",
+          "Bin hates me now."
+        ],
+        [
+          4.4,
+          "me",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          4.5,
+          "me",
+          "say",
+          "Con buồn vì Bin chơi với Na hả?",
+          "You're sad because Bin played with Na?"
+        ],
+        [
+          6.8,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          6.9,
+          "mia",
+          "say",
+          "Dạ… Bin với Na xây cát, hông cho Mía.",
+          "Yes… Bin and Na built sandcastles without me."
+        ],
+        [
+          9.8,
+          "me",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          9.9,
+          "me",
+          "say",
+          "Bin hông ghét con đâu. Bin đang mải xây cát đó.",
+          "Bin doesn't hate you. He was just busy building."
+        ],
+        [
+          12.9,
+          "me",
+          "say",
+          "Con thích xây cát hông?",
+          "Do you like building sandcastles?"
+        ],
+        [
+          14.7,
+          "mia",
+          "set",
+          {
+            "mood": "flat",
+            "eyes": "happy"
+          }
+        ],
+        [
+          14.8,
+          "mia",
+          "say",
+          "Thích!",
+          "Yes!"
+        ],
+        [
+          15.9,
+          "me",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          16.0,
+          "me",
+          "say",
+          "Vậy mai con hỏi: Cho Mía xây chung với!",
+          "Then tomorrow ask: Can I build too?"
+        ],
+        [
+          18.8,
+          "me",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          18.9,
+          "mia",
+          "set",
+          {
+            "mood": "sad",
+            "eyes": "open"
+          }
+        ],
+        [
+          19.0,
+          "mia",
+          "say",
+          "Lỡ Bin nói hông thì sao?",
+          "What if Bin says no?"
+        ],
+        [
+          21.2,
+          "me",
+          "say",
+          "Thì buồn chút, rồi chơi với bạn khác. Lớp con nhiều bạn lắm.",
+          "Then you feel sad a bit, and play with someone else. Your class has lots of friends."
+        ],
+        [
+          25.4,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          25.5,
+          "mia",
+          "say",
+          "Cho Mía xây chung với… Cho Mía xây chung với…",
+          "Can I build too… Can I build too…"
+        ],
+        [
+          28.6,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          28.7,
+          "me",
+          "say",
+          "Đúng rồi! Nói vậy đó.",
+          "That's it! Just like that."
+        ],
+        [
+          30.6,
+          "bo",
+          "say",
+          "Em ơi… mười giờ rồi đó.",
+          "Honey… it's ten o'clock."
+        ],
+        [
+          32.8,
+          "me",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat",
+            "sweat": true
+          }
+        ],
+        [
+          32.9,
+          "me",
+          "say",
+          "Ừ… ngồi nói nãy giờ một tiếng rồi.",
+          "Yeah… we've been talking for an hour."
+        ],
+        [
+          35.6,
+          "mia",
+          "set",
+          {
+            "eyes": "sleepy",
+            "mood": "smile"
+          }
+        ],
+        [
+          35.7,
+          "mia",
+          "say",
+          "Cho Mía… xây… chung…",
+          "Can I… build… too…"
+        ],
+        [
+          38.0,
+          "mia",
+          "sleep",
+          5.0
+        ],
+        [
+          38.2,
+          "fx",
+          "zzz",
+          "mia",
+          3.0
+        ],
+        [
+          39.0,
+          "me",
+          "set",
+          {
+            "sweat": false,
+            "mood": "smile"
+          }
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 30,
+      "cast": {
+        "mia": {
+          "x": 1300,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin",
+          "hold": "ball",
+          "pose": "hold"
+        },
+        "bo": {
+          "x": 210,
+          "face": 1
+        },
+        "me": {
+          "x": 860,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "run",
+          450,
+          0.8
+        ],
+        [
+          0.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          0.9,
+          "mia",
+          "jump",
+          0.5
+        ],
+        [
+          1.0,
+          "mia",
+          "say",
+          "Mía hỏi: Cho Mía xây chung với! Bin cho liền!",
+          "I asked: Can I build too? Bin said yes right away!"
+        ],
+        [
+          4.0,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          4.4,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          4.5,
+          "me",
+          "say",
+          "Giỏi quá! Con tự hỏi được luôn!",
+          "Wow! You asked all by yourself!"
+        ],
+        [
+          6.8,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          6.9,
+          "mia",
+          "say",
+          "Mà Bin chơi chút xíu… rồi Mía chơi banh với Na!",
+          "But Bin only played a bit… then I played ball with Na!"
+        ],
+        [
+          10.2,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin",
+            "pose": "raise"
+          }
+        ],
+        [
+          10.3,
+          "bo",
+          "say",
+          "Chơi với bạn khác! Cách Bố đó!",
+          "Playing with someone else! That's my way!"
+        ],
+        [
+          12.6,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          12.7,
+          "me",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          12.8,
+          "me",
+          "say",
+          "Cách anh nhanh, mà tối con lại buồn.",
+          "Your way is quick, but at night she was sad again."
+        ],
+        [
+          15.6,
+          "bo",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          15.7,
+          "bo",
+          "say",
+          "Cách em hay, mà con ngủ trễ một tiếng.",
+          "Your way works, but she slept an hour late."
+        ],
+        [
+          18.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          18.7,
+          "mia",
+          "say",
+          "Mai Mía rủ Bin với Na về chơi banh với Bố!",
+          "Tomorrow I'll invite Bin and Na to play ball with Daddy!"
+        ],
+        [
+          21.8,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          21.9,
+          "bo",
+          "say",
+          "Ba đứa? Bố đá banh siêu cong cho coi!",
+          "Three kids? I'll show off my super curve kick!"
+        ],
+        [
+          24.6,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          24.6,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          24.8,
+          "fx",
+          "hearts",
+          "mia",
+          1.8
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "id": "fn26-ong-trang-cua-mia",
+  "series": "funny",
+  "title": "Ông trăng của Mía",
+  "tags": [
+    "moon",
+    "mine",
+    "sharing"
+  ],
+  "story": {
+    "topic": "claims-everything-mine",
+    "shape": "thinks-things-alive"
+  },
+  "caption": "Mía phát hiện: \"Ông trăng đi theo Mía!\" Chạy ra khỏi phòng, ông vẫn chờ ngoài cửa sổ 🌙 Bố nói ông theo Bố nữa, Nóc thì hú giành… và cuộc chiến giành ông trăng bắt đầu 😂 Tuổi 3 cái gì cũng \"của Mía!\", dạy chung bằng câu hỏi: \"Ai cấm con coi, con buồn hông?\" Bé nhà bạn có tin ông trăng đi theo mình hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #tuoithotho",
+  "question": "Bé nhà bạn có tin ông trăng đi theo mình hông?",
+  "meaning": {
+    "worry": "Con cái gì cũng giành 'của Mía', không cho ai chung",
+    "mia_does": "giành ông trăng, cấm Bố với Nóc coi, vì tưởng ông chỉ đi theo mình",
+    "why_line": "Ai cấm Mía coi ông trăng, Mía buồn hông?",
+    "pushback_line": "Mà ông trăng đi theo Mía mà!",
+    "answer_line": "Ừ, ông đi theo Mía, theo Bố, theo Nóc. Ông thương hết.",
+    "adult_caused": false,
+    "mia_uses_line": "Vậy… ông trăng của cả nhà mình!",
+    "parent_takeaway": "Tuổi 3 hay 'của con'; hỏi con sẽ thấy sao nếu bị cấm, rồi cho con tự nói 'của chung'"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": true,
+      "length": 46,
+      "cast": {
+        "mia": {
+          "x": 460,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 700,
+          "face": -1
+        },
+        "noc": {
+          "x": 230,
+          "face": 1,
+          "sit": true
+        },
+        "me": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bố coi! Ông trăng đi theo Mía!",
+          "Daddy, look! The moon is following me!"
+        ],
+        [
+          1.2,
+          "mia",
+          "point",
+          1.6
+        ],
+        [
+          2.6,
+          "bo",
+          "say",
+          "Vậy hả? Thử coi!",
+          "Really? Let's test it!"
+        ],
+        [
+          4.4,
+          "mia",
+          "run",
+          1300,
+          0.6
+        ],
+        [
+          4.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          5.4,
+          "mia",
+          "enter",
+          460,
+          0.6
+        ],
+        [
+          5.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          6.1,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          6.2,
+          "mia",
+          "say",
+          "Thấy chưa! Ông trăng chờ Mía!",
+          "See! The moon waited for me!"
+        ],
+        [
+          8.2,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          8.3,
+          "bo",
+          "say",
+          "Ông trăng đi theo Bố nữa nè!",
+          "The moon follows me too!"
+        ],
+        [
+          10.0,
+          "bo",
+          "run",
+          1300,
+          0.5
+        ],
+        [
+          10.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          10.8,
+          "bo",
+          "enter",
+          700,
+          0.5
+        ],
+        [
+          11.4,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          11.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          11.5,
+          "mia",
+          "shake",
+          0.6
+        ],
+        [
+          11.6,
+          "mia",
+          "say",
+          "Hông! Ông trăng của Mía! Của Mía hà!",
+          "No! The moon is mine! Only mine!"
+        ],
+        [
+          14.2,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          14.2,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          14.5,
+          "noc",
+          "say",
+          "Ẳng… gâu ôôô!",
+          "Awoooo! (Mine too!)"
+        ],
+        [
+          16.4,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          17.8,
+          "bo",
+          "say",
+          "Nóc cũng giành ông trăng kìa!",
+          "Nóc wants the moon too!"
+        ],
+        [
+          19.8,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          19.8,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          19.9,
+          "mia",
+          "say",
+          "Bố với Nóc hông được coi!",
+          "You and Nóc can't look at it!"
+        ],
+        [
+          22.0,
+          "me",
+          "enter",
+          880,
+          1.0
+        ],
+        [
+          23.0,
+          "me",
+          "set",
+          {
+            "brow": 0.6
+          }
+        ],
+        [
+          23.1,
+          "me",
+          "say",
+          "Ai cấm Mía coi ông trăng, Mía buồn hông?",
+          "If someone said you can't look at the moon, would you be sad?"
+        ],
+        [
+          26.2,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          26.2,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "sad"
+          }
+        ],
+        [
+          26.3,
+          "mia",
+          "say",
+          "Mà ông trăng đi theo Mía mà!",
+          "But the moon follows me!"
+        ],
+        [
+          28.5,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "mood": "smile"
+          }
+        ],
+        [
+          28.6,
+          "me",
+          "say",
+          "Ừ, ông đi theo Mía, theo Bố, theo Nóc. Ông thương hết.",
+          "Yes, it follows you, Daddy, and Nóc. It loves everyone."
+        ],
+        [
+          32.0,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          32.1,
+          "mia",
+          "say",
+          "Ông trăng… có nhiều cái hả?",
+          "There are… lots of moons?"
+        ],
+        [
+          34.2,
+          "bo",
+          "set",
+          {
+            "pose": "armsup",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          34.3,
+          "bo",
+          "say",
+          "Một cái thôi, mà to lắm!",
+          "Just one, but it's huge!"
+        ],
+        [
+          36.2,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          36.3,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin",
+            "pose": "raise"
+          }
+        ],
+        [
+          36.4,
+          "mia",
+          "say",
+          "Vậy… ông trăng của cả nhà mình!",
+          "Then… the moon belongs to our whole family!"
+        ],
+        [
+          38.6,
+          "sfx",
+          "ting"
+        ],
+        [
+          38.6,
+          "fx",
+          "hearts",
+          "mia",
+          1.6
+        ],
+        [
+          38.8,
+          "noc",
+          "walk",
+          300,
+          0.5
+        ],
+        [
+          39.4,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          39.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          39.8,
+          "mia",
+          "say",
+          "Mai Mía hỏi Bin: ông trăng có theo Bin hông!",
+          "Tomorrow I'll ask Bin if the moon follows him too!"
+        ],
+        [
+          43.2,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          43.2,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          43.3,
+          "mia",
+          "laugh",
+          1.2
+        ]
+      ]
+    }
+  ]
+}

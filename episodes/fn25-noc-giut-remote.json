@@ -1,0 +1,446 @@
+{
+  "id": "fn25-noc-giut-remote",
+  "series": "funny",
+  "title": "Nóc giựt cái remote",
+  "tags": [
+    "dog-steals",
+    "chase",
+    "remote"
+  ],
+  "story": {
+    "topic": "dog-runs-off-with-things",
+    "shape": "dog-chase-caper"
+  },
+  "caption": "Nóc giựt cái remote, Bố \"chạy nhanh nhất xóm\" rượt… rồi té cái oạch 😂 Mẹ chỉ chiêu: đừng rượt, chạy ngược lại rồi kêu, Nóc sẽ rượt theo. Mía làm cái là xong, Bố làm thử thì… Nóc hông thèm. Nhà bạn có \"chú chó cướp đồ\" hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #thucung",
+  "question": "Nhà bạn có \"chú chó cướp đồ\" hông?",
+  "meaning": {
+    "worry": "Chó cưng giựt đồ chạy, cả nhà rượt theo",
+    "mia_does": "muốn rượt Nóc giống Bố",
+    "why_line": "Đừng rượt. Rượt là Nóc tưởng chơi, chạy hoài.",
+    "pushback_line": "Mà hông rượt sao lấy lại?",
+    "answer_line": "Con chạy ngược lại, kêu Nóc. Nóc thích rượt con.",
+    "adult_caused": false,
+    "mia_uses_line": "Nóc ơi! Rượt Mía nè!",
+    "parent_takeaway": "Rượt chó làm nó tưởng chơi và chạy hoài; chạy ngược lại rồi gọi, chó sẽ theo"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": true,
+      "length": 50,
+      "cast": {
+        "mia": {
+          "x": 170,
+          "face": 1
+        },
+        "bo": {
+          "x": 400,
+          "face": -1,
+          "hold": "remote",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 720,
+          "face": -1
+        },
+        "me": {
+          "x": 1300,
+          "face": -1,
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bố ơi! Tới phim hoạt hình của Mía chưa?",
+          "Daddy! Is it my cartoon time yet?"
+        ],
+        [
+          2.4,
+          "bo",
+          "say",
+          "Chút nữa! Bố đang coi tin tức!",
+          "In a bit! I'm watching the news!"
+        ],
+        [
+          4.4,
+          "noc",
+          "run",
+          560,
+          0.4
+        ],
+        [
+          4.8,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          4.9,
+          "bo",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand",
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          4.9,
+          "noc",
+          "set",
+          {
+            "hold": "remote"
+          }
+        ],
+        [
+          4.9,
+          "sfx",
+          "pop"
+        ],
+        [
+          5.1,
+          "noc",
+          "run",
+          910,
+          0.5
+        ],
+        [
+          5.1,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          5.3,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          5.8,
+          "bo",
+          "say",
+          "Ê! Cái remote! Nóc!",
+          "Hey! The remote! Nóc!"
+        ],
+        [
+          7.6,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          7.7,
+          "bo",
+          "say",
+          "Bố chạy nhanh nhất xóm đó nha!",
+          "I'm the fastest runner on the street!"
+        ],
+        [
+          10.0,
+          "bo",
+          "fall"
+        ],
+        [
+          10.0,
+          "sfx",
+          "thud"
+        ],
+        [
+          10.2,
+          "noc",
+          "run",
+          1300,
+          0.5
+        ],
+        [
+          10.4,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          11.8,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          11.9,
+          "mia",
+          "say",
+          "Mía rượt nữa! Nóc ơi đứng lại!",
+          "I'll chase too! Nóc, stop!"
+        ],
+        [
+          13.9,
+          "me",
+          "say",
+          "Đừng rượt. Rượt là Nóc tưởng chơi, chạy hoài.",
+          "Don't chase. He thinks it's a game and keeps running."
+        ],
+        [
+          16.9,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          17.0,
+          "mia",
+          "say",
+          "Mà hông rượt sao lấy lại?",
+          "But if we don't chase, how do we get it back?"
+        ],
+        [
+          19.1,
+          "me",
+          "say",
+          "Con chạy ngược lại, kêu Nóc. Nóc thích rượt con.",
+          "Run the other way and call him. He loves chasing you."
+        ],
+        [
+          21.9,
+          "bo",
+          "getup"
+        ],
+        [
+          22.1,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          22.2,
+          "mia",
+          "say",
+          "Nóc ơi! Rượt Mía nè!",
+          "Nóc! Come chase me!"
+        ],
+        [
+          23.6,
+          "mia",
+          "run",
+          -300,
+          0.7
+        ],
+        [
+          23.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          21.6,
+          "noc",
+          "enter",
+          680,
+          0.6
+        ],
+        [
+          24.5,
+          "noc",
+          "set",
+          {
+            "hold": null
+          }
+        ],
+        [
+          24.5,
+          "noc",
+          "run",
+          -300,
+          0.9
+        ],
+        [
+          25.4,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          25.5,
+          "bo",
+          "say",
+          "Ủa… Nóc bỏ remote chạy theo con luôn?",
+          "Huh… he dropped it and ran after you?"
+        ],
+        [
+          28.0,
+          "mia",
+          "set",
+          {
+            "hold": "remote",
+            "pose": "raise"
+          }
+        ],
+        [
+          28.0,
+          "mia",
+          "enter",
+          180,
+          0.7
+        ],
+        [
+          28.7,
+          "sfx",
+          "tada"
+        ],
+        [
+          28.4,
+          "noc",
+          "enter",
+          660,
+          1.4
+        ],
+        [
+          29.0,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          29.1,
+          "mia",
+          "say",
+          "Lấy được rồi! Tại Nóc thích rượt Mía!",
+          "Got it! Because Nóc loves chasing me!"
+        ],
+        [
+          31.8,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          31.9,
+          "bo",
+          "say",
+          "Bố làm thử. Nóc ơi! Rượt Bố nè!",
+          "My turn. Nóc! Come chase me!"
+        ],
+        [
+          34.4,
+          "bo",
+          "run",
+          1300,
+          0.8
+        ],
+        [
+          34.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          35.0,
+          "noc",
+          "set",
+          {
+            "sit": true,
+            "eyes": "sleepy"
+          }
+        ],
+        [
+          35.4,
+          "fx",
+          "mark",
+          "noc",
+          "?",
+          1.0
+        ],
+        [
+          36.2,
+          "bo",
+          "say",
+          "…Nóc ơi? Rượt Bố đi chớ!",
+          "…Nóc? Come on, chase me!"
+        ],
+        [
+          38.4,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          39.7,
+          "mia",
+          "say",
+          "Nóc chê Bố chậm rồi!",
+          "Nóc thinks you're too slow!"
+        ],
+        [
+          41.8,
+          "bo",
+          "enter",
+          400,
+          0.8
+        ],
+        [
+          41.8,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "eyes": "open",
+            "mood": "flat",
+            "face": -1
+          }
+        ],
+        [
+          42.7,
+          "bo",
+          "say",
+          "Nhanh nhất xóm… mà Nóc hông thèm rượt.",
+          "Fastest on the street… and he won't even chase me."
+        ],
+        [
+          45.4,
+          "mia",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          45.5,
+          "mia",
+          "say",
+          "Giờ remote của Mía! Tới phim Mía!",
+          "Now the remote is mine! Cartoon time!"
+        ],
+        [
+          48.0,
+          "bo",
+          "laugh",
+          1.2
+        ]
+      ]
+    }
+  ]
+}

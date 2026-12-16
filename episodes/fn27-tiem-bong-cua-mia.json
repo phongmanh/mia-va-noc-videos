@@ -1,0 +1,462 @@
+{
+  "id": "fn27-tiem-bong-cua-mia",
+  "series": "funny",
+  "title": "Tiệm bông của Mía",
+  "tags": [
+    "pretend-shop",
+    "garden-flowers",
+    "bargaining"
+  ],
+  "story": {
+    "topic": "picks-garden-flowers",
+    "shape": "pretend-shop"
+  },
+  "audit_ok": {
+    "candy": "Mía only talks about candy she wants to buy later; there is no candy in the story"
+  },
+  "caption": "Tiệm bông của Mía khai trương: một bông \"một trăm tỷ\"! Bố trả giá \"bớt đi cô\", Mía bớt… lên hai trăm tỷ 😂 Mà bông đó hái trong chậu của Mẹ. Bông hái là héo, nên tiệm đổi qua bán… cái ôm. Bé nhà bạn có hay hái bông trong nhà hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #choibanhang",
+  "question": "Bé nhà bạn có hay hái bông trong nhà hông?",
+  "meaning": {
+    "worry": "Con hái bông, phá cây trong nhà để chơi",
+    "mia_does": "hái bông Mẹ trồng để mở tiệm bán, lấy tiền mua kẹo cho Mẹ",
+    "why_line": "Bông hái rồi là héo. Để trên cây, mai còn nở.",
+    "pushback_line": "Mà Mía bán lấy tiền, mua kẹo cho Mẹ mà!",
+    "answer_line": "Mẹ thích cái ôm hơn kẹo. Tiệm Mía bán ôm nha!",
+    "adult_caused": false,
+    "mia_uses_line": "Tiệm Mía bán ôm! Bông để trên cây!",
+    "parent_takeaway": "Giải thích bằng điều con thấy (bông hái là héo) và cho con một cách chơi khác thay vì chỉ cấm"
+  },
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 50,
+      "cast": {
+        "mia": {
+          "x": 440,
+          "face": 1,
+          "hold": "flower",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 700,
+          "face": -1
+        },
+        "me": {
+          "x": -250,
+          "face": 1
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Mua bông đi! Tiệm bông của Mía nè!",
+          "Buy flowers! Mía's flower shop is open!"
+        ],
+        [
+          2.5,
+          "bo",
+          "say",
+          "Bông này bao nhiêu, cô chủ?",
+          "How much is this one, miss?"
+        ],
+        [
+          4.6,
+          "mia",
+          "say",
+          "Một trăm… tỷ!",
+          "A hundred… billion!"
+        ],
+        [
+          6.2,
+          "bo",
+          "set",
+          {
+            "pose": "shrug",
+            "eyes": "shock"
+          }
+        ],
+        [
+          6.3,
+          "bo",
+          "say",
+          "Mắc quá! Bớt đi cô!",
+          "Too pricey! Give me a discount!"
+        ],
+        [
+          8.2,
+          "bo",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "open"
+          }
+        ],
+        [
+          8.3,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          8.4,
+          "mia",
+          "say",
+          "Bớt hả? Vậy… hai trăm tỷ!",
+          "Discount? Then… two hundred billion!"
+        ],
+        [
+          10.4,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          10.4,
+          "sfx",
+          "boing"
+        ],
+        [
+          10.4,
+          "bo",
+          "jump",
+          0.3
+        ],
+        [
+          11.2,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          12.6,
+          "bo",
+          "set",
+          {
+            "sweat": false,
+            "eyes": "open"
+          }
+        ],
+        [
+          12.8,
+          "bo",
+          "say",
+          "Ủa, bớt mà sao lên giá?",
+          "Wait, a discount makes it more?"
+        ],
+        [
+          14.6,
+          "me",
+          "enter",
+          210,
+          1.0
+        ],
+        [
+          15.6,
+          "fx",
+          "mark",
+          "me",
+          "!",
+          0.8
+        ],
+        [
+          15.6,
+          "me",
+          "set",
+          {
+            "eyes": "shock",
+            "brow": 0.8
+          }
+        ],
+        [
+          15.7,
+          "me",
+          "say",
+          "Ủa! Bông Mẹ trồng mà con hái hả?",
+          "Hey! Did you pick the flower I planted?"
+        ],
+        [
+          18.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          18.0,
+          "mia",
+          "set",
+          {
+            "pose": "hold"
+          }
+        ],
+        [
+          18.1,
+          "mia",
+          "say",
+          "Bông đẹp nhất, nên Mía bán!",
+          "It's the prettiest, so I'm selling it!"
+        ],
+        [
+          20.2,
+          "me",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          20.3,
+          "me",
+          "say",
+          "Bông hái rồi là héo. Để trên cây, mai còn nở.",
+          "Picked flowers wilt. On the plant, it blooms again tomorrow."
+        ],
+        [
+          23.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          23.5,
+          "mia",
+          "say",
+          "Mà Mía bán lấy tiền, mua kẹo cho Mẹ mà!",
+          "But I'm selling it to buy you candy!"
+        ],
+        [
+          26.2,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "mood": "smile",
+            "eyes": "happy"
+          }
+        ],
+        [
+          26.3,
+          "me",
+          "say",
+          "Mẹ thích cái ôm hơn kẹo. Tiệm Mía bán ôm nha!",
+          "I like hugs more than candy. Sell hugs instead!"
+        ],
+        [
+          29.4,
+          "mia",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          29.4,
+          "me",
+          "set",
+          {
+            "hold": "flower",
+            "pose": "hold"
+          }
+        ],
+        [
+          29.4,
+          "sfx",
+          "pop"
+        ],
+        [
+          29.8,
+          "mia",
+          "set",
+          {
+            "pose": "raise",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          29.9,
+          "mia",
+          "say",
+          "Tiệm Mía bán ôm! Bông để trên cây!",
+          "Mía's shop sells hugs! Flowers stay on the plant!"
+        ],
+        [
+          32.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          32.7,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          32.8,
+          "bo",
+          "say",
+          "Một cái ôm bao nhiêu? Bớt đi cô!",
+          "How much for a hug? Discount, please!"
+        ],
+        [
+          35.0,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          35.1,
+          "mia",
+          "say",
+          "Bớt thì… hai cái ôm!",
+          "Discount… two hugs!"
+        ],
+        [
+          36.9,
+          "mia",
+          "walk",
+          470,
+          0.3
+        ],
+        [
+          37.3,
+          "mia",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          37.3,
+          "bo",
+          "set",
+          {
+            "pose": "hug",
+            "eyes": "happy"
+          }
+        ],
+        [
+          37.4,
+          "sfx",
+          "ting"
+        ],
+        [
+          37.4,
+          "fx",
+          "hearts",
+          "mia",
+          1.8
+        ],
+        [
+          38.6,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          39.8,
+          "noc",
+          "enter",
+          900,
+          1.0
+        ],
+        [
+          40.8,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          41.0,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          41.0,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          41.2,
+          "bo",
+          "say",
+          "Khách mới tới kìa!",
+          "A new customer!"
+        ],
+        [
+          43.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          43.1,
+          "mia",
+          "say",
+          "Nóc mua ôm hả? Nóc trả bằng… cái liếm!",
+          "Nóc wants a hug? You pay with… a lick!"
+        ],
+        [
+          46.0,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          46.0,
+          "sfx",
+          "boing"
+        ],
+        [
+          46.2,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          46.2,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ]
+      ]
+    }
+  ]
+}

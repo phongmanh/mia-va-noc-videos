@@ -1,0 +1,480 @@
+{
+  "id": "hn24-mac-te-thi-di-lien",
+  "series": "hoc-ngoan",
+  "title": "Mắc tè thì đi liền",
+  "lesson": "When you need to pee, go right away; toys can wait",
+  "tags": [
+    "potty",
+    "playing",
+    "holding-it"
+  ],
+  "story": {
+    "topic": "holding-pee-while-playing",
+    "shape": "habit-lesson"
+  },
+  "caption": "Đang chơi xe vui quá, con nhảy tưng tưng mà nhất định \"Chút xíu nữa!\" 😅 Bé 3 tuổi hay nhịn tè vì sợ mất đồ chơi. Nhịn lâu dễ đau bụng, lỡ tè ra quần thì bé buồn. Mẹ hứa giữ đồ chơi, dạy bé câu: \"Mắc tè thì đi liền!\" Bé nhà bạn có hay nhịn tè hông? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #nuoicon",
+  "question": "Bé nhà bạn có hay nhịn tè hông? 👇",
+  "meaning": {
+    "worry": "Con mải chơi, nhịn tè tới lúc gấp hoặc tè ra quần",
+    "mia_does": "nhịn tè vì sợ đi rồi Nóc lấy xe",
+    "why_line": "Nhịn lâu là đau bụng, lỡ tè ra quần đó.",
+    "pushback_line": "Mà đi rồi Nóc lấy xe Mía!",
+    "answer_line": "Mẹ giữ xe cho. Đồ chơi chờ được, tè hông chờ được.",
+    "adult_caused": false,
+    "mia_uses_line": "Mẹ ơi, Mía mắc tè! Đi liền!",
+    "parent_takeaway": "Bé nhịn tè vì sợ mất đồ chơi: hứa giữ đồ chơi, nhắc khi thấy bé nhảy, kẹp chân"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 20,
+      "toys": [
+        {
+          "item": "car",
+          "x": 620
+        }
+      ],
+      "cast": {
+        "mia": {
+          "x": 430,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 200,
+          "face": 1,
+          "sit": true
+        },
+        "me": {
+          "x": 860,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Xe Mía chạy nè! Nhanh nhất luôn!",
+          "My car's racing! The fastest!"
+        ],
+        [
+          2.3,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          2.4,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          2.8,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          3.1,
+          "mia",
+          "shake",
+          0.5
+        ],
+        [
+          3.4,
+          "me",
+          "set",
+          {
+            "brow": 0.8
+          }
+        ],
+        [
+          3.5,
+          "me",
+          "say",
+          "Mía nhảy gì vậy? Mắc tè hả con?",
+          "Why are you hopping? Need to pee?"
+        ],
+        [
+          5.7,
+          "mia",
+          "say",
+          "Hông! Chút xíu nữa… chơi xong đã!",
+          "No! Just a bit more… let me finish!"
+        ],
+        [
+          7.8,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          8.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          8.2,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          8.5,
+          "me",
+          "say",
+          "Nhịn lâu là đau bụng, lỡ tè ra quần đó.",
+          "Holding it hurts your tummy, and you might wet your pants."
+        ],
+        [
+          11.3,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          11.4,
+          "mia",
+          "say",
+          "Mà đi rồi Nóc lấy xe Mía!",
+          "But if I go, Nóc will take my car!"
+        ],
+        [
+          13.8,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "mood": "smile"
+          }
+        ],
+        [
+          13.9,
+          "me",
+          "say",
+          "Mẹ giữ xe cho. Đồ chơi chờ được, tè hông chờ được.",
+          "I'll guard it. Toys can wait, pee can't."
+        ],
+        [
+          17.1,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "shock"
+          }
+        ],
+        [
+          17.2,
+          "mia",
+          "say",
+          "Á! Gấp quá!",
+          "Ah! It's urgent!"
+        ],
+        [
+          18.4,
+          "mia",
+          "run",
+          1300,
+          0.6
+        ],
+        [
+          18.4,
+          "sfx",
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 36,
+      "toys": [
+        {
+          "item": "car",
+          "x": 620
+        }
+      ],
+      "cast": {
+        "mia": {
+          "x": 1300,
+          "face": -1
+        },
+        "noc": {
+          "x": 200,
+          "face": 1
+        },
+        "me": {
+          "x": 880,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "noc",
+          "walk",
+          420,
+          0.8
+        ],
+        [
+          0.9,
+          "me",
+          "set",
+          {
+            "pose": "raise",
+            "brow": 0.6
+          }
+        ],
+        [
+          1.0,
+          "me",
+          "say",
+          "Nóc! Xe của Mía, đứng đó!",
+          "Nóc! That's Mía's car, stay there!"
+        ],
+        [
+          3.0,
+          "noc",
+          "set",
+          {
+            "sit": true,
+            "mood": "sad"
+          }
+        ],
+        [
+          3.0,
+          "me",
+          "set",
+          {
+            "pose": "stand",
+            "brow": 0
+          }
+        ],
+        [
+          3.6,
+          "mia",
+          "enter",
+          650,
+          0.8
+        ],
+        [
+          4.6,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          4.7,
+          "mia",
+          "say",
+          "Kịp rồi! Xíu nữa là ướt quần!",
+          "Made it! Almost wet my pants!"
+        ],
+        [
+          7.0,
+          "me",
+          "say",
+          "Hồi ở lớp con tè ra quần, con thấy sao?",
+          "When you wet your pants at school, how did it feel?"
+        ],
+        [
+          9.8,
+          "mia",
+          "set",
+          {
+            "mood": "sad",
+            "eyes": "open"
+          }
+        ],
+        [
+          9.9,
+          "mia",
+          "say",
+          "Lạnh… bạn cười Mía.",
+          "Cold… and friends laughed."
+        ],
+        [
+          12.0,
+          "me",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          12.1,
+          "me",
+          "say",
+          "Nên mắc tè thì nói liền, đi liền.",
+          "So when you need to pee, say it and go right away."
+        ],
+        [
+          15.0,
+          "fx",
+          "tip",
+          "Mắc tè thì đi liền",
+          "Đồ chơi chờ được",
+          5.0
+        ],
+        [
+          15.2,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          15.3,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          15.4,
+          "mia",
+          "say",
+          "Xe vẫn còn! Mẹ giữ giỏi quá!",
+          "My car's still here! Good guarding, Mommy!"
+        ],
+        [
+          17.8,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          20.4,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          20.5,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          20.8,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          21.2,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          21.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          21.5,
+          "mia",
+          "say",
+          "Mẹ ơi, Mía mắc tè! Đi liền!",
+          "Mommy, I need to pee! Going now!"
+        ],
+        [
+          23.8,
+          "mia",
+          "run",
+          1300,
+          0.6
+        ],
+        [
+          23.8,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          24.8,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          24.9,
+          "me",
+          "say",
+          "Giỏi! Nóc, giữ xe cho Mía nha!",
+          "Great! Nóc, guard the car for Mía!"
+        ],
+        [
+          27.4,
+          "noc",
+          "set",
+          {
+            "sit": false,
+            "mood": "smile"
+          }
+        ],
+        [
+          27.4,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          28.0,
+          "noc",
+          "walk",
+          500,
+          0.5
+        ],
+        [
+          28.6,
+          "noc",
+          "set",
+          {
+            "sit": true,
+            "chin": 0.7
+          }
+        ],
+        [
+          29.0,
+          "fx",
+          "hearts",
+          "noc",
+          1.6
+        ]
+      ]
+    }
+  ]
+}
