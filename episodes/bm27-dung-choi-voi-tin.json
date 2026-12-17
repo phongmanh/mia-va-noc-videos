@@ -1,0 +1,999 @@
+{
+  "id": "bm27-dung-choi-voi-tin",
+  "series": "bo-hay-me",
+  "title": "Đừng chơi với Tin!",
+  "tags": [
+    "exclusion",
+    "school-friend",
+    "quarrel"
+  ],
+  "story": {
+    "topic": "friend-rallies-to-exclude-another",
+    "shape": "two-ways"
+  },
+  "caption": "Con đi học về: \"Mai Mía hông chơi với Tin! Su nói ai chơi với Tin là hông chơi với Su!\" 😮 Bố: \"Chuyện con nít, kệ đi\": đúng là con nít giận rồi thân lại liền, mà con học luôn cách bỏ bạn ra, bỏ cả Bố! Mẹ hỏi con lúc Bố bị bỏ ra Bố thấy sao, \"Tin có làm gì con đâu\", \"mai Su giận con, bảo cả lớp bỏ con thì sao?\", rồi tập câu \"Mía chơi với Su, chơi với Tin nữa!\": con lo cả tối, hỏi tới năm lần. Bé nhà bạn bị bạn rủ không chơi với ai đó, nhà bạn làm sao? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #maugiao",
+  "question": "Bé bị bạn rủ không chơi với ai đó, nhà bạn làm sao?",
+  "meaning": {
+    "worry": "Bạn ở lớp rủ con không chơi với một bạn khác, con nghe theo",
+    "mia_does": "nghe lời Su, không chơi với Tin vì sợ Su giận mình",
+    "bad_behavior": [
+      "hông chơi với tin",
+      "đừng chơi với bố"
+    ],
+    "why_line": "Ở lớp, Tin cũng đứng một mình vậy đó. Hông ai chơi.",
+    "pushback_line": "Mà Mía chơi với Tin, Su giận Mía!",
+    "answer_line": "Su giận chút xíu thôi. Hôm qua giận, nay thân lại đó.",
+    "adult_caused": false,
+    "mia_uses_line": "Mía nói rồi! Mía chơi với Su, chơi với Tin nữa!",
+    "parent_takeaway": "Con được chọn bạn chơi, nhưng không rủ bạn bỏ ai ra. Cho con nhớ lúc chính con bị bỏ ra, và tập trước một câu để con nói khi bị rủ"
+  },
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 40,
+      "toys": [
+        {
+          "item": "ball",
+          "x": 560
+        }
+      ],
+      "cast": {
+        "mia": {
+          "x": 430,
+          "face": 1,
+          "mood": "flat",
+          "eyes": "open",
+          "brow": 0.5
+        },
+        "bo": {
+          "x": 210,
+          "face": 1
+        },
+        "noc": {
+          "x": 680,
+          "face": -1
+        },
+        "me": {
+          "x": 1300,
+          "face": -1,
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Mai Mía hông chơi với Tin nữa! Hứ!",
+          "Tomorrow I'm not playing with Tin! Hmph!"
+        ],
+        [
+          2.8,
+          "mia",
+          "run",
+          460,
+          0.3
+        ],
+        [
+          3.2,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.2,
+          "toys",
+          "roll",
+          0,
+          1300,
+          1.0
+        ],
+        [
+          3.5,
+          "noc",
+          "run",
+          1300,
+          0.7
+        ],
+        [
+          3.5,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          3.1,
+          "noc",
+          "say",
+          "Gâu!",
+          "(chasing the ball!)"
+        ],
+        [
+          4.6,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          4.8,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          4.9,
+          "bo",
+          "say",
+          "Ui! Đá mạnh dữ! Con giận ai đó?",
+          "Whoa! Big kick! Who are you mad at?"
+        ],
+        [
+          7.4,
+          "mia",
+          "say",
+          "Giận Tin! Su nói ai chơi với Tin là hông chơi với Su!",
+          "Tin! Su said whoever plays with Tin can't play with Su!"
+        ],
+        [
+          11.0,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          11.0,
+          "bo",
+          "laugh",
+          1.0
+        ],
+        [
+          12.2,
+          "bo",
+          "say",
+          "Hôm qua con giận Su, nay giận Tin. Mai thân lại hết!",
+          "Yesterday you were mad at Su, today at Tin. Tomorrow you're all friends again!"
+        ],
+        [
+          15.8,
+          "me",
+          "enter",
+          900,
+          1.0
+        ],
+        [
+          16.8,
+          "me",
+          "set",
+          {
+            "brow": 0.6,
+            "mood": "flat"
+          }
+        ],
+        [
+          16.9,
+          "me",
+          "say",
+          "Anh, Tin bị cả lớp hông chơi cùng đó.",
+          "Honey, the whole class won't play with Tin."
+        ],
+        [
+          19.8,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin",
+            "pose": "shrug"
+          }
+        ],
+        [
+          19.9,
+          "bo",
+          "say",
+          "Chuyện con nít mà em. Kệ đi, mai tụi nhỏ quên.",
+          "It's kid stuff. Let it go, they'll forget by tomorrow."
+        ],
+        [
+          23.0,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          23.0,
+          "noc",
+          "set",
+          {
+            "hold": "ball"
+          }
+        ],
+        [
+          23.0,
+          "noc",
+          "enter",
+          680,
+          0.6
+        ],
+        [
+          23.6,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          23.6,
+          "sfx",
+          "jingle"
+        ],
+        [
+          24.0,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          24.1,
+          "mia",
+          "say",
+          "Nóc ơi! Đừng chơi với Bố! Chơi với Mía thôi!",
+          "Nóc! Don't play with Daddy! Only play with me!"
+        ],
+        [
+          27.2,
+          "mia",
+          "run",
+          1300,
+          0.8
+        ],
+        [
+          27.2,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          27.4,
+          "noc",
+          "run",
+          1300,
+          0.9
+        ],
+        [
+          27.6,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          28.4,
+          "bo",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "sad"
+          }
+        ],
+        [
+          28.4,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          28.6,
+          "bo",
+          "say",
+          "Ủa… còn Bố?",
+          "Huh… what about me?"
+        ],
+        [
+          30.2,
+          "sfx",
+          "sad"
+        ],
+        [
+          30.2,
+          "camera",
+          "zoom",
+          "bo",
+          1.5,
+          2.0
+        ],
+        [
+          30.5,
+          "bo",
+          "say",
+          "Bố đứng một mình… buồn thiệt đó nha.",
+          "Standing here alone… that really feels sad."
+        ],
+        [
+          33.4,
+          "me",
+          "set",
+          {
+            "mood": "smile",
+            "brow": 0
+          }
+        ],
+        [
+          33.5,
+          "me",
+          "say",
+          "Đó. Tin ở lớp cũng vậy đó anh.",
+          "See? That's how Tin feels at school."
+        ],
+        [
+          36.0,
+          "bo",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          36.1,
+          "bo",
+          "say",
+          "Ờ… vậy đâu phải chuyện con nít.",
+          "Yeah… it's not just kid stuff."
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": true,
+      "length": 69,
+      "cast": {
+        "mia": {
+          "x": 470,
+          "face": -1,
+          "mood": "flat",
+          "eyes": "open"
+        },
+        "bo": {
+          "x": 220,
+          "face": 1
+        },
+        "me": {
+          "x": 690,
+          "face": -1
+        },
+        "noc": {
+          "x": 910,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.5,
+          1.8
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bố ơi, mai Mía chơi với Su. Hông chơi với Tin.",
+          "Daddy, tomorrow I'll play with Su. Not with Tin."
+        ],
+        [
+          3.0,
+          "bo",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          3.1,
+          "bo",
+          "say",
+          "Hồi chiều Bố nói kệ là Bố sai. Mẹ nói con nghe nha.",
+          "I was wrong to say let it go. Listen to Mommy."
+        ],
+        [
+          6.4,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          6.6,
+          "me",
+          "say",
+          "Hồi chiều Bố bị bỏ ra một mình. Bố sao con?",
+          "This afternoon Daddy got left out all alone. How was he?"
+        ],
+        [
+          9.8,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          9.9,
+          "mia",
+          "say",
+          "Bố buồn… Bố đứng một mình.",
+          "Daddy was sad… standing all alone."
+        ],
+        [
+          12.4,
+          "me",
+          "say",
+          "Ở lớp, Tin cũng đứng một mình vậy đó. Hông ai chơi.",
+          "At school, Tin stands alone like that too. Nobody plays with him."
+        ],
+        [
+          16.0,
+          "mia",
+          "shake",
+          0.6
+        ],
+        [
+          16.1,
+          "mia",
+          "say",
+          "Mà Mía chơi với Tin, Su giận Mía!",
+          "But if I play with Tin, Su will be mad at me!"
+        ],
+        [
+          19.0,
+          "me",
+          "say",
+          "Su giận chút xíu thôi. Hôm qua giận, nay thân lại đó.",
+          "Su will be mad just a little. Mad yesterday, friends today, remember?"
+        ],
+        [
+          22.6,
+          "me",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          22.7,
+          "me",
+          "say",
+          "Con chơi với Su, chơi với Tin nữa. Hai bạn đều là bạn con.",
+          "Play with Su, and with Tin too. They're both your friends."
+        ],
+        [
+          26.4,
+          "me",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          26.5,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          26.6,
+          "mia",
+          "say",
+          "Su là bạn xấu hả Mẹ?",
+          "Is Su a bad friend, Mommy?"
+        ],
+        [
+          28.6,
+          "me",
+          "say",
+          "Hông xấu. Chắc Su thích chơi riêng với con.",
+          "Not bad. Su probably just wants you all to herself."
+        ],
+        [
+          31.4,
+          "me",
+          "say",
+          "Thích ai thì chơi. Mà hông bảo bạn bỏ ai ra hết.",
+          "Play with who you like. But never tell friends to leave someone out."
+        ],
+        [
+          35.0,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          35.1,
+          "mia",
+          "say",
+          "Sao hông được bảo? Su bảo mà!",
+          "Why not? Su said so!"
+        ],
+        [
+          37.3,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          37.4,
+          "me",
+          "say",
+          "Tin có làm gì con đâu. Su giận Tin, đâu phải con giận.",
+          "Tin didn't do anything to you. Su is mad at Tin, not you."
+        ],
+        [
+          41.0,
+          "me",
+          "say",
+          "Mai Su giận con, Su bảo cả lớp bỏ con. Con chịu hông?",
+          "If Su gets mad at you tomorrow and tells the class to leave you out, is that okay?"
+        ],
+        [
+          44.8,
+          "mia",
+          "shake",
+          0.6
+        ],
+        [
+          44.8,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          44.9,
+          "mia",
+          "say",
+          "Hông chịu!",
+          "No way!"
+        ],
+        [
+          46.4,
+          "bo",
+          "set",
+          {
+            "pose": "armsup",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          46.5,
+          "bo",
+          "say",
+          "Mình tập nha! Bố làm Su nè!",
+          "Let's practice! I'll be Su!"
+        ],
+        [
+          48.6,
+          "bo",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "smug",
+            "mood": "flat"
+          }
+        ],
+        [
+          48.7,
+          "bo",
+          "say",
+          "Mía! Đừng chơi với Tin!",
+          "Mía! Don't play with Tin!"
+        ],
+        [
+          50.8,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          50.8,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "grin",
+            "eyes": "open"
+          }
+        ],
+        [
+          50.9,
+          "mia",
+          "say",
+          "Mía chơi với Su, chơi với Tin nữa!",
+          "I play with Su, and with Tin too!"
+        ],
+        [
+          53.6,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          53.7,
+          "bo",
+          "say",
+          "Vậy Su giận Mía! Hứ!",
+          "Then Su's mad at you! Hmph!"
+        ],
+        [
+          55.7,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "flat"
+          }
+        ],
+        [
+          55.8,
+          "mia",
+          "say",
+          "Giận… thì lát chơi lại!",
+          "Mad… then play again later!"
+        ],
+        [
+          58.0,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          58.0,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          58.2,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          58.4,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          58.4,
+          "sfx",
+          "bark"
+        ],
+        [
+          59.6,
+          "mia",
+          "set",
+          {
+            "mood": "sad",
+            "eyes": "open"
+          }
+        ],
+        [
+          59.7,
+          "mia",
+          "say",
+          "Lỡ Su giận lâu lâu thì sao…",
+          "What if Su stays mad for a long time…"
+        ],
+        [
+          62.2,
+          "bo",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat",
+            "pose": "stand"
+          }
+        ],
+        [
+          62.3,
+          "bo",
+          "say",
+          "Câu này con hỏi lần thứ năm rồi đó.",
+          "That's the fifth time you've asked that."
+        ],
+        [
+          64.8,
+          "me",
+          "set",
+          {
+            "sweat": true,
+            "mood": "smile",
+            "eyes": "open"
+          }
+        ],
+        [
+          64.9,
+          "me",
+          "say",
+          "Thì Mẹ nói lần thứ năm: giận chút thôi con.",
+          "Then I'll say it a fifth time: just a little."
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 32,
+      "cast": {
+        "mia": {
+          "x": 1300,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 210,
+          "face": 1
+        },
+        "me": {
+          "x": 910,
+          "face": -1
+        },
+        "noc": {
+          "x": 690,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "run",
+          450,
+          0.8
+        ],
+        [
+          0.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          0.9,
+          "mia",
+          "jump",
+          0.5
+        ],
+        [
+          1.0,
+          "mia",
+          "say",
+          "Mía nói rồi! Mía chơi với Su, chơi với Tin nữa!",
+          "I said it! I play with Su, and with Tin too!"
+        ],
+        [
+          4.0,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          4.4,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          4.5,
+          "me",
+          "say",
+          "Giỏi quá! Rồi Su sao con?",
+          "Great job! And what did Su do?"
+        ],
+        [
+          6.6,
+          "mia",
+          "set",
+          {
+            "mood": "flat",
+            "eyes": "open"
+          }
+        ],
+        [
+          6.7,
+          "mia",
+          "say",
+          "Su giận Mía… chút xíu.",
+          "Su was mad at me… a tiny bit."
+        ],
+        [
+          8.9,
+          "mia",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          8.9,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          9.0,
+          "mia",
+          "say",
+          "Rồi Su chơi đuổi bắt với Mía với Tin luôn!",
+          "Then Su played tag with me and Tin!"
+        ],
+        [
+          12.4,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin",
+            "pose": "raise"
+          }
+        ],
+        [
+          12.5,
+          "bo",
+          "say",
+          "Thấy chưa? Con nít giận chút là hết. Bố nói đúng!",
+          "See? Kids get over it fast. I was right!"
+        ],
+        [
+          15.8,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          15.8,
+          "me",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          15.9,
+          "me",
+          "say",
+          "Hết giận thì đúng. Mà cách anh, con học bỏ bạn ra.",
+          "Over it, yes. But your way, she learned to leave people out."
+        ],
+        [
+          19.8,
+          "bo",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          19.9,
+          "bo",
+          "say",
+          "Cách em thì con lo cả tối, hỏi năm lần.",
+          "Your way, she worried all evening and asked five times."
+        ],
+        [
+          23.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          23.0,
+          "mia",
+          "set",
+          {
+            "pose": "armsup"
+          }
+        ],
+        [
+          23.1,
+          "mia",
+          "say",
+          "Bố cũng được chơi! Nóc ơi, chơi với Bố nữa!",
+          "Daddy can play too! Nóc, play with Daddy too!"
+        ],
+        [
+          26.4,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          26.4,
+          "noc",
+          "run",
+          450,
+          0.7
+        ],
+        [
+          26.4,
+          "mia",
+          "walk",
+          690,
+          0.9
+        ],
+        [
+          26.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          27.2,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          27.3,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          27.3,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          27.4,
+          "fx",
+          "hearts",
+          "bo",
+          1.8
+        ]
+      ]
+    }
+  ]
+}
