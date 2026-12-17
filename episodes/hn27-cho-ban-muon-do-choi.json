@@ -1,0 +1,732 @@
+{
+ "id": "hn27-cho-ban-muon-do-choi",
+ "series": "hoc-ngoan",
+ "title": "Mình mượn, bạn cũng mượn",
+ "lesson": "If you borrow friends' toys, let friends borrow yours too; borrowing means play a little, then give it back. It's okay to keep one most-special toy at home.",
+ "tags": [
+  "sharing-own-toys",
+  "borrowing",
+  "special-toy"
+ ],
+ "story": {
+  "topic": "share-own-toys-fair",
+  "shape": "habit-lesson"
+ },
+ "caption": "Chơi xe của bạn cả buổi, mà tới banh của mình thì \"Hông cho ai hết!\" 😅 Bé 3 tuổi chưa chịu cho mượn thường vì sợ bạn lấy luôn. Bố Mẹ có thể cho con thử cảm giác bị từ chối, nói rõ \"mượn là chơi xong thì trả\", và để con cất riêng một món thương nhất. Câu nhớ: \"Mình mượn, bạn cũng mượn. Chơi xong thì trả.\" Bé nhà bạn đã chịu cho bạn mượn đồ chưa? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #nuoicon",
+ "question": "Bé nhà bạn đã chịu cho bạn mượn đồ chưa? 👇",
+ "meaning": {
+  "worry": "Con mượn đồ bạn thì vui, mà không cho bạn mượn đồ mình",
+  "mia_does": "giữ khư khư banh, không cho Bin mượn, vì sợ bạn lấy luôn và nghĩ đồ của mình thì chỉ mình chơi",
+  "why_line": "Buồn ha? Hồi chiều Bin cũng buồn y vậy đó.",
+  "pushback_line": "Mà… Bin lấy luôn banh Mía thì sao?",
+  "answer_line": "Mượn là chơi một chút rồi trả.",
+  "adult_caused": false,
+  "mia_uses_line": "Bố ơi, Mía cho Bố mượn banh. Chơi xong Bố trả nha!",
+  "parent_takeaway": "Cho con thử cảm giác bị từ chối (trong trò chơi), nói rõ mượn là chơi xong thì trả, và cho con giữ riêng một món thương nhất.",
+  "bad_behavior": [
+   "mía không cho chơi banh"
+  ]
+ },
+ "scenes": [
+  {
+   "set": "garden",
+   "night": false,
+   "length": 82,
+   "cast": {
+    "mia": {
+     "x": 430,
+     "face": 1,
+     "hold": "ball",
+     "pose": "hold",
+     "eyes": "open",
+     "mood": "flat"
+    },
+    "me": {
+     "x": 190,
+     "face": 1
+    },
+    "bo": {
+     "x": 1300,
+     "face": -1,
+     "hold": "book",
+     "pose": "hold"
+    },
+    "noc": {
+     "x": 660,
+     "face": -1
+    }
+   },
+   "toys": [
+    {
+     "item": "teddy",
+     "x": 305
+    },
+    {
+     "item": "ball",
+     "x": 520,
+     "hidden": true
+    },
+    {
+     "item": "book",
+     "x": 800,
+     "hidden": true
+    }
+   ],
+   "events": [
+    [
+     0.0,
+     "camera",
+     "zoom",
+     "mia",
+     1.6,
+     2.0
+    ],
+    [
+     0.1,
+     "mia",
+     "say",
+     "Banh của Mía! Hông cho ai chơi hết!",
+     "My ball! Nobody gets to play with it!"
+    ],
+    [
+     2.0,
+     "mia",
+     "shake",
+     0.5
+    ],
+    [
+     2.4,
+     "bo",
+     "enter",
+     870,
+     1.0
+    ],
+    [
+     3.0,
+     "bo",
+     "say",
+     "Bố về rồi nè! Cho Bố chơi banh với!",
+     "Daddy's home! Let me play ball too!"
+    ],
+    [
+     6.2,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     6.2,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     6.2,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     6.2,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     6.5,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     6.5,
+     "sfx",
+     "bark"
+    ],
+    [
+     7.1,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     7.1,
+     "sfx",
+     "bark"
+    ],
+    [
+     7.4,
+     "mia",
+     "say",
+     "Hông! Của Mía! Của Mía!",
+     "No! It's mine! Mine!"
+    ],
+    [
+     8.4,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     9.4,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     9.6,
+     "me",
+     "set",
+     {
+      "brow": 0.6,
+      "mood": "flat"
+     }
+    ],
+    [
+     9.6,
+     "me",
+     "say",
+     "Cô nói hôm nay con chơi xe của Bin cả buổi.",
+     "Your teacher said you played with Bin's car all day."
+    ],
+    [
+     13.3,
+     "me",
+     "say",
+     "Mà Bin mượn banh, con hông cho.",
+     "But when Bin asked to borrow your ball, you said no."
+    ],
+    [
+     16.0,
+     "mia",
+     "set",
+     {
+      "pose": "hold",
+      "mood": "flat"
+     }
+    ],
+    [
+     16.0,
+     "mia",
+     "say",
+     "Tại xe Bin vui! Banh này của Mía!",
+     "Because Bin's car is fun! This ball is mine!"
+    ],
+    [
+     18.9,
+     "bo",
+     "walk",
+     680,
+     0.7
+    ],
+    [
+     18.9,
+     "noc",
+     "run",
+     890,
+     0.6
+    ],
+    [
+     18.9,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     18.9,
+     "bo",
+     "say",
+     "Vậy sách khủng long này của Bố. Bố coi một mình.",
+     "Then this dinosaur book is mine. I'll read it alone."
+    ],
+    [
+     19.5,
+     "bo",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "grin"
+     }
+    ],
+    [
+     20.6,
+     "bo",
+     "face",
+     1
+    ],
+    [
+     22.6,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     22.6,
+     "mia",
+     "say",
+     "Cho Mía coi với! Mía thích khủng long!",
+     "Let me see too! I love dinosaurs!"
+    ],
+    [
+     25.3,
+     "bo",
+     "set",
+     {
+      "pose": "hold"
+     }
+    ],
+    [
+     25.5,
+     "bo",
+     "say",
+     "Hông! Của Bố! Của Bố!",
+     "No! It's mine! Mine!"
+    ],
+    [
+     26.5,
+     "bo",
+     "shake",
+     0.6
+    ],
+    [
+     27.7,
+     "mia",
+     "set",
+     {
+      "mood": "cry",
+      "eyes": "open"
+     }
+    ],
+    [
+     27.7,
+     "mia",
+     "say",
+     "Bố kì quá! Mía buồn á!",
+     "That's not fair, Daddy! I'm sad!"
+    ],
+    [
+     27.8,
+     "mia",
+     "set",
+     {
+      "pose": "hips"
+     }
+    ],
+    [
+     30.1,
+     "bo",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     30.1,
+     "bo",
+     "face",
+     -1
+    ],
+    [
+     30.1,
+     "bo",
+     "say",
+     "Buồn ha? Hồi chiều Bin cũng buồn y vậy đó.",
+     "Sad, right? This afternoon Bin felt sad just like that."
+    ],
+    [
+     33.5,
+     "bo",
+     "say",
+     "Bố giỡn thôi. Bố cho con mượn nè.",
+     "I was only pretending. Here, you can borrow it."
+    ],
+    [
+     36.5,
+     "bo",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     36.5,
+     "mia",
+     "set",
+     {
+      "hold": "book",
+      "pose": "hold",
+      "mood": "flat"
+     }
+    ],
+    [
+     36.5,
+     "toys",
+     "mess",
+     1
+    ],
+    [
+     36.5,
+     "sfx",
+     "pop"
+    ],
+    [
+     36.8,
+     "mia",
+     "say",
+     "Mà… Bin lấy luôn banh Mía thì sao?",
+     "But… what if Bin keeps my ball forever?"
+    ],
+    [
+     39.7,
+     "me",
+     "set",
+     {
+      "brow": 0,
+      "mood": "smile"
+     }
+    ],
+    [
+     39.7,
+     "me",
+     "say",
+     "Mượn là chơi một chút rồi trả.",
+     "Borrowing means playing a little while, then giving it back."
+    ],
+    [
+     42.4,
+     "me",
+     "say",
+     "Xe của Bin, chơi xong con có trả Bin hông?",
+     "Bin's car: when you finished, did you give it back?"
+    ],
+    [
+     45.8,
+     "mia",
+     "jump",
+     0.3
+    ],
+    [
+     45.8,
+     "mia",
+     "say",
+     "Có! Mía trả Bin rồi!",
+     "Yes! I gave it back!"
+    ],
+    [
+     48.0,
+     "me",
+     "say",
+     "Đó. Con mượn đồ bạn, thì bạn cũng mượn đồ con.",
+     "See. You borrow your friend's toys, so your friend borrows yours too."
+    ],
+    [
+     51.7,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     51.7,
+     "mia",
+     "say",
+     "Còn gấu bông? Gấu là của Mía mà!",
+     "And my teddy? Teddy is mine!"
+    ],
+    [
+     51.9,
+     "mia",
+     "point",
+     1.4
+    ],
+    [
+     54.6,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     54.6,
+     "me",
+     "say",
+     "Gấu thì con thương nhất. Để gấu ở nhà, khỏi cho mượn.",
+     "Teddy is your most special one. Keep teddy at home, no need to lend it."
+    ],
+    [
+     58.6,
+     "me",
+     "say",
+     "Banh mang lên lớp thì chơi chung.",
+     "The ball you bring to class, you play with together."
+    ],
+    [
+     61.2,
+     "mia",
+     "set",
+     {
+      "hold": "ball",
+      "pose": "hold",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     61.2,
+     "toys",
+     "tidy",
+     1
+    ],
+    [
+     61.2,
+     "bo",
+     "set",
+     {
+      "hold": "book",
+      "pose": "hold"
+     }
+    ],
+    [
+     61.2,
+     "sfx",
+     "pop"
+    ],
+    [
+     61.6,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     61.8,
+     "mia",
+     "say",
+     "Bố ơi, Mía cho Bố mượn banh. Chơi xong Bố trả nha!",
+     "Daddy, I'll lend you my ball. Give it back when you're done!"
+    ],
+    [
+     65.8,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     65.8,
+     "bo",
+     "set",
+     {
+      "hold": "ball",
+      "pose": "hold",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     65.8,
+     "toys",
+     "mess",
+     2
+    ],
+    [
+     65.8,
+     "sfx",
+     "ting"
+    ],
+    [
+     65.8,
+     "fx",
+     "sparkle",
+     "mia",
+     1.2
+    ],
+    [
+     65.8,
+     "bo",
+     "say",
+     "Được luôn! Bố chơi xong, Bố trả liền!",
+     "You got it! When I'm done, I'll give it right back!"
+    ],
+    [
+     66.6,
+     "bo",
+     "face",
+     1
+    ],
+    [
+     68.7,
+     "fx",
+     "tip",
+     "Mình mượn, bạn cũng mượn",
+     "Chơi xong thì trả",
+     5.0
+    ],
+    [
+     69.0,
+     "bo",
+     "jump",
+     0.4
+    ],
+    [
+     69.7,
+     "noc",
+     "run",
+     830,
+     0.4
+    ],
+    [
+     70.2,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     70.4,
+     "bo",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand",
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     70.4,
+     "noc",
+     "set",
+     {
+      "hold": "ball"
+     }
+    ],
+    [
+     70.4,
+     "sfx",
+     "pop"
+    ],
+    [
+     70.6,
+     "noc",
+     "face",
+     1
+    ],
+    [
+     70.6,
+     "noc",
+     "run",
+     1300,
+     0.8
+    ],
+    [
+     70.6,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     71.2,
+     "mia",
+     "say",
+     "Nóc ơi! Mượn thì phải trả nha!",
+     "Nóc! If you borrow it, you have to give it back!"
+    ],
+    [
+     72.9,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     73.9,
+     "bo",
+     "laugh",
+     1.4
+    ],
+    [
+     75.2,
+     "bo",
+     "walk",
+     870,
+     0.8
+    ],
+    [
+     75.5,
+     "noc",
+     "face",
+     -1
+    ],
+    [
+     75.5,
+     "noc",
+     "enter",
+     650,
+     0.9
+    ],
+    [
+     76.5,
+     "noc",
+     "set",
+     {
+      "hold": null
+     }
+    ],
+    [
+     76.5,
+     "mia",
+     "set",
+     {
+      "hold": "ball",
+      "pose": "hold",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     76.5,
+     "sfx",
+     "pop"
+    ],
+    [
+     76.5,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     76.5,
+     "fx",
+     "hearts",
+     "noc",
+     1.4
+    ],
+    [
+     76.9,
+     "mia",
+     "laugh",
+     1.4
+    ],
+    [
+     76.9,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     78.5,
+     "mia",
+     "say",
+     "Nóc trả rồi! Nóc giỏi quá!",
+     "Nóc gave it back! Good boy!"
+    ]
+   ]
+  }
+ ]
+}
