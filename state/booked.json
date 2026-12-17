@@ -329,6 +329,16 @@
       "slot": "2026-12-20T07:00:00+07:00",
       "file": "hn22-thuoc-khong-phai-keo.json",
       "video_id": "1166968302728957"
+    },
+    {
+      "slot": "2026-12-20T12:00:00+07:00",
+      "file": "fn24-noc-oi-ngoi.json",
+      "video_id": "927864580352841"
+    },
+    {
+      "slot": "2026-12-20T18:00:00+07:00",
+      "file": "bm23-bo-be-hay-tu-di.json",
+      "video_id": "1787331519042850"
     }
   ]
 }
