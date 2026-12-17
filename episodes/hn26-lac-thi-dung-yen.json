@@ -1,0 +1,486 @@
+{
+  "id": "hn26-lac-thi-dung-yen",
+  "series": "hoc-ngoan",
+  "title": "Lạc thì đứng yên",
+  "lesson": "If you can't see your grown-up, stand still and call out loudly; they will find you",
+  "tags": [
+    "getting-lost",
+    "stand-still",
+    "park"
+  ],
+  "story": {
+    "topic": "getting-lost-stand-still",
+    "shape": "safety-lesson"
+  },
+  "caption": "Đi công viên, Mía rượt Nóc chạy mất, quay lại hông thấy Mẹ đâu 😰 Hai mẹ con cùng đi tìm nhau… thành ra lạc hoài. Dạy bé từ 3 tuổi: hông thấy Bố Mẹ thì đứng yên một chỗ và kêu to \"Mẹ ơi, con ở đây!\" để người lớn tìm. Bé nhà bạn biết làm gì khi lạc chưa? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #antoanchobe",
+  "question": "Bé nhà bạn biết làm gì khi lạc chưa? 👇",
+  "meaning": {
+    "worry": "Con lạc Bố Mẹ ở chỗ đông, chạy lung tung đi tìm",
+    "mia_does": "hông thấy Mẹ thì chạy đi tìm, càng chạy càng xa",
+    "why_line": "Hai mẹ con cùng đi tìm là lạc hoài. Con đứng yên, Mẹ tìm con.",
+    "pushback_line": "Mà đứng yên Mía sợ lắm!",
+    "answer_line": "Sợ thì kêu to: Mẹ ơi, Mía ở đây! Mẹ nghe là Mẹ tới.",
+    "adult_caused": false,
+    "mia_uses_line": "Mẹ ơi! Mía ở đây! Mía đứng yên nè!",
+    "parent_takeaway": "Dạy bé 'lạc thì đứng yên, kêu to'; chơi tập ở nhà để bé nhớ"
+  },
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 12,
+      "cast": {
+        "mia": {
+          "x": 440,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 660,
+          "face": 1
+        },
+        "me": {
+          "x": 200,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Nóc ơi! Đợi Mía! Rượt Nóc nè!",
+          "Nóc, wait for me! I'm gonna catch you!"
+        ],
+        [
+          2.6,
+          "noc",
+          "run",
+          1300,
+          0.6
+        ],
+        [
+          2.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          3.0,
+          "mia",
+          "run",
+          1300,
+          0.8
+        ],
+        [
+          3.4,
+          "me",
+          "set",
+          {
+            "eyes": "shock",
+            "pose": "raise"
+          }
+        ],
+        [
+          3.5,
+          "me",
+          "say",
+          "Mía! Đứng lại! Mía ơi!",
+          "Mía! Stop! Mía!"
+        ],
+        [
+          5.6,
+          "me",
+          "run",
+          1300,
+          0.9
+        ],
+        [
+          5.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          6.8,
+          "fx",
+          "title",
+          "Phía bên kia công viên…",
+          1.8
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 50,
+      "cast": {
+        "mia": {
+          "x": 1300,
+          "face": -1,
+          "eyes": "shock",
+          "mood": "cry"
+        },
+        "me": {
+          "x": -250,
+          "face": 1,
+          "eyes": "shock"
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "enter",
+          620,
+          1.0
+        ],
+        [
+          0.2,
+          "sfx",
+          "sad"
+        ],
+        [
+          1.2,
+          "mia",
+          "say",
+          "Mẹ ơi? Mẹ đâu rồi? Hu hu!",
+          "Mommy? Where are you? Waah!"
+        ],
+        [
+          3.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          3.6,
+          "mia",
+          "run",
+          1300,
+          0.7
+        ],
+        [
+          4.0,
+          "me",
+          "enter",
+          400,
+          1.0
+        ],
+        [
+          5.0,
+          "me",
+          "say",
+          "Mía ơi! Con đâu rồi?",
+          "Mía! Where are you?"
+        ],
+        [
+          7.0,
+          "me",
+          "run",
+          -300,
+          0.9
+        ],
+        [
+          7.4,
+          "mia",
+          "enter",
+          600,
+          0.8
+        ],
+        [
+          8.3,
+          "mia",
+          "say",
+          "Mẹ ơi! Mía đi tìm Mẹ nè!",
+          "Mommy! I'm looking for you!"
+        ],
+        [
+          10.4,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          10.4,
+          "mia",
+          "run",
+          1300,
+          0.7
+        ],
+        [
+          10.8,
+          "me",
+          "enter",
+          300,
+          0.9
+        ],
+        [
+          11.8,
+          "me",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          11.9,
+          "me",
+          "say",
+          "Mẹ chạy qua, con chạy lại…",
+          "I run this way, you run that way…"
+        ],
+        [
+          14.2,
+          "mia",
+          "enter",
+          650,
+          0.8
+        ],
+        [
+          15.1,
+          "me",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          15.2,
+          "me",
+          "say",
+          "Mía! Đứng yên đó! Mẹ tới!",
+          "Mía! Stand still! I'm coming!"
+        ],
+        [
+          17.2,
+          "mia",
+          "set",
+          {
+            "eyes": "open"
+          }
+        ],
+        [
+          17.4,
+          "me",
+          "walk",
+          420,
+          0.6
+        ],
+        [
+          17.4,
+          "me",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          18.2,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          18.3,
+          "mia",
+          "say",
+          "Mẹ! Mía tìm Mẹ hoài hông thấy!",
+          "Mommy! I looked and looked and couldn't find you!"
+        ],
+        [
+          21.0,
+          "me",
+          "set",
+          {
+            "sweat": false,
+            "mood": "smile",
+            "eyes": "open"
+          }
+        ],
+        [
+          21.1,
+          "me",
+          "say",
+          "Hai mẹ con cùng đi tìm là lạc hoài. Con đứng yên, Mẹ tìm con.",
+          "If we both go looking, we keep missing. You stand still, I'll find you."
+        ],
+        [
+          25.4,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          25.5,
+          "mia",
+          "say",
+          "Mà đứng yên Mía sợ lắm!",
+          "But standing still is scary!"
+        ],
+        [
+          27.6,
+          "me",
+          "say",
+          "Sợ thì kêu to: Mẹ ơi, Mía ở đây! Mẹ nghe là Mẹ tới.",
+          "If you're scared, shout: Mommy, I'm here! When I hear you, I'll come."
+        ],
+        [
+          31.8,
+          "fx",
+          "tip",
+          "Lạc thì đứng yên",
+          "Kêu to: Mẹ ơi, con ở đây!",
+          5.0
+        ],
+        [
+          32.0,
+          "mia",
+          "set",
+          {
+            "mood": "flat",
+            "eyes": "open"
+          }
+        ],
+        [
+          32.1,
+          "mia",
+          "say",
+          "Kêu to… Mía kêu được!",
+          "Shout… I can do that!"
+        ],
+        [
+          34.4,
+          "noc",
+          "enter",
+          860,
+          1.0
+        ],
+        [
+          35.2,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          35.3,
+          "sfx",
+          "boing"
+        ],
+        [
+          35.6,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          35.7,
+          "me",
+          "say",
+          "Nóc nè! Giờ mình chơi tập nha. Mẹ trốn!",
+          "There's Nóc! Let's practise. I'll hide!"
+        ],
+        [
+          38.6,
+          "me",
+          "run",
+          -300,
+          0.8
+        ],
+        [
+          38.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          39.6,
+          "mia",
+          "set",
+          {
+            "pose": "armsup",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          39.7,
+          "mia",
+          "say",
+          "Mẹ ơi! Mía ở đây! Mía đứng yên nè!",
+          "Mommy! I'm here! I'm standing still!"
+        ],
+        [
+          42.6,
+          "me",
+          "enter",
+          400,
+          0.8
+        ],
+        [
+          42.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          43.5,
+          "me",
+          "say",
+          "Nghe rồi! Mẹ tới liền!",
+          "I heard you! Here I come!"
+        ],
+        [
+          45.2,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          45.2,
+          "sfx",
+          "ting"
+        ],
+        [
+          45.4,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          45.6,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          46.0,
+          "fx",
+          "hearts",
+          "mia",
+          1.6
+        ]
+      ]
+    }
+  ]
+}

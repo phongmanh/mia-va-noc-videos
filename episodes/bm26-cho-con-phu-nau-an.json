@@ -1,0 +1,659 @@
+{
+  "id": "bm26-cho-con-phu-nau-an",
+  "series": "bo-hay-me",
+  "title": "Cho con phụ nấu hông?",
+  "tags": [
+    "cooking",
+    "helping",
+    "veggies"
+  ],
+  "story": {
+    "topic": "child-wants-to-help-cook",
+    "shape": "two-ways"
+  },
+  "caption": "Con đòi \"Mía phụ nấu!\" 🍳 Bố: \"Bếp nóng, ra chơi đi!\" Cơm xong nhanh gọn… mà con hông đụng miếng rau. Mẹ cho con rửa rau: bếp ướt nhẹp, ăn trễ hai chục phút… mà con ăn sạch rau mình rửa. Con đòi phụ bếp, nhà bạn cho hông? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
+  "question": "Con đòi phụ bếp, nhà bạn cho hông?",
+  "meaning": {
+    "worry": "Con đòi phụ nấu ăn: cho thì bừa, không cho thì con chán ăn",
+    "mia_does": "đòi phụ nấu, bị đuổi ra thì chê rau hông ăn",
+    "why_line": "Mình tự làm thì mình muốn ăn thử đó con.",
+    "pushback_line": "Rau hông ngon! Mía hông ăn!",
+    "answer_line": "Vậy mai con rửa rau với Mẹ, coi rau có ngon hông.",
+    "adult_caused": false,
+    "mia_uses_line": "Rau Mía rửa đó! Mía ăn thử nè!",
+    "parent_takeaway": "Cho con phụ việc nhỏ, an toàn (rửa rau, đếm muỗng) thì con chịu ăn hơn, đổi lại bếp bừa và trễ giờ"
+  },
+  "scenes": [
+    {
+      "set": "kitchen",
+      "night": true,
+      "length": 16,
+      "cast": {
+        "mia": {
+          "x": 460,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 740,
+          "face": -1,
+          "hold": "spoon",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 200,
+          "face": 1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bố ơi! Mía phụ nấu! Mía khuấy cho!",
+          "Daddy! I'll help cook! I'll stir!"
+        ],
+        [
+          1.6,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          2.6,
+          "bo",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          2.7,
+          "bo",
+          "shake",
+          0.5
+        ],
+        [
+          2.8,
+          "bo",
+          "say",
+          "Bếp nóng lắm! Con lên phòng khách chơi đi.",
+          "The stove's hot! Go play in the living room."
+        ],
+        [
+          5.2,
+          "mia",
+          "set",
+          {
+            "mood": "sad",
+            "eyes": "open"
+          }
+        ],
+        [
+          5.3,
+          "mia",
+          "say",
+          "Mía muốn phụ mà…",
+          "But I want to help…"
+        ],
+        [
+          7.0,
+          "mia",
+          "walk",
+          1300,
+          1.4
+        ],
+        [
+          7.0,
+          "sfx",
+          "sad"
+        ],
+        [
+          8.4,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin",
+            "pose": "raise"
+          }
+        ],
+        [
+          8.5,
+          "bo",
+          "say",
+          "Hông ai phụ, mười phút là xong!",
+          "Without helpers, done in ten minutes!"
+        ],
+        [
+          11.0,
+          "bo",
+          "set",
+          {
+            "pose": "hold"
+          }
+        ],
+        [
+          11.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          11.6,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          11.6,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          12.4,
+          "fx",
+          "title",
+          "Mười phút sau…",
+          1.8
+        ]
+      ]
+    },
+    {
+      "set": "kitchen",
+      "night": true,
+      "length": 18,
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "hold": "spoon",
+          "pose": "hold",
+          "eyes": "open",
+          "mood": "flat"
+        },
+        "bo": {
+          "x": 760,
+          "face": -1,
+          "hold": "bowl",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 180,
+          "face": 1,
+          "sit": true
+        },
+        "me": {
+          "x": 1300,
+          "face": -1,
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "bo",
+          "say",
+          "Cơm xong rồi! Rau xào nè!",
+          "Dinner's ready! Stir-fried greens!"
+        ],
+        [
+          2.2,
+          "mia",
+          "shake",
+          0.6
+        ],
+        [
+          2.2,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          2.4,
+          "mia",
+          "say",
+          "Rau hông ngon! Mía hông ăn!",
+          "Greens aren't yummy! I won't eat them!"
+        ],
+        [
+          4.8,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          4.8,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          4.9,
+          "sfx",
+          "boing"
+        ],
+        [
+          5.4,
+          "bo",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat",
+            "sweat": true
+          }
+        ],
+        [
+          5.5,
+          "bo",
+          "say",
+          "Nấu nhanh mà con hông đụng miếng rau…",
+          "Quick dinner, and she won't touch the greens…"
+        ],
+        [
+          8.6,
+          "me",
+          "say",
+          "Mình tự làm thì mình muốn ăn thử đó con.",
+          "When you make it yourself, you want to taste it."
+        ],
+        [
+          11.6,
+          "me",
+          "say",
+          "Vậy mai con rửa rau với Mẹ, coi rau có ngon hông.",
+          "So tomorrow wash the greens with me, and see if they're yummy."
+        ],
+        [
+          15.0,
+          "mia",
+          "set",
+          {
+            "pose": "hold",
+            "eyes": "happy",
+            "mood": "smile"
+          }
+        ],
+        [
+          15.1,
+          "mia",
+          "say",
+          "Mía được rửa rau hả?",
+          "I get to wash the greens?"
+        ]
+      ]
+    },
+    {
+      "set": "kitchen",
+      "night": true,
+      "length": 24,
+      "cast": {
+        "me": {
+          "x": 740,
+          "face": -1
+        },
+        "mia": {
+          "x": 460,
+          "face": 1,
+          "hold": "bowl",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 200,
+          "face": 1
+        },
+        "bo": {
+          "x": 1300,
+          "face": -1,
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Tối hôm sau",
+          1.6
+        ],
+        [
+          1.8,
+          "mia",
+          "say",
+          "Rửa rau nè! Xào xào… xả xả!",
+          "Washing greens! Swish swish… splash splash!"
+        ],
+        [
+          3.6,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          3.6,
+          "sfx",
+          "pop"
+        ],
+        [
+          3.7,
+          "fx",
+          "bubbles",
+          "mia",
+          1.6
+        ],
+        [
+          4.4,
+          "noc",
+          "walk",
+          280,
+          0.4
+        ],
+        [
+          4.9,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          5.4,
+          "me",
+          "set",
+          {
+            "sweat": true,
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          5.5,
+          "me",
+          "say",
+          "Ướt hết rồi con… nhẹ nhẹ thôi.",
+          "It's all wet… gently, gently."
+        ],
+        [
+          7.8,
+          "mia",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          7.9,
+          "mia",
+          "say",
+          "Rau sạch bong luôn! Mía rửa giỏi hông?",
+          "Squeaky clean! Am I good at washing?"
+        ],
+        [
+          10.4,
+          "mia",
+          "set",
+          {
+            "pose": "hold"
+          }
+        ],
+        [
+          10.5,
+          "me",
+          "set",
+          {
+            "sweat": false,
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          10.6,
+          "me",
+          "say",
+          "Giỏi! Mà trễ hai chục phút rồi đó.",
+          "Great! But we're twenty minutes late."
+        ],
+        [
+          13.4,
+          "bo",
+          "say",
+          "Em ơi… Bố đói xỉu rồi…",
+          "Honey… I'm starving…"
+        ],
+        [
+          15.6,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          17.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          17.1,
+          "mia",
+          "say",
+          "Nóc cũng muốn phụ kìa! Nóc nhảy nè!",
+          "Nóc wants to help too! Look, he jumps!"
+        ],
+        [
+          19.6,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          19.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          20.2,
+          "me",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ]
+      ]
+    },
+    {
+      "set": "dining",
+      "night": true,
+      "length": 28,
+      "cast": {
+        "mia": {
+          "x": 460,
+          "face": 1,
+          "hold": "spoon",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 740,
+          "face": -1
+        },
+        "me": {
+          "x": 200,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "say",
+          "Rau Mía rửa đó! Mía ăn thử nè!",
+          "I washed these greens! I'll try them!"
+        ],
+        [
+          2.4,
+          "mia",
+          "eat",
+          2.2
+        ],
+        [
+          4.8,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          4.8,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          4.8,
+          "sfx",
+          "ting"
+        ],
+        [
+          5.0,
+          "mia",
+          "say",
+          "Ngon! Rau của Mía ngon nhất!",
+          "Yummy! My greens are the best!"
+        ],
+        [
+          7.2,
+          "bo",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          7.2,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.8
+        ],
+        [
+          7.3,
+          "bo",
+          "say",
+          "Ủa? Hôm qua chê, nay khen?",
+          "Huh? Yesterday yuck, today yum?"
+        ],
+        [
+          9.6,
+          "me",
+          "say",
+          "Cách anh nhanh, mà con hông đụng rau.",
+          "Your way is quick, but she didn't touch the greens."
+        ],
+        [
+          12.6,
+          "bo",
+          "say",
+          "Cách em con ăn, mà bếp ướt, ăn trễ.",
+          "Your way she eats, but the kitchen's soaked and dinner's late."
+        ],
+        [
+          15.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          15.6,
+          "mia",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          15.7,
+          "mia",
+          "say",
+          "Mai Mía phụ Bố! Mía đếm muỗng cho cả nhà!",
+          "Tomorrow I'll help Daddy! I'll count spoons for everyone!"
+        ],
+        [
+          18.8,
+          "mia",
+          "set",
+          {
+            "pose": "hold"
+          }
+        ],
+        [
+          18.9,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          19.0,
+          "bo",
+          "say",
+          "Đếm muỗng… thì bếp khỏi ướt. Bố chịu!",
+          "Counting spoons… keeps the kitchen dry. Deal!"
+        ],
+        [
+          22.0,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          22.0,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          22.1,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          22.4,
+          "fx",
+          "hearts",
+          "mia",
+          1.8
+        ]
+      ]
+    }
+  ]
+}
