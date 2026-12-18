@@ -344,6 +344,16 @@
       "slot": "2026-12-21T07:00:00+07:00",
       "file": "hn23-khong-leo-sofa.json",
       "video_id": "2545554409305926"
+    },
+    {
+      "slot": "2026-12-21T12:00:00+07:00",
+      "file": "fn25-noc-giut-remote.json",
+      "video_id": "1075816665597503"
+    },
+    {
+      "slot": "2026-12-21T18:00:00+07:00",
+      "file": "bm24-chich-ngua-co-dau-hong.json",
+      "video_id": "30201596276196952"
     }
   ]
 }
