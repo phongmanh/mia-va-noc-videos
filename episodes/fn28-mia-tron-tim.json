@@ -1,0 +1,708 @@
+{
+  "id": "fn28-mia-tron-tim",
+  "series": "funny",
+  "title": "Mía trốn tìm",
+  "tags": [
+    "hide-and-seek",
+    "answer-when-called",
+    "literal-thinking"
+  ],
+  "story": {
+    "topic": "hide-and-seek-not-answering",
+    "shape": "cant-see-me-logic"
+  },
+  "caption": "Mía chơi trốn tìm: nhắm mắt lại là \"hổng ai thấy Mía\" 😂 Tới lúc Mẹ về kêu hoài mà Mía im re, vì \"trả lời là thua\"… Nhà mình chọn một câu \"Hết giờ chơi!\": nghe là ra liền, hông tính thua. Bé nhà bạn trốn kỹ cỡ nào? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #trontim",
+  "question": "Bé nhà bạn trốn kỹ cỡ nào?",
+  "meaning": {
+    "worry": "Con trốn kỹ, ba mẹ kêu mà con hông trả lời, ba mẹ hoảng",
+    "mia_does": "im re khi Mẹ kêu, vì nghĩ trả lời là thua trò trốn tìm",
+    "why_line": "Mẹ kêu hoài con hông trả lời, Mẹ sợ lắm.",
+    "pushback_line": "Mà trả lời là Bố tìm ra! Là thua!",
+    "answer_line": "Nghe \"Hết giờ chơi!\" là ra liền. Hông tính thua.",
+    "adult_caused": false,
+    "mia_uses_line": "Mía đây! Hông thua nha!",
+    "parent_takeaway": "Trẻ 3 tuổi tưởng trả lời là thua; đặt một câu \"hết giờ chơi\" để con biết lúc nào phải ra liền"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 40,
+      "cast": {
+        "mia": {
+          "x": 460,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 760,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "smile"
+        },
+        "noc": {
+          "x": 200,
+          "face": 1,
+          "sit": true
+        },
+        "me": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bố ơi! Chơi trốn tìm! Bố đếm đi!",
+          "Daddy! Hide and seek! You count!"
+        ],
+        [
+          2.3,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          2.4,
+          "sfx",
+          "boing"
+        ],
+        [
+          2.6,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          2.8,
+          "bo",
+          "say",
+          "Một… hai… ba… mười! Bố tìm nè!",
+          "One… two… three… ten! Here I come!"
+        ],
+        [
+          3.2,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          3.4,
+          "noc",
+          "run",
+          240,
+          0.5
+        ],
+        [
+          5.6,
+          "mia",
+          "set",
+          {
+            "eyes": "closed",
+            "pose": "hug"
+          }
+        ],
+        [
+          5.7,
+          "mia",
+          "say",
+          "Mía nhắm mắt rồi! Hổng ai thấy Mía!",
+          "My eyes are shut! Nobody can see me!"
+        ],
+        [
+          8.0,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          8.1,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          8.2,
+          "bo",
+          "say",
+          "Mía đâu ta? Mía đâu mất rồi?",
+          "Where's Mía? Where did she go?"
+        ],
+        [
+          8.4,
+          "bo",
+          "walk",
+          900,
+          0.9
+        ],
+        [
+          9.6,
+          "bo",
+          "walk",
+          720,
+          0.9
+        ],
+        [
+          10.8,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          10.8,
+          "sfx",
+          "pop"
+        ],
+        [
+          11.0,
+          "noc",
+          "say",
+          "Đây nè! Mía đây!",
+          "Here! She's right here!"
+        ],
+        [
+          12.8,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "pose": "stand"
+          }
+        ],
+        [
+          12.8,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          12.9,
+          "mia",
+          "say",
+          "Suỵt! Nóc! Bố thấy Mía bây giờ!",
+          "Shh! Nóc! Daddy will see me!"
+        ],
+        [
+          15.2,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          16.6,
+          "bo",
+          "say",
+          "Thấy rồi! Nhắm mắt đâu có trốn được con!",
+          "Found you! Shutting your eyes isn't hiding!"
+        ],
+        [
+          19.3,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          19.3,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          19.4,
+          "mia",
+          "say",
+          "Ủa? Mía đâu có thấy Bố mà!",
+          "Huh? But I couldn't see you!"
+        ],
+        [
+          21.6,
+          "fx",
+          "mark",
+          "bo",
+          "?",
+          0.8
+        ],
+        [
+          22.0,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          22.1,
+          "mia",
+          "say",
+          "Lần này Mía trốn kỹ! Bố đếm lại!",
+          "This time I'll hide for real! Count again!"
+        ],
+        [
+          24.3,
+          "mia",
+          "run",
+          1300,
+          0.8
+        ],
+        [
+          24.3,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          24.6,
+          "noc",
+          "run",
+          1300,
+          0.9
+        ],
+        [
+          25.0,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          25.2,
+          "bo",
+          "say",
+          "Một… hai… ba…",
+          "One… two… three…"
+        ],
+        [
+          27.4,
+          "me",
+          "enter",
+          460,
+          1.2
+        ],
+        [
+          27.4,
+          "sfx",
+          "ding"
+        ],
+        [
+          28.8,
+          "me",
+          "say",
+          "Mẹ về rồi nè! Mía ơi!",
+          "I'm home! Mía!"
+        ],
+        [
+          30.8,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          30.9,
+          "bo",
+          "say",
+          "Mía đang trốn đó em.",
+          "She's hiding."
+        ],
+        [
+          32.6,
+          "me",
+          "walk",
+          300,
+          0.8
+        ],
+        [
+          33.0,
+          "me",
+          "say",
+          "Mía ơi! Mía đâu? Trả lời Mẹ đi!",
+          "Mía! Where are you? Answer me!"
+        ],
+        [
+          35.6,
+          "me",
+          "set",
+          {
+            "sweat": true,
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          35.6,
+          "bo",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat",
+            "sweat": true
+          }
+        ],
+        [
+          35.8,
+          "me",
+          "walk",
+          460,
+          0.7
+        ],
+        [
+          36.2,
+          "sfx",
+          "jingle"
+        ],
+        [
+          36.6,
+          "bo",
+          "say",
+          "Mía? Ra đi con!",
+          "Mía? Come out!"
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 36,
+      "cast": {
+        "me": {
+          "x": 190,
+          "face": 1,
+          "sweat": true,
+          "eyes": "shock",
+          "mood": "flat"
+        },
+        "bo": {
+          "x": 690,
+          "face": -1,
+          "eyes": "open",
+          "mood": "flat"
+        },
+        "mia": {
+          "x": 1300,
+          "face": -1,
+          "eyes": "open",
+          "mood": "flat"
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "noc",
+          "enter",
+          920,
+          0.6
+        ],
+        [
+          0.2,
+          "noc",
+          "say",
+          "Gâu! Đây nè!",
+          "Here! This way!"
+        ],
+        [
+          0.4,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          1.2,
+          "mia",
+          "enter",
+          430,
+          0.9
+        ],
+        [
+          1.2,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          2.2,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          2.3,
+          "mia",
+          "say",
+          "Nóc làm Mía thua rồi!",
+          "Nóc made me lose!"
+        ],
+        [
+          4.4,
+          "me",
+          "set",
+          {
+            "sweat": false,
+            "eyes": "open",
+            "mood": "sad",
+            "pose": "hug"
+          }
+        ],
+        [
+          4.5,
+          "me",
+          "say",
+          "Mẹ kêu hoài con hông trả lời, Mẹ sợ lắm.",
+          "I kept calling and you didn't answer. I was so scared."
+        ],
+        [
+          7.8,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          7.9,
+          "mia",
+          "say",
+          "Mà trả lời là Bố tìm ra! Là thua!",
+          "But if I answer, Daddy finds me! I lose!"
+        ],
+        [
+          10.4,
+          "me",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "smile"
+          }
+        ],
+        [
+          10.5,
+          "me",
+          "say",
+          "Vậy mình có câu thần chú nha.",
+          "Then let's have a magic phrase."
+        ],
+        [
+          12.6,
+          "me",
+          "say",
+          "Nghe \"Hết giờ chơi!\" là ra liền. Hông tính thua.",
+          "When you hear \"Game over!\", come right out. It's not losing."
+        ],
+        [
+          16.2,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "smile"
+          }
+        ],
+        [
+          16.3,
+          "mia",
+          "say",
+          "Hết giờ chơi là hông thua hả?",
+          "\"Game over\" isn't losing?"
+        ],
+        [
+          18.4,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          18.5,
+          "bo",
+          "say",
+          "Hông thua! Chơi lại! Mía trốn đi!",
+          "Not losing! Again! Go hide!"
+        ],
+        [
+          20.6,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          20.6,
+          "mia",
+          "run",
+          1300,
+          0.7
+        ],
+        [
+          20.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          20.8,
+          "noc",
+          "run",
+          1300,
+          0.8
+        ],
+        [
+          21.4,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          21.6,
+          "bo",
+          "say",
+          "Một… hai…",
+          "One… two…"
+        ],
+        [
+          23.2,
+          "me",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          23.3,
+          "me",
+          "say",
+          "Hết giờ chơi!",
+          "Game over!"
+        ],
+        [
+          24.6,
+          "mia",
+          "enter",
+          430,
+          0.6
+        ],
+        [
+          24.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          25.0,
+          "noc",
+          "enter",
+          920,
+          0.7
+        ],
+        [
+          25.3,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          25.4,
+          "sfx",
+          "tada"
+        ],
+        [
+          25.4,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          25.5,
+          "mia",
+          "say",
+          "Mía đây! Hông thua nha!",
+          "Here I am! Not losing!"
+        ],
+        [
+          27.6,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          27.6,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          27.6,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.8
+        ],
+        [
+          27.7,
+          "bo",
+          "say",
+          "Ủa? Bố chưa kịp tìm mà!",
+          "Huh? I didn't even get to look!"
+        ],
+        [
+          30.0,
+          "me",
+          "laugh",
+          1.2
+        ],
+        [
+          30.0,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          31.4,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          31.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          31.6,
+          "fx",
+          "hearts",
+          "mia",
+          1.8
+        ]
+      ]
+    }
+  ]
+}
