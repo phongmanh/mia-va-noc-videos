@@ -1,0 +1,545 @@
+{
+  "id": "fn29-mia-la-cai-cay",
+  "series": "funny",
+  "title": "Mía là cái cây",
+  "tags": [
+    "growing-up",
+    "garden",
+    "pretend-plant"
+  ],
+  "audit_ok": {
+    "bowl / food": "Mía and Mẹ only talk about eating at dinner later; the story is in the garden at 4 pm and the joke is that it is too early to eat"
+  },
+  "story": {
+    "topic": "wants-to-grow-tall-fast",
+    "shape": "literal-thinking"
+  },
+  "caption": "Bố nói \"cây có nắng mới mau lớn\", vậy là Mía ra vườn đứng làm… cái cây 🌱😂 Đứng tới đổ mồ hôi mà Bố đo vẫn \"chưa cao\". Mẹ giải thích: người lớn nhờ ăn cơm, ngủ đủ, chạy chơi, mỗi đêm cao một chút xíu. Bé nhà bạn có hay hỏi \"chừng nào con mới lớn\" hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #treem",
+  "question": "Bé nhà bạn có hay hỏi \"chừng nào con mới lớn\" hông?",
+  "meaning": {
+    "worry": "Con muốn mau lớn, hiểu lời người lớn theo nghĩa đen rồi đứng phơi nắng",
+    "mia_does": "đứng giữa vườn làm cái cây, vì Bố nói cây có nắng mới mau lớn và Mía muốn cao bằng Bố",
+    "why_line": "Đứng nắng hoài là mệt, nóng đầu đó con.",
+    "pushback_line": "Mà cây đứng nắng hoài đâu có mệt!",
+    "answer_line": "Cây lớn nhờ nắng. Con lớn nhờ ăn cơm, ngủ đủ, chạy chơi.",
+    "adult_caused": false,
+    "mia_uses_line": "Vậy tối nay Mía ăn hai chén, ngủ sớm!",
+    "parent_takeaway": "Trẻ 3 tuổi hiểu lời người lớn theo nghĩa đen; nói rõ cách con thật sự lớn lên (ăn, ngủ, chơi) thay vì để con tự suy ra"
+  },
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 46,
+      "cast": {
+        "mia": {
+          "x": 460,
+          "face": 1,
+          "eyes": "open",
+          "mood": "smile"
+        },
+        "bo": {
+          "x": 760,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "smile"
+        },
+        "noc": {
+          "x": 200,
+          "face": 1
+        },
+        "me": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bố ơi! Sao bông lớn mau vậy?",
+          "Daddy! Why do the flowers grow so fast?"
+        ],
+        [
+          2.3,
+          "bo",
+          "point",
+          1.2
+        ],
+        [
+          2.4,
+          "bo",
+          "say",
+          "Cây có nắng mới mau lớn đó con.",
+          "Plants grow fast when they get sun."
+        ],
+        [
+          4.8,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          4.8,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          4.8,
+          "sfx",
+          "ting"
+        ],
+        [
+          5.0,
+          "mia",
+          "run",
+          420,
+          0.4
+        ],
+        [
+          5.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          5.6,
+          "mia",
+          "set",
+          {
+            "pose": "armsup",
+            "eyes": "closed",
+            "mood": "grin"
+          }
+        ],
+        [
+          5.7,
+          "mia",
+          "say",
+          "Mía là cái cây! Mía phơi nắng cho mau lớn!",
+          "I'm a tree! I'm sunbathing so I grow fast!"
+        ],
+        [
+          8.6,
+          "noc",
+          "walk",
+          170,
+          0.4
+        ],
+        [
+          9.0,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          9.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          9.4,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          10.8,
+          "bo",
+          "say",
+          "Cái cây gì mà biết nói vậy?",
+          "What kind of tree can talk?"
+        ],
+        [
+          13.0,
+          "mia",
+          "say",
+          "Suỵt! Cây hông nói chuyện! Bố đo Mía đi!",
+          "Shh! Trees don't talk! Measure me!"
+        ],
+        [
+          15.6,
+          "bo",
+          "walk",
+          640,
+          0.6
+        ],
+        [
+          16.2,
+          "bo",
+          "set",
+          {
+            "pose": "raise",
+            "eyes": "smug"
+          }
+        ],
+        [
+          16.4,
+          "bo",
+          "say",
+          "Để coi… Mía tới đây. Chưa cao hơn!",
+          "Let's see… up to here. Not taller yet!"
+        ],
+        [
+          19.2,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          19.3,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          19.3,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          0.8
+        ],
+        [
+          19.5,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          19.6,
+          "sfx",
+          "boing"
+        ],
+        [
+          20.0,
+          "mia",
+          "say",
+          "Phải đứng lâu nữa! Đứng tới chiều!",
+          "I have to stand longer! Till evening!"
+        ],
+        [
+          22.6,
+          "noc",
+          "run",
+          170,
+          0.4
+        ],
+        [
+          22.6,
+          "noc",
+          "set",
+          {
+            "sit": true
+          }
+        ],
+        [
+          23.0,
+          "mia",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          23.2,
+          "me",
+          "enter",
+          880,
+          1.0
+        ],
+        [
+          23.3,
+          "sfx",
+          "ding"
+        ],
+        [
+          24.4,
+          "me",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          24.5,
+          "me",
+          "say",
+          "Trời! Mía đứng giữa nắng làm gì vậy?",
+          "Goodness! Why are you standing in the sun?"
+        ],
+        [
+          27.2,
+          "mia",
+          "say",
+          "Mía là cái cây! Đang lớn!",
+          "I'm a tree! I'm growing!"
+        ],
+        [
+          29.6,
+          "me",
+          "set",
+          {
+            "eyes": "open",
+            "brow": 0.6
+          }
+        ],
+        [
+          29.7,
+          "me",
+          "say",
+          "Đứng nắng hoài là mệt, nóng đầu đó con.",
+          "Standing in the sun too long makes you tired and hot."
+        ],
+        [
+          32.8,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          32.9,
+          "mia",
+          "say",
+          "Mà cây đứng nắng hoài đâu có mệt!",
+          "But trees stand in the sun all day and don't get tired!"
+        ],
+        [
+          35.6,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "mood": "smile"
+          }
+        ],
+        [
+          35.7,
+          "me",
+          "say",
+          "Cây lớn nhờ nắng. Con lớn nhờ ăn cơm, ngủ đủ, chạy chơi.",
+          "Plants grow with sun. You grow by eating, sleeping and playing."
+        ],
+        [
+          39.4,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "flat"
+          }
+        ],
+        [
+          39.5,
+          "mia",
+          "say",
+          "Vậy… ngủ một đêm là cao liền hả?",
+          "So… one night's sleep and I'm tall?"
+        ],
+        [
+          42.0,
+          "me",
+          "say",
+          "Mỗi đêm cao một chút xíu. Từ từ thôi.",
+          "A tiny bit every night. Little by little."
+        ],
+        [
+          44.4,
+          "mia",
+          "face",
+          -1
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 20,
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin",
+          "sweat": false
+        },
+        "bo": {
+          "x": 880,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "smile"
+        },
+        "me": {
+          "x": 660,
+          "face": -1,
+          "mood": "smile"
+        },
+        "noc": {
+          "x": 190,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          0.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          0.2,
+          "mia",
+          "say",
+          "Vậy tối nay Mía ăn hai chén, ngủ sớm!",
+          "Then tonight I'll eat two bowls and sleep early!"
+        ],
+        [
+          2.8,
+          "mia",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          2.9,
+          "mia",
+          "say",
+          "Mai Bố đo nữa nha! Cao bằng Bố luôn!",
+          "Measure me tomorrow! I'll be as tall as you!"
+        ],
+        [
+          5.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          5.6,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          5.6,
+          "fx",
+          "mark",
+          "bo",
+          "!?",
+          0.8
+        ],
+        [
+          5.8,
+          "bo",
+          "say",
+          "Bằng Bố hả? Chắc… hai chục năm nữa.",
+          "As tall as me? Maybe… in twenty years."
+        ],
+        [
+          8.6,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          8.7,
+          "mia",
+          "say",
+          "Hai chục đêm hả? Lâu quá trời!",
+          "Twenty nights? That's forever!"
+        ],
+        [
+          11.0,
+          "me",
+          "laugh",
+          1.2
+        ],
+        [
+          11.0,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          12.4,
+          "mia",
+          "run",
+          1300,
+          0.9
+        ],
+        [
+          12.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          12.6,
+          "noc",
+          "run",
+          1300,
+          1.0
+        ],
+        [
+          12.8,
+          "mia",
+          "say",
+          "Mía đi ăn cơm liền!",
+          "I'm going to eat right now!"
+        ],
+        [
+          15.0,
+          "me",
+          "face",
+          1
+        ],
+        [
+          15.1,
+          "me",
+          "say",
+          "Mới bốn giờ chiều mà con…",
+          "It's only four in the afternoon…"
+        ],
+        [
+          17.4,
+          "bo",
+          "laugh",
+          1.2
+        ]
+      ]
+    }
+  ]
+}

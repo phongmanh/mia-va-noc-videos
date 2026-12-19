@@ -1,0 +1,557 @@
+{
+  "id": "hn28-keo-hong-cho-noc",
+  "series": "hoc-ngoan",
+  "title": "Kẹo hông cho Nóc",
+  "tags": [
+    "dog-safety",
+    "chocolate",
+    "pets"
+  ],
+  "story": {
+    "topic": "dont-feed-dog-candy",
+    "shape": "safety-lesson"
+  },
+  "lesson": "Never give a dog chocolate or candy: it makes dogs sick. Show love by playing with them instead.",
+  "caption": "Nóc nhìn bằng đôi mắt \"tội nghiệp\", Mía thương quá muốn chia kẹo sô-cô-la… Mẹ cản liền: sô-cô-la làm chó ói, đau bụng, có khi phải đi bác sĩ thú y. Thương Nóc thì chơi banh với Nóc! Tối đó tới lượt Bố mềm lòng, và Mía là người nhắc. Bé nhà bạn có hay chia đồ ăn cho chó mèo hông? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #thucung",
+  "question": "Bé nhà bạn có hay chia đồ ăn cho chó mèo hông?",
+  "meaning": {
+    "worry": "Con thương chó, chia kẹo sô-cô-la cho chó ăn",
+    "mia_does": "muốn chia kẹo cho Nóc vì Nóc nhìn thèm",
+    "why_line": "Sô-cô-la làm chó đau bụng, ói, phải đi bác sĩ.",
+    "pushback_line": "Mà Mía ăn đâu có đau! Nóc thèm mà!",
+    "answer_line": "Bụng Nóc khác bụng con. Nóc thèm vì thấy con ăn thôi.",
+    "adult_caused": false,
+    "mia_uses_line": "Hông được Bố! Kẹo làm Nóc đau bụng!",
+    "parent_takeaway": "Sô-cô-la và kẹo độc với chó; dạy con thương thú cưng bằng cách chơi với nó, không phải chia đồ ăn"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 40,
+      "cast": {
+        "mia": {
+          "x": 460,
+          "face": -1,
+          "hold": "candy",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 200,
+          "face": 1,
+          "sit": true
+        },
+        "me": {
+          "x": 1300,
+          "face": -1,
+          "hold": "ball",
+          "pose": "hold"
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Kẹo sô-cô-la nè! Ngon quá!",
+          "Chocolate candy! So yummy!"
+        ],
+        [
+          2.2,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          2.2,
+          "noc",
+          "walk",
+          240,
+          0.5
+        ],
+        [
+          2.8,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          2.9,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.3,
+          "noc",
+          "set",
+          {
+            "sit": true,
+            "mood": "sad"
+          }
+        ],
+        [
+          3.4,
+          "noc",
+          "say",
+          "Cho Nóc miếng đi mà!",
+          "Give me a bite, please!"
+        ],
+        [
+          5.4,
+          "mia",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          5.5,
+          "mia",
+          "say",
+          "Nóc thèm hả? Mía chia Nóc nửa nè!",
+          "You want some? I'll give you half!"
+        ],
+        [
+          7.6,
+          "mia",
+          "point",
+          1.2
+        ],
+        [
+          7.8,
+          "me",
+          "run",
+          880,
+          0.8
+        ],
+        [
+          7.8,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          8.6,
+          "me",
+          "say",
+          "Khoan! Mía ơi, đừng cho Nóc!",
+          "Wait! Mía, don't give it to Nóc!"
+        ],
+        [
+          10.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          10.6,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          10.6,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          0.8
+        ],
+        [
+          10.8,
+          "mia",
+          "say",
+          "Sao vậy? Mía cho Nóc mà!",
+          "Why? I'm sharing with Nóc!"
+        ],
+        [
+          13.0,
+          "me",
+          "say",
+          "Sô-cô-la làm chó đau bụng, ói, phải đi bác sĩ.",
+          "Chocolate makes dogs sick. They throw up and need the vet."
+        ],
+        [
+          16.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "hold": "candy"
+          }
+        ],
+        [
+          16.5,
+          "mia",
+          "say",
+          "Mà Mía ăn đâu có đau! Nóc thèm mà!",
+          "But it doesn't hurt me! And Nóc wants it!"
+        ],
+        [
+          19.2,
+          "me",
+          "say",
+          "Bụng Nóc khác bụng con. Nóc thèm vì thấy con ăn thôi.",
+          "His tummy isn't like yours. He only wants it because he sees you eat."
+        ],
+        [
+          23.0,
+          "me",
+          "say",
+          "Thương Nóc thì chơi banh với Nóc nè.",
+          "If you love Nóc, play ball with him."
+        ],
+        [
+          25.2,
+          "mia",
+          "walk",
+          650,
+          0.7
+        ],
+        [
+          26.0,
+          "mia",
+          "set",
+          {
+            "hold": "ball",
+            "pose": "hold",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          26.0,
+          "me",
+          "set",
+          {
+            "hold": "candy",
+            "pose": "hold"
+          }
+        ],
+        [
+          26.0,
+          "sfx",
+          "pop"
+        ],
+        [
+          27.3,
+          "mia",
+          "say",
+          "Nóc ơi! Bắt banh nè!",
+          "Nóc! Catch the ball!"
+        ],
+        [
+          29.0,
+          "mia",
+          "run",
+          440,
+          0.7
+        ],
+        [
+          29.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          28.7,
+          "noc",
+          "set",
+          {
+            "sit": false,
+            "mood": "smile"
+          }
+        ],
+        [
+          28.8,
+          "noc",
+          "run",
+          200,
+          0.5
+        ],
+        [
+          30.0,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          30.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          30.6,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          32.0,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          32.0,
+          "fx",
+          "tip",
+          "Kẹo, sô-cô-la:",
+          "hông cho chó ăn",
+          4.5
+        ],
+        [
+          32.2,
+          "me",
+          "say",
+          "Thấy hông? Nóc quên kẹo luôn rồi.",
+          "See? He forgot all about the candy."
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": true,
+      "length": 30,
+      "cast": {
+        "bo": {
+          "x": 740,
+          "face": -1,
+          "hold": "candy",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "smile"
+        },
+        "noc": {
+          "x": 520,
+          "face": 1,
+          "sit": true,
+          "mood": "sad"
+        },
+        "mia": {
+          "x": 1300,
+          "face": -1,
+          "hold": "ball",
+          "pose": "hold"
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "bo",
+          "say",
+          "Nóc nhìn tội quá… Bố cho một miếng nha.",
+          "Poor Nóc, those eyes… just one bite."
+        ],
+        [
+          2.6,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          2.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.0,
+          "mia",
+          "run",
+          280,
+          0.9
+        ],
+        [
+          3.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          4.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          4.0,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          4.1,
+          "mia",
+          "say",
+          "Hông được Bố! Kẹo làm Nóc đau bụng!",
+          "No, Daddy! Candy makes Nóc's tummy hurt!"
+        ],
+        [
+          6.8,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          6.8,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.8
+        ],
+        [
+          7.0,
+          "bo",
+          "say",
+          "Ủa? Ai dạy con vậy?",
+          "Huh? Who taught you that?"
+        ],
+        [
+          9.0,
+          "mia",
+          "set",
+          {
+            "pose": "hold",
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          9.1,
+          "mia",
+          "say",
+          "Mẹ dạy! Thương Nóc thì chơi banh!",
+          "Mommy did! If you love Nóc, play ball!"
+        ],
+        [
+          11.8,
+          "mia",
+          "run",
+          170,
+          0.5
+        ],
+        [
+          11.8,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          12.0,
+          "noc",
+          "set",
+          {
+            "sit": false,
+            "mood": "smile"
+          }
+        ],
+        [
+          12.1,
+          "noc",
+          "run",
+          400,
+          0.5
+        ],
+        [
+          12.7,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          12.8,
+          "sfx",
+          "pop"
+        ],
+        [
+          13.4,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          14.8,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          14.9,
+          "bo",
+          "say",
+          "Vậy kẹo này… Bố cất. Bố chơi banh với!",
+          "Then this candy… goes away. I'll play ball too!"
+        ],
+        [
+          17.8,
+          "bo",
+          "walk",
+          620,
+          0.6
+        ],
+        [
+          18.6,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          18.6,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          18.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          20.0,
+          "fx",
+          "hearts",
+          "noc",
+          1.8
+        ],
+        [
+          20.4,
+          "fx",
+          "tip",
+          "Thương thú cưng:",
+          "chơi với nó, hông cho kẹo",
+          4.5
+        ],
+        [
+          21.0,
+          "mia",
+          "say",
+          "Thấy hông Bố? Nóc vui hơn ăn kẹo nữa!",
+          "See, Daddy? Nóc is happier than with candy!"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,616 @@
+{
+  "id": "bm28-bo-dang-noi-dien-thoai",
+  "series": "bo-hay-me",
+  "title": "Bố đang nói điện thoại!",
+  "tags": [
+    "interrupting",
+    "phone-call",
+    "waiting-turn"
+  ],
+  "story": {
+    "topic": "child-interrupts-phone-call",
+    "shape": "two-ways"
+  },
+  "caption": "Bố đang gọi cho sếp, Mía kêu \"Bố ơi coi nè!\" lần thứ năm, Bố trả lời con hết… và cuộc gọi tiêu luôn. Mẹ dạy Mía giơ tay chờ: Mía chờ ngoan thiệt, mà chờ lâu quá thì Nóc cuỗm mất kẹo. Khi ba mẹ đang nói điện thoại, nhà bạn dạy con chờ hay trả lời con liền? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
+  "question": "Khi ba mẹ đang nói điện thoại, nhà bạn dạy con chờ hay trả lời con liền?",
+  "meaning": {
+    "worry": "Con chen ngang hoài khi ba mẹ đang nói điện thoại công việc",
+    "mia_does": "kêu Bố liên tục vì muốn Bố coi Mía nhảy liền",
+    "why_line": "Bố nói chuyện với chú, con kêu là chú hông nghe được.",
+    "pushback_line": "Mà Mía muốn Mẹ nghe liền!",
+    "answer_line": "Con giơ tay. Mẹ gật là Mẹ biết rồi, nói xong Mẹ nghe con liền.",
+    "adult_caused": true,
+    "adult_owns_line": "Tại Mẹ cho con chờ lâu quá.",
+    "mia_uses_line": "Chuyện gấp! Nóc lấy kẹo!",
+    "parent_takeaway": "Dạy con giơ tay chờ khi ba mẹ nghe điện thoại, nhưng ba mẹ cũng phải đáp lại nhanh, và cho con một chữ \"Gấp!\" cho chuyện cần nói liền"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 30,
+      "cast": {
+        "bo": {
+          "x": 740,
+          "face": -1,
+          "hold": "phone",
+          "pose": "hold",
+          "eyes": "open",
+          "mood": "smile"
+        },
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 190,
+          "face": 1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bố ơi! Bố ơi! Coi Mía nhảy nè!",
+          "Daddy! Daddy! Watch me jump!"
+        ],
+        [
+          2.2,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          2.3,
+          "sfx",
+          "boing"
+        ],
+        [
+          2.8,
+          "bo",
+          "say",
+          "Dạ anh, báo cáo em gửi liền…",
+          "Yes, sir, I'll send the report right…"
+        ],
+        [
+          5.0,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          5.1,
+          "bo",
+          "say",
+          "Bố coi rồi! Giỏi quá con!",
+          "I saw! Great job!"
+        ],
+        [
+          6.8,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          6.9,
+          "sfx",
+          "boing"
+        ],
+        [
+          6.8,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          7.0,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          7.4,
+          "mia",
+          "say",
+          "Bố ơi! Lần này cao hơn nè!",
+          "Daddy! Even higher this time!"
+        ],
+        [
+          9.4,
+          "bo",
+          "say",
+          "Ờ ờ! Cao quá! … Dạ anh nói gì?",
+          "Yes, yes! So high! … Sorry, what was that?"
+        ],
+        [
+          12.2,
+          "mia",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          12.3,
+          "mia",
+          "say",
+          "Bố ơi! Bố coi Mía hông?",
+          "Daddy! Are you watching me?"
+        ],
+        [
+          14.4,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          14.5,
+          "bo",
+          "say",
+          "Alô? Anh ơi? … Cúp máy rồi.",
+          "Hello? Sir? … He hung up."
+        ],
+        [
+          14.5,
+          "camera",
+          "zoom",
+          "bo",
+          1.6,
+          2.0
+        ],
+        [
+          16.6,
+          "sfx",
+          "sad"
+        ],
+        [
+          17.0,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "open",
+            "mood": "smile"
+          }
+        ],
+        [
+          17.1,
+          "mia",
+          "say",
+          "Vậy giờ Bố coi Mía được rồi!",
+          "So now you can watch me!"
+        ],
+        [
+          19.4,
+          "bo",
+          "set",
+          {
+            "pose": "stand",
+            "hold": null
+          }
+        ],
+        [
+          19.5,
+          "bo",
+          "say",
+          "Bố coi con… mà sếp hết coi Bố rồi.",
+          "I'm watching you… but my boss has stopped watching me."
+        ],
+        [
+          22.6,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          22.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          23.2,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          24.6,
+          "bo",
+          "set",
+          {
+            "sweat": false,
+            "mood": "smile"
+          }
+        ],
+        [
+          24.8,
+          "bo",
+          "say",
+          "Bố nói chuyện với chú, con kêu là chú hông nghe được.",
+          "When I talk with him and you call, he can't hear me."
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": true,
+      "length": 46,
+      "cast": {
+        "me": {
+          "x": 740,
+          "face": -1,
+          "hold": "phone",
+          "pose": "hold",
+          "eyes": "open",
+          "mood": "smile"
+        },
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "eyes": "open",
+          "mood": "flat"
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1,
+          "hold": "candy"
+        },
+        "bo": {
+          "x": 1300,
+          "face": -1,
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "me",
+          "say",
+          "Dạ chị, mai em gửi hàng cho chị nha…",
+          "Yes, I'll ship your order tomorrow…"
+        ],
+        [
+          2.6,
+          "mia",
+          "say",
+          "Mẹ ơi! Mẹ…",
+          "Mommy! Mommy…"
+        ],
+        [
+          3.8,
+          "me",
+          "face",
+          -1
+        ],
+        [
+          3.9,
+          "me",
+          "say",
+          "Chờ chút. Muốn nói thì giơ tay nha.",
+          "One moment. If you want to talk, raise your hand."
+        ],
+        [
+          6.6,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          6.7,
+          "mia",
+          "say",
+          "Mà Mía muốn Mẹ nghe liền!",
+          "But I want you to listen now!"
+        ],
+        [
+          9.0,
+          "me",
+          "say",
+          "Con giơ tay. Mẹ gật là Mẹ biết rồi, nói xong Mẹ nghe con liền.",
+          "Raise your hand. When I nod, I know. I'll listen right after."
+        ],
+        [
+          13.0,
+          "mia",
+          "set",
+          {
+            "pose": "raise",
+            "eyes": "happy",
+            "mood": "smile"
+          }
+        ],
+        [
+          13.0,
+          "sfx",
+          "ting"
+        ],
+        [
+          13.4,
+          "me",
+          "face",
+          1
+        ],
+        [
+          13.5,
+          "me",
+          "say",
+          "Dạ, size nào chị? Màu hồng hay màu xanh?",
+          "Which size? Pink or blue?"
+        ],
+        [
+          15.8,
+          "noc",
+          "run",
+          200,
+          1.0
+        ],
+        [
+          15.8,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          16.9,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          17.2,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          17.2,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          17.2,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          17.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          18.0,
+          "me",
+          "say",
+          "Dạ… dạ… màu hồng hết rồi chị ơi…",
+          "Yes… yes… pink is sold out…"
+        ],
+        [
+          20.4,
+          "noc",
+          "run",
+          -200,
+          0.8
+        ],
+        [
+          20.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          21.4,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          22.0,
+          "me",
+          "say",
+          "Dạ, em chào chị nha.",
+          "Okay, bye now."
+        ],
+        [
+          23.8,
+          "me",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          24.0,
+          "me",
+          "face",
+          -1
+        ],
+        [
+          24.1,
+          "me",
+          "say",
+          "Rồi! Mía muốn nói gì nè?",
+          "Okay! What did you want to say?"
+        ],
+        [
+          26.2,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "sad"
+          }
+        ],
+        [
+          26.3,
+          "mia",
+          "say",
+          "Nóc lấy kẹo của Mẹ rồi! Mía giơ tay lâu lắm mà!",
+          "Nóc took your candy! I had my hand up forever!"
+        ],
+        [
+          29.6,
+          "me",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          29.6,
+          "camera",
+          "zoom",
+          "me",
+          1.6,
+          1.6
+        ],
+        [
+          30.0,
+          "me",
+          "set",
+          {
+            "eyes": "open",
+            "sweat": false,
+            "mood": "smile"
+          }
+        ],
+        [
+          31.4,
+          "me",
+          "say",
+          "Tại Mẹ cho con chờ lâu quá.",
+          "That's my fault. I made you wait too long."
+        ],
+        [
+          33.6,
+          "me",
+          "say",
+          "Chuyện gấp thì nói \"Gấp!\". Mẹ ngưng nghe liền.",
+          "If it can't wait, say \"Urgent!\" and I'll stop right away."
+        ],
+        [
+          37.0,
+          "noc",
+          "enter",
+          200,
+          0.6
+        ],
+        [
+          37.6,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          37.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "open",
+            "mood": "grin"
+          }
+        ],
+        [
+          37.8,
+          "mia",
+          "say",
+          "Chuyện gấp! Nóc lấy kẹo!",
+          "Urgent! Nóc has the candy!"
+        ],
+        [
+          39.8,
+          "me",
+          "run",
+          420,
+          0.6
+        ],
+        [
+          39.8,
+          "mia",
+          "run",
+          640,
+          0.5
+        ],
+        [
+          39.8,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          40.4,
+          "noc",
+          "set",
+          {
+            "hold": null
+          }
+        ],
+        [
+          40.4,
+          "me",
+          "set",
+          {
+            "hold": "candy",
+            "pose": "hold"
+          }
+        ],
+        [
+          40.4,
+          "sfx",
+          "pop"
+        ],
+        [
+          41.0,
+          "bo",
+          "say",
+          "Gấp gì vậy? Bố cũng nói \"Gấp\" được hông?",
+          "What's urgent? Can I say \"Urgent\" too?"
+        ],
+        [
+          43.4,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          43.4,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          43.5,
+          "sfx",
+          "boing"
+        ]
+      ]
+    }
+  ]
+}
