@@ -359,6 +359,16 @@
       "slot": "2026-12-22T07:00:00+07:00",
       "file": "hn24-mac-te-thi-di-lien.json",
       "video_id": "2611823312636099"
+    },
+    {
+      "slot": "2026-12-22T12:00:00+07:00",
+      "file": "fn26-ong-trang-cua-mia.json",
+      "video_id": "1170249808986714"
+    },
+    {
+      "slot": "2026-12-22T18:00:00+07:00",
+      "file": "bm25-ban-hong-choi-voi-mia.json",
+      "video_id": "1142642212163514"
     }
   ]
 }

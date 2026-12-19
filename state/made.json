@@ -427,5 +427,17 @@
     "video_id": "2611823312636099",
     "cover": true,
     "youtube_id": "MzU_-nV1fVE"
+  },
+  "fn26-ong-trang-cua-mia": {
+    "slot": "2026-12-22T12:00:00+07:00",
+    "video_id": "1170249808986714",
+    "cover": true,
+    "youtube_id": "FiwV5yGcCEc"
+  },
+  "bm25-ban-hong-choi-voi-mia": {
+    "slot": "2026-12-22T18:00:00+07:00",
+    "video_id": "1142642212163514",
+    "cover": true,
+    "youtube_id": "8owEUValuMM"
   }
 }
