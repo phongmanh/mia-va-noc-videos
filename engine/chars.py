@@ -83,6 +83,8 @@ def item(cr, name, x, y, ang=0.0, s=1.0, wet=True):
     cr.translate(x, y)
     cr.rotate(ang)
     cr.scale(s, s)
+    if name in ("car", "duck"):       # small toys held in the hand: the floor-toy drawing, a bit smaller
+        cr.restore(); floor_toy(cr, name, x, y + 16 * s, s, ang); return
     if name == "toothbrush_blue":
         cr.restore(); toothbrush(cr, x, y, ang, hexc("#7FC8FF"), length=100 * s, wet=False); return
     if name == "bowl":

@@ -1,0 +1,816 @@
+{
+ "id": "hn29-choi-xong-roi-cho-ban",
+ "series": "hoc-ngoan",
+ "title": "Chơi xong rồi cho bạn",
+ "lesson": "Sharing comes after your turn: you may finish playing, then tell your friend 'wait until I'm done' and hand it over yourself. Adults shouldn't grab the toy from a child's hand to give away. If a toy is too special to share, keep it at home and don't show it off.",
+ "tags": [
+  "sharing-after-turn",
+  "forced-sharing",
+  "special-toy-at-home",
+  "showing-off"
+ ],
+ "story": {
+  "topic": "share-after-finishing-dont-show-off",
+  "shape": "habit-lesson"
+ },
+ "caption": "Bé đem xe mới ra cổng khoe, bạn đòi, Bố giựt đưa bạn liền cho đỡ ngại… vậy là hai đứa cùng khóc 😅 Bé 3 tuổi chưa hiểu \"nhường\" là gì. Giựt đồ trong tay con chỉ dạy con \"ai giành thì được\". Thử cho con chơi xong, dạy con nói \"Chờ con chơi xong nha\", rồi để con tự đưa. Món thương nhất thì cất ở nhà, đừng đem ra khoe. Bé nhà bạn chịu chơi xong rồi cho bạn chưa? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #nuoicon",
+ "question": "Bé nhà bạn chịu chơi xong rồi cho bạn chưa? 👇",
+ "audit_ok": {
+  "duck": "the duck stays at home, held by Mía in scene 2"
+ },
+ "meaning": {
+  "worry": "Con không chịu cho bạn chơi đồ của mình; có nên lấy đồ trong tay con đưa bạn liền không?",
+  "mia_does": "đem xe mới ra cổng khoe rồi không cho Bơ chơi, vì xe mới và em chưa chơi xong; 3 tuổi chưa hiểu bạn thấy mà không được chơi thì buồn",
+  "why_line": "Bơ cũng y vậy đó. Con khoe, Bơ thấy, Bơ mới thèm.",
+  "pushback_line": "Mà Mía muốn chơi hoài! Hông bao giờ xong!",
+  "answer_line": "Vậy Bơ đứng ngoài đó chờ hoài hoài.",
+  "adult_caused": true,
+  "adult_owns_line": "Bố giựt là Bố sai. Bố xin lỗi Mía. Trả con nè.",
+  "mia_uses_line": "Bơ ơi! Chờ Mía chơi xong nha! Một vòng nữa thôi!",
+  "parent_takeaway": "Đừng giựt đồ trong tay con để đưa bạn; cho con chơi xong, dạy con nói 'Chờ con chơi xong nha' rồi để con tự cho. Trước khi ra chơi, cho con cất món thương nhất, đừng đem ra khoe.",
+  "bad_behavior": [
+   "mía khoe xe rồi không cho bơ chơi",
+   "bố giựt xe trong tay mía"
+  ]
+ },
+ "scenes": [
+  {
+   "set": "garden",
+   "night": false,
+   "length": 96,
+   "cast": {
+    "mia": {
+     "x": 380,
+     "face": -1,
+     "hold": "car",
+     "pose": "hold",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 600,
+     "face": -1
+    },
+    "bo": {
+     "x": -250,
+     "face": 1
+    },
+    "me": {
+     "x": 1350,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "camera",
+     "zoom",
+     "mia",
+     1.6,
+     2.0
+    ],
+    [
+     0.1,
+     "mia",
+     "say",
+     "Bơ ơi! Coi xe mới của Mía nè!",
+     "Bơ! Look at my new car!"
+    ],
+    [
+     2.3,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     2.3,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     2.6,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     2.6,
+     "sfx",
+     "bark"
+    ],
+    [
+     3.0,
+     "mia",
+     "say",
+     "Ông Ngoại mua đó! Chạy vù vù! Bơ hông có!",
+     "Grandpa bought it! It goes vroom! You don't have one!"
+    ],
+    [
+     3.2,
+     "mia",
+     "set",
+     {
+      "eyes": "smug",
+      "mood": "grin"
+     }
+    ],
+    [
+     6.8,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     6.8,
+     "mia",
+     "say",
+     "Bơ muốn chơi hả? Hông! Của Mía!",
+     "You want to play? No! It's mine!"
+    ],
+    [
+     8.4,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     8.4,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     9.6,
+     "sfx",
+     "sad"
+    ],
+    [
+     9.6,
+     "fx",
+     "mark",
+     "noc",
+     "!",
+     1.2
+    ],
+    [
+     10.2,
+     "bo",
+     "enter",
+     160,
+     1.0
+    ],
+    [
+     11.4,
+     "bo",
+     "set",
+     {
+      "sweat": true
+     }
+    ],
+    [
+     11.4,
+     "bo",
+     "say",
+     "Bố về nè… Ủa, sao bé Bơ khóc ngoài cổng vậy?",
+     "I'm home… Wait, why is Bơ crying at the gate?"
+    ],
+    [
+     14.8,
+     "bo",
+     "say",
+     "Mía! Đưa bạn liền! Con phải nhường chứ!",
+     "Mía! Give it to her now! You have to share!"
+    ],
+    [
+     17.6,
+     "bo",
+     "set",
+     {
+      "hold": "car",
+      "pose": "hold"
+     }
+    ],
+    [
+     17.6,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand",
+      "mood": "cry",
+      "eyes": "open"
+     }
+    ],
+    [
+     17.6,
+     "sfx",
+     "pop"
+    ],
+    [
+     17.8,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     17.9,
+     "bo",
+     "say",
+     "Đưa đây, Bố đem ra cho Bơ.",
+     "Give it here, I'll take it to Bơ."
+    ],
+    [
+     20.4,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     20.5,
+     "mia",
+     "say",
+     "Hu hu! Bố giựt của Mía! Mía chưa chơi xong mà!",
+     "Waaah! You grabbed it! I wasn't done playing!"
+    ],
+    [
+     21.0,
+     "sfx",
+     "sad"
+    ],
+    [
+     24.0,
+     "noc",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     24.0,
+     "me",
+     "enter",
+     840,
+     1.0
+    ],
+    [
+     25.0,
+     "me",
+     "set",
+     {
+      "brow": 0.7,
+      "mood": "flat"
+     }
+    ],
+    [
+     25.0,
+     "me",
+     "say",
+     "Khoan anh. Giờ hai đứa cùng khóc luôn rồi.",
+     "Wait. Now both kids are crying."
+    ],
+    [
+     28.4,
+     "me",
+     "say",
+     "Anh giựt trong tay con, con học là: ai giành thì được.",
+     "If you grab it from her hand, she learns: whoever grabs, gets."
+    ],
+    [
+     32.6,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     32.6,
+     "bo",
+     "say",
+     "Ờ… tại anh sợ mẹ Bơ nói con mình ích kỷ.",
+     "Uh… I was afraid Bơ's mom would think our kid is selfish."
+    ],
+    [
+     36.2,
+     "bo",
+     "face",
+     1
+    ],
+    [
+     36.4,
+     "bo",
+     "say",
+     "Bố giựt là Bố sai. Bố xin lỗi Mía. Trả con nè.",
+     "Grabbing was wrong of me. Sorry, Mía. Here it is back."
+    ],
+    [
+     40.0,
+     "bo",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand",
+      "sweat": false
+     }
+    ],
+    [
+     40.0,
+     "mia",
+     "set",
+     {
+      "hold": "car",
+      "pose": "hold",
+      "mood": "flat"
+     }
+    ],
+    [
+     40.0,
+     "sfx",
+     "pop"
+    ],
+    [
+     40.0,
+     "noc",
+     "set",
+     {
+      "mood": "smile"
+     }
+    ],
+    [
+     40.3,
+     "me",
+     "set",
+     {
+      "brow": 0,
+      "mood": "smile"
+     }
+    ],
+    [
+     40.4,
+     "me",
+     "say",
+     "Con được chơi cho xong. Mà nói cho Bơ biết nha.",
+     "You can finish playing. But tell Bơ, okay?"
+    ],
+    [
+     43.8,
+     "me",
+     "say",
+     "Con nói: Chờ Mía chơi xong nha.",
+     "Say: Wait until I'm done, okay?"
+    ],
+    [
+     46.4,
+     "mia",
+     "say",
+     "Mà Mía muốn chơi hoài! Hông bao giờ xong!",
+     "But I want to play forever! I'll never be done!"
+    ],
+    [
+     46.6,
+     "mia",
+     "set",
+     {
+      "pose": "hips"
+     }
+    ],
+    [
+     49.8,
+     "me",
+     "say",
+     "Vậy Bơ đứng ngoài đó chờ hoài hoài.",
+     "Then Bơ stands out there waiting forever."
+    ],
+    [
+     52.6,
+     "me",
+     "say",
+     "Hôm bữa anh Tí ăn kem trước mặt con, hông cho con. Con sao?",
+     "The other day Tí ate ice cream in front of you and didn't share. How did you feel?"
+    ],
+    [
+     57.4,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "mood": "sad"
+     }
+    ],
+    [
+     57.4,
+     "mia",
+     "say",
+     "Mía thèm… muốn khóc luôn.",
+     "I wanted it so much… I almost cried."
+    ],
+    [
+     60.2,
+     "me",
+     "say",
+     "Bơ cũng y vậy đó. Con khoe, Bơ thấy, Bơ mới thèm.",
+     "Bơ feels just like that. You showed it off, she saw it, so she wanted it."
+    ],
+    [
+     64.6,
+     "me",
+     "say",
+     "Tại Mẹ nữa. Mẹ quên dặn con trước khi ra sân.",
+     "It's my fault too. I forgot to tell you before you went out."
+    ],
+    [
+     68.2,
+     "me",
+     "say",
+     "Món nào con thương nhất, hông muốn cho ai, thì để trong nhà.",
+     "The toy you love most, that you don't want to share, stays inside."
+    ],
+    [
+     72.6,
+     "me",
+     "say",
+     "Đem ra khoe với bạn, thì chơi xong cho bạn chơi.",
+     "If you bring it out to show friends, you let them play when you're done."
+    ],
+    [
+     76.6,
+     "mia",
+     "set",
+     {
+      "mood": "flat"
+     }
+    ],
+    [
+     76.6,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     76.8,
+     "mia",
+     "say",
+     "Bơ ơi! Chờ Mía chơi xong nha! Một vòng nữa thôi!",
+     "Bơ! Wait until I'm done, okay? Just one more round!"
+    ],
+    [
+     80.4,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     80.4,
+     "mia",
+     "say",
+     "Vù… vù… ò e ò e!",
+     "Vroom… vroom… nee-naw!"
+    ],
+    [
+     80.5,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     80.5,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     81.2,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     81.2,
+     "sfx",
+     "bark"
+    ],
+    [
+     82.0,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     82.4,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     82.4,
+     "sfx",
+     "bark"
+    ],
+    [
+     83.4,
+     "mia",
+     "say",
+     "Rồi! Mía chơi xong rồi! Bố đưa Bơ giùm Mía nha!",
+     "Done! I've finished! Daddy, please take it to Bơ for me!"
+    ],
+    [
+     87.0,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     87.0,
+     "bo",
+     "set",
+     {
+      "hold": "car",
+      "pose": "hold",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     87.0,
+     "sfx",
+     "pop"
+    ],
+    [
+     87.0,
+     "fx",
+     "sparkle",
+     "mia",
+     1.2
+    ],
+    [
+     87.3,
+     "bo",
+     "say",
+     "Lần này con tự cho. Bố chỉ đưa giùm thôi.",
+     "This time you chose to give it. I'm just carrying it."
+    ],
+    [
+     90.4,
+     "bo",
+     "face",
+     -1
+    ],
+    [
+     90.6,
+     "bo",
+     "walk",
+     -250,
+     1.2
+    ],
+    [
+     92.0,
+     "sfx",
+     "tada"
+    ],
+    [
+     92.0,
+     "mia",
+     "laugh",
+     1.4
+    ],
+    [
+     92.0,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     92.2,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     92.2,
+     "fx",
+     "hearts",
+     "noc",
+     1.4
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": true,
+   "length": 22,
+   "cast": {
+    "mia": {
+     "x": 680,
+     "face": -1,
+     "hold": "duck",
+     "pose": "hold",
+     "eyes": "happy",
+     "mood": "smile"
+    },
+    "me": {
+     "x": 220,
+     "face": 1,
+     "hold": "ball",
+     "pose": "hold"
+    },
+    "noc": {
+     "x": 440,
+     "face": 1,
+     "sit": true
+    }
+   },
+   "toybox": 880,
+   "toys": [
+    {
+     "item": "duck",
+     "x": 880,
+     "hidden": true
+    }
+   ],
+   "events": [
+    [
+     0.0,
+     "camera",
+     "zoom",
+     "mia",
+     1.5,
+     1.6
+    ],
+    [
+     0.1,
+     "me",
+     "say",
+     "Mai qua nhà Bơ chơi, con đem con vịt theo khoe hông?",
+     "Tomorrow at Bơ's house, will you bring your duck to show her?"
+    ],
+    [
+     3.6,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     3.6,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     3.8,
+     "mia",
+     "say",
+     "Hông! Vịt Mía thương nhất. Vịt ở nhà ngủ!",
+     "No! Duck is my most special. Duck stays home and sleeps!"
+    ],
+    [
+     7.4,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     7.4,
+     "mia",
+     "walk",
+     880,
+     0.4
+    ],
+    [
+     8.0,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     8.0,
+     "toys",
+     "mess",
+     [
+      0
+     ]
+    ],
+    [
+     8.4,
+     "toys",
+     "tidy",
+     0
+    ],
+    [
+     9.2,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     9.2,
+     "mia",
+     "run",
+     450,
+     0.7
+    ],
+    [
+     9.0,
+     "noc",
+     "run",
+     670,
+     0.4
+    ],
+    [
+     10.0,
+     "me",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     10.0,
+     "mia",
+     "set",
+     {
+      "hold": "ball",
+      "pose": "hold",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     10.0,
+     "sfx",
+     "pop"
+    ],
+    [
+     10.2,
+     "mia",
+     "say",
+     "Mía đem banh. Banh thì chơi chung với Bơ!",
+     "I'll bring the ball. The ball I'll play with Bơ!"
+    ],
+    [
+     13.4,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     13.4,
+     "sfx",
+     "bark"
+    ],
+    [
+     13.8,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     14.0,
+     "me",
+     "laugh",
+     1.2
+    ],
+    [
+     14.6,
+     "fx",
+     "tip",
+     "Chơi xong rồi cho bạn",
+     "Thương nhất thì để nhà",
+     5.0
+    ],
+    [
+     15.0,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     16.0,
+     "fx",
+     "hearts",
+     "mia",
+     1.6
+    ]
+   ]
+  }
+ ]
+}

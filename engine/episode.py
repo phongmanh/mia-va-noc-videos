@@ -85,7 +85,7 @@ POSES = {  # (arm_l, arm_r, item angle)
 EYES = {"open", "happy", "shock", "sleepy", "smug", "closed"}
 MOODS = {"smile", "grin", "sad", "flat", "cry"}
 TOOTH_MOODS = {"happy", "worried", "hurt"}
-ITEMS = {"toothbrush", "toothbrush_blue", "bowl", "phone", "book", "ball", "candy", "remote", "flower", "spoon"}
+ITEMS = {"toothbrush", "toothbrush_blue", "bowl", "phone", "book", "ball", "candy", "remote", "flower", "spoon", "car", "duck"}
 VERBS = {"say", "laugh", "walk", "run", "tiptoe", "face", "set", "shake", "jump", "fall", "getup", "brush", "point",
          "enter", "exit", "eat", "sleep", "wave", "hide", "show"}
 FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title"}
