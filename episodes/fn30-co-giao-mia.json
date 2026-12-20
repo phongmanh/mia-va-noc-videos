@@ -1,0 +1,645 @@
+{
+  "id": "fn30-co-giao-mia",
+  "series": "funny",
+  "title": "Cô giáo Mía",
+  "tags": [
+    "role-play",
+    "school",
+    "crying-ok"
+  ],
+  "story": {
+    "topic": "plays-teacher-crying-is-bad",
+    "shape": "role-play-teacher"
+  },
+  "caption": "Mía làm \"cô giáo\", Bố làm học trò, Nóc làm bạn hông chịu ngồi yên 😂 Tới lúc \"học trò Bố\" nói nhớ mẹ, cô Mía phán: \"Khóc là hư!\". Ủa, học ở đâu vậy? À… học từ Bố. Nhà bạn có hay nói \"khóc là xấu\" hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #maugiao",
+  "question": "Nhà bạn có hay nói \"khóc là xấu\" hông?",
+  "meaning": {
+    "worry": "Con nghĩ khóc là hư, nên buồn mà giấu, không dám khóc",
+    "mia_does": "làm cô giáo, la học trò khóc là hư, vì nghe Bố nói vậy",
+    "why_line": "Khóc đâu có hư con. Nhớ mẹ thì buồn, khóc chút cũng được.",
+    "pushback_line": "Mà Bố nói khóc là xấu mà!",
+    "answer_line": "Buồn thì khóc, rồi cô ôm, rồi hết buồn.",
+    "adult_caused": true,
+    "adult_owns_line": "Ờ… Bố nói vậy là sai. Khóc hông xấu.",
+    "mia_uses_line": "Bạn Bố nhớ mẹ hả? Cô ôm nè. Chiều mẹ đón.",
+    "parent_takeaway": "Trẻ chơi đóng vai sẽ lặp lại đúng câu người lớn nói; \"khóc là xấu\" dạy con giấu buồn, hãy cho con khóc rồi ôm con"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 34,
+      "cast": {
+        "mia": {
+          "x": 760,
+          "face": -1,
+          "hold": "book",
+          "pose": "hold",
+          "eyes": "smug",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 470,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "smile"
+        },
+        "noc": {
+          "x": 220,
+          "face": 1,
+          "sit": true
+        },
+        "me": {
+          "x": 1300,
+          "face": -1,
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Cả lớp ngồi ngay! Cô Mía vô lớp rồi!",
+          "Class, sit up straight! Teacher Mía is here!"
+        ],
+        [
+          2.4,
+          "mia",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          2.4,
+          "sfx",
+          "ding"
+        ],
+        [
+          2.8,
+          "bo",
+          "set",
+          {
+            "pose": "armsup",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          2.9,
+          "bo",
+          "say",
+          "Dạ! Con chào cô Mía!",
+          "Good morning, Teacher Mía!"
+        ],
+        [
+          4.8,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          4.9,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          5.0,
+          "noc",
+          "run",
+          380,
+          0.4
+        ],
+        [
+          5.4,
+          "noc",
+          "run",
+          170,
+          0.4
+        ],
+        [
+          5.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          5.9,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          6.0,
+          "mia",
+          "say",
+          "Bạn Nóc! Hông chạy lung tung trong lớp!",
+          "Nóc! No running around in class!"
+        ],
+        [
+          8.4,
+          "noc",
+          "set",
+          {
+            "sit": true
+          }
+        ],
+        [
+          8.4,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          8.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          9.0,
+          "mia",
+          "set",
+          {
+            "pose": "hold",
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          9.1,
+          "mia",
+          "say",
+          "Giờ học hát. Bạn Bố hát trước!",
+          "Singing time. Bố goes first!"
+        ],
+        [
+          11.4,
+          "bo",
+          "set",
+          {
+            "pose": "armsup",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          11.5,
+          "bo",
+          "say",
+          "Lá la là… la la!",
+          "La la la… la la!"
+        ],
+        [
+          13.0,
+          "bo",
+          "jump",
+          0.3
+        ],
+        [
+          13.1,
+          "sfx",
+          "jingle"
+        ],
+        [
+          13.6,
+          "mia",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          13.6,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          13.8,
+          "mia",
+          "say",
+          "Bạn Bố hát dở quá! Cô cho hai sao thôi!",
+          "You sing badly! Only two stars!"
+        ],
+        [
+          16.4,
+          "bo",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "open",
+            "mood": "sad"
+          }
+        ],
+        [
+          16.5,
+          "bo",
+          "say",
+          "Cô ơi… con nhớ mẹ. Con muốn khóc…",
+          "Teacher… I miss my mom. I want to cry…"
+        ],
+        [
+          19.2,
+          "bo",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          19.2,
+          "sfx",
+          "sad"
+        ],
+        [
+          19.6,
+          "mia",
+          "walk",
+          690,
+          0.4
+        ],
+        [
+          19.6,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          20.1,
+          "mia",
+          "say",
+          "Khóc là hư! Con trai khóc là xấu!",
+          "Crying is naughty! Boys who cry are bad!"
+        ],
+        [
+          22.6,
+          "camera",
+          "zoom",
+          "bo",
+          1.5,
+          1.6
+        ],
+        [
+          22.7,
+          "bo",
+          "set",
+          {
+            "mood": "flat",
+            "eyes": "shock"
+          }
+        ],
+        [
+          22.7,
+          "fx",
+          "mark",
+          "bo",
+          "?",
+          0.8
+        ],
+        [
+          23.0,
+          "me",
+          "say",
+          "Ủa… câu đó ở đâu ra vậy Mía?",
+          "Huh… where did you hear that, Mía?"
+        ],
+        [
+          25.4,
+          "mia",
+          "set",
+          {
+            "pose": "hold",
+            "mood": "smile"
+          }
+        ],
+        [
+          25.5,
+          "mia",
+          "say",
+          "Bố nói đó! Hồi Mía té, Bố nói vậy!",
+          "Daddy said it! When I fell, Daddy said that!"
+        ],
+        [
+          28.2,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "mood": "flat",
+            "eyes": "open"
+          }
+        ],
+        [
+          28.3,
+          "bo",
+          "say",
+          "À… ờ… Bố có nói vậy hả?",
+          "Uh… um… did I say that?"
+        ],
+        [
+          30.4,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          30.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          31.0,
+          "mia",
+          "laugh",
+          1.0
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 40,
+      "cast": {
+        "mia": {
+          "x": 690,
+          "face": -1,
+          "hold": "book",
+          "pose": "hold",
+          "eyes": "open",
+          "mood": "flat"
+        },
+        "bo": {
+          "x": 470,
+          "face": 1,
+          "eyes": "open",
+          "mood": "flat"
+        },
+        "me": {
+          "x": 1300,
+          "face": -1
+        },
+        "noc": {
+          "x": 200,
+          "face": 1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "me",
+          "enter",
+          910,
+          1.0
+        ],
+        [
+          1.0,
+          "me",
+          "face",
+          -1
+        ],
+        [
+          1.1,
+          "me",
+          "say",
+          "Khóc đâu có hư con. Nhớ mẹ thì buồn, khóc chút cũng được.",
+          "Crying isn't naughty. Missing Mom is sad, a little crying is okay."
+        ],
+        [
+          5.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          5.0,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          5.1,
+          "mia",
+          "say",
+          "Mà Bố nói khóc là xấu mà!",
+          "But Daddy said crying is bad!"
+        ],
+        [
+          7.4,
+          "bo",
+          "set",
+          {
+            "sweat": false
+          }
+        ],
+        [
+          7.5,
+          "bo",
+          "say",
+          "Ờ… Bố nói vậy là sai. Khóc hông xấu.",
+          "Yeah… I was wrong to say that. Crying isn't bad."
+        ],
+        [
+          10.6,
+          "me",
+          "say",
+          "Ở lớp con nhớ mẹ, con khóc, cô làm gì?",
+          "At school when you miss me and cry, what does your teacher do?"
+        ],
+        [
+          13.8,
+          "mia",
+          "set",
+          {
+            "pose": "hold",
+            "mood": "smile"
+          }
+        ],
+        [
+          13.9,
+          "mia",
+          "say",
+          "Cô ôm Mía! Cô nói chiều mẹ đón.",
+          "She hugs me! She says Mommy comes this afternoon."
+        ],
+        [
+          16.8,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          16.9,
+          "me",
+          "say",
+          "Đó. Buồn thì khóc, rồi cô ôm, rồi hết buồn.",
+          "See. When you're sad you cry, she hugs you, and the sad goes away."
+        ],
+        [
+          20.6,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          20.6,
+          "mia",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          20.7,
+          "mia",
+          "say",
+          "Học lại! Bạn Bố khóc lại đi!",
+          "Again! Bố, cry again!"
+        ],
+        [
+          22.8,
+          "bo",
+          "set",
+          {
+            "mood": "cry",
+            "eyes": "open"
+          }
+        ],
+        [
+          22.8,
+          "sfx",
+          "sad"
+        ],
+        [
+          23.0,
+          "bo",
+          "say",
+          "Huhu… cô ơi, con nhớ mẹ quá!",
+          "Boo-hoo… Teacher, I miss my mom so much!"
+        ],
+        [
+          25.6,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          26.1,
+          "mia",
+          "set",
+          {
+            "pose": "hug",
+            "hold": null
+          }
+        ],
+        [
+          26.2,
+          "mia",
+          "say",
+          "Bạn Bố nhớ mẹ hả? Cô ôm nè. Chiều mẹ đón.",
+          "You miss your mom? Here's a hug. Mom comes this afternoon."
+        ],
+        [
+          29.4,
+          "fx",
+          "hearts",
+          "mia",
+          1.8
+        ],
+        [
+          29.6,
+          "bo",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          29.8,
+          "bo",
+          "say",
+          "Hết buồn rồi! Mà… mẹ của Bố là Bà Nội mà?",
+          "All better! But… my mom is Grandma, right?"
+        ],
+        [
+          32.8,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "shock"
+          }
+        ],
+        [
+          32.8,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          0.8
+        ],
+        [
+          33.2,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          33.2,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          33.3,
+          "sfx",
+          "boing"
+        ],
+        [
+          33.8,
+          "me",
+          "laugh",
+          1.2
+        ],
+        [
+          33.8,
+          "mia",
+          "laugh",
+          1.2
+        ]
+      ]
+    }
+  ]
+}

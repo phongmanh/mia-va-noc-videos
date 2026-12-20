@@ -1,0 +1,656 @@
+{
+  "id": "bm29-om-noc-chat-qua",
+  "series": "bo-hay-me",
+  "title": "Ôm Nóc chặt quá!",
+  "tags": [
+    "gentle-touch",
+    "rough-hug",
+    "bite-risk"
+  ],
+  "story": {
+    "topic": "rough-with-pet",
+    "shape": "two-ways"
+  },
+  "caption": "Mía thương Nóc quá nên ôm chặt, xách lên, kéo tai… Nóc la \"ẳng\" một tiếng. Bố la lớn \"Thả ra! Hư!\": Nóc thoát liền, mà lát sau Mía lén ôm tiếp lúc Bố hông thấy. Mẹ chỉ \"tay nhẹ nhẹ, vuốt lưng\": Mía chịu tập, mà phải nhắc tới lần thứ ba. Bé nhà bạn chơi với chó mèo mạnh tay, nhà bạn làm sao? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #thucung",
+  "question": "Bé nhà bạn chơi với chó mèo mạnh tay, nhà bạn làm sao?",
+  "meaning": {
+    "worry": "Con ôm chặt, kéo tai chó; chó đau có thể cắn con",
+    "mia_does": "ôm Nóc thật chặt vì thương Nóc quá",
+    "bad_behavior": [
+      "ôm chặt"
+    ],
+    "why_line": "Nóc đau đó con. Nghe Nóc kêu \"ẳng\" hông?",
+    "pushback_line": "Mà Mía thương Nóc mà! Thương mới ôm!",
+    "answer_line": "Thương thì tay nhẹ nhẹ. Con vuốt lưng Nóc thử coi.",
+    "adult_caused": false,
+    "mia_uses_line": "Nhẹ nhẹ… vuốt lưng. Nóc thích hông?",
+    "parent_takeaway": "Trẻ 3 tuổi ôm mạnh vì thương; la cấm làm con lén làm tiếp, chỉ con cách chạm nhẹ thì chậm mà bền, và luôn có người lớn bên cạnh"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 32,
+      "cast": {
+        "mia": {
+          "x": 400,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 620,
+          "face": -1,
+          "sit": true
+        },
+        "bo": {
+          "x": 1300,
+          "face": -1
+        },
+        "me": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Nóc ơi! Mía thương Nóc nhất trên đời!",
+          "Nóc! I love you most in the whole world!"
+        ],
+        [
+          2.4,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          2.8,
+          "mia",
+          "set",
+          {
+            "pose": "hug",
+            "eyes": "closed"
+          }
+        ],
+        [
+          2.9,
+          "mia",
+          "say",
+          "Ôm chặt nè! Chặt chặt chặt!",
+          "Big squeeze! Tight, tight, tight!"
+        ],
+        [
+          4.9,
+          "noc",
+          "set",
+          {
+            "sit": false,
+            "mood": "sad"
+          }
+        ],
+        [
+          4.9,
+          "noc",
+          "shake",
+          0.6
+        ],
+        [
+          5.0,
+          "noc",
+          "say",
+          "Ẳng! Đau quá!",
+          "Yelp! That hurts!"
+        ],
+        [
+          6.6,
+          "bo",
+          "run",
+          880,
+          0.7
+        ],
+        [
+          6.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          7.3,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          7.4,
+          "bo",
+          "say",
+          "Thả ra! Hư! Bố nói bao nhiêu lần rồi!",
+          "Let go! Naughty! How many times have I told you!"
+        ],
+        [
+          9.8,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          9.9,
+          "noc",
+          "run",
+          1300,
+          0.6
+        ],
+        [
+          9.9,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          10.6,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          10.6,
+          "sfx",
+          "sad"
+        ],
+        [
+          10.8,
+          "mia",
+          "say",
+          "Huhu… Bố la Mía!",
+          "Waah… Daddy yelled at me!"
+        ],
+        [
+          13.0,
+          "bo",
+          "set",
+          {
+            "mood": "smile",
+            "eyes": "open"
+          }
+        ],
+        [
+          13.1,
+          "bo",
+          "say",
+          "Nóc chạy rồi đó. Hông được ôm chặt nữa nha.",
+          "See, Nóc ran off. No more tight hugs."
+        ],
+        [
+          16.2,
+          "bo",
+          "run",
+          1300,
+          1.0
+        ],
+        [
+          17.0,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          17.4,
+          "noc",
+          "enter",
+          640,
+          0.7
+        ],
+        [
+          18.2,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          18.4,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          18.5,
+          "mia",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          18.6,
+          "mia",
+          "say",
+          "Bố đi rồi… ôm lén chút xíu.",
+          "Daddy's gone… just a sneaky hug."
+        ],
+        [
+          21.0,
+          "mia",
+          "tiptoe",
+          410,
+          0.6
+        ],
+        [
+          21.8,
+          "mia",
+          "set",
+          {
+            "pose": "hug",
+            "eyes": "closed"
+          }
+        ],
+        [
+          22.0,
+          "noc",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          22.0,
+          "noc",
+          "shake",
+          0.6
+        ],
+        [
+          22.0,
+          "sfx",
+          "thud"
+        ],
+        [
+          22.2,
+          "noc",
+          "say",
+          "Ẳng!",
+          "Yelp!"
+        ],
+        [
+          23.6,
+          "me",
+          "enter",
+          880,
+          0.8
+        ],
+        [
+          24.6,
+          "me",
+          "set",
+          {
+            "eyes": "shock",
+            "brow": 0.6
+          }
+        ],
+        [
+          24.7,
+          "me",
+          "say",
+          "Ủa? Bố mới la mà sao còn ôm?",
+          "Huh? Daddy just told you off, and you're still squeezing?"
+        ],
+        [
+          27.4,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          27.5,
+          "mia",
+          "say",
+          "Tại Bố hông thấy mà…",
+          "Because Daddy can't see…"
+        ],
+        [
+          29.8,
+          "camera",
+          "zoom",
+          "me",
+          1.5,
+          1.6
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 44,
+      "cast": {
+        "mia": {
+          "x": 400,
+          "face": 1,
+          "eyes": "open",
+          "mood": "flat"
+        },
+        "noc": {
+          "x": 620,
+          "face": -1,
+          "sit": true,
+          "mood": "sad"
+        },
+        "me": {
+          "x": 850,
+          "face": -1,
+          "brow": 0
+        },
+        "bo": {
+          "x": -200,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "me",
+          "say",
+          "Nóc đau đó con. Nghe Nóc kêu \"ẳng\" hông?",
+          "Nóc was hurting. Did you hear him yelp?"
+        ],
+        [
+          3.0,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          3.1,
+          "mia",
+          "say",
+          "Mà Mía thương Nóc mà! Thương mới ôm!",
+          "But I love Nóc! I hug because I love him!"
+        ],
+        [
+          5.8,
+          "me",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          5.9,
+          "me",
+          "say",
+          "Thương thì tay nhẹ nhẹ. Con vuốt lưng Nóc thử coi.",
+          "Love means gentle hands. Try stroking his back."
+        ],
+        [
+          9.2,
+          "me",
+          "shake",
+          0.3
+        ],
+        [
+          9.6,
+          "me",
+          "point",
+          1.4
+        ],
+        [
+          10.0,
+          "noc",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          10.0,
+          "fx",
+          "hearts",
+          "noc",
+          1.4
+        ],
+        [
+          11.4,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "smile"
+          }
+        ],
+        [
+          11.5,
+          "mia",
+          "say",
+          "Nhẹ nhẹ… vuốt lưng. Nóc thích hông?",
+          "Gentle, gentle… stroke his back. Do you like it?"
+        ],
+        [
+          13.6,
+          "mia",
+          "point",
+          1.4
+        ],
+        [
+          14.0,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          14.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          14.2,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          14.5,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          14.5,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          15.8,
+          "mia",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          16.0,
+          "me",
+          "say",
+          "Ê ê! Tay nhẹ nhẹ, nhớ hông?",
+          "Hey, hey! Gentle hands, remember?"
+        ],
+        [
+          18.2,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          18.3,
+          "mia",
+          "say",
+          "Dạ… nhẹ nhẹ.",
+          "Okay… gentle."
+        ],
+        [
+          20.0,
+          "bo",
+          "walk",
+          175,
+          1.0
+        ],
+        [
+          20.9,
+          "bo",
+          "say",
+          "Sao rồi? Mía chịu nghe chưa?",
+          "So? Is she listening yet?"
+        ],
+        [
+          23.2,
+          "me",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          23.3,
+          "me",
+          "say",
+          "Chịu tập rồi. Mà em nhắc hai lần rồi đó.",
+          "She's practising. But I've reminded her twice already."
+        ],
+        [
+          26.6,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          26.7,
+          "bo",
+          "say",
+          "Anh la một tiếng là Nóc thoát liền.",
+          "One shout from me and Nóc was free."
+        ],
+        [
+          29.4,
+          "me",
+          "set",
+          {
+            "sweat": false,
+            "brow": 0.6
+          }
+        ],
+        [
+          29.5,
+          "me",
+          "say",
+          "Thoát liền, mà anh quay đi là con ôm lén.",
+          "Free at once, and the moment you turned away she hugged him in secret."
+        ],
+        [
+          33.0,
+          "bo",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          33.1,
+          "bo",
+          "say",
+          "Ờ… còn em nhắc tới tối luôn.",
+          "Yeah… and you'll be reminding her till tonight."
+        ],
+        [
+          35.8,
+          "mia",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          35.8,
+          "noc",
+          "shake",
+          0.4
+        ],
+        [
+          36.0,
+          "me",
+          "say",
+          "Mía… nhẹ nhẹ!",
+          "Mía… gentle!"
+        ],
+        [
+          37.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          37.7,
+          "mia",
+          "say",
+          "Lần thứ ba rồi Mẹ!",
+          "That's the third time, Mommy!"
+        ],
+        [
+          39.8,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          39.8,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          39.9,
+          "sfx",
+          "boing"
+        ]
+      ]
+    }
+  ]
+}
