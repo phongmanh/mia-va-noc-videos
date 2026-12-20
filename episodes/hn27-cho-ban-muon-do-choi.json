@@ -60,16 +60,6 @@
     {
      "item": "teddy",
      "x": 305
-    },
-    {
-     "item": "ball",
-     "x": 520,
-     "hidden": true
-    },
-    {
-     "item": "book",
-     "x": 800,
-     "hidden": true
     }
    ],
    "events": [
@@ -353,6 +343,15 @@
     ],
     [
      36.5,
+     "me",
+     "set",
+     {
+      "hold": "ball",
+      "pose": "hold"
+     }
+    ],
+    [
+     36.5,
      "mia",
      "set",
      {
@@ -360,12 +359,6 @@
       "pose": "hold",
       "mood": "flat"
      }
-    ],
-    [
-     36.5,
-     "toys",
-     "mess",
-     1
     ],
     [
      36.5,
@@ -477,9 +470,12 @@
     ],
     [
      61.2,
-     "toys",
-     "tidy",
-     1
+     "me",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
     ],
     [
      61.2,
@@ -513,8 +509,8 @@
      "mia",
      "set",
      {
-      "hold": null,
-      "pose": "stand"
+      "hold": "book",
+      "pose": "hold"
      }
     ],
     [
@@ -527,12 +523,6 @@
       "eyes": "happy",
       "mood": "grin"
      }
-    ],
-    [
-     65.8,
-     "toys",
-     "mess",
-     2
     ],
     [
      65.8,
@@ -684,6 +674,15 @@
       "pose": "hold",
       "eyes": "happy",
       "mood": "grin"
+     }
+    ],
+    [
+     76.5,
+     "bo",
+     "set",
+     {
+      "hold": "book",
+      "pose": "hold"
      }
     ],
     [
