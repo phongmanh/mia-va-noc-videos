@@ -384,6 +384,11 @@
       "slot": "2026-12-23T18:00:00+07:00",
       "file": "bm26-cho-con-phu-nau-an.json",
       "video_id": "3164619263747153"
+    },
+    {
+      "slot": "2026-12-24T07:00:00+07:00",
+      "file": "hn26-lac-thi-dung-yen.json",
+      "video_id": "3723566117798457"
     }
   ]
 }
