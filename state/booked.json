@@ -389,6 +389,16 @@
       "slot": "2026-12-24T07:00:00+07:00",
       "file": "hn26-lac-thi-dung-yen.json",
       "video_id": "3723566117798457"
+    },
+    {
+      "slot": "2026-12-24T12:00:00+07:00",
+      "file": "fn28-mia-tron-tim.json",
+      "video_id": "1391915409577687"
+    },
+    {
+      "slot": "2026-12-24T18:00:00+07:00",
+      "file": "bm27-dung-choi-voi-tin.json",
+      "video_id": "1153023577728362"
     }
   ]
 }
