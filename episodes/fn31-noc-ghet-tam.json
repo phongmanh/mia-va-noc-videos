@@ -1,0 +1,667 @@
+{
+  "id": "fn31-noc-ghet-tam",
+  "series": "funny",
+  "title": "Nóc ghét tắm",
+  "tags": [
+    "dog-bath",
+    "empathy",
+    "bath-time"
+  ],
+  "story": {
+    "topic": "dog-hates-bath",
+    "shape": "child-helps-scared-pet"
+  },
+  "caption": "Nghe chữ \"tắm\" là Nóc biến mất 😂 Bố rượt hông được, Mía lại hiểu Nóc nhất: \"Nóc sợ nước như Mía sợ gội đầu!\". Mía làm y chang Mẹ gội đầu cho Mía: nhẹ nhẹ, hát, nhắm mắt. Kết quả: Nóc thơm, Bố ướt. Bé nhà bạn sợ gội đầu hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #thucung",
+  "question": "Bé nhà bạn sợ gội đầu hông?",
+  "meaning": {
+    "worry": "Con sợ tắm gội; thú cưng cũng sợ tắm",
+    "mia_does": "bênh Nóc hông chịu tắm vì Mía cũng sợ gội đầu",
+    "why_line": "Hông tắm là Nóc ngứa, gãi hoài đó con.",
+    "pushback_line": "Mà Nóc sợ nước! Như Mía sợ gội đầu!",
+    "answer_line": "Vậy mình làm nhẹ nhẹ, hát cho Nóc nghe, như Mẹ gội cho con.",
+    "adult_caused": false,
+    "mia_uses_line": "Nóc ơi, nhắm mắt nè! Mía hát cho nghe!",
+    "parent_takeaway": "Khi con được \"làm người lớn\" giúp thú cưng vượt sợ, con cũng bớt sợ chuyện của mình (gội đầu, tắm)"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 34,
+      "cast": {
+        "bo": {
+          "x": 720,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "mia": {
+          "x": 440,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "smile"
+        },
+        "noc": {
+          "x": 200,
+          "face": 1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "noc",
+          1.6,
+          1.8
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bố ơi! Nóc hôi rồi nè!",
+          "Daddy! Nóc smells!"
+        ],
+        [
+          2.0,
+          "bo",
+          "say",
+          "Nóc ơi! Đi tắm nè!",
+          "Nóc! Bath time!"
+        ],
+        [
+          3.6,
+          "noc",
+          "set",
+          {
+            "sit": false,
+            "eyes": "shock"
+          }
+        ],
+        [
+          3.6,
+          "fx",
+          "mark",
+          "noc",
+          "!",
+          0.6
+        ],
+        [
+          3.6,
+          "sfx",
+          "boing"
+        ],
+        [
+          4.0,
+          "noc",
+          "run",
+          -200,
+          0.5
+        ],
+        [
+          4.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          4.6,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          5.8,
+          "bo",
+          "set",
+          {
+            "eyes": "smug"
+          }
+        ],
+        [
+          5.9,
+          "bo",
+          "say",
+          "Chạy đâu cho thoát! Bố chạy nhanh lắm!",
+          "You can't escape! I'm super fast!"
+        ],
+        [
+          8.2,
+          "bo",
+          "run",
+          -200,
+          0.9
+        ],
+        [
+          8.2,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          9.4,
+          "noc",
+          "enter",
+          900,
+          0.7
+        ],
+        [
+          9.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          10.2,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          10.3,
+          "sfx",
+          "pop"
+        ],
+        [
+          10.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          10.8,
+          "bo",
+          "enter",
+          660,
+          1.0
+        ],
+        [
+          11.0,
+          "sfx",
+          "thud"
+        ],
+        [
+          11.8,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          12.0,
+          "bo",
+          "say",
+          "Ủa? Nó vòng ra sau Bố hồi nào?",
+          "Huh? When did he get behind me?"
+        ],
+        [
+          14.4,
+          "noc",
+          "run",
+          1300,
+          0.5
+        ],
+        [
+          14.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          15.0,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          15.1,
+          "mia",
+          "say",
+          "Bố đừng rượt! Nóc sợ đó!",
+          "Don't chase him, Daddy! He's scared!"
+        ],
+        [
+          17.4,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          17.5,
+          "bo",
+          "say",
+          "Hông tắm là Nóc ngứa, gãi hoài đó con.",
+          "If he doesn't bathe, he gets itchy and scratches all day."
+        ],
+        [
+          19.0,
+          "noc",
+          "enter",
+          920,
+          0.5
+        ],
+        [
+          19.0,
+          "fx",
+          "mark",
+          "noc",
+          "?",
+          0.6
+        ],
+        [
+          19.8,
+          "noc",
+          "run",
+          1300,
+          0.4
+        ],
+        [
+          19.8,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          20.6,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          20.8,
+          "mia",
+          "say",
+          "Mà Nóc sợ nước! Như Mía sợ gội đầu!",
+          "But he's scared of water! Like I'm scared of hair washing!"
+        ],
+        [
+          23.8,
+          "bo",
+          "set",
+          {
+            "sweat": false,
+            "mood": "smile"
+          }
+        ],
+        [
+          23.9,
+          "bo",
+          "say",
+          "Vậy mình làm nhẹ nhẹ, hát cho Nóc nghe, như Mẹ gội cho con.",
+          "Then let's be gentle and sing to him, like Mommy does for you."
+        ],
+        [
+          25.6,
+          "bo",
+          "set",
+          {
+            "pose": "shrug"
+          }
+        ],
+        [
+          26.8,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          27.8,
+          "mia",
+          "set",
+          {
+            "pose": "raise",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          27.8,
+          "sfx",
+          "ting"
+        ],
+        [
+          28.0,
+          "mia",
+          "say",
+          "Để Mía! Mía biết Nóc trốn đâu!",
+          "Let me! I know where he hides!"
+        ],
+        [
+          30.4,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          30.4,
+          "mia",
+          "tiptoe",
+          1300,
+          1.4
+        ]
+      ]
+    },
+    {
+      "set": "bathroom",
+      "night": false,
+      "length": 26,
+      "cast": {
+        "mia": {
+          "x": 400,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "smile"
+        },
+        "noc": {
+          "x": 670,
+          "face": -1,
+          "eyes": "open",
+          "mood": "sad"
+        },
+        "bo": {
+          "x": 1300,
+          "face": -1,
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "say",
+          "Nóc ơi, nhắm mắt nè! Mía hát cho nghe!",
+          "Nóc, close your eyes! I'll sing for you!"
+        ],
+        [
+          2.6,
+          "noc",
+          "set",
+          {
+            "eyes": "closed"
+          }
+        ],
+        [
+          2.8,
+          "mia",
+          "say",
+          "Lá la… nước ấm ấm… hông vô mắt đâu…",
+          "La la… warm water… it won't get in your eyes…"
+        ],
+        [
+          5.6,
+          "fx",
+          "bubbles",
+          "noc",
+          3.0
+        ],
+        [
+          5.6,
+          "sfx",
+          "pop"
+        ],
+        [
+          6.4,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          7.0,
+          "noc",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          7.2,
+          "bo",
+          "say",
+          "Ủa? Nóc đứng yên luôn hả?",
+          "Huh? He's standing still?"
+        ],
+        [
+          9.4,
+          "mia",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          9.5,
+          "mia",
+          "say",
+          "Tại Mía làm y chang Mẹ gội cho Mía!",
+          "Because I do it just like Mommy washes my hair!"
+        ],
+        [
+          12.6,
+          "fx",
+          "sparkle",
+          "noc",
+          1.4
+        ],
+        [
+          13.0,
+          "noc",
+          "set",
+          {
+            "eyes": "open"
+          }
+        ],
+        [
+          13.2,
+          "noc",
+          "shake",
+          1.2
+        ],
+        [
+          13.2,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          13.3,
+          "fx",
+          "bubbles",
+          "mia",
+          1.4
+        ],
+        [
+          14.6,
+          "mia",
+          "set",
+          {
+            "eyes": "closed",
+            "mood": "grin"
+          }
+        ],
+        [
+          14.7,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          16.2,
+          "mia",
+          "say",
+          "Nóc lắc nước! Ướt Mía hết trơn!",
+          "Nóc's shaking! I'm all wet!"
+        ],
+        [
+          18.6,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          18.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          19.2,
+          "mia",
+          "set",
+          {
+            "eyes": "happy"
+          }
+        ],
+        [
+          19.3,
+          "mia",
+          "say",
+          "Nóc thơm rồi! Đi khoe Bố!",
+          "Nóc smells nice! Let's show Daddy!"
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 16,
+      "cast": {
+        "bo": {
+          "x": 740,
+          "face": -1,
+          "eyes": "open",
+          "mood": "smile"
+        },
+        "mia": {
+          "x": 1300,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1,
+          "mood": "smile"
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "noc",
+          "run",
+          515,
+          0.7
+        ],
+        [
+          0.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          0.4,
+          "mia",
+          "run",
+          200,
+          1.0
+        ],
+        [
+          0.9,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          1.0,
+          "noc",
+          "shake",
+          1.0
+        ],
+        [
+          1.0,
+          "fx",
+          "bubbles",
+          "bo",
+          1.6
+        ],
+        [
+          1.0,
+          "sfx",
+          "pop"
+        ],
+        [
+          1.6,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat",
+            "sweat": true
+          }
+        ],
+        [
+          1.6,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.8
+        ],
+        [
+          2.2,
+          "bo",
+          "say",
+          "Ê ê! Lắc chỗ khác đi Nóc!",
+          "Hey! Shake somewhere else, Nóc!"
+        ],
+        [
+          4.4,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          5.8,
+          "bo",
+          "say",
+          "Nóc thơm… mà Bố ướt nhẹp.",
+          "Nóc smells nice… and I'm soaked."
+        ],
+        [
+          8.4,
+          "mia",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          8.5,
+          "mia",
+          "say",
+          "Giờ tới Bố tắm! Mía hát cho Bố nghe nha!",
+          "Now it's your bath! I'll sing for you too!"
+        ],
+        [
+          11.4,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          11.4,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          11.5,
+          "sfx",
+          "boing"
+        ]
+      ]
+    }
+  ]
+}

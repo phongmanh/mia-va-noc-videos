@@ -1,0 +1,559 @@
+{
+  "id": "hn30-rot-dat-thi-bo",
+  "series": "hoc-ngoan",
+  "title": "Rớt đất thì bỏ",
+  "tags": [
+    "dropped-food",
+    "hygiene",
+    "five-second-rule"
+  ],
+  "story": {
+    "topic": "dropped-food-five-second-rule",
+    "shape": "habit-lesson"
+  },
+  "lesson": "Food that falls on the ground gets dirty right away; there is no safe five seconds. Throw it away and take a clean one.",
+  "caption": "Kẹo rớt xuống sân, Bố hô \"chưa tới năm giây, ăn được!\", Mía thổi phù phù cho \"sạch\"… Thật ra đồ ăn chạm đất là dính vi trùng liền, hông đợi năm giây đâu. Nhà bạn có \"luật năm giây\" hông? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #suckhoe",
+  "question": "Nhà bạn có \"luật năm giây\" hông?",
+  "meaning": {
+    "worry": "Con lượm đồ ăn rớt dưới đất bỏ vô miệng",
+    "mia_does": "muốn lượm kẹo rớt ăn tiếp vì tiếc, và Bố nói chưa tới năm giây",
+    "why_line": "Rớt đất là dính dơ liền, hông đợi năm giây.",
+    "pushback_line": "Mà Mía thổi rồi! Phù phù! Sạch rồi!",
+    "answer_line": "Thổi bay bụi, mà vi trùng nhỏ xíu, thổi hông bay.",
+    "adult_caused": true,
+    "adult_owns_line": "Ờ… năm giây là Bố bịa đó.",
+    "mia_uses_line": "Hông được Bố! Rớt đất là bỏ, lấy cái mới!",
+    "parent_takeaway": "\"Luật năm giây\" là chuyện bịa: đồ ăn chạm đất dính vi trùng ngay; người lớn nói đùa thì con làm thiệt"
+  },
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 42,
+      "toys": [
+        {
+          "item": "candy",
+          "x": 560,
+          "hidden": true
+        }
+      ],
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "hold": "candy",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 690,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "smile"
+        },
+        "noc": {
+          "x": 190,
+          "face": 1
+        },
+        "me": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Kẹo dâu nè! Mía nhảy ăn mừng!",
+          "Strawberry candy! Happy dance!"
+        ],
+        [
+          2.2,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          2.3,
+          "sfx",
+          "boing"
+        ],
+        [
+          2.7,
+          "mia",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand",
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          2.7,
+          "toys",
+          "mess",
+          0
+        ],
+        [
+          3.0,
+          "mia",
+          "say",
+          "Ui! Kẹo rớt rồi!",
+          "Oh no! My candy fell!"
+        ],
+        [
+          4.8,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          4.8,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.6
+        ],
+        [
+          5.0,
+          "bo",
+          "say",
+          "Lượm lẹ! Chưa tới năm giây, ăn được!",
+          "Quick, grab it! Under five seconds, it's fine!"
+        ],
+        [
+          7.6,
+          "mia",
+          "walk",
+          465,
+          0.4
+        ],
+        [
+          8.0,
+          "mia",
+          "point",
+          1.2
+        ],
+        [
+          8.2,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          8.3,
+          "mia",
+          "say",
+          "Một… hai… Mía lượm nè!",
+          "One… two… got it!"
+        ],
+        [
+          9.8,
+          "me",
+          "run",
+          910,
+          0.6
+        ],
+        [
+          9.8,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          10.4,
+          "me",
+          "say",
+          "Khoan Mía! Rớt đất là dính dơ liền, hông đợi năm giây.",
+          "Wait, Mía! It gets dirty right away, it doesn't wait five seconds."
+        ],
+        [
+          14.2,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          14.2,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          14.3,
+          "mia",
+          "say",
+          "Mà Mía thổi rồi! Phù phù! Sạch rồi!",
+          "But I blew on it! Phew phew! It's clean!"
+        ],
+        [
+          16.8,
+          "fx",
+          "bubbles",
+          "mia",
+          1.2
+        ],
+        [
+          16.8,
+          "sfx",
+          "pop"
+        ],
+        [
+          17.6,
+          "me",
+          "say",
+          "Thổi bay bụi, mà vi trùng nhỏ xíu, thổi hông bay.",
+          "Blowing moves dust, but germs are tiny. They don't blow away."
+        ],
+        [
+          21.2,
+          "noc",
+          "run",
+          330,
+          0.4
+        ],
+        [
+          21.5,
+          "noc",
+          "shake",
+          0.5
+        ],
+        [
+          21.8,
+          "me",
+          "point",
+          1.4
+        ],
+        [
+          22.0,
+          "me",
+          "say",
+          "Coi nè. Sáng nay Nóc đi tè chỗ đó đó.",
+          "Look. Nóc peed right there this morning."
+        ],
+        [
+          24.8,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          24.8,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          24.8,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          25.0,
+          "mia",
+          "say",
+          "Ẹ! Kẹo dính tè Nóc hả?",
+          "Eww! Candy with Nóc's pee?"
+        ],
+        [
+          27.2,
+          "bo",
+          "laugh",
+          1.0
+        ],
+        [
+          28.4,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "mood": "flat",
+            "eyes": "open"
+          }
+        ],
+        [
+          28.5,
+          "bo",
+          "say",
+          "Ờ… năm giây là Bố bịa đó.",
+          "Um… I made up the five seconds."
+        ],
+        [
+          30.8,
+          "me",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          30.9,
+          "me",
+          "say",
+          "Rớt đất thì bỏ. Mẹ lấy cái mới cho.",
+          "If it falls, throw it out. I'll get you a new one."
+        ],
+        [
+          33.8,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          33.8,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          33.9,
+          "sfx",
+          "ting"
+        ],
+        [
+          34.0,
+          "fx",
+          "tip",
+          "Đồ ăn rớt đất:",
+          "bỏ đi, lấy cái mới",
+          4.5
+        ],
+        [
+          34.2,
+          "mia",
+          "say",
+          "Cái mới! Cái mới! Hông có tè Nóc!",
+          "A new one! A new one! No Nóc pee!"
+        ],
+        [
+          37.0,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          37.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          37.2,
+          "bo",
+          "laugh",
+          1.0
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": true,
+      "length": 24,
+      "cast": {
+        "bo": {
+          "x": 720,
+          "face": -1,
+          "hold": "candy",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "mia": {
+          "x": 460,
+          "face": 1,
+          "eyes": "open",
+          "mood": "smile"
+        },
+        "noc": {
+          "x": 200,
+          "face": 1,
+          "sit": true
+        }
+      },
+      "toys": [
+        {
+          "item": "candy",
+          "x": 640,
+          "hidden": true
+        }
+      ],
+      "events": [
+        [
+          0.0,
+          "bo",
+          "say",
+          "Kẹo cuối cùng… của Bố!",
+          "The last candy… mine!"
+        ],
+        [
+          2.0,
+          "bo",
+          "jump",
+          0.3
+        ],
+        [
+          2.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          2.4,
+          "bo",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand",
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          2.4,
+          "toys",
+          "mess",
+          0
+        ],
+        [
+          2.7,
+          "bo",
+          "say",
+          "Ối! Rớt! … Năm giây…",
+          "Oops! Dropped it! … Five seconds…"
+        ],
+        [
+          4.8,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          4.8,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.6
+        ],
+        [
+          5.0,
+          "mia",
+          "say",
+          "Hông được Bố! Rớt đất là bỏ, lấy cái mới!",
+          "No, Daddy! If it falls, throw it out and get a new one!"
+        ],
+        [
+          8.2,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          8.3,
+          "bo",
+          "say",
+          "Mà… hết kẹo rồi con ơi.",
+          "But… there's no more candy, sweetie."
+        ],
+        [
+          10.6,
+          "mia",
+          "set",
+          {
+            "pose": "hug",
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          10.7,
+          "mia",
+          "say",
+          "Hông sao! Bố ôm Mía nè, ngọt hơn kẹo!",
+          "That's okay! Hug me, it's sweeter than candy!"
+        ],
+        [
+          12.8,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          12.8,
+          "noc",
+          "run",
+          350,
+          0.4
+        ],
+        [
+          13.2,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          13.3,
+          "sfx",
+          "pop"
+        ],
+        [
+          13.6,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          13.6,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          15.2,
+          "fx",
+          "hearts",
+          "mia",
+          1.6
+        ]
+      ]
+    }
+  ]
+}

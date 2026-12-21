@@ -1,0 +1,680 @@
+{
+  "id": "bm30-len-di-hay-noi-bai",
+  "series": "bo-hay-me",
+  "title": "Lén đi hay nói bai bai?",
+  "tags": [
+    "separation",
+    "goodbye",
+    "grandma-babysits"
+  ],
+  "story": {
+    "topic": "sneak-away-vs-say-goodbye",
+    "shape": "two-ways"
+  },
+  "caption": "Sáng đi làm, Bà Ngoại qua giữ Mía. Bố chọn lén đi lúc Mía mải coi Nóc: hông nghe khóc lúc đi… mà sau đó Mía khóc nửa tiếng, sáng hôm sau ôm chân Bố hông buông. Mẹ chọn ôm, nói bai bai, hứa giờ về: Mía khóc chút xíu, còn Mẹ trễ làm mười lăm phút. Nhà bạn lén đi hay nói bai bai? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
+  "question": "Nhà bạn lén đi hay nói bai bai?",
+  "meaning": {
+    "worry": "Con khóc mỗi sáng ba mẹ đi làm",
+    "mia_does": "khóc và ôm chân ba mẹ vì sợ ba mẹ đi mất",
+    "why_line": "Bố lén đi, con hông biết Bố đi đâu, nên con sợ.",
+    "pushback_line": "Mà Mẹ nói bai bai là Mía khóc!",
+    "answer_line": "Khóc chút rồi thôi. Mà con biết chắc chiều Mẹ về.",
+    "adult_caused": true,
+    "adult_owns_line": "Ờ… tại Bố lén đi, con mới sợ.",
+    "mia_uses_line": "Chiều Mẹ về nha! Bai bai Mẹ!",
+    "parent_takeaway": "Lén đi tránh được tiếng khóc lúc đó nhưng làm con sợ bị bỏ; chào tạm biệt ngắn, hứa giờ về và giữ lời thì con khóc ít dần"
+  },
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 34,
+      "cast": {
+        "ba": {
+          "x": 200,
+          "face": 1
+        },
+        "mia": {
+          "x": 440,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 680,
+          "face": -1,
+          "hold": "phone",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 900,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          2.0
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bố ơi! Bố ở nhà chơi với Mía đi!",
+          "Daddy! Stay home and play with me!"
+        ],
+        [
+          2.4,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          2.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          2.8,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          2.8,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          2.9,
+          "bo",
+          "say",
+          "Má ơi, con lén đi nha. Mía khóc là con trễ.",
+          "Mom, I'll sneak off. If she cries, I'll be late."
+        ],
+        [
+          6.0,
+          "ba",
+          "say",
+          "Mía ơi! Coi Nóc nhảy kìa!",
+          "Mía! Look, Nóc is jumping!"
+        ],
+        [
+          7.8,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          7.9,
+          "sfx",
+          "boing"
+        ],
+        [
+          8.5,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          8.6,
+          "sfx",
+          "pop"
+        ],
+        [
+          7.8,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          8.0,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          8.2,
+          "bo",
+          "tiptoe",
+          1300,
+          1.6
+        ],
+        [
+          10.0,
+          "mia",
+          "say",
+          "Nóc giỏi quá! Bố coi nè… Bố?",
+          "Good boy, Nóc! Daddy, look… Daddy?"
+        ],
+        [
+          12.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          12.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          12.8,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          12.8,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          0.8
+        ],
+        [
+          13.2,
+          "mia",
+          "run",
+          680,
+          0.6
+        ],
+        [
+          14.0,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          14.0,
+          "sfx",
+          "sad"
+        ],
+        [
+          14.2,
+          "mia",
+          "say",
+          "Bố đâu rồi? Bố ơi! Bố bỏ Mía!",
+          "Where's Daddy? Daddy! He left me!"
+        ],
+        [
+          17.2,
+          "ba",
+          "walk",
+          440,
+          0.8
+        ],
+        [
+          17.4,
+          "ba",
+          "say",
+          "Bố đi làm rồi con. Chiều Bố về.",
+          "Daddy went to work. He'll be back this afternoon."
+        ],
+        [
+          20.2,
+          "mia",
+          "shake",
+          0.8
+        ],
+        [
+          20.3,
+          "mia",
+          "say",
+          "Hông! Bố hông nói! Bố bỏ Mía!",
+          "No! He didn't say! He left me!"
+        ],
+        [
+          23.0,
+          "noc",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          23.2,
+          "fx",
+          "title",
+          "Nửa tiếng sau…",
+          1.6
+        ],
+        [
+          25.0,
+          "ba",
+          "set",
+          {
+            "sweat": true,
+            "eyes": "sleepy"
+          }
+        ],
+        [
+          25.1,
+          "ba",
+          "say",
+          "Nín đi con… Bà dỗ nửa tiếng rồi đó.",
+          "Please stop, sweetie… I've been soothing you half an hour."
+        ],
+        [
+          28.4,
+          "mia",
+          "say",
+          "Huhu… Bố bỏ Mía…",
+          "Waah… Daddy left me…"
+        ],
+        [
+          30.6,
+          "noc",
+          "walk",
+          820,
+          0.5
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 40,
+      "cast": {
+        "ba": {
+          "x": 200,
+          "face": 1
+        },
+        "mia": {
+          "x": 440,
+          "face": 1,
+          "eyes": "open",
+          "mood": "sad"
+        },
+        "me": {
+          "x": 680,
+          "face": -1
+        },
+        "noc": {
+          "x": 900,
+          "face": -1,
+          "sit": true
+        },
+        "bo": {
+          "x": 1300,
+          "face": -1,
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Sáng hôm sau",
+          1.6
+        ],
+        [
+          1.8,
+          "bo",
+          "say",
+          "Mía ôm chân anh hông buông. Em đi trước đi.",
+          "She wouldn't let go of my leg. You go first."
+        ],
+        [
+          4.8,
+          "mia",
+          "set",
+          {
+            "pose": "hug",
+            "mood": "cry"
+          }
+        ],
+        [
+          4.9,
+          "mia",
+          "say",
+          "Mẹ đừng đi! Mẹ lén đi hông?",
+          "Don't go, Mommy! Are you sneaking off?"
+        ],
+        [
+          7.4,
+          "me",
+          "set",
+          {
+            "pose": "hug",
+            "mood": "smile"
+          }
+        ],
+        [
+          7.5,
+          "me",
+          "say",
+          "Mẹ hông lén. Mẹ ôm con, nói bai bai rồi mới đi.",
+          "I won't sneak. I'll hug you and say bye bye first."
+        ],
+        [
+          11.0,
+          "me",
+          "say",
+          "Bố lén đi, con hông biết Bố đi đâu, nên con sợ.",
+          "Daddy sneaked off. You didn't know where he went, so you got scared."
+        ],
+        [
+          14.8,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          14.9,
+          "mia",
+          "say",
+          "Mà Mẹ nói bai bai là Mía khóc!",
+          "But if you say bye bye, I'll cry!"
+        ],
+        [
+          17.4,
+          "me",
+          "say",
+          "Khóc chút rồi thôi. Mà con biết chắc chiều Mẹ về.",
+          "Cry a little, that's okay. But you'll know for sure I'm back this afternoon."
+        ],
+        [
+          21.2,
+          "me",
+          "say",
+          "Chiều Mẹ về, mình dắt Nóc đi dạo.",
+          "This afternoon we'll walk Nóc together."
+        ],
+        [
+          23.8,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          23.8,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          23.9,
+          "sfx",
+          "boing"
+        ],
+        [
+          24.4,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "sad",
+            "eyes": "open"
+          }
+        ],
+        [
+          24.5,
+          "mia",
+          "say",
+          "Huhu… Chiều Mẹ về nha! Bai bai Mẹ!",
+          "Boo-hoo… Come back this afternoon! Bye bye, Mommy!"
+        ],
+        [
+          27.6,
+          "mia",
+          "wave",
+          1.6
+        ],
+        [
+          27.6,
+          "me",
+          "wave",
+          1.6
+        ],
+        [
+          28.6,
+          "me",
+          "walk",
+          1300,
+          1.6
+        ],
+        [
+          29.0,
+          "ba",
+          "wave",
+          1.0
+        ],
+        [
+          29.4,
+          "ba",
+          "say",
+          "Lại đây, Bà với Mía tưới bông.",
+          "Come here, let's water the flowers together."
+        ],
+        [
+          32.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          32.0,
+          "mia",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          32.2,
+          "mia",
+          "say",
+          "Dạ… Mía hết khóc rồi.",
+          "Okay… I stopped crying."
+        ],
+        [
+          34.6,
+          "ba",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          34.6,
+          "fx",
+          "hearts",
+          "mia",
+          1.6
+        ],
+        [
+          35.0,
+          "ba",
+          "laugh",
+          1.2
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 26,
+      "cast": {
+        "bo": {
+          "x": 200,
+          "face": 1,
+          "eyes": "open",
+          "mood": "smile"
+        },
+        "mia": {
+          "x": 440,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "me": {
+          "x": 1300,
+          "face": -1
+        },
+        "noc": {
+          "x": 900,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "me",
+          "enter",
+          670,
+          1.0
+        ],
+        [
+          0.0,
+          "sfx",
+          "ding"
+        ],
+        [
+          0.6,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          0.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          1.2,
+          "mia",
+          "say",
+          "Mẹ về! Mẹ về đúng chiều!",
+          "Mommy's back! Right in the afternoon!"
+        ],
+        [
+          3.6,
+          "noc",
+          "shake",
+          0.4
+        ],
+        [
+          3.8,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          4.2,
+          "me",
+          "set",
+          {
+            "sweat": true,
+            "mood": "flat"
+          }
+        ],
+        [
+          4.3,
+          "me",
+          "say",
+          "Sáng nay em trễ làm mười lăm phút. Sếp nhìn em hoài.",
+          "I was fifteen minutes late this morning. My boss kept staring."
+        ],
+        [
+          8.2,
+          "bo",
+          "say",
+          "Con khóc có hai phút. Hôm qua anh lén, con khóc nửa tiếng.",
+          "She cried two minutes. Yesterday I sneaked off and she cried half an hour."
+        ],
+        [
+          12.6,
+          "bo",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          12.7,
+          "bo",
+          "say",
+          "Ờ… tại Bố lén đi, con mới sợ.",
+          "Yeah… she got scared because I sneaked off."
+        ],
+        [
+          15.4,
+          "me",
+          "set",
+          {
+            "sweat": false,
+            "mood": "smile"
+          }
+        ],
+        [
+          15.5,
+          "me",
+          "say",
+          "Mà mai em lại trễ mười lăm phút nữa.",
+          "But tomorrow I'll be fifteen minutes late again."
+        ],
+        [
+          18.4,
+          "mia",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          18.5,
+          "mia",
+          "say",
+          "Mai Bố nói bai bai nha! Hông lén!",
+          "Tomorrow you say bye bye, Daddy! No sneaking!"
+        ],
+        [
+          21.4,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          21.4,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          21.6,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          21.7,
+          "sfx",
+          "boing"
+        ]
+      ]
+    }
+  ]
+}
