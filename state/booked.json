@@ -404,6 +404,16 @@
       "slot": "2026-12-25T07:00:00+07:00",
       "file": "hn27-cho-ban-muon-do-choi.json",
       "video_id": "1715648976570344"
+    },
+    {
+      "slot": "2026-12-25T12:00:00+07:00",
+      "file": "fn29-mia-la-cai-cay.json",
+      "video_id": "1828487171741670"
+    },
+    {
+      "slot": "2026-12-25T18:00:00+07:00",
+      "file": "bm28-bo-dang-noi-dien-thoai.json",
+      "video_id": "1787493826052976"
     }
   ]
 }
