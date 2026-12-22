@@ -399,6 +399,11 @@
       "slot": "2026-12-24T18:00:00+07:00",
       "file": "bm27-dung-choi-voi-tin.json",
       "video_id": "1153023577728362"
+    },
+    {
+      "slot": "2026-12-25T07:00:00+07:00",
+      "file": "hn27-cho-ban-muon-do-choi.json",
+      "video_id": "1715648976570344"
     }
   ]
 }
