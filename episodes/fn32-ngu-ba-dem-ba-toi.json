@@ -1,0 +1,643 @@
+{
+  "id": "fn32-ngu-ba-dem-ba-toi",
+  "series": "funny",
+  "title": "Ngủ ba đêm là Bà tới",
+  "tags": [
+    "time-words",
+    "waiting",
+    "grandma-visit"
+  ],
+  "story": {
+    "topic": "counting-days-by-naps",
+    "shape": "time-mixup"
+  },
+  "caption": "Mẹ nói \"ngủ ba đêm nữa Bà Ngoại lên\", Mía nghe xong chạy ra ghế… ngủ ba lần liền, mỗi lần ba giây 😂 Con nít 3 tuổi chưa hiểu \"ba ngày\", nhưng hiểu \"mỗi sáng thức dậy là một đêm\". Bé nhà bạn hỏi \"chừng nào tới\" bao nhiêu lần một ngày? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #baNgoai",
+  "question": "Bé nhà bạn hỏi \"chừng nào tới\" bao nhiêu lần một ngày?",
+  "meaning": {
+    "worry": "Con hỏi \"chừng nào\" hoài vì chưa hiểu ngày, đêm",
+    "mia_does": "ngủ ba giấc ngắn trên ghế để Bà mau tới, vì Mẹ nói ngủ ba đêm",
+    "why_line": "Ngủ trưa hông tính con. Phải ngủ đêm, lúc trời tối mới tính.",
+    "pushback_line": "Mà Mía nhắm mắt thiệt mà!",
+    "answer_line": "Mỗi sáng thức dậy, con hô một đêm rồi. Đủ ba lần là Bà tới.",
+    "adult_caused": false,
+    "mia_uses_line": "Một đêm rồi! Còn hai đêm!",
+    "parent_takeaway": "Trẻ 3 tuổi chưa hiểu \"ba ngày nữa\"; đếm bằng số lần thức dậy buổi sáng giúp con chờ đợi dễ hơn"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 42,
+      "cast": {
+        "me": {
+          "x": 230,
+          "face": 1,
+          "hold": "phone",
+          "pose": "hold"
+        },
+        "mia": {
+          "x": 470,
+          "face": -1,
+          "eyes": "open",
+          "mood": "smile"
+        },
+        "noc": {
+          "x": 920,
+          "face": -1,
+          "sit": true
+        },
+        "bo": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.8
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Mẹ nói chuyện với Bà Ngoại hả? Bà lên chơi hả?",
+          "Are you talking to Grandma? Is she coming?"
+        ],
+        [
+          2.8,
+          "me",
+          "say",
+          "Ừ. Ngủ ba đêm nữa là Bà tới.",
+          "Yes. Three more nights of sleep and she'll be here."
+        ],
+        [
+          5.2,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          5.2,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.6
+        ],
+        [
+          5.2,
+          "sfx",
+          "ting"
+        ],
+        [
+          5.4,
+          "mia",
+          "say",
+          "Ba đêm! Mía ngủ liền!",
+          "Three nights! I'll sleep right now!"
+        ],
+        [
+          7.2,
+          "mia",
+          "run",
+          700,
+          0.5
+        ],
+        [
+          7.2,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          7.8,
+          "mia",
+          "sleep",
+          2.6
+        ],
+        [
+          10.6,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          10.6,
+          "sfx",
+          "boing"
+        ],
+        [
+          10.7,
+          "mia",
+          "say",
+          "Một!",
+          "One!"
+        ],
+        [
+          11.6,
+          "mia",
+          "sleep",
+          2.6
+        ],
+        [
+          14.4,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          14.4,
+          "sfx",
+          "boing"
+        ],
+        [
+          14.5,
+          "mia",
+          "say",
+          "Hai!",
+          "Two!"
+        ],
+        [
+          15.4,
+          "mia",
+          "sleep",
+          2.6
+        ],
+        [
+          18.2,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          18.2,
+          "sfx",
+          "tada"
+        ],
+        [
+          18.4,
+          "mia",
+          "say",
+          "Ba! Ba đêm rồi! Bà tới chưa?",
+          "Three! Three nights! Is Grandma here?"
+        ],
+        [
+          21.0,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          21.0,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          21.2,
+          "noc",
+          "say",
+          "Gâu! Có người ngoài cửa!",
+          "Woof! Someone's at the door!"
+        ],
+        [
+          22.8,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          22.8,
+          "mia",
+          "run",
+          660,
+          0.4
+        ],
+        [
+          23.4,
+          "bo",
+          "enter",
+          900,
+          0.8
+        ],
+        [
+          23.4,
+          "sfx",
+          "ding"
+        ],
+        [
+          23.4,
+          "noc",
+          "run",
+          1300,
+          0.4
+        ],
+        [
+          24.4,
+          "bo",
+          "say",
+          "Bố đi làm về rồi nè!",
+          "Daddy's home from work!"
+        ],
+        [
+          26.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          26.5,
+          "mia",
+          "say",
+          "Hông phải Bà! Mía ngủ ba đêm rồi mà!",
+          "It's not Grandma! I already slept three nights!"
+        ],
+        [
+          29.4,
+          "bo",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          29.4,
+          "fx",
+          "mark",
+          "bo",
+          "?",
+          0.8
+        ],
+        [
+          29.6,
+          "bo",
+          "say",
+          "Ba đêm? Mới bốn giờ chiều mà con?",
+          "Three nights? It's four in the afternoon!"
+        ],
+        [
+          32.0,
+          "me",
+          "laugh",
+          1.2
+        ],
+        [
+          33.4,
+          "me",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          33.5,
+          "me",
+          "say",
+          "Ngủ trưa hông tính con. Phải ngủ đêm, lúc trời tối mới tính.",
+          "Naps don't count. Only night sleep, when it's dark."
+        ],
+        [
+          37.2,
+          "mia",
+          "say",
+          "Mà Mía nhắm mắt thiệt mà!",
+          "But I really closed my eyes!"
+        ],
+        [
+          39.4,
+          "bo",
+          "laugh",
+          1.0
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 8,
+      "cast": {
+        "me": {
+          "x": 230,
+          "face": 1
+        },
+        "mia": {
+          "x": 660,
+          "face": -1,
+          "pose": "hips",
+          "mood": "flat"
+        },
+        "bo": {
+          "x": 900,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "bo",
+          "say",
+          "Mỗi sáng thức dậy, con hô một đêm rồi. Đủ ba lần là Bà tới.",
+          "Every morning when you wake up, shout 'one night!'. Three times and Grandma's here."
+        ],
+        [
+          4.4,
+          "mia",
+          "set",
+          {
+            "pose": "raise",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          4.4,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          4.5,
+          "sfx",
+          "ting"
+        ],
+        [
+          4.6,
+          "mia",
+          "say",
+          "Mía nhớ rồi! Hô thiệt to!",
+          "Got it! I'll shout really loud!"
+        ]
+      ]
+    },
+    {
+      "set": "bedroom",
+      "night": false,
+      "length": 12,
+      "cast": {
+        "mia": {
+          "x": 300,
+          "face": 1,
+          "inbed": true,
+          "eyes": "closed",
+          "mood": "smile"
+        },
+        "noc": {
+          "x": 860,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Sáng hôm sau",
+          1.4
+        ],
+        [
+          1.6,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          1.8,
+          "mia",
+          "say",
+          "Một đêm rồi! Còn hai đêm!",
+          "One night! Two more!"
+        ],
+        [
+          3.8,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          3.8,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          3.9,
+          "sfx",
+          "boing"
+        ],
+        [
+          5.0,
+          "fx",
+          "title",
+          "Sáng hôm sau nữa",
+          1.4
+        ],
+        [
+          6.6,
+          "mia",
+          "say",
+          "Hai đêm rồi! Còn một đêm!",
+          "Two nights! One more!"
+        ],
+        [
+          8.6,
+          "noc",
+          "shake",
+          0.6
+        ],
+        [
+          8.7,
+          "sfx",
+          "pop"
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 22,
+      "cast": {
+        "mia": {
+          "x": 1300,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "ba": {
+          "x": 250,
+          "face": 1
+        },
+        "me": {
+          "x": 700,
+          "face": -1,
+          "mood": "smile"
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "run",
+          480,
+          0.8
+        ],
+        [
+          0.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          0.2,
+          "noc",
+          "run",
+          910,
+          0.6
+        ],
+        [
+          0.9,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          1.0,
+          "sfx",
+          "tada"
+        ],
+        [
+          1.2,
+          "mia",
+          "say",
+          "Ba đêm rồi! Bà tới thiệt rồi!",
+          "Three nights! Grandma's really here!"
+        ],
+        [
+          3.6,
+          "ba",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin",
+            "pose": "hug"
+          }
+        ],
+        [
+          3.8,
+          "ba",
+          "say",
+          "Bà nhớ Mía quá! Mía đếm giỏi ghê!",
+          "I missed you so much! What good counting!"
+        ],
+        [
+          6.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          6.6,
+          "mia",
+          "set",
+          {
+            "eyes": "smug"
+          }
+        ],
+        [
+          6.8,
+          "mia",
+          "say",
+          "Ngủ trưa hông tính đó Bà! Phải ngủ đêm!",
+          "Naps don't count, Grandma! Only night sleep!"
+        ],
+        [
+          9.6,
+          "ba",
+          "laugh",
+          1.2
+        ],
+        [
+          9.6,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          9.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          11.0,
+          "me",
+          "say",
+          "Lần sau Bà về, Mía tính đếm sao?",
+          "Next time Grandma leaves, how will you count?"
+        ],
+        [
+          13.4,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          13.4,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          0.8
+        ],
+        [
+          13.6,
+          "mia",
+          "say",
+          "Bà… đừng về luôn!",
+          "Grandma… just don't leave!"
+        ],
+        [
+          15.8,
+          "ba",
+          "laugh",
+          1.2
+        ],
+        [
+          15.8,
+          "fx",
+          "hearts",
+          "mia",
+          1.8
+        ],
+        [
+          16.0,
+          "me",
+          "laugh",
+          1.2
+        ]
+      ]
+    }
+  ]
+}

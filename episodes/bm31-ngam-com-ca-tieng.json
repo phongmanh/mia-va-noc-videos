@@ -1,0 +1,514 @@
+{
+  "id": "bm31-ngam-com-ca-tieng",
+  "series": "bo-hay-me",
+  "title": "Ngậm cơm cả tiếng",
+  "tags": [
+    "slow-eater",
+    "holding-food-in-mouth",
+    "mealtime"
+  ],
+  "story": {
+    "topic": "slow-eater-holds-rice",
+    "shape": "two-ways"
+  },
+  "caption": "Mía ngậm cơm, một chén ăn cả tiếng 😩 Bố: \"máy bay bay vô nè!\", đút mười phút là sạch chén, mà bữa sau Mía hông chịu tự xúc, đòi máy bay hoài, Bố mỏi tay. Mẹ: để Mía tự xúc, hết ba bài hát là dọn: Mía ăn nửa chén… tám giờ tối kêu đói, Mẹ dọn cơm lại. Nhà bạn xử bé ngậm cơm sao? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #anuong",
+  "question": "Nhà bạn xử bé ngậm cơm sao?",
+  "meaning": {
+    "worry": "Con ngậm cơm, một bữa ăn kéo dài cả tiếng",
+    "mia_does": "ngậm cơm trong miệng vì đã no và muốn đi chơi",
+    "why_line": "Con ngậm hoài là tại con no rồi đó.",
+    "pushback_line": "Mà Mẹ nói phải ăn hết chén!",
+    "answer_line": "No thì nói \"Mía no\". Khỏi ngậm, Mẹ hông la.",
+    "adult_caused": true,
+    "adult_owns_line": "Tại Mẹ bắt ăn hết chén, con mới ngậm.",
+    "mia_uses_line": "Mía no rồi Mẹ!",
+    "parent_takeaway": "Trẻ ngậm cơm thường vì đã no hoặc bị ép ăn hết; cho con tự xúc, tự nói \"con no\", và giữ giờ bữa ăn"
+  },
+  "scenes": [
+    {
+      "set": "dining",
+      "night": true,
+      "length": 34,
+      "cast": {
+        "bo": {
+          "x": 450,
+          "face": 1,
+          "hold": "spoon"
+        },
+        "mia": {
+          "x": 680,
+          "face": -1,
+          "eyes": "open",
+          "mood": "flat"
+        },
+        "me": {
+          "x": 210,
+          "face": 1
+        },
+        "noc": {
+          "x": 910,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.8
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Ừm… ừm…",
+          "Mmm… mmm…"
+        ],
+        [
+          1.6,
+          "me",
+          "set",
+          {
+            "brow": 0.6
+          }
+        ],
+        [
+          1.7,
+          "me",
+          "say",
+          "Mía ngậm cơm nửa tiếng rồi đó.",
+          "Mía's been holding that rice for half an hour."
+        ],
+        [
+          4.4,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          4.5,
+          "bo",
+          "say",
+          "Để anh! Máy bay bay vô nè… ù ù ù!",
+          "Let me! Here comes the airplane… vroom!"
+        ],
+        [
+          7.2,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          7.3,
+          "mia",
+          "eat",
+          1.6
+        ],
+        [
+          9.0,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          9.0,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          10.2,
+          "bo",
+          "say",
+          "Chiếc nữa nè! Ù ù ù… hạ cánh!",
+          "Another one! Vroom… landing!"
+        ],
+        [
+          12.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          12.7,
+          "mia",
+          "eat",
+          1.6
+        ],
+        [
+          14.4,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          14.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          15.0,
+          "fx",
+          "title",
+          "Mười phút sau",
+          1.4
+        ],
+        [
+          16.6,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          16.6,
+          "fx",
+          "sparkle",
+          "bo",
+          1.2
+        ],
+        [
+          16.8,
+          "bo",
+          "say",
+          "Sạch chén! Mười phút! Anh giỏi hông?",
+          "Empty bowl! Ten minutes! Aren't I good?"
+        ],
+        [
+          19.6,
+          "me",
+          "say",
+          "Giỏi. Mà con có tự xúc muỗng nào đâu.",
+          "Good. But she didn't feed herself one spoonful."
+        ],
+        [
+          22.6,
+          "fx",
+          "title",
+          "Bữa tối hôm sau",
+          1.4
+        ],
+        [
+          24.2,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          24.3,
+          "mia",
+          "say",
+          "Bố! Máy bay đâu? Hông có máy bay Mía hông ăn!",
+          "Daddy! Where's the airplane? No airplane, no eating!"
+        ],
+        [
+          27.6,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          27.7,
+          "bo",
+          "say",
+          "Bố mỏi tay quá… máy bay hết xăng rồi.",
+          "My arm is so tired… the airplane is out of fuel."
+        ],
+        [
+          30.6,
+          "noc",
+          "shake",
+          0.5
+        ]
+      ]
+    },
+    {
+      "set": "dining",
+      "night": true,
+      "length": 46,
+      "cast": {
+        "me": {
+          "x": 450,
+          "face": 1
+        },
+        "mia": {
+          "x": 680,
+          "face": -1,
+          "hold": "spoon",
+          "eyes": "open",
+          "mood": "flat"
+        },
+        "bo": {
+          "x": 210,
+          "face": 1
+        },
+        "noc": {
+          "x": 910,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "me",
+          "say",
+          "Mía tự xúc nha. Hết ba bài hát là Mẹ dọn chén.",
+          "Feed yourself. After three songs, I clear the bowl."
+        ],
+        [
+          3.2,
+          "mia",
+          "eat",
+          1.6
+        ],
+        [
+          5.0,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          5.1,
+          "mia",
+          "say",
+          "Ừm… ừm…",
+          "Mmm… mmm…"
+        ],
+        [
+          6.6,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          7.1,
+          "noc",
+          "set",
+          {
+            "sit": true,
+            "mood": "sad"
+          }
+        ],
+        [
+          7.4,
+          "me",
+          "say",
+          "Con ngậm hoài là tại con no rồi đó.",
+          "You keep holding it because you're full."
+        ],
+        [
+          10.2,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          10.3,
+          "mia",
+          "say",
+          "Mà Mẹ nói phải ăn hết chén!",
+          "But you said I have to finish the bowl!"
+        ],
+        [
+          13.0,
+          "me",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          13.1,
+          "me",
+          "say",
+          "Tại Mẹ bắt ăn hết chén, con mới ngậm.",
+          "It's because I made you finish, that you hold it."
+        ],
+        [
+          16.2,
+          "me",
+          "say",
+          "No thì nói \"Mía no\". Khỏi ngậm, Mẹ hông la.",
+          "When you're full, say 'I'm full'. No holding, I won't scold."
+        ],
+        [
+          19.8,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          19.8,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          20.0,
+          "mia",
+          "say",
+          "Mía no rồi Mẹ!",
+          "I'm full, Mommy!"
+        ],
+        [
+          21.8,
+          "bo",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          21.8,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.8
+        ],
+        [
+          22.0,
+          "bo",
+          "say",
+          "Mới nửa chén mà?",
+          "Only half a bowl?"
+        ],
+        [
+          24.0,
+          "fx",
+          "title",
+          "Tám giờ tối",
+          1.4
+        ],
+        [
+          25.6,
+          "mia",
+          "set",
+          {
+            "mood": "sad",
+            "eyes": "open"
+          }
+        ],
+        [
+          25.7,
+          "mia",
+          "say",
+          "Mẹ ơi… Mía đói bụng…",
+          "Mommy… I'm hungry…"
+        ],
+        [
+          28.0,
+          "me",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          28.1,
+          "me",
+          "say",
+          "Hồi nãy con nói no mà… Thôi, ăn thêm chén nữa nha.",
+          "You said you were full… Okay, one more bowl."
+        ],
+        [
+          31.4,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          31.5,
+          "bo",
+          "say",
+          "Cách anh sạch chén, hông đói tối.",
+          "My way: empty bowl, no hunger at night."
+        ],
+        [
+          34.4,
+          "me",
+          "set",
+          {
+            "sweat": false,
+            "brow": 0.6
+          }
+        ],
+        [
+          34.5,
+          "me",
+          "say",
+          "Mà trưa ở lớp, ai lái máy bay cho con?",
+          "But at school lunch, who flies her airplane?"
+        ],
+        [
+          37.6,
+          "bo",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          37.6,
+          "fx",
+          "mark",
+          "bo",
+          "?",
+          0.8
+        ],
+        [
+          38.0,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          38.0,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          38.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          38.6,
+          "mia",
+          "laugh",
+          1.2
+        ]
+      ]
+    }
+  ]
+}

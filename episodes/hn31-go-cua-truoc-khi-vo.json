@@ -1,0 +1,490 @@
+{
+  "id": "hn31-go-cua-truoc-khi-vo",
+  "series": "hoc-ngoan",
+  "title": "Gõ cửa trước khi vô",
+  "tags": [
+    "knock-first",
+    "privacy",
+    "manners"
+  ],
+  "story": {
+    "topic": "knock-before-entering",
+    "shape": "habit-lesson"
+  },
+  "lesson": "When a door is closed, knock and wait for an answer before going in: the person inside may need quiet or privacy.",
+  "caption": "Mẹ nhức đầu nằm nghỉ, Mía mở cửa cái ầm: \"Mẹ ơi dậy đọc truyện!\" 😅 Bố hông la, Bố hỏi: \"Lúc con đi tè, Bố mở ào cửa, con chịu hông?\". Từ đó nhà có luật: cửa đóng thì gõ cốc cốc, chờ trả lời. Bé nhà bạn có biết gõ cửa chưa? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #daycon",
+  "question": "Bé nhà bạn có biết gõ cửa chưa?",
+  "meaning": {
+    "worry": "Con mở cửa xông vô phòng bất kỳ lúc nào, làm người trong phòng giật mình",
+    "mia_does": "mở ào cửa phòng vì muốn Mẹ đọc truyện liền",
+    "why_line": "Cửa đóng là người trong đó cần yên. Mở ào ra, Mẹ giật mình.",
+    "pushback_line": "Mà nhà của Mía mà! Mía vô đâu cũng được!",
+    "answer_line": "Lúc con đi tè, Bố mở ào cửa, con chịu hông?",
+    "adult_caused": false,
+    "mia_uses_line": "Cốc cốc! Mẹ ơi, Mía vô được hông?",
+    "parent_takeaway": "Dạy con gõ cửa bằng chính cảm giác của con (lúc con cần riêng tư), và người lớn cũng gõ cửa phòng con"
+  },
+  "scenes": [
+    {
+      "set": "living_door",
+      "night": false,
+      "length": 9,
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "hold": "book",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 190,
+          "face": 1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.8
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Mẹ ơi! Đọc truyện khủng long cho Mía!",
+          "Mommy! Read me the dinosaur story!"
+        ],
+        [
+          2.4,
+          "mia",
+          "run",
+          890,
+          0.6
+        ],
+        [
+          2.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          3.1,
+          "mia",
+          "hide"
+        ],
+        [
+          3.1,
+          "sfx",
+          "thud"
+        ],
+        [
+          3.3,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          3.3,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          3.4,
+          "fx",
+          "mark",
+          "noc",
+          "!",
+          0.6
+        ]
+      ]
+    },
+    {
+      "set": "bedroom",
+      "night": false,
+      "length": 15,
+      "cast": {
+        "me": {
+          "x": 300,
+          "face": 1,
+          "inbed": true,
+          "eyes": "closed",
+          "mood": "flat"
+        },
+        "mia": {
+          "x": 1300,
+          "face": -1,
+          "hold": "book",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "run",
+          860,
+          0.6
+        ],
+        [
+          0.7,
+          "mia",
+          "say",
+          "Mẹ ơi! Dậy đọc truyện nè!",
+          "Mommy! Wake up and read!"
+        ],
+        [
+          2.6,
+          "me",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          2.6,
+          "fx",
+          "mark",
+          "me",
+          "!",
+          0.8
+        ],
+        [
+          2.6,
+          "sfx",
+          "boing"
+        ],
+        [
+          2.8,
+          "camera",
+          "zoom",
+          "me",
+          1.5,
+          1.6
+        ],
+        [
+          3.0,
+          "me",
+          "say",
+          "Ui! Con làm Mẹ giật mình…",
+          "Oh! You startled me…"
+        ],
+        [
+          5.4,
+          "me",
+          "set",
+          {
+            "eyes": "sleepy",
+            "mood": "sad"
+          }
+        ],
+        [
+          5.5,
+          "me",
+          "say",
+          "Mẹ đang nhức đầu, Mẹ nằm nghỉ chút.",
+          "My head hurts. I'm resting a bit."
+        ],
+        [
+          8.6,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "sad"
+          }
+        ],
+        [
+          8.7,
+          "mia",
+          "say",
+          "Dạ… Mía hông biết.",
+          "Oh… I didn't know."
+        ],
+        [
+          10.8,
+          "mia",
+          "run",
+          1300,
+          0.8
+        ]
+      ]
+    },
+    {
+      "set": "living_door",
+      "night": false,
+      "length": 42,
+      "cast": {
+        "bo": {
+          "x": 400,
+          "face": 1,
+          "eyes": "open",
+          "mood": "smile"
+        },
+        "mia": {
+          "x": 890,
+          "face": -1,
+          "hold": "book",
+          "pose": "hold",
+          "eyes": "open",
+          "mood": "sad",
+          "visible": false
+        },
+        "noc": {
+          "x": 180,
+          "face": 1,
+          "sit": true
+        },
+        "me": {
+          "x": 1300,
+          "face": -1,
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "show"
+        ],
+        [
+          0.0,
+          "sfx",
+          "thud"
+        ],
+        [
+          0.3,
+          "mia",
+          "walk",
+          640,
+          0.7
+        ],
+        [
+          1.4,
+          "bo",
+          "say",
+          "Mẹ giật mình hả con?",
+          "Did Mommy get startled?"
+        ],
+        [
+          3.2,
+          "mia",
+          "say",
+          "Dạ. Mía mở cửa cái ầm.",
+          "Yes. I banged the door open."
+        ],
+        [
+          5.4,
+          "bo",
+          "say",
+          "Cửa đóng là người trong đó cần yên. Mở ào ra, Mẹ giật mình.",
+          "A closed door means someone needs quiet. Bursting in startles Mommy."
+        ],
+        [
+          9.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          9.5,
+          "mia",
+          "say",
+          "Mà nhà của Mía mà! Mía vô đâu cũng được!",
+          "But it's my house! I can go anywhere!"
+        ],
+        [
+          12.4,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          12.5,
+          "bo",
+          "say",
+          "Lúc con đi tè, Bố mở ào cửa, con chịu hông?",
+          "When you're on the potty and I burst in, is that okay?"
+        ],
+        [
+          15.6,
+          "mia",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          15.6,
+          "mia",
+          "shake",
+          0.6
+        ],
+        [
+          15.7,
+          "mia",
+          "say",
+          "Hông chịu! Mía mắc cỡ!",
+          "No way! I'd be embarrassed!"
+        ],
+        [
+          17.8,
+          "bo",
+          "set",
+          {
+            "mood": "smile",
+            "eyes": "open"
+          }
+        ],
+        [
+          17.9,
+          "bo",
+          "say",
+          "Đó. Cửa đóng thì gõ cốc cốc, chờ người ta trả lời.",
+          "See. Closed door: knock knock, and wait for an answer."
+        ],
+        [
+          21.6,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          21.6,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          22.0,
+          "mia",
+          "set",
+          {
+            "pose": "hold",
+            "mood": "smile",
+            "eyes": "happy"
+          }
+        ],
+        [
+          22.1,
+          "mia",
+          "say",
+          "Mía tập nha!",
+          "Let me practise!"
+        ],
+        [
+          23.6,
+          "mia",
+          "tiptoe",
+          820,
+          1.0
+        ],
+        [
+          25.0,
+          "sfx",
+          "thud"
+        ],
+        [
+          25.4,
+          "sfx",
+          "thud"
+        ],
+        [
+          25.6,
+          "mia",
+          "say",
+          "Cốc cốc! Mẹ ơi, Mía vô được hông?",
+          "Knock knock! Mommy, can I come in?"
+        ],
+        [
+          28.4,
+          "me",
+          "say",
+          "Vô đi con. Mẹ đỡ nhức đầu rồi.",
+          "Come in, sweetie. My head feels better."
+        ],
+        [
+          31.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          31.0,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          31.1,
+          "sfx",
+          "ting"
+        ],
+        [
+          31.1,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          31.3,
+          "mia",
+          "say",
+          "Mẹ cho vô rồi Bố!",
+          "Mommy said I can come in, Daddy!"
+        ],
+        [
+          33.4,
+          "fx",
+          "tip",
+          "Cửa đóng: gõ cửa,",
+          "chờ trả lời rồi vô",
+          4.5
+        ],
+        [
+          33.6,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          35.2,
+          "mia",
+          "walk",
+          890,
+          0.5
+        ],
+        [
+          35.8,
+          "mia",
+          "hide"
+        ],
+        [
+          36.4,
+          "noc",
+          "walk",
+          640,
+          0.8
+        ]
+      ]
+    }
+  ]
+}
