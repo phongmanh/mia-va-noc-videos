@@ -396,11 +396,6 @@
       "video_id": "1391915409577687"
     },
     {
-      "slot": "2026-12-24T18:00:00+07:00",
-      "file": "bm27-dung-choi-voi-tin.json",
-      "video_id": "1153023577728362"
-    },
-    {
       "slot": "2026-12-25T07:00:00+07:00",
       "file": "hn27-cho-ban-muon-do-choi.json",
       "video_id": "1715648976570344"
@@ -429,6 +424,11 @@
       "slot": "2026-12-26T18:00:00+07:00",
       "file": "bm29-om-noc-chat-qua.json",
       "video_id": "1891130678556873"
+    },
+    {
+      "slot": "2026-12-24T18:00:00+07:00",
+      "file": "bm26b-mia-xin-qua-ong-gia-noel.json",
+      "video_id": "4317260058407122"
     }
   ]
 }

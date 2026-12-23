@@ -470,12 +470,6 @@
     "cover": true,
     "youtube_id": "1q8KzSVTp00"
   },
-  "bm27-dung-choi-voi-tin": {
-    "slot": "2026-12-24T18:00:00+07:00",
-    "video_id": "1153023577728362",
-    "cover": true,
-    "youtube_id": "ldX9iTL817s"
-  },
   "hn27-cho-ban-muon-do-choi": {
     "slot": "2026-12-25T07:00:00+07:00",
     "video_id": "1715648976570344",
@@ -511,5 +505,11 @@
     "video_id": "1891130678556873",
     "cover": true,
     "youtube_id": "inpRsECoFcQ"
+  },
+  "bm26b-mia-xin-qua-ong-gia-noel": {
+    "slot": "2026-12-24T18:00:00+07:00",
+    "video_id": "4317260058407122",
+    "cover": true,
+    "youtube_id": "cbYKAecsk8o"
   }
 }
