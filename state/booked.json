@@ -414,6 +414,11 @@
       "slot": "2026-12-25T18:00:00+07:00",
       "file": "bm28-bo-dang-noi-dien-thoai.json",
       "video_id": "1787493826052976"
+    },
+    {
+      "slot": "2026-12-26T07:00:00+07:00",
+      "file": "hn28-keo-hong-cho-noc.json",
+      "video_id": "2095891911127277"
     }
   ]
 }
