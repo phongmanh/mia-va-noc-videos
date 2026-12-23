@@ -1,0 +1,587 @@
+{
+  "id": "fn33-me-dem-toi-ba",
+  "series": "funny",
+  "title": "Mẹ đếm tới ba!",
+  "tags": [
+    "counting-threat",
+    "tidy-up",
+    "follow-through"
+  ],
+  "story": {
+    "topic": "me-dem-toi-ba-never-reaches-three",
+    "shape": "tactic-backfires"
+  },
+  "caption": "\"Mẹ đếm tới ba nha! Một… hai… hai rưỡi… hai ba phần tư…\" 😂 Mía nghe hoài thuộc luôn, giờ Mía đếm lại Nóc y chang. Đếm mà hông bao giờ tới ba thì con biết là chưa cần làm. Nhà bạn có \"hai rưỡi\" hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #nuoicon",
+  "question": "Nhà bạn có \"hai rưỡi\" hông?",
+  "meaning": {
+    "worry": "Ba mẹ đếm tới ba hoài mà con vẫn hông nghe",
+    "mia_does": "chơi tiếp khi Mẹ đếm, vì biết Mẹ hông bao giờ tới ba",
+    "why_line": "Mẹ đếm hoài mà hông làm gì, nên con biết chưa cần dọn.",
+    "pushback_line": "Mà Mẹ đếm vui mà! Còn hai rưỡi nữa!",
+    "answer_line": "Hết hai rưỡi rồi. Giờ Mẹ nói một lần, rồi mình dọn chung.",
+    "adult_caused": true,
+    "adult_owns_line": "Ờ… Mẹ đếm hoài mà chưa tới ba lần nào.",
+    "mia_uses_line": "Dọn chung nè! Mía nhanh hơn Mẹ!",
+    "parent_takeaway": "Đếm tới ba mà không làm theo thì con học là lời nói không có thật; nói một lần, bình tĩnh, rồi làm cùng con"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": true,
+      "length": 46,
+      "toybox": 760,
+      "toys": [
+        {
+          "item": "car",
+          "x": 330
+        },
+        {
+          "item": "ball",
+          "x": 520
+        },
+        {
+          "item": "duck",
+          "x": 610
+        },
+        {
+          "item": "book",
+          "x": 420
+        }
+      ],
+      "cast": {
+        "mia": {
+          "x": 470,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "me": {
+          "x": 200,
+          "face": 1
+        },
+        "noc": {
+          "x": 910,
+          "face": -1,
+          "sit": true
+        },
+        "bo": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "me",
+          1.5,
+          1.8
+        ],
+        [
+          0.1,
+          "me",
+          "say",
+          "Mía! Cất đồ chơi đi ngủ! Mẹ đếm tới ba nha!",
+          "Mía! Toys away, bedtime! I'm counting to three!"
+        ],
+        [
+          2.8,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          2.9,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.2,
+          "me",
+          "say",
+          "Một…",
+          "One…"
+        ],
+        [
+          4.4,
+          "mia",
+          "run",
+          600,
+          0.4
+        ],
+        [
+          4.8,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          5.0,
+          "me",
+          "say",
+          "Hai…",
+          "Two…"
+        ],
+        [
+          6.2,
+          "mia",
+          "run",
+          440,
+          0.4
+        ],
+        [
+          6.2,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          6.8,
+          "me",
+          "set",
+          {
+            "brow": 0.6
+          }
+        ],
+        [
+          7.0,
+          "me",
+          "say",
+          "Hai rưỡi…",
+          "Two and a half…"
+        ],
+        [
+          8.4,
+          "mia",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          8.5,
+          "mia",
+          "say",
+          "Hai ba phần tư!",
+          "Two and three-quarters!"
+        ],
+        [
+          10.2,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          10.2,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          10.3,
+          "sfx",
+          "pop"
+        ],
+        [
+          10.8,
+          "me",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          10.8,
+          "fx",
+          "mark",
+          "me",
+          "!?",
+          0.8
+        ],
+        [
+          11.0,
+          "me",
+          "say",
+          "Ủa? Ai dạy con phần tư?",
+          "Huh? Who taught you three-quarters?"
+        ],
+        [
+          13.2,
+          "mia",
+          "say",
+          "Mẹ đó! Mẹ đếm hoài mà!",
+          "You did! You count it all the time!"
+        ],
+        [
+          15.4,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          15.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          15.6,
+          "mia",
+          "say",
+          "Nóc! Đi ngủ! Mía đếm tới ba! Một… hai… hai rưỡi!",
+          "Nóc! Bedtime! I'm counting to three! One… two… two and a half!"
+        ],
+        [
+          19.6,
+          "noc",
+          "run",
+          700,
+          0.4
+        ],
+        [
+          19.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          20.1,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          20.6,
+          "noc",
+          "say",
+          "Hai rưỡi là còn chơi!",
+          "Two and a half means play time!"
+        ],
+        [
+          22.4,
+          "bo",
+          "enter",
+          900,
+          0.8
+        ],
+        [
+          23.2,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          24.6,
+          "bo",
+          "say",
+          "Nóc cũng biết luật nhà mình rồi kìa em.",
+          "Even Nóc knows our house rules now."
+        ],
+        [
+          27.0,
+          "me",
+          "set",
+          {
+            "sweat": true,
+            "brow": 0
+          }
+        ],
+        [
+          27.1,
+          "me",
+          "say",
+          "Ờ… Mẹ đếm hoài mà chưa tới ba lần nào.",
+          "Hmm… I've never once reached three."
+        ],
+        [
+          28.4,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          28.5,
+          "sfx",
+          "pop"
+        ],
+        [
+          29.8,
+          "me",
+          "say",
+          "Mẹ đếm hoài mà hông làm gì, nên con biết chưa cần dọn.",
+          "I count and do nothing, so you know you don't need to tidy yet."
+        ],
+        [
+          32.4,
+          "bo",
+          "set",
+          {
+            "pose": "shrug"
+          }
+        ],
+        [
+          33.4,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          33.4,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "smile"
+          }
+        ],
+        [
+          33.4,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          33.5,
+          "mia",
+          "say",
+          "Mà Mẹ đếm vui mà! Còn hai rưỡi nữa!",
+          "But your counting is fun! There's still two and a half!"
+        ],
+        [
+          36.2,
+          "me",
+          "set",
+          {
+            "sweat": false,
+            "mood": "smile"
+          }
+        ],
+        [
+          36.3,
+          "me",
+          "say",
+          "Hết hai rưỡi rồi. Giờ Mẹ nói một lần, rồi mình dọn chung.",
+          "No more two and a half. I say it once, then we tidy together."
+        ],
+        [
+          40.0,
+          "me",
+          "wave",
+          1.0
+        ],
+        [
+          40.4,
+          "mia",
+          "face",
+          -1
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": true,
+      "length": 24,
+      "toybox": 760,
+      "toys": [
+        {
+          "item": "car",
+          "x": 330
+        },
+        {
+          "item": "ball",
+          "x": 520
+        },
+        {
+          "item": "duck",
+          "x": 610
+        },
+        {
+          "item": "book",
+          "x": 420
+        }
+      ],
+      "cast": {
+        "me": {
+          "x": 200,
+          "face": 1
+        },
+        "mia": {
+          "x": 440,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 910,
+          "face": -1
+        },
+        "noc": {
+          "x": 670,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "me",
+          "say",
+          "Đi ngủ thôi. Mẹ cất xe, con cất banh.",
+          "Bedtime. I'll put the car away, you put the ball away."
+        ],
+        [
+          3.0,
+          "toys",
+          "tidy",
+          0
+        ],
+        [
+          3.2,
+          "toys",
+          "tidy",
+          1
+        ],
+        [
+          3.6,
+          "mia",
+          "set",
+          {
+            "pose": "armsup"
+          }
+        ],
+        [
+          3.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          3.8,
+          "mia",
+          "say",
+          "Dọn chung nè! Mía nhanh hơn Mẹ!",
+          "Tidying together! I'm faster than you!"
+        ],
+        [
+          6.2,
+          "toys",
+          "tidy",
+          2
+        ],
+        [
+          6.6,
+          "toys",
+          "tidy",
+          3
+        ],
+        [
+          7.0,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          7.0,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          7.1,
+          "sfx",
+          "tada"
+        ],
+        [
+          7.1,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          7.4,
+          "me",
+          "laugh",
+          1.0
+        ],
+        [
+          8.8,
+          "bo",
+          "say",
+          "Nóc ơi! Đi ngủ! Bố đếm tới ba nha! Một…",
+          "Nóc! Bedtime! I'm counting to three! One…"
+        ],
+        [
+          11.6,
+          "noc",
+          "run",
+          1300,
+          0.6
+        ],
+        [
+          11.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          12.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "smug"
+          }
+        ],
+        [
+          12.5,
+          "mia",
+          "say",
+          "Bố! Nói một lần thôi! Rồi dắt Nóc đi!",
+          "Daddy! Say it once! Then take Nóc!"
+        ],
+        [
+          15.4,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          15.4,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.8
+        ],
+        [
+          15.6,
+          "bo",
+          "say",
+          "Dạ… cô Mía.",
+          "Yes… Teacher Mía."
+        ],
+        [
+          17.4,
+          "me",
+          "laugh",
+          1.2
+        ],
+        [
+          17.4,
+          "mia",
+          "laugh",
+          1.2
+        ]
+      ]
+    }
+  ]
+}

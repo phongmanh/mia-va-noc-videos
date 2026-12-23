@@ -1,0 +1,641 @@
+{
+  "id": "bm32-ba-map-qua",
+  "series": "bo-hay-me",
+  "title": "Bà mập quá!",
+  "tags": [
+    "blunt-remarks",
+    "honesty-vs-kindness",
+    "grandma"
+  ],
+  "story": {
+    "topic": "blunt-remarks-about-looks",
+    "shape": "two-ways"
+  },
+  "caption": "Mía ôm Bà Ngoại: \"Bà mập quá! Bụng Bà bự!\" 😳 Bố cười xòa \"con nít mà\": Bà cười gượng, mà mai Mía nói tiếp với Ông. Mẹ dạy \"nghĩ trong bụng thôi\": Mía chịu, mà giờ cái gì Mía cũng \"nghĩ trong bụng\"… thiệt to. Bé nhà bạn nói thẳng kiểu này chưa? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #nuoicon",
+  "question": "Bé nhà bạn nói thẳng kiểu này chưa?",
+  "meaning": {
+    "worry": "Con nhận xét thẳng về ngoại hình người khác, làm người lớn ngượng",
+    "mia_does": "nói Bà mập vì thấy sao nói vậy, Mía được dạy nói thật",
+    "why_line": "Con nói vậy Bà buồn đó. Coi mặt Bà kìa.",
+    "pushback_line": "Mà Bà mập thiệt mà! Mẹ dạy nói thật!",
+    "answer_line": "Thật mà làm người ta buồn thì khen cái khác. Bà nấu ngon nè.",
+    "adult_caused": false,
+    "mia_uses_line": "Bà ơi! Chè Bà nấu ngon nhất!",
+    "parent_takeaway": "Trẻ 3 tuổi nói thật vì chưa hiểu cảm xúc người khác; dạy con nhìn mặt người nghe và chọn điều tốt để nói, đừng chỉ cười cho qua"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 32,
+      "cast": {
+        "ba": {
+          "x": 680,
+          "face": -1,
+          "hold": "bowl",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "mia": {
+          "x": 450,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 210,
+          "face": 1
+        },
+        "noc": {
+          "x": 910,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.8
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bà ơi! Bà mập quá! Bụng Bà bự!",
+          "Grandma! You're so fat! Your tummy is big!"
+        ],
+        [
+          2.6,
+          "mia",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          2.6,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          3.2,
+          "ba",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          3.2,
+          "camera",
+          "zoom",
+          "ba",
+          1.5,
+          1.6
+        ],
+        [
+          3.4,
+          "ba",
+          "say",
+          "Ờ… Bà mập hả con…",
+          "Oh… I'm fat, am I…"
+        ],
+        [
+          5.6,
+          "bo",
+          "laugh",
+          1.2
+        ],
+        [
+          7.0,
+          "bo",
+          "say",
+          "Con nít mà má! Thấy sao nói vậy đó!",
+          "Kids, Mom! They say what they see!"
+        ],
+        [
+          9.6,
+          "ba",
+          "set",
+          {
+            "mood": "smile",
+            "sweat": true
+          }
+        ],
+        [
+          9.7,
+          "ba",
+          "say",
+          "Hì… ờ… con nít.",
+          "Heh… yes… kids."
+        ],
+        [
+          11.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          11.7,
+          "mia",
+          "say",
+          "Bố cười! Vậy Mía nói nữa! Bà mập! Bà mập!",
+          "Daddy laughed! I'll say it again! Grandma's fat! Fat!"
+        ],
+        [
+          14.6,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          14.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          15.0,
+          "ba",
+          "set",
+          {
+            "mood": "sad",
+            "sweat": false
+          }
+        ],
+        [
+          15.0,
+          "sfx",
+          "sad"
+        ],
+        [
+          15.2,
+          "noc",
+          "set",
+          {
+            "sit": false,
+            "mood": "sad"
+          }
+        ],
+        [
+          15.4,
+          "noc",
+          "walk",
+          880,
+          0.4
+        ],
+        [
+          16.4,
+          "bo",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 20,
+      "cast": {
+        "bo": {
+          "x": 210,
+          "face": 1
+        },
+        "mia": {
+          "x": 450,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "ong": {
+          "x": 1300,
+          "face": -1
+        },
+        "ba": {
+          "x": 1300,
+          "face": -1,
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Hôm sau, Ông qua chơi",
+          1.6
+        ],
+        [
+          1.0,
+          "ong",
+          "enter",
+          700,
+          1.0
+        ],
+        [
+          1.0,
+          "sfx",
+          "ding"
+        ],
+        [
+          2.0,
+          "ong",
+          "say",
+          "Ông qua nè! Mía ơi!",
+          "Grandpa's here! Mía!"
+        ],
+        [
+          4.0,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          4.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          4.4,
+          "mia",
+          "say",
+          "Ông ơi! Ông hói đầu! Đầu Ông sáng trưng!",
+          "Grandpa! You're bald! Your head is shiny!"
+        ],
+        [
+          7.4,
+          "ong",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          7.4,
+          "fx",
+          "mark",
+          "ong",
+          "!",
+          0.8
+        ],
+        [
+          7.8,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          8.0,
+          "bo",
+          "say",
+          "Ờ… hôm qua con cười… nên Mía tưởng vui.",
+          "Uh… I laughed yesterday… so she thinks it's fun."
+        ],
+        [
+          11.2,
+          "ba",
+          "say",
+          "Ông nghe chưa? Hôm qua tới lượt tui.",
+          "Hear that? Yesterday it was my turn."
+        ],
+        [
+          14.0,
+          "ong",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          14.0,
+          "sfx",
+          "sad"
+        ],
+        [
+          14.2,
+          "ong",
+          "say",
+          "Ờ… sáng trưng thiệt.",
+          "Yes… shiny indeed."
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": true,
+      "length": 46,
+      "cast": {
+        "me": {
+          "x": 690,
+          "face": -1,
+          "eyes": "open",
+          "mood": "smile"
+        },
+        "mia": {
+          "x": 450,
+          "face": 1,
+          "eyes": "open",
+          "mood": "flat"
+        },
+        "bo": {
+          "x": 210,
+          "face": 1
+        },
+        "noc": {
+          "x": 910,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "me",
+          "say",
+          "Hồi chiều Bà nghe con nói mập, Bà làm mặt sao?",
+          "This afternoon, when you said Grandma was fat, what did her face look like?"
+        ],
+        [
+          3.6,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          3.7,
+          "mia",
+          "say",
+          "Bà… hết cười.",
+          "Grandma… stopped smiling."
+        ],
+        [
+          5.6,
+          "me",
+          "say",
+          "Con nói vậy Bà buồn đó. Coi mặt Bà kìa.",
+          "Saying that made Grandma sad. Look at her face next time."
+        ],
+        [
+          9.0,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          9.1,
+          "mia",
+          "say",
+          "Mà Bà mập thiệt mà! Mẹ dạy nói thật!",
+          "But Grandma IS fat! You taught me to tell the truth!"
+        ],
+        [
+          12.0,
+          "me",
+          "set",
+          {
+            "brow": 0.5
+          }
+        ],
+        [
+          12.1,
+          "me",
+          "say",
+          "Thật mà làm người ta buồn thì khen cái khác. Bà nấu ngon nè.",
+          "If the truth makes someone sad, say something else true. Like Grandma cooks well."
+        ],
+        [
+          16.4,
+          "me",
+          "say",
+          "Còn cái kia, nghĩ trong bụng thôi.",
+          "And the other thing, keep it in your head."
+        ],
+        [
+          18.8,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "smile"
+          }
+        ],
+        [
+          18.9,
+          "mia",
+          "say",
+          "Nghĩ trong bụng… Mía nhớ rồi!",
+          "Keep it in my head… Got it!"
+        ],
+        [
+          20.8,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          20.8,
+          "mia",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          21.0,
+          "mia",
+          "say",
+          "Mía nghĩ trong bụng: Bố hát dở nhất nhà!",
+          "I'm thinking in my head: Daddy sings the worst in the house!"
+        ],
+        [
+          24.2,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          24.2,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.8
+        ],
+        [
+          24.2,
+          "sfx",
+          "boing"
+        ],
+        [
+          24.4,
+          "bo",
+          "say",
+          "Con nghĩ… mà nói to vậy hả?",
+          "You're thinking it… that loudly?"
+        ],
+        [
+          26.6,
+          "me",
+          "laugh",
+          1.2
+        ],
+        [
+          26.6,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          28.0,
+          "mia",
+          "laugh",
+          1.0
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 18,
+      "cast": {
+        "me": {
+          "x": 210,
+          "face": 1
+        },
+        "mia": {
+          "x": 450,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "ba": {
+          "x": 1300,
+          "face": -1,
+          "hold": "bowl",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 910,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Sáng hôm sau",
+          1.4
+        ],
+        [
+          0.4,
+          "ba",
+          "enter",
+          690,
+          1.0
+        ],
+        [
+          0.4,
+          "sfx",
+          "ding"
+        ],
+        [
+          1.4,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          1.6,
+          "mia",
+          "say",
+          "Bà ơi! Chè Bà nấu ngon nhất!",
+          "Grandma! Your sweet soup is the best!"
+        ],
+        [
+          4.0,
+          "ba",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          4.0,
+          "fx",
+          "hearts",
+          "ba",
+          1.6
+        ],
+        [
+          4.2,
+          "ba",
+          "say",
+          "Ui, cháu Bà ngoan quá!",
+          "Oh, my sweet granddaughter!"
+        ],
+        [
+          6.4,
+          "mia",
+          "set",
+          {
+            "eyes": "smug"
+          }
+        ],
+        [
+          6.6,
+          "mia",
+          "say",
+          "Còn cái kia… Mía nghĩ trong bụng rồi nha!",
+          "And the other thing… I'm keeping it in my head!"
+        ],
+        [
+          9.4,
+          "me",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          9.5,
+          "me",
+          "say",
+          "Con nói cái \"kia\" là Bà biết rồi đó con…",
+          "Saying 'the other thing' tells her anyway, sweetie…"
+        ],
+        [
+          12.4,
+          "ba",
+          "laugh",
+          1.2
+        ]
+      ]
+    }
+  ]
+}

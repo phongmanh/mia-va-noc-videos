@@ -1,0 +1,315 @@
+{
+  "id": "hn32-thoi-nguoi-roi-an",
+  "series": "hoc-ngoan",
+  "title": "Thổi nguội rồi ăn",
+  "tags": [
+    "hot-food",
+    "burn",
+    "mealtime-safety"
+  ],
+  "story": {
+    "topic": "blow-hot-food-first",
+    "shape": "habit-lesson"
+  },
+  "lesson": "Hot soup and porridge can burn the tongue: blow on the spoon and touch it to your lips before eating.",
+  "caption": "Cháo vừa múc ra, Mía đói quá húp liền một muỗng… \"Nóng! Lưỡi Mía!\" 😣 Bố còn khoe \"Bố ăn nóng quen rồi\" rồi cũng la oái. Trẻ nhỏ chưa biết đồ ăn nóng cỡ nào: dạy con thổi ba cái, chạm môi thử trước. Bé nhà bạn có bị phỏng lưỡi lần nào chưa? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #antoan",
+  "question": "Bé nhà bạn có bị phỏng lưỡi lần nào chưa?",
+  "meaning": {
+    "worry": "Con ăn đồ nóng vội, phỏng lưỡi",
+    "mia_does": "húp cháo nóng liền vì đói bụng",
+    "why_line": "Cháo mới múc còn nóng lắm. Ăn liền là phỏng lưỡi.",
+    "pushback_line": "Mà Mía đói! Mía muốn ăn liền!",
+    "answer_line": "Thổi ba cái, chạm môi thử. Hông nóng mới ăn. Nhanh lắm.",
+    "adult_caused": false,
+    "mia_uses_line": "Phù… phù… phù! Chạm môi… hông nóng! Ăn!",
+    "parent_takeaway": "Trẻ 3 tuổi chưa đoán được độ nóng; dạy con một thói quen cụ thể: thổi ba cái, chạm môi thử trước khi ăn"
+  },
+  "scenes": [
+    {
+      "set": "dining",
+      "night": true,
+      "length": 40,
+      "cast": {
+        "me": {
+          "x": 210,
+          "face": 1
+        },
+        "mia": {
+          "x": 450,
+          "face": 1,
+          "hold": "spoon",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 690,
+          "face": -1,
+          "hold": "spoon",
+          "eyes": "happy",
+          "mood": "smile"
+        },
+        "noc": {
+          "x": 910,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.8
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Cháo gà! Mía đói quá! Ăn liền!",
+          "Chicken porridge! I'm starving! Eat now!"
+        ],
+        [
+          2.4,
+          "mia",
+          "eat",
+          1.2
+        ],
+        [
+          3.7,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "cry"
+          }
+        ],
+        [
+          3.7,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          3.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.8,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          4.0,
+          "mia",
+          "say",
+          "Nóng! Nóng! Lưỡi Mía!",
+          "Hot! Hot! My tongue!"
+        ],
+        [
+          5.8,
+          "mia",
+          "shake",
+          0.8
+        ],
+        [
+          6.0,
+          "me",
+          "say",
+          "Đưa lưỡi Mẹ coi. Mẹ thổi cho đỡ rát nè.",
+          "Show me your tongue. I'll blow on it."
+        ],
+        [
+          9.0,
+          "mia",
+          "set",
+          {
+            "mood": "sad",
+            "eyes": "open"
+          }
+        ],
+        [
+          9.1,
+          "mia",
+          "say",
+          "Lưỡi Mía rát rát…",
+          "My tongue stings…"
+        ],
+        [
+          11.0,
+          "bo",
+          "set",
+          {
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          11.1,
+          "bo",
+          "say",
+          "Bố ăn nóng quen rồi! Coi Bố nè!",
+          "I'm used to hot food! Watch me!"
+        ],
+        [
+          13.4,
+          "bo",
+          "eat",
+          1.2
+        ],
+        [
+          14.7,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat",
+            "sweat": true
+          }
+        ],
+        [
+          14.7,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.8
+        ],
+        [
+          14.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          14.9,
+          "bo",
+          "say",
+          "Oái! Nóng thiệt!",
+          "Ouch! It really is hot!"
+        ],
+        [
+          16.4,
+          "bo",
+          "jump",
+          0.3
+        ],
+        [
+          16.8,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          16.8,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          18.2,
+          "me",
+          "say",
+          "Cháo mới múc còn nóng lắm. Ăn liền là phỏng lưỡi.",
+          "Fresh porridge is very hot. Eat it right away and you burn your tongue."
+        ],
+        [
+          22.2,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          22.3,
+          "mia",
+          "say",
+          "Mà Mía đói! Mía muốn ăn liền!",
+          "But I'm hungry! I want to eat now!"
+        ],
+        [
+          24.8,
+          "me",
+          "say",
+          "Thổi ba cái, chạm môi thử. Hông nóng mới ăn. Nhanh lắm.",
+          "Blow three times, touch it to your lips. Not hot? Then eat. It's quick."
+        ],
+        [
+          28.8,
+          "mia",
+          "set",
+          {
+            "pose": "hold",
+            "eyes": "open",
+            "mood": "smile"
+          }
+        ],
+        [
+          29.0,
+          "mia",
+          "say",
+          "Phù… phù… phù! Chạm môi… hông nóng! Ăn!",
+          "Phew… phew… phew! Lips… not hot! Eat!"
+        ],
+        [
+          29.4,
+          "fx",
+          "bubbles",
+          "mia",
+          1.4
+        ],
+        [
+          32.0,
+          "mia",
+          "eat",
+          1.4
+        ],
+        [
+          33.6,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          33.6,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          33.6,
+          "fx",
+          "tip",
+          "Đồ ăn nóng: thổi ba cái,",
+          "chạm môi thử rồi ăn",
+          4.5
+        ],
+        [
+          33.8,
+          "mia",
+          "say",
+          "Ngon! Hông nóng! Bố thổi đi Bố!",
+          "Yummy! Not hot! Daddy, blow on yours!"
+        ],
+        [
+          36.6,
+          "bo",
+          "laugh",
+          1.0
+        ]
+      ]
+    }
+  ]
+}
