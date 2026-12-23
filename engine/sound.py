@@ -35,6 +35,18 @@ def thud(d=0.35):
     return (np.sin(2 * np.pi * (90 - 50 * k) * k) * _env(d, r=9) * 0.9).astype(np.float32)
 
 
+def drum():
+    """Two quick hits on a small toy drum."""
+    out = np.zeros(int(0.5 * SR), np.float32)
+    for i, f in enumerate((210, 175)):
+        k = np.arange(int(0.24 * SR)) / SR
+        x = np.sin(2 * np.pi * (f - 120 * k) * k) * _env(0.24, 0.002, 8) * 0.8
+        x[:int(0.02 * SR)] += _rng.normal(0, 0.18, int(0.02 * SR))
+        j = int(i * 0.2 * SR)
+        out[j:j + len(x)] += x[:len(out) - j].astype(np.float32)
+    return out
+
+
 def step(d=0.06, g=0.25):
     x = _rng.normal(0, 1, int(d * SR)).astype(np.float32)
     x = np.convolve(x, np.ones(8) / 8, "same")
@@ -98,7 +110,7 @@ def bark():
     return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 
 
-SFX = {"bark": bark, "ting": lambda: ting(2600, 1.0), "boing": boing, "whoosh": lambda: whoosh(0.6), "thud": thud,
+SFX = {"bark": bark, "ting": lambda: ting(2600, 1.0), "boing": boing, "whoosh": lambda: whoosh(0.6), "thud": thud, "drum": drum,
        "pop": pop, "jingle": jingle, "snore": snore, "sad": sad, "tada": tada,
        "ding": lambda: ting(1500, 0.6)}
 

@@ -85,10 +85,12 @@ POSES = {  # (arm_l, arm_r, item angle)
 EYES = {"open", "happy", "shock", "sleepy", "smug", "closed"}
 MOODS = {"smile", "grin", "sad", "flat", "cry"}
 TOOTH_MOODS = {"happy", "worried", "hurt"}
-ITEMS = {"toothbrush", "toothbrush_blue", "bowl", "phone", "book", "ball", "candy", "remote", "flower", "spoon", "car", "duck"}
+ITEMS = {"toothbrush", "toothbrush_blue", "bowl", "phone", "book", "ball", "candy", "remote", "flower", "spoon", "car", "duck",
+         "bauble", "drum"}
 VERBS = {"say", "laugh", "walk", "run", "tiptoe", "face", "set", "shake", "jump", "fall", "getup", "brush", "point",
          "enter", "exit", "eat", "sleep", "wave", "hide", "show"}
-FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title"}
+FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title", "think"}
+TREE_VERBS = {"hang", "drop", "take", "star", "lights", "shake"}
 SFX_NAMES = set(sound.SFX)
 # Story audit: a thing the dialogue or a title talks about must be on screen (held, on the floor, or the set).
 # (label, words that mention it, things that count as showing it, how far: 0 = same scene, 1 = also the next one)
@@ -108,10 +110,15 @@ AUDIT_RULES = [
     ("toy car", r"xe đồ chơi|xe hơi", {"car"}, 0),
     ("duck", r"con vịt", {"duck"}, 0),
     ("blocks", r"xếp hình|khối gỗ", {"blocks"}, 0),
+    ("Christmas tree", r"cây thông|cây noel", {"tree"}, 0),
+    ("ornament", r"trái châu", {"bauble"}, 0),
+    ("drum", r"cái trống|đánh trống", {"drum"}, 0),
+    ("gift box", r"hộp quà|mở quà", {"gift"}, 0),
     ("bedroom", r"lên giường|giường", {"set:bedroom"}, 1),
     ("garden", r"\bvườn\b|ngoài sân|ra sân|\bsân\b|ra ngoài chơi|tưới cây|tưới hoa", {"set:garden"}, 0),
 ]
 TOY_Y = 1735                 # where floor toys sit (just in front of the sofa, behind people's feet)
+TREE_DROP = 0.45             # seconds an ornament takes to fall off the tree
 TOY_FLY = 0.55               # seconds a toy takes to fly into the toy box
 
 
@@ -201,7 +208,13 @@ class Episode:
             out.add(ty.get("item") if isinstance(ty, dict) else ty)
         if toys:
             out.add("floor_toys")
+        if sc.get("tree"):
+            out.add("tree")
+            if sc["tree"].get("balls"):
+                out.add("bauble")
         for ev in sc.get("events", []):
+            if len(ev) > 4 and ev[1] == "fx" and ev[2] == "think":
+                out.add(ev[4])
             if len(ev) > 3 and ev[2] == "set" and isinstance(ev[3], dict) and ev[3].get("hold"):
                 out.add(ev[3]["hold"])
             if len(ev) > 2 and ev[2] in ("eat", "brush"):
@@ -480,6 +493,9 @@ class Episode:
                     err.append(f"{where}: toy {k} '{name}' unknown ({list(C.FLOOR_TOYS)})")
             if toys and sc.get("set") in ("bathroom", "tooth"):
                 err.append(f"{where}: floor toys only work in sets with a floor (not {sc.get('set')})")
+            tree = sc.get("tree")
+            if tree is not None and sc.get("set") not in ("living", "living_door"):
+                err.append(f"{where}: the Christmas tree only works in living / living_door")
             for a, st in sc.get("cast", {}).items():
                 if a not in ACTORS:
                     err.append(f"{where}: unknown actor '{a}'")
@@ -514,6 +530,17 @@ class Episode:
                 elif who == "fx":
                     if verb not in FX:
                         err.append(f"{where}: unknown fx '{verb}' ({sorted(FX)})")
+                    if verb == "think" and (len(ev) < 5 or ev[4] not in C.FLOOR_TOYS):
+                        err.append(f"{where}: think needs an actor and a thing ({list(C.FLOOR_TOYS)}): {ev}")
+                elif who == "tree":
+                    if tree is None:
+                        err.append(f"{where}: 'tree' event but the scene has no \"tree\"")
+                    elif verb not in TREE_VERBS:
+                        err.append(f"{where}: unknown tree verb '{verb}' ({sorted(TREE_VERBS)})")
+                    elif verb in ("hang", "drop", "take") and not (
+                            len(ev) > 3 and isinstance(ev[3], int) and 0 <= ev[3] < len(tree.get("balls", []))):
+                        err.append(f"{where}: tree {verb} needs an ornament number "
+                                   f"0..{len(tree.get('balls', [])) - 1}: {ev}")
                 elif who == "sfx":
                     if verb not in SFX_NAMES:
                         err.append(f"{where}: unknown sfx '{verb}' ({sorted(SFX_NAMES)})")
@@ -525,8 +552,8 @@ class Episode:
                     if verb == "set" and isinstance(ev[3], dict) and ev[3].get("mood", "happy") not in TOOTH_MOODS:
                         err.append(f"{where}: tooth mood must be one of {sorted(TOOTH_MOODS)}")
                 elif who == "toys":
-                    if verb not in ("tidy", "mess", "roll"):
-                        err.append(f"{where}: toys supports tidy, mess and roll: {ev}")
+                    if verb not in ("tidy", "mess", "roll", "take"):
+                        err.append(f"{where}: toys supports tidy, mess, roll and take: {ev}")
                     elif verb == "roll" and (len(ev) < 6 or not isinstance(ev[3], int)):
                         err.append(f"{where}: roll needs one toy number, x and seconds: {ev}")
                     elif not toys:
@@ -542,7 +569,7 @@ class Episode:
                     if verb != "zoom":
                         err.append(f"{where}: camera only supports zoom")
                 else:
-                    err.append(f"{where}: unknown subject '{who}' (actor, fx, sfx, toys or camera)")
+                    err.append(f"{where}: unknown subject '{who}' (actor, fx, sfx, toys, tree or camera)")
         warn += self.layout_warnings()
         if err or not with_voice:
             return err, warn
@@ -782,7 +809,7 @@ class Renderer:
                 a.events = sorted([e for e in sc.get("events", []) if e[1] == name], key=lambda e: e[0])
                 actors[name] = a
             order = list(sc.get("cast", {}).keys())
-            other = sorted([e for e in sc.get("events", []) if e[1] in ("fx", "camera", "toys")], key=lambda e: e[0])
+            other = sorted([e for e in sc.get("events", []) if e[1] in ("fx", "camera", "toys", "tree")], key=lambda e: e[0])
             self.scenes.append((sc, actors, order, other))
 
     # -------------------------------------------------------------- tooth close-up
@@ -894,6 +921,9 @@ class Renderer:
                     x = lerp(st[0], x1, 1 - (1 - u) ** 2)
                     st = (x, st[1], st[2], st[3] + (x - st[0]) / 40, st[4])
                     continue
+                if verb == "take":     # someone picked it up: it is in their hand now
+                    gone = True
+                    continue
                 if verb == "tidy":
                     u = seg(t, et, et + TOY_FLY)
                     if u >= 1:
@@ -931,6 +961,54 @@ class Renderer:
             cr.paint_with_alpha(a)
         if box is not None:
             C.toybox(cr, float(box), TOY_Y + 20, front=True)
+
+    # -------------------------------------------------------------- Christmas tree
+    @staticmethod
+    def tree_state(sc, other, t):
+        """The tree's lights / star / wobble, and each ornament: "tree", "hidden", or the time it fell."""
+        tr = sc["tree"]
+        st = dict(lights=1.0 if tr.get("lights") else 0.0, star=1.0 if tr.get("star") else 0.0, tilt=0.0,
+                  balls=["hidden" if b.get("hidden") else "tree" for b in tr.get("balls", [])])
+        for e in other:
+            if e[1] != "tree":
+                continue
+            if e[0] > t:
+                break
+            if e[2] == "hang":
+                st["balls"][e[3]] = "tree"
+            elif e[2] == "drop":
+                st["balls"][e[3]] = e[0]
+            elif e[2] == "take":
+                st["balls"][e[3]] = "hidden"
+            elif e[2] in ("star", "lights"):
+                st[e[2]] = ease(seg(t, e[0], e[0] + 0.3))
+            elif e[2] == "shake":
+                dur = float(e[3]) if len(e) > 3 else 0.8
+                if t < e[0] + dur:
+                    st["tilt"] = math.sin((t - e[0]) * 22) * 0.05 * (1 - (t - e[0]) / dur)
+        return st
+
+    def draw_tree(self, cr, sc, other, t):
+        tr = sc.get("tree")
+        if tr is None:
+            return
+        x, st = float(tr.get("x", 290)), self.tree_state(sc, other, t)
+        C.xmas_tree(cr, x, t, st["lights"], st["star"], st["tilt"])
+        for b, s in zip(tr.get("balls", []), st["balls"]):
+            if s == "hidden":
+                continue
+            bx, by = float(b["dx"]), float(b["dy"])
+            if s == "tree":            # hangs on the tree and wobbles with it
+                cr.save()
+                cr.translate(x, C.TREE_BASE)
+                cr.rotate(st["tilt"])
+                C.bauble(cr, bx, by, col=b.get("color", "red"))
+                cr.restore()
+            else:                      # falls, bounces once, and stays on the floor
+                u, v = seg(t, s, s + TREE_DROP), seg(t, s + TREE_DROP, s + TREE_DROP + 0.35)
+                y0, y1 = C.TREE_BASE + by, TOY_Y - 56
+                C.bauble(cr, x + bx + 60 * (u + v) / 2, lerp(y0, y1, u * u) - math.sin(v * math.pi) * 60,
+                         col=b.get("color", "red"))
 
     # -------------------------------------------------------------- pieces
     def background(self, sc):
@@ -1108,7 +1186,7 @@ class Renderer:
         elif a.name == "mia":
             ey = {"sleepy": "closed", "smug": "happy"}.get(eyes, eyes)
             C.mia(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brush=ang,
-                  hold=None if s["brushing"] else hold, head_rot=s["shake"], step=s["step"], teeth=s["teeth"],
+                  hold=None if s["brushing"] or hold == "drum" else hold, head_rot=s["shake"], step=s["step"], teeth=s["teeth"],
                   point=s["point"], lie=s["lie"], sweat=s["sweat"], hold_l=hold_l, brushing=s["brushing"],
                   hips=s["pose"] == "hips" and not s["move"] and not hold and not hold_l, **common)
         else:
@@ -1117,6 +1195,14 @@ class Renderer:
             C.noc(cr, x, y, scale, s["face"], eyes=ey, chin=s["chin"], step=s["step"],
                   brush=nb, hold="toothbrush" if s["brushing"] else hold, crown=s["crown"], point=s["point"],
                   sit=s["sit"], lie=s["lie"], mood=mood_draw, **common)
+        if a.name == "mia" and hold == "drum":     # the drum sits in front of her tummy, sticks in both hands
+            cr.save()
+            cr.translate(x, y - 62 * scale)
+            cr.scale(1.15 * scale, 1.15 * scale)
+            C.drum(cr, 0, 0, math.sin(t * 16) if s["jump"] or mouth > 0.15 else 0.0)
+            for sg in (-1, 1):
+                C.ell(cr, sg * 54, -94, 17, 17, C.SKIN, 5)
+            cr.restore()
         if C.SPOON_LOG and hasattr(self, "spoons"):   # where each spoon ended up, in world coords
             m = cr.get_matrix()
             m.invert()
@@ -1214,6 +1300,20 @@ class Renderer:
                 if t0 <= t < t0 + dur:
                     rise = 30 * ease(seg(t, t0, t0 + 0.2))
                     center_text(cr, text, hx + 70, hy - 110 - rise, 96, C.hexc("#E8433F"), outline=(1, 1, 1))
+            elif kind == "think":      # what someone wishes for, in a thought bubble beside the head
+                dur = float(args[2]) if len(args) > 2 else 2.5
+                if t0 <= t < t0 + dur:
+                    k = ease(seg(t, t0, t0 + 0.25)) * (1 - ease(seg(t, t0 + dur - 0.2, t0 + dur)))
+                    if k > 0.02:
+                        side = 1 if hx < 700 else -1
+                        cr.save()
+                        cr.translate(hx + side * 170, hy - 75)
+                        cr.scale(k, k)
+                        for dx, dy, r in ((-side * 88, 78, 9), (-side * 74, 58, 14)):
+                            C.ell(cr, dx, dy, r, r, (1, 1, 1), 4)
+                        C.ell(cr, 0, 0, 84, 74, (1, 1, 1), 5)
+                        C.floor_toy(cr, args[1], 0, 46, 0.95)
+                        cr.restore()
             elif kind == "sparkle":
                 dur = float(args[1]) if len(args) > 1 else 1.5
                 if t0 <= t < t0 + dur:
@@ -1351,6 +1451,7 @@ class Renderer:
             cr.paint()
             if sc["set"] == "tooth":
                 self.draw_tooth(cr, sc, t)
+            self.draw_tree(cr, sc, other, t)
             self.draw_toys(cr, sc, other, t)
             for n in order:   # fall away from the nearest person
                 st = states[n]
@@ -1452,6 +1553,18 @@ class Renderer:
                         add(sound.ting(3300, 1.0), t0 + 0.15, 0.7)
                     if e[3].get("mood") == "hurt":
                         add(sound.sad(), t0 + 0.2, 0.8)
+                elif who == "tree":
+                    if verb == "drop":
+                        add(sound.pop(), t0 + TREE_DROP, 0.6)
+                        add(sound.thud(), t0 + TREE_DROP, 0.6)
+                    elif verb in ("hang", "star"):
+                        add(sound.ting(2300 if verb == "hang" else 2900, 0.6), t0, 0.7)
+                    elif verb == "lights":
+                        add(sound.tada(), t0, 0.5)
+                    elif verb == "shake":
+                        add(sound.jingle(), t0)
+                elif who == "toys" and verb == "take":
+                    add(sound.pop(), t0, 0.5)
                 elif who == "toys" and verb == "roll":
                     add(sound.whoosh(0.4), t0, 0.5)
                 elif who == "toys":

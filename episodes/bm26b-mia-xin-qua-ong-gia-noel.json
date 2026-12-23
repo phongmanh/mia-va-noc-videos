@@ -1,0 +1,1450 @@
+{
+ "id": "bm26b-mia-xin-qua-ong-gia-noel",
+ "series": "bo-hay-me",
+ "title": "Mía xin quà ông già Noel",
+ "tags": [
+  "noel",
+  "santa-threat",
+  "hiding-mistakes"
+ ],
+ "story": {
+  "topic": "santa-as-threat-for-behaviour",
+  "shape": "two-ways"
+ },
+ "caption": "\"Chạy nữa là ông già Noel hông cho quà đó!\" 🎅 Bố nói một câu, Mía nghe liền. Mà lúc làm rớt trái châu, Mía sợ mất quà nên… giấu luôn. Mẹ hông dọa thì lâu hơn, nửa tiếng mới xong một nhánh. \"Rớt thì nói, mình treo lại.\" Nhà bạn giống Bố hay giống Mẹ? 🎄👇\n#MiaVaNoc #BoHayMe #Noel #hoathinh #giadinh #nuoicon",
+ "question": "Nhà bạn giống Bố hay giống Mẹ?",
+ "meaning": {
+  "worry": "Lấy ông già Noel ra dọa cho con ngoan, rồi con sợ và giấu lỗi",
+  "mia_does": "giấu trái châu bị rớt vì sợ ông già Noel hông cho quà",
+  "why_line": "Con sợ mất quà nên con giấu, đúng hông?",
+  "pushback_line": "Mía làm rớt… là Mía hư rồi!",
+  "answer_line": "Làm rớt hông phải hư. Rớt thì nói, mình treo lại.",
+  "adult_caused": true,
+  "adult_owns_line": "Tại Bố dọa con. Bố sai rồi.",
+  "mia_uses_line": "Mẹ ơi! Rớt rồi! Mình treo lại nha!",
+  "parent_takeaway": "Dọa mất quà thì con nghe liền nhưng học cách giấu lỗi; nói lý do thật và cho con sửa thì lâu hơn nhưng con dám nói"
+ },
+ "scenes": [
+  {
+   "set": "living",
+   "night": true,
+   "length": 62,
+   "tree": {
+    "x": 255,
+    "balls": [
+     {
+      "dx": -70,
+      "dy": -245,
+      "color": "gold"
+     },
+     {
+      "dx": 96,
+      "dy": -150,
+      "color": "pink",
+      "hidden": true
+     },
+     {
+      "dx": 122,
+      "dy": -128,
+      "color": "red",
+      "hidden": true
+     }
+    ]
+   },
+   "toybox": 910,
+   "toys": [
+    {
+     "item": "bauble",
+     "x": 620
+    },
+    {
+     "item": "bauble",
+     "x": 690
+    },
+    {
+     "item": "bauble",
+     "x": 780,
+     "hidden": true
+    }
+   ],
+   "cast": {
+    "mia": {
+     "x": 600,
+     "face": 1,
+     "hold": null,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "bo": {
+     "x": 880,
+     "face": -1,
+     "eyes": "open"
+    },
+    "me": {
+     "x": 1350,
+     "face": -1
+    },
+    "noc": {
+     "x": 1300,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "camera",
+     "zoom",
+     "mia",
+     1.55,
+     2.6
+    ],
+    [
+     0.1,
+     "mia",
+     "say",
+     "Ông già Noel ơi! Mía muốn cái trống!",
+     "Santa! I want a drum!"
+    ],
+    [
+     0.2,
+     "fx",
+     "think",
+     "mia",
+     "drum",
+     2.5
+    ],
+    [
+     2.9,
+     "toys",
+     "take",
+     0
+    ],
+    [
+     2.9,
+     "mia",
+     "set",
+     {
+      "hold": "bauble"
+     }
+    ],
+    [
+     3.0,
+     "mia",
+     "run",
+     515,
+     0.4
+    ],
+    [
+     3.5,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "raise"
+     }
+    ],
+    [
+     3.5,
+     "tree",
+     "hang",
+     1
+    ],
+    [
+     3.8,
+     "tree",
+     "shake",
+     0.9
+    ],
+    [
+     3.9,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     3.9,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     4.4,
+     "mia",
+     "run",
+     620,
+     0.35
+    ],
+    [
+     4.9,
+     "mia",
+     "run",
+     515,
+     0.4
+    ],
+    [
+     5.3,
+     "tree",
+     "shake",
+     0.9
+    ],
+    [
+     5.3,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     0.9
+    ],
+    [
+     5.4,
+     "bo",
+     "say",
+     "Chạy nữa là ông già Noel hông cho quà đó!",
+     "Keep running and Santa won't bring you a gift!"
+    ],
+    [
+     7.6,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     7.6,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     8.6,
+     "mia",
+     "say",
+     "Hông chạy! Mía ngoan rồi nè!",
+     "No running! I'm being good now!"
+    ],
+    [
+     10.8,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     10.9,
+     "bo",
+     "say",
+     "Hay ghê! Nói một câu là nghe liền.",
+     "Wow! One sentence and she listens."
+    ],
+    [
+     13.0,
+     "bo",
+     "say",
+     "Để Bố đi lấy dây đèn nha.",
+     "I'll go get the lights."
+    ],
+    [
+     14.4,
+     "bo",
+     "exit",
+     1350,
+     1.0
+    ],
+    [
+     15.0,
+     "mia",
+     "tiptoe",
+     670,
+     1.2
+    ],
+    [
+     16.3,
+     "toys",
+     "take",
+     1
+    ],
+    [
+     16.3,
+     "mia",
+     "set",
+     {
+      "hold": "bauble"
+     }
+    ],
+    [
+     16.5,
+     "mia",
+     "tiptoe",
+     515,
+     1.2
+    ],
+    [
+     17.8,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "raise"
+     }
+    ],
+    [
+     17.8,
+     "tree",
+     "hang",
+     2
+    ],
+    [
+     18.5,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     18.7,
+     "tree",
+     "drop",
+     2
+    ],
+    [
+     19.2,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     0.9
+    ],
+    [
+     19.2,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "sad"
+     }
+    ],
+    [
+     19.5,
+     "mia",
+     "say",
+     "Rớt rồi… Ông già Noel thấy hông ta?",
+     "It fell… Did Santa see that?"
+    ],
+    [
+     22.0,
+     "tree",
+     "take",
+     2
+    ],
+    [
+     22.0,
+     "mia",
+     "set",
+     {
+      "hold": "bauble"
+     }
+    ],
+    [
+     22.2,
+     "mia",
+     "run",
+     690,
+     0.6
+    ],
+    [
+     22.9,
+     "mia",
+     "set",
+     {
+      "hold": null
+     }
+    ],
+    [
+     22.9,
+     "toys",
+     "mess",
+     2
+    ],
+    [
+     23.2,
+     "toys",
+     "tidy",
+     2
+    ],
+    [
+     24.0,
+     "mia",
+     "run",
+     500,
+     0.5
+    ],
+    [
+     24.6,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     24.6,
+     "mia",
+     "set",
+     {
+      "pose": "hips",
+      "eyes": "smug",
+      "mood": "grin"
+     }
+    ],
+    [
+     24.7,
+     "bo",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     24.8,
+     "bo",
+     "enter",
+     705,
+     1.0
+    ],
+    [
+     26.0,
+     "bo",
+     "say",
+     "Ủa? Trái châu đỏ đâu rồi con?",
+     "Huh? Where did the red ornament go?"
+    ],
+    [
+     28.4,
+     "mia",
+     "say",
+     "Mía hông biết! Nóc ăn rồi!",
+     "I don't know! Nóc ate it!"
+    ],
+    [
+     30.2,
+     "noc",
+     "enter",
+     930,
+     0.7
+    ],
+    [
+     31.0,
+     "toys",
+     "mess",
+     2
+    ],
+    [
+     31.0,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     31.2,
+     "noc",
+     "say",
+     "Trong thùng nè!",
+     "It was in the box!"
+    ],
+    [
+     33.0,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "open",
+      "mood": "cry"
+     }
+    ],
+    [
+     33.1,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     33.2,
+     "bo",
+     "say",
+     "Sao con giấu Bố?",
+     "Why did you hide it from me?"
+    ],
+    [
+     34.8,
+     "camera",
+     "zoom",
+     "mia",
+     1.5,
+     3.0
+    ],
+    [
+     34.9,
+     "mia",
+     "say",
+     "Nói ra là ông già Noel hông cho trống!",
+     "If I tell, Santa won't give me the drum!"
+    ],
+    [
+     37.4,
+     "noc",
+     "exit",
+     1350,
+     0.6
+    ],
+    [
+     38.0,
+     "bo",
+     "set",
+     {
+      "mood": "sad",
+      "eyes": "open"
+     }
+    ],
+    [
+     38.2,
+     "me",
+     "enter",
+     925,
+     0.9
+    ],
+    [
+     39.2,
+     "bo",
+     "say",
+     "Tại Bố dọa con. Bố sai rồi.",
+     "That's because I scared you. I was wrong."
+    ],
+    [
+     41.6,
+     "me",
+     "say",
+     "Con sợ mất quà nên con giấu, đúng hông?",
+     "You were scared of losing the gift, so you hid it, right?"
+    ],
+    [
+     44.4,
+     "mia",
+     "say",
+     "Mía làm rớt… là Mía hư rồi!",
+     "I dropped it… so I'm bad!"
+    ],
+    [
+     46.8,
+     "me",
+     "set",
+     {
+      "eyes": "happy"
+     }
+    ],
+    [
+     46.9,
+     "me",
+     "say",
+     "Làm rớt hông phải hư. Rớt thì nói, mình treo lại.",
+     "Dropping it isn't bad. If it falls, tell us, and we hang it again."
+    ],
+    [
+     50.6,
+     "mia",
+     "set",
+     {
+      "mood": "smile"
+     }
+    ],
+    [
+     50.7,
+     "me",
+     "say",
+     "Có quà là vì thương con, hông phải để đổi.",
+     "You get gifts because you're loved, not as a trade."
+    ],
+    [
+     53.6,
+     "fx",
+     "hearts",
+     "mia",
+     1.6
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": true,
+   "length": 41,
+   "tree": {
+    "x": 255,
+    "balls": [
+     {
+      "dx": -70,
+      "dy": -245,
+      "color": "gold"
+     },
+     {
+      "dx": 96,
+      "dy": -150,
+      "color": "pink"
+     },
+     {
+      "dx": 122,
+      "dy": -128,
+      "color": "red"
+     },
+     {
+      "dx": 66,
+      "dy": -168,
+      "color": "blue",
+      "hidden": true
+     },
+     {
+      "dx": 140,
+      "dy": -150,
+      "color": "gold",
+      "hidden": true
+     },
+     {
+      "dx": 98,
+      "dy": -108,
+      "color": "pink",
+      "hidden": true
+     }
+    ]
+   },
+   "toys": [
+    {
+     "item": "bauble",
+     "x": 600
+    },
+    {
+     "item": "bauble",
+     "x": 660
+    }
+   ],
+   "cast": {
+    "mia": {
+     "x": 600,
+     "face": -1,
+     "hold": "bauble",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "me": {
+     "x": 910,
+     "face": -1
+    },
+    "bo": {
+     "x": 1350,
+     "face": -1,
+     "eyes": "open"
+    },
+    "noc": {
+     "x": 1300,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "me",
+     "say",
+     "Đi từ từ nha. Cây đổ trúng là đau đó.",
+     "Walk slowly. It hurts if the tree falls on you."
+    ],
+    [
+     0.6,
+     "mia",
+     "walk",
+     515,
+     1.2
+    ],
+    [
+     2.0,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "raise"
+     }
+    ],
+    [
+     2.0,
+     "tree",
+     "hang",
+     3
+    ],
+    [
+     2.6,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     2.7,
+     "mia",
+     "walk",
+     620,
+     0.8
+    ],
+    [
+     3.6,
+     "toys",
+     "take",
+     0
+    ],
+    [
+     3.6,
+     "mia",
+     "set",
+     {
+      "hold": "bauble"
+     }
+    ],
+    [
+     3.7,
+     "mia",
+     "say",
+     "Trái này ở đây! Trái này cũng ở đây!",
+     "This one goes here! This one goes here too!"
+    ],
+    [
+     3.8,
+     "mia",
+     "walk",
+     515,
+     0.9
+    ],
+    [
+     4.8,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "raise"
+     }
+    ],
+    [
+     4.8,
+     "tree",
+     "hang",
+     4
+    ],
+    [
+     5.4,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     5.5,
+     "mia",
+     "walk",
+     640,
+     0.8
+    ],
+    [
+     6.4,
+     "toys",
+     "take",
+     1
+    ],
+    [
+     6.4,
+     "mia",
+     "set",
+     {
+      "hold": "bauble"
+     }
+    ],
+    [
+     6.5,
+     "mia",
+     "walk",
+     515,
+     0.9
+    ],
+    [
+     7.5,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "raise"
+     }
+    ],
+    [
+     7.5,
+     "tree",
+     "hang",
+     5
+    ],
+    [
+     8.1,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     8.2,
+     "bo",
+     "enter",
+     700,
+     1.0
+    ],
+    [
+     9.3,
+     "bo",
+     "say",
+     "Nửa tiếng mà có một nhánh hà em…",
+     "Half an hour and only one branch, honey…"
+    ],
+    [
+     11.8,
+     "me",
+     "set",
+     {
+      "pose": "shrug"
+     }
+    ],
+    [
+     11.9,
+     "me",
+     "say",
+     "Ừ, cách của em lâu thiệt.",
+     "Yeah, my way really is slow."
+    ],
+    [
+     13.6,
+     "me",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     14.0,
+     "tree",
+     "drop",
+     2
+    ],
+    [
+     14.5,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     14.5,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     0.8
+    ],
+    [
+     15.4,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     15.4,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     15.5,
+     "mia",
+     "say",
+     "Mẹ ơi! Rớt rồi! Mình treo lại nha!",
+     "Mommy! It fell! Let's hang it again!"
+    ],
+    [
+     18.0,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     18.1,
+     "me",
+     "say",
+     "Con nói liền luôn! Treo lại nè!",
+     "You told me right away! Let's hang it!"
+    ],
+    [
+     19.4,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     19.6,
+     "tree",
+     "take",
+     2
+    ],
+    [
+     19.6,
+     "mia",
+     "set",
+     {
+      "hold": "bauble"
+     }
+    ],
+    [
+     20.4,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "raise"
+     }
+    ],
+    [
+     20.4,
+     "tree",
+     "hang",
+     2
+    ],
+    [
+     20.6,
+     "fx",
+     "sparkle",
+     "mia",
+     1.2
+    ],
+    [
+     21.2,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     21.4,
+     "mia",
+     "walk",
+     665,
+     0.5
+    ],
+    [
+     21.4,
+     "bo",
+     "walk",
+     425,
+     0.8
+    ],
+    [
+     22.4,
+     "bo",
+     "set",
+     {
+      "pose": "raise"
+     }
+    ],
+    [
+     22.6,
+     "tree",
+     "star"
+    ],
+    [
+     23.2,
+     "bo",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     23.3,
+     "bo",
+     "say",
+     "Tới dây đèn nè! Một, hai, ba!",
+     "Now the lights! One, two, three!"
+    ],
+    [
+     25.8,
+     "tree",
+     "lights"
+    ],
+    [
+     25.9,
+     "mia",
+     "set",
+     {
+      "pose": "armsup"
+     }
+    ],
+    [
+     25.9,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     26.0,
+     "mia",
+     "laugh",
+     1.3
+    ],
+    [
+     27.6,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "open"
+     }
+    ],
+    [
+     27.7,
+     "mia",
+     "say",
+     "Nhà mình hông có ống khói! Ổng vô đường nào?",
+     "We don't have a chimney! How will he get in?"
+    ],
+    [
+     30.8,
+     "bo",
+     "face",
+     1
+    ],
+    [
+     30.9,
+     "bo",
+     "say",
+     "Ờ… đi cửa chính, giống Bố.",
+     "Uh… through the front door, like me."
+    ],
+    [
+     33.0,
+     "me",
+     "exit",
+     1350,
+     0.8
+    ],
+    [
+     33.4,
+     "noc",
+     "enter",
+     900,
+     0.7
+    ],
+    [
+     34.2,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     34.2,
+     "mia",
+     "set",
+     {
+      "pose": "hips"
+     }
+    ],
+    [
+     34.3,
+     "mia",
+     "say",
+     "Nóc! Hông được sủa ông già Noel nha!",
+     "Nóc! No barking at Santa, okay?"
+    ],
+    [
+     37.0,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     37.1,
+     "noc",
+     "say",
+     "Để coi ổng có xương hông.",
+     "Depends if he has a bone."
+    ],
+    [
+     39.0,
+     "bo",
+     "laugh",
+     1.3
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 21.2,
+   "tree": {
+    "x": 255,
+    "balls": [
+     {
+      "dx": -70,
+      "dy": -245,
+      "color": "gold"
+     },
+     {
+      "dx": 96,
+      "dy": -150,
+      "color": "pink"
+     },
+     {
+      "dx": 122,
+      "dy": -128,
+      "color": "red"
+     },
+     {
+      "dx": 66,
+      "dy": -168,
+      "color": "blue"
+     },
+     {
+      "dx": 140,
+      "dy": -150,
+      "color": "gold"
+     },
+     {
+      "dx": 98,
+      "dy": -108,
+      "color": "pink"
+     }
+    ],
+    "lights": true,
+    "star": true
+   },
+   "toys": [
+    {
+     "item": "gift",
+     "x": 440
+    },
+    {
+     "item": "drum",
+     "x": 500,
+     "hidden": true
+    }
+   ],
+   "cast": {
+    "mia": {
+     "x": 1300,
+     "face": -1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "me": {
+     "x": 1350,
+     "face": -1
+    },
+    "bo": {
+     "x": 1350,
+     "face": -1,
+     "eyes": "sleepy"
+    },
+    "noc": {
+     "x": 700,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.1,
+     "mia",
+     "say",
+     "Quà! Có quà kìa!",
+     "A gift! There's a gift!"
+    ],
+    [
+     0.1,
+     "noc",
+     "set",
+     {
+      "sit": false
+     }
+    ],
+    [
+     0.2,
+     "noc",
+     "run",
+     690,
+     0.1
+    ],
+    [
+     0.3,
+     "mia",
+     "enter",
+     460,
+     1.1
+    ],
+    [
+     1.8,
+     "toys",
+     "tidy",
+     0
+    ],
+    [
+     1.8,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     2.2,
+     "toys",
+     "mess",
+     1
+    ],
+    [
+     2.6,
+     "me",
+     "enter",
+     920,
+     1.0
+    ],
+    [
+     2.8,
+     "toys",
+     "take",
+     1
+    ],
+    [
+     2.8,
+     "mia",
+     "set",
+     {
+      "hold": "drum",
+      "teeth": true
+     }
+    ],
+    [
+     2.9,
+     "fx",
+     "sparkle",
+     "mia",
+     1.2
+    ],
+    [
+     2.9,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     3.9,
+     "mia",
+     "say",
+     "Cái trống! Mía làm rớt mà ổng vẫn cho!",
+     "The drum! I dropped it and he still gave me one!"
+    ],
+    [
+     7.2,
+     "me",
+     "set",
+     {
+      "eyes": "happy"
+     }
+    ],
+    [
+     7.3,
+     "me",
+     "say",
+     "Thương con thì vẫn cho mà.",
+     "When you're loved, you still get it."
+    ],
+    [
+     9.4,
+     "mia",
+     "jump",
+     0.3
+    ],
+    [
+     9.4,
+     "sfx",
+     "drum"
+    ],
+    [
+     9.9,
+     "mia",
+     "jump",
+     0.3
+    ],
+    [
+     9.9,
+     "sfx",
+     "drum"
+    ],
+    [
+     10.0,
+     "noc",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     10.4,
+     "mia",
+     "jump",
+     0.3
+    ],
+    [
+     10.4,
+     "sfx",
+     "drum"
+    ],
+    [
+     10.5,
+     "noc",
+     "exit",
+     1350,
+     0.6
+    ],
+    [
+     11.0,
+     "mia",
+     "say",
+     "Tùng! Tùng! Tùng!",
+     "Boom! Boom! Boom!"
+    ],
+    [
+     12.4,
+     "bo",
+     "enter",
+     690,
+     0.9
+    ],
+    [
+     13.4,
+     "bo",
+     "set",
+     {
+      "sweat": true,
+      "mood": "flat"
+     }
+    ],
+    [
+     13.5,
+     "bo",
+     "say",
+     "Sáu giờ sáng… Ai nhắn ổng mua trống vậy em?",
+     "It's 6 a.m.… Who told him to bring a drum?"
+    ],
+    [
+     16.6,
+     "me",
+     "set",
+     {
+      "brow": 0.8
+     }
+    ],
+    [
+     16.7,
+     "me",
+     "say",
+     "Anh nhắn đó.",
+     "You did."
+    ],
+    [
+     17.9,
+     "bo",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     17.9,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     0.9
+    ],
+    [
+     18.2,
+     "mia",
+     "jump",
+     0.3
+    ],
+    [
+     18.2,
+     "sfx",
+     "drum"
+    ],
+    [
+     18.7,
+     "mia",
+     "jump",
+     0.3
+    ],
+    [
+     18.7,
+     "sfx",
+     "drum"
+    ],
+    [
+     18.9,
+     "me",
+     "set",
+     {
+      "brow": 0
+     }
+    ],
+    [
+     19.0,
+     "me",
+     "laugh",
+     1.4
+    ],
+    [
+     19.0,
+     "mia",
+     "laugh",
+     1.4
+    ],
+    [
+     19.2,
+     "sfx",
+     "drum"
+    ],
+    [
+     19.8,
+     "sfx",
+     "drum"
+    ]
+   ]
+  }
+ ]
+}

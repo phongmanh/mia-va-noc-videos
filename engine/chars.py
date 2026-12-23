@@ -116,6 +116,10 @@ def item(cr, name, x, y, ang=0.0, s=1.0, wet=True):
             a = k * 2 * math.pi / 5
             ell(cr, math.cos(a) * 18, -100 + math.sin(a) * 18, 14, 14, hexc("#FF9EB5"), 4)
         ell(cr, 0, -100, 10, 10, hexc("#FFD25A"), 4)
+    elif name == "bauble":
+        bauble(cr, 0, 4, 27)
+    elif name == "drum":
+        drum(cr, 0, 30)
     elif name == "spoon":
         line(cr, [(0, 0), (0, -80)], 8, hexc("#AAB4BE"))
         ell(cr, 0, -92, 14, 18, hexc("#D5DCE3"), 4)
@@ -123,7 +127,72 @@ def item(cr, name, x, y, ang=0.0, s=1.0, wet=True):
     cr.restore()
 
 
-FLOOR_TOYS = ("ball", "book", "blocks", "car", "teddy", "duck", "candy", "remote", "flower", "phone")
+BAUBLES = {"red": "#E8433F", "gold": "#FFC83D", "blue": "#5B8DEF", "pink": "#FF7FB0"}
+TREE_BASE = 1655            # world y of the bottom of the Christmas tree's pot
+TREE_TOP = 455              # star -> pot bottom: taller than Mía, low enough for a parent to reach the star
+
+
+def bauble(cr, x, y, r=24, col="red"):
+    """A plastic Christmas ornament. (x, y) = its hook."""
+    rrect(cr, x - 7, y - 3, 14, 13, 3); shape(cr, hexc("#D9A441"), 3)
+    ell(cr, x, y + 8 + r, r, r, hexc(BAUBLES.get(col, BAUBLES["red"])), 4)
+    ell(cr, x - r * 0.35, y + 8 + r * 0.65, r * 0.24, r * 0.18, (1, 1, 1), 0)
+
+
+def drum(cr, x, y, beat=0.0):
+    """A small toy drum with two sticks. (x, y) = the middle of its bottom. beat -1..1 lifts one stick, then the other."""
+    rrect(cr, x - 52, y - 64, 104, 64, 12); shape(cr, hexc("#E8433F"), 5)
+    line(cr, [(x - 48, y - 50), (x - 24, y - 12), (x, y - 50), (x + 24, y - 12), (x + 48, y - 50)], 4, hexc("#FFD25A"))
+    ell(cr, x, y - 66, 53, 15, hexc("#FFF4E0"), 5)
+    for sg in (-1, 1):
+        up = 34 * max(0.0, sg * beat)
+        line(cr, [(x + sg * 12, y - 70 - up), (x + sg * 50, y - 96)], 7, hexc("#B9845A"))
+        ell(cr, x + sg * 12, y - 71 - up, 7, 7, hexc("#C99466"), 3)
+
+
+def star5(cr, x, y, r, col="#FFD25A"):
+    for k in range(10):
+        a = -math.pi / 2 + k * math.pi / 5
+        q = r if k % 2 == 0 else r * 0.45
+        (cr.line_to if k else cr.move_to)(x + math.cos(a) * q, y + math.sin(a) * q)
+    cr.close_path()
+    shape(cr, hexc(col), 5)
+
+
+def xmas_tree(cr, x, t=0.0, lights=0.0, star=0.0, tilt=0.0):
+    """A family-size Christmas tree in a pot, without its ornaments (the renderer hangs those)."""
+    cr.save()
+    cr.translate(x, TREE_BASE)
+    cr.rotate(tilt)
+    rrect(cr, -16, -100, 32, 60, 4); shape(cr, hexc("#8C5A3C"), 5)
+    cr.move_to(-58, -62); cr.line_to(58, -62); cr.line_to(44, 0); cr.line_to(-44, 0); cr.close_path()
+    shape(cr, hexc("#D9534F"), 6)
+    for top, bot, half in ((-265, -85, 170), (-350, -190, 132), (-430, -290, 92)):
+        cr.move_to(0, top)
+        cr.curve_to(half * 0.3, top + 60, half * 0.6, bot - 50, half, bot)
+        n = 4
+        for k in range(n):       # scalloped lower edge
+            x0, x1 = half - 2 * half * k / n, half - 2 * half * (k + 1) / n
+            cr.curve_to(x0 - half * 0.1, bot + 24, x1 + half * 0.1, bot + 24, x1, bot)
+        cr.curve_to(-half * 0.6, bot - 50, -half * 0.3, top + 60, 0, top)
+        cr.close_path()
+        shape(cr, hexc("#3E9B5F"), 6)
+    if lights > 0:
+        cols = ("#FFE66D", "#FF8FB8", "#8FD3FF", "#FFB35C")
+        for k, (lx, ly) in enumerate(((-120, -108), (-60, -96), (0, -104), (62, -122), (120, -100), (-88, -172), (-30, -160),
+                                      (34, -178), (-84, -212), (-20, -232), (60, -214), (-44, -300), (6, -312), (46, -300),
+                                      (-16, -370), (18, -350))):
+            on = 0.55 + 0.45 * math.sin(t * 5 + k * 1.9)
+            r_, g_, b_ = hexc(cols[k % 4])
+            cr.set_source_rgba(r_, g_, b_, 0.35 * on * lights); cr.arc(lx, ly, 20, 0, 2 * math.pi); cr.fill()
+            cr.set_source_rgba(r_, g_, b_, (0.55 + 0.45 * on) * lights); cr.arc(lx, ly, 8, 0, 2 * math.pi); cr.fill()
+    if star > 0.02:
+        star5(cr, 0, -440, 40 * star)
+    cr.restore()
+
+
+FLOOR_TOYS = ("ball", "book", "blocks", "car", "teddy", "duck", "candy", "remote", "flower", "phone", "bauble", "gift",
+              "drum")
 
 
 def floor_toy(cr, name, x, y, s=1.0, ang=0.0):
@@ -150,7 +219,7 @@ def floor_toy(cr, name, x, y, s=1.0, ang=0.0):
             rrect(cr, bx - 28, by - 54, 56, 54, 8); shape(cr, hexc(col), 5)
             cr.select_font_face("Be Vietnam Pro", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
             cr.set_font_size(34); cr.set_source_rgb(1, 1, 1)
-            e = cr.text_extents(ch); cr.move_to(bx - e.width / 2 - e.x_bearing, by - 27 + e.height / 2); cr.show_text(ch)
+            e = cr.text_extents(ch); cr.move_to(bx - e.width / 2 - e.x_bearing, by - 27 + e.height / 2); cr.show_text(ch); cr.new_path()
     elif name == "car":
         rrect(cr, -58, -50, 116, 36, 14); shape(cr, hexc("#5B8DEF"), 5)
         cr.move_to(-30, -50); cr.line_to(-18, -78); cr.line_to(24, -78); cr.line_to(36, -50); cr.close_path()
@@ -178,6 +247,18 @@ def floor_toy(cr, name, x, y, s=1.0, ang=0.0):
         ell(cr, 24, -68, 4, 4, OUT, 0)
         cr.move_to(-40, -34); cr.line_to(-56, -48); cr.line_to(-44, -22); cr.close_path()
         shape(cr, hexc("#FFD84D"), 4)
+    elif name == "bauble":
+        bauble(cr, 0, -56)
+    elif name == "drum":
+        drum(cr, 0, 0)
+    elif name == "gift":
+        rrect(cr, -62, -88, 124, 88, 8); shape(cr, hexc("#5FB7B0"), 5)
+        rrect(cr, -70, -108, 140, 32, 8); shape(cr, hexc("#6CC9C1"), 5)
+        rrect(cr, -12, -106, 24, 104, 2); shape(cr, hexc("#FF6B6B"), 0)
+        for sg in (-1, 1):
+            cr.move_to(0, -108); cr.curve_to(sg * 14, -158, sg * 62, -150, sg * 46, -118); cr.close_path()
+            shape(cr, hexc("#FF6B6B"), 5)
+        ell(cr, 0, -112, 11, 10, hexc("#E8433F"), 4)
     else:                      # anything Mía can hold, laid on its side
         cr.restore()
         item(cr, name, x, y, ang, s)
@@ -201,6 +282,7 @@ def toybox(cr, x, y, front=True):
     e = cr.text_extents("ĐỒ CHƠI")
     cr.move_to(x - e.width / 2 - e.x_bearing, y - 30)
     cr.show_text("ĐỒ CHƠI")
+    cr.new_path()          # show_text leaves a point behind, which drew a stray line to the next shape
 
 
 def eye(cr, x, y, r, mode="open", look=(0, 0)):
