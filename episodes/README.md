@@ -21,6 +21,8 @@ ball that isn't there; a tip card with numbers for the wrong age (Mía is 3).
 1. `audit` checks the words automatically. The robot **will not book** an episode with an audit finding.
    If a finding is fine on purpose (the ball is lost, the candy was already eaten), say why in the episode:
    `"audit_ok": {"ball": "the ball is lost: not seeing it is the story"}` (key = the label in the finding).
+   A holiday story can carry `"post_on": "2027-02-06"`: it is held until that Vietnam date and posted first in
+   its series' slot that day (see LEARNING.md "Holidays").
 2. `audit` also saves `out/<id>_audit.png`: one frame for every spoken line and title, with the line under it.
    **Look at every frame** and ask: does the picture show what this line says? Is the right person doing it?
    Is a fact on a tip card true for a 3-year-old? Fix anything that doesn't match, then audit again.

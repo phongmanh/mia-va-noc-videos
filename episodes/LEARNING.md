@@ -45,6 +45,17 @@ The scorecard never overrides meaning: a script that fails the `meaning` check i
   - The reason a 3-year-old feels: "Mía thắng hoài thì bạn thua hoài. Bạn có vui hông?" (empathy for the loser).
   - Already told in bm18 (posted, not rewritten): a new game story needs a different situation AND a different
     shape (see STORIES.tsv).
+- **Holidays (Liam, 23 Dec: "know the Vietnamese festivals and write stories for that time").** Before choosing
+  ideas, look at the calendar below. Any holiday in the next 5–21 days gets a story in the series that fits
+  (Tết dọn nhà / lì xì / chúc Tết, Trung thu lồng đèn, 1/6 Thiếu nhi, 8/3 & 20/10 tặng Mẹ, Vu Lan, khai giảng…).
+  Give it `"post_on": "YYYY-MM-DD"` (Vietnam date): the booking robot holds it until that day and posts it
+  in its series' slot on that day, ahead of the queue. Write it at least 4 days early (posts are booked 3 days
+  ahead). Held episodes don't count toward the "4 waiting" of a series. Everything said must still be on screen
+  (no peach blossom, lantern or envelope props yet: say what the engine can show, or let the title card carry it).
+  Calendar to end 2027 (lunar days worked out for UTC+7): 1 Jan Tết Dương lịch · 30 Jan ông Công ông Táo ·
+  5 Feb giao thừa · 6 Feb mùng 1 Tết · 20 Feb rằm tháng Giêng · 8 Mar · 16 Apr giỗ Tổ · 30 Apr–1 May ·
+  1 Jun Thiếu nhi · 9 Jun Đoan Ngọ · 28 Jun Gia đình VN · 16 Aug Vu Lan · 2 Sep · ~5 Sep khai giảng ·
+  15 Sep Trung thu · 20 Oct · 20 Nov · 24–25 Dec Noel.
 - **Never repeat a story (Liam, 15 Dec).** Before writing, read `episodes/STORIES.tsv` (every episode's topic and
   plot shape, up to 15 Dec) and the `"story"` block of every later episode, pick a topic nobody has told, and give
   your script `"story": {"topic", "shape"}`. `audit` refuses a repeated topic, and

@@ -32,15 +32,27 @@ def load_made():
     return json.loads(MADE.read_text(encoding="utf-8")) if MADE.exists() else {}
 
 
-def pick(series, made, taken, urgent=False):
-    """Next unmade script of this series (file-name order). Another series only when the slot is
-    less than 18 hours away (urgent), so a slot is never left empty at the last moment."""
+def post_on(p):
+    """An episode's "post_on" date (YYYY-MM-DD, Vietnam time) or None: holiday stories wait for their day."""
+    return json.loads(p.read_text(encoding="utf-8")).get("post_on")
+
+
+def pick(series, made, taken, urgent=False, day=None):
+    """Next unmade script of this series (file-name order). An episode with "post_on" is held until
+    that day and goes first on it. Another series only when the slot is less than 18 hours away
+    (urgent), so a slot is never left empty at the last moment."""
+    day = day.isoformat() if day else None
     files = sorted(p for p in EPISODES.glob("*.json"))
     todo = [p for p in files if p.stem not in made and p.stem not in taken]
-    for p in todo:
-        if json.loads(p.read_text(encoding="utf-8")).get("series") == series:
+    mine = [p for p in todo if json.loads(p.read_text(encoding="utf-8")).get("series") == series]
+    for p in mine:                                   # a holiday story booked for this very day
+        if day and post_on(p) == day:
             return p
-    return todo[0] if (todo and urgent) else None
+    for p in mine:                                   # otherwise the next one that is not held
+        if not (day and post_on(p) and post_on(p) > day):
+            return p
+    free = [p for p in todo if not (day and post_on(p) and post_on(p) > day)]
+    return free[0] if (free and urgent) else None
 
 
 def remake(cfg, state, made, fb, yt, lines):
@@ -174,7 +186,7 @@ def main():
     for slot in slots:
         series = ss.get(slot.strftime("%H:%M"), "funny")
         urgent = (slot - now).total_seconds() < 18 * 3600
-        path = pick(series, made, taken, urgent)
+        path = pick(series, made, taken, urgent, slot.date())
         if not path:
             lines.append(f"- ⏳ {autopost.fmt(slot)}: no {series} script yet (left empty for now)")
             continue
