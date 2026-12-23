@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-22T19:14:04+00:00",
+ "updated": "2026-12-23T18:57:15+00:00",
  "episodes": {
   "hn01-danh-rang": {
    "series": "hoc-ngoan",
    "title": "Tập 1: Đánh răng cùng Nóc",
    "posted": "2026-11-28T12:00:00+07:00",
-   "age_hours": 590.2,
+   "age_hours": 614.0,
    "length_s": 38,
    "facebook": {}
   },
@@ -13,11 +13,11 @@
    "series": "bo-hay-me",
    "title": "Mía không chịu ăn",
    "posted": "2026-11-28T18:00:00+07:00",
-   "age_hours": 584.2,
+   "age_hours": 608.0,
    "length_s": 25,
    "facebook": {
-    "plays": 7,
-    "avg_watch_ms": 18248,
+    "plays": 8,
+    "avg_watch_ms": 19632,
     "new_followers": 0,
     "likes": 0,
     "comments": 0
@@ -27,7 +27,7 @@
    "series": "funny",
    "title": "Năm phút nữa...",
    "posted": "2026-11-29T12:00:00+07:00",
-   "age_hours": 566.2,
+   "age_hours": 590.0,
    "length_s": 24,
    "facebook": {
     "plays": 10,
@@ -41,7 +41,7 @@
    "series": "bo-hay-me",
    "title": "Mía không chịu ngủ",
    "posted": "2026-11-29T18:00:00+07:00",
-   "age_hours": 560.2,
+   "age_hours": 584.0,
    "length_s": 26,
    "facebook": {
     "plays": 15,
@@ -55,7 +55,7 @@
    "series": "hoc-ngoan",
    "title": "Vì sao phải đánh răng?",
    "posted": "2026-11-29T07:00:00+07:00",
-   "age_hours": 571.2,
+   "age_hours": 595.0,
    "length_s": 50,
    "facebook": {
     "plays": 6,
@@ -69,11 +69,11 @@
    "series": "hoc-ngoan",
    "title": "Tập 2: Nói cảm ơn",
    "posted": "2026-11-30T07:00:00+07:00",
-   "age_hours": 547.2,
+   "age_hours": 571.0,
    "length_s": 32,
    "facebook": {
-    "plays": 5,
-    "avg_watch_ms": 11114,
+    "plays": 6,
+    "avg_watch_ms": 14844,
     "new_followers": 0,
     "likes": 0,
     "comments": 0
@@ -83,7 +83,7 @@
    "series": "funny",
    "title": "Ai ăn kẹo của Mẹ?",
    "posted": "2026-11-30T12:00:00+07:00",
-   "age_hours": 542.2,
+   "age_hours": 566.0,
    "length_s": 30,
    "facebook": {
     "plays": 4,
@@ -97,11 +97,11 @@
    "series": "bo-hay-me",
    "title": "Ai dọn đồ chơi?",
    "posted": "2026-11-30T18:00:00+07:00",
-   "age_hours": 536.2,
+   "age_hours": 560.0,
    "length_s": 32,
    "facebook": {
-    "plays": 9,
-    "avg_watch_ms": 11157,
+    "plays": 11,
+    "avg_watch_ms": 12655,
     "new_followers": 0,
     "likes": 0,
     "comments": 0
@@ -111,7 +111,7 @@
    "series": "funny",
    "title": "Bố trông con",
    "posted": "2026-12-01T12:00:00+07:00",
-   "age_hours": 518.2,
+   "age_hours": 542.0,
    "length_s": 26,
    "facebook": {
     "plays": 20,
@@ -125,11 +125,11 @@
    "series": "bo-hay-me",
    "title": "Mía đòi điện thoại",
    "posted": "2026-12-01T18:00:00+07:00",
-   "age_hours": 512.2,
+   "age_hours": 536.0,
    "length_s": 28,
    "facebook": {
-    "plays": 11,
-    "avg_watch_ms": 7768,
+    "plays": 12,
+    "avg_watch_ms": 7217,
     "new_followers": 0,
     "likes": 0,
     "comments": 0
@@ -139,11 +139,11 @@
    "series": "hoc-ngoan",
    "title": "Tập 4: Nói xin lỗi",
    "posted": "2026-12-02T07:00:00+07:00",
-   "age_hours": 499.2,
+   "age_hours": 523.0,
    "length_s": 27,
    "facebook": {
-    "plays": 18,
-    "avg_watch_ms": 6046,
+    "plays": 21,
+    "avg_watch_ms": 8059,
     "new_followers": 0,
     "likes": 1,
     "comments": 0
@@ -153,7 +153,7 @@
    "series": "funny",
    "title": "Mía thương ai nhất?",
    "posted": "2026-12-02T12:00:00+07:00",
-   "age_hours": 494.2,
+   "age_hours": 518.0,
    "length_s": 26,
    "facebook": {
     "plays": 5,
@@ -167,7 +167,7 @@
    "series": "funny",
    "title": "Bố đi chợ",
    "posted": "2026-12-03T12:00:00+07:00",
-   "age_hours": 470.2,
+   "age_hours": 494.0,
    "length_s": 30,
    "facebook": {
     "plays": 4,
@@ -181,7 +181,7 @@
    "series": "bo-hay-me",
    "title": "Mía hỏi \"Tại sao?\"",
    "posted": "2026-12-03T18:00:00+07:00",
-   "age_hours": 464.2,
+   "age_hours": 488.0,
    "length_s": 30,
    "facebook": {
     "plays": 38,
@@ -195,11 +195,11 @@
    "series": "hoc-ngoan",
    "title": "Tập 3: Vì sao phải ngủ sớm?",
    "posted": "2026-12-01T07:00:00+07:00",
-   "age_hours": 523.2,
+   "age_hours": 547.0,
    "length_s": 33,
    "facebook": {
-    "plays": 23,
-    "avg_watch_ms": 7783,
+    "plays": 24,
+    "avg_watch_ms": 8810,
     "new_followers": 0,
     "likes": 1,
     "comments": 0
@@ -209,25 +209,25 @@
    "series": "bo-hay-me",
    "title": "Mía khóc nhè",
    "posted": "2026-12-02T18:00:00+07:00",
-   "age_hours": 488.2,
+   "age_hours": 512.0,
    "length_s": 29,
    "facebook": {
-    "plays": 13,
-    "avg_watch_ms": 8912,
+    "plays": 16,
+    "avg_watch_ms": 12440,
     "new_followers": 0,
     "likes": 1,
-    "comments": 0
+    "comments": 1
    }
   },
   "hn05-rua-tay": {
    "series": "hoc-ngoan",
    "title": "Tập 5: Rửa tay trước khi ăn",
    "posted": "2026-12-03T07:00:00+07:00",
-   "age_hours": 475.2,
+   "age_hours": 499.0,
    "length_s": 36,
    "facebook": {
-    "plays": 14,
-    "avg_watch_ms": 6580,
+    "plays": 15,
+    "avg_watch_ms": 8855,
     "new_followers": 0,
     "likes": 1,
     "comments": 0
@@ -237,7 +237,7 @@
    "series": "hoc-ngoan",
    "title": "Tập 6: Chào Bố đi làm về",
    "posted": "2026-12-04T07:00:00+07:00",
-   "age_hours": 451.2,
+   "age_hours": 475.0,
    "length_s": 27,
    "facebook": {
     "plays": 19,
@@ -251,7 +251,7 @@
    "series": "funny",
    "title": "Mía làm Mẹ",
    "posted": "2026-12-04T12:00:00+07:00",
-   "age_hours": 446.2,
+   "age_hours": 470.0,
    "length_s": 66,
    "facebook": {
     "plays": 16,
@@ -265,11 +265,11 @@
    "series": "bo-hay-me",
    "title": "Mía bị té",
    "posted": "2026-12-04T18:00:00+07:00",
-   "age_hours": 440.2,
+   "age_hours": 464.0,
    "length_s": 60,
    "facebook": {
-    "plays": 16,
-    "avg_watch_ms": 10761,
+    "plays": 17,
+    "avg_watch_ms": 11933,
     "new_followers": 0,
     "likes": 0,
     "comments": 0
@@ -279,11 +279,11 @@
    "series": "hoc-ngoan",
    "title": "Đồ nóng không được chạm",
    "posted": "2026-12-05T07:00:00+07:00",
-   "age_hours": 427.2,
+   "age_hours": 451.0,
    "length_s": 60,
    "facebook": {
-    "plays": 19,
-    "avg_watch_ms": 8296,
+    "plays": 20,
+    "avg_watch_ms": 9646,
     "new_followers": 0,
     "likes": 1,
     "comments": 0
@@ -293,7 +293,7 @@
    "series": "funny",
    "title": "Ai làm đổ?",
    "posted": "2026-12-05T12:00:00+07:00",
-   "age_hours": 422.2,
+   "age_hours": 446.0,
    "length_s": 26,
    "facebook": {
     "plays": 31,
@@ -307,7 +307,7 @@
    "series": "bo-hay-me",
    "title": "Mía từ đâu ra?",
    "posted": "2026-12-05T18:00:00+07:00",
-   "age_hours": 416.2,
+   "age_hours": 440.0,
    "length_s": 30,
    "facebook": {
     "plays": 200,
@@ -321,11 +321,11 @@
    "series": "hoc-ngoan",
    "title": "Có người gõ cửa",
    "posted": "2026-12-06T07:00:00+07:00",
-   "age_hours": 403.2,
+   "age_hours": 427.0,
    "length_s": 58,
    "facebook": {
-    "plays": 251,
-    "avg_watch_ms": 6747,
+    "plays": 252,
+    "avg_watch_ms": 6899,
     "new_followers": 0,
     "likes": 1,
     "comments": 0
@@ -335,11 +335,11 @@
    "series": "funny",
    "title": "Bố giảm cân",
    "posted": "2026-12-06T12:00:00+07:00",
-   "age_hours": 398.2,
+   "age_hours": 422.0,
    "length_s": 25,
    "facebook": {
-    "plays": 34,
-    "avg_watch_ms": 10628,
+    "plays": 35,
+    "avg_watch_ms": 10366,
     "new_followers": 0,
     "likes": 1,
     "comments": 0
@@ -349,25 +349,25 @@
    "series": "bo-hay-me",
    "title": "Mía sợ tối",
    "posted": "2026-12-06T18:00:00+07:00",
-   "age_hours": 392.2,
+   "age_hours": 416.0,
    "length_s": 44,
    "facebook": {
-    "plays": 224,
-    "avg_watch_ms": 8606,
+    "plays": 227,
+    "avg_watch_ms": 8831,
     "new_followers": 0,
     "likes": 3,
-    "comments": 0
+    "comments": 1
    }
   },
   "hn09-an-rau": {
    "series": "hoc-ngoan",
    "title": "Vì sao phải ăn rau?",
    "posted": "2026-12-07T07:00:00+07:00",
-   "age_hours": 379.2,
+   "age_hours": 403.0,
    "length_s": 40,
    "facebook": {
-    "plays": 278,
-    "avg_watch_ms": 7089,
+    "plays": 279,
+    "avg_watch_ms": 7192,
     "new_followers": 0,
     "likes": 1,
     "comments": 0
@@ -377,7 +377,7 @@
    "series": "funny",
    "title": "Mía nghe điện thoại",
    "posted": "2026-12-07T12:00:00+07:00",
-   "age_hours": 374.2,
+   "age_hours": 398.0,
    "length_s": 31,
    "facebook": {
     "plays": 253,
@@ -391,7 +391,7 @@
    "series": "bo-hay-me",
    "title": "Mía đòi bóng mới",
    "posted": "2026-12-07T18:00:00+07:00",
-   "age_hours": 368.2,
+   "age_hours": 392.0,
    "length_s": 44,
    "facebook": {
     "plays": 262,
@@ -405,11 +405,11 @@
    "series": "hoc-ngoan",
    "title": "Hoa lá lạ, không bỏ miệng",
    "posted": "2026-12-08T07:00:00+07:00",
-   "age_hours": 355.2,
+   "age_hours": 379.0,
    "length_s": 50,
    "facebook": {
-    "plays": 242,
-    "avg_watch_ms": 5183,
+    "plays": 244,
+    "avg_watch_ms": 5260,
     "new_followers": 0,
     "likes": 2,
     "comments": 0
@@ -419,11 +419,11 @@
    "series": "funny",
    "title": "Chụp hình cả nhà",
    "posted": "2026-12-08T12:00:00+07:00",
-   "age_hours": 350.2,
+   "age_hours": 374.0,
    "length_s": 35,
    "facebook": {
-    "plays": 235,
-    "avg_watch_ms": 8294,
+    "plays": 236,
+    "avg_watch_ms": 8266,
     "new_followers": 0,
     "likes": 1,
     "comments": 0
@@ -433,11 +433,11 @@
    "series": "bo-hay-me",
    "title": "Gọi Mía vô nhà",
    "posted": "2026-12-08T18:00:00+07:00",
-   "age_hours": 344.2,
+   "age_hours": 368.0,
    "length_s": 58,
    "facebook": {
-    "plays": 268,
-    "avg_watch_ms": 10274,
+    "plays": 269,
+    "avg_watch_ms": 10254,
     "new_followers": 0,
     "likes": 2,
     "comments": 0
@@ -447,11 +447,11 @@
    "series": "hoc-ngoan",
    "title": "Hắt xì, che khuỷu tay",
    "posted": "2026-12-09T07:00:00+07:00",
-   "age_hours": 331.2,
+   "age_hours": 355.0,
    "length_s": 58,
    "facebook": {
-    "plays": 248,
-    "avg_watch_ms": 6916,
+    "plays": 250,
+    "avg_watch_ms": 6970,
     "new_followers": 0,
     "likes": 4,
     "comments": 0
@@ -461,7 +461,7 @@
    "series": "funny",
    "title": "Mía trồng điện thoại",
    "posted": "2026-12-09T12:00:00+07:00",
-   "age_hours": 326.2,
+   "age_hours": 350.0,
    "length_s": 47,
    "facebook": {
     "plays": 248,
@@ -475,11 +475,11 @@
    "series": "bo-hay-me",
    "title": "Mía đòi tự xúc cơm",
    "posted": "2026-12-09T18:00:00+07:00",
-   "age_hours": 320.2,
+   "age_hours": 344.0,
    "length_s": 64,
    "facebook": {
-    "plays": 202,
-    "avg_watch_ms": 6332,
+    "plays": 204,
+    "avg_watch_ms": 6785,
     "new_followers": 0,
     "likes": 2,
     "comments": 0
@@ -489,7 +489,7 @@
    "series": "hoc-ngoan",
    "title": "Mẹ đi rồi Mẹ sẽ về",
    "posted": "2026-12-10T07:00:00+07:00",
-   "age_hours": 307.2,
+   "age_hours": 331.0,
    "length_s": 66,
    "facebook": {
     "plays": 191,
@@ -503,7 +503,7 @@
    "series": "funny",
    "title": "Sáng thứ Hai, Mía tự làm hết",
    "posted": "2026-12-10T12:00:00+07:00",
-   "age_hours": 302.2,
+   "age_hours": 326.0,
    "length_s": 54,
    "facebook": {
     "plays": 197,
@@ -517,7 +517,7 @@
    "series": "bo-hay-me",
    "title": "\"Mía ghét Mẹ!\"",
    "posted": "2026-12-10T18:00:00+07:00",
-   "age_hours": 296.2,
+   "age_hours": 320.0,
    "length_s": 56,
    "facebook": {
     "plays": 286,
@@ -531,11 +531,11 @@
    "series": "hoc-ngoan",
    "title": "Ai làm rớt?",
    "posted": "2026-12-11T07:00:00+07:00",
-   "age_hours": 283.2,
+   "age_hours": 307.0,
    "length_s": 60,
    "facebook": {
-    "plays": 207,
-    "avg_watch_ms": 5322,
+    "plays": 208,
+    "avg_watch_ms": 5443,
     "new_followers": 0,
     "likes": 4,
     "comments": 0
@@ -545,7 +545,7 @@
    "series": "funny",
    "title": "Bí mật của Bố",
    "posted": "2026-12-11T12:00:00+07:00",
-   "age_hours": 278.2,
+   "age_hours": 302.0,
    "length_s": 50,
    "facebook": {
     "plays": 10,
@@ -559,11 +559,11 @@
    "series": "bo-hay-me",
    "title": "Mía khóc lúc năm giờ chiều",
    "posted": "2026-12-11T18:00:00+07:00",
-   "age_hours": 272.2,
+   "age_hours": 296.0,
    "length_s": 72,
    "facebook": {
-    "plays": 239,
-    "avg_watch_ms": 6089,
+    "plays": 241,
+    "avg_watch_ms": 6533,
     "new_followers": 0,
     "likes": 1,
     "comments": 0
@@ -573,7 +573,7 @@
    "series": "hoc-ngoan",
    "title": "Mía tự bưng chén cơm",
    "posted": "2026-12-12T07:00:00+07:00",
-   "age_hours": 259.2,
+   "age_hours": 283.0,
    "length_s": 52,
    "facebook": {
     "plays": 240,
@@ -587,7 +587,7 @@
    "series": "funny",
    "title": "Bà Nội nói…",
    "posted": "2026-12-12T12:00:00+07:00",
-   "age_hours": 254.2,
+   "age_hours": 278.0,
    "length_s": 66,
    "facebook": {
     "plays": 210,
@@ -601,7 +601,7 @@
    "series": "bo-hay-me",
    "title": "Ăn cơm với điện thoại",
    "posted": "2026-12-12T18:00:00+07:00",
-   "age_hours": 248.2,
+   "age_hours": 272.0,
    "length_s": 70,
    "facebook": {
     "plays": 206,
@@ -615,7 +615,7 @@
    "series": "hoc-ngoan",
    "title": "Chơi xong, cất đồ chơi",
    "posted": "2026-12-13T07:00:00+07:00",
-   "age_hours": 235.2,
+   "age_hours": 259.0,
    "length_s": 73,
    "facebook": {
     "plays": 220,
@@ -629,11 +629,11 @@
    "series": "bo-hay-me",
    "title": "Mía hông chịu tắm",
    "posted": "2026-12-13T18:00:00+07:00",
-   "age_hours": 224.2,
+   "age_hours": 248.0,
    "length_s": 101,
    "facebook": {
-    "plays": 173,
-    "avg_watch_ms": 10767,
+    "plays": 174,
+    "avg_watch_ms": 11130,
     "new_followers": 0,
     "likes": 3,
     "comments": 0
@@ -643,7 +643,7 @@
    "series": "hoc-ngoan",
    "title": "Chơi chung, thay phiên nhau",
    "posted": "2026-12-14T07:00:00+07:00",
-   "age_hours": 211.2,
+   "age_hours": 235.0,
    "length_s": 74,
    "facebook": {
     "plays": 171,
@@ -657,7 +657,7 @@
    "series": "funny",
    "title": "Món mới của Mẹ",
    "posted": "2026-12-14T12:00:00+07:00",
-   "age_hours": 206.2,
+   "age_hours": 230.0,
    "length_s": 51,
    "facebook": {
     "avg_watch_ms": 0,
@@ -670,11 +670,11 @@
    "series": "bo-hay-me",
    "title": "Ai trực Mía tối nay?",
    "posted": "2026-12-14T18:00:00+07:00",
-   "age_hours": 200.2,
+   "age_hours": 224.0,
    "length_s": 78,
    "facebook": {
-    "plays": 276,
-    "avg_watch_ms": 14712,
+    "plays": 277,
+    "avg_watch_ms": 14678,
     "new_followers": 0,
     "likes": 3,
     "comments": 0
@@ -684,7 +684,7 @@
    "series": "bo-hay-me",
    "title": "Nhường hay chơi thiệt?",
    "posted": "2026-12-15T18:00:00+07:00",
-   "age_hours": 176.2,
+   "age_hours": 200.0,
    "length_s": 79,
    "facebook": {
     "plays": 236,
@@ -698,7 +698,7 @@
    "series": "funny",
    "title": "Mía kể chuyện nhà ở lớp",
    "posted": "2026-12-13T12:00:00+07:00",
-   "age_hours": 230.2,
+   "age_hours": 254.0,
    "length_s": 83,
    "facebook": {
     "plays": 239,
@@ -712,7 +712,7 @@
    "series": "hoc-ngoan",
    "title": "Hết giờ điện thoại",
    "posted": "2026-12-15T07:00:00+07:00",
-   "age_hours": 187.2,
+   "age_hours": 211.0,
    "length_s": 78,
    "facebook": {
     "plays": 230,
@@ -726,11 +726,11 @@
    "series": "funny",
    "title": "Đang trên đường tới!",
    "posted": "2026-12-15T12:00:00+07:00",
-   "age_hours": 182.2,
+   "age_hours": 206.0,
    "length_s": 70,
    "facebook": {
-    "plays": 235,
-    "avg_watch_ms": 13118,
+    "plays": 236,
+    "avg_watch_ms": 13075,
     "new_followers": 0,
     "likes": 2,
     "comments": 0
@@ -740,11 +740,11 @@
    "series": "hoc-ngoan",
    "title": "Để Nóc ngủ yên",
    "posted": "2026-12-16T07:00:00+07:00",
-   "age_hours": 163.2,
+   "age_hours": 187.0,
    "length_s": 95,
    "facebook": {
-    "plays": 222,
-    "avg_watch_ms": 6998,
+    "plays": 223,
+    "avg_watch_ms": 7045,
     "new_followers": 0,
     "likes": 3,
     "comments": 0
@@ -754,7 +754,7 @@
    "series": "funny",
    "title": "Bà Ngoại nói trống không",
    "posted": "2026-12-16T12:00:00+07:00",
-   "age_hours": 158.2,
+   "age_hours": 182.0,
    "length_s": 63,
    "facebook": {
     "plays": 4,
@@ -768,7 +768,7 @@
    "series": "bo-hay-me",
    "title": "Ông cho kẹo trước bữa cơm",
    "posted": "2026-12-16T18:00:00+07:00",
-   "age_hours": 152.2,
+   "age_hours": 176.0,
    "length_s": 68,
    "facebook": {
     "plays": 276,
@@ -782,7 +782,7 @@
    "series": "hoc-ngoan",
    "title": "Ăn thì ngồi yên",
    "posted": "2026-12-17T07:00:00+07:00",
-   "age_hours": 139.2,
+   "age_hours": 163.0,
    "length_s": 61,
    "facebook": {
     "plays": 394,
@@ -796,7 +796,7 @@
    "series": "funny",
    "title": "Chủ nhật dậy sớm",
    "posted": "2026-12-17T12:00:00+07:00",
-   "age_hours": 134.2,
+   "age_hours": 158.0,
    "length_s": 56,
    "facebook": {
     "plays": 207,
@@ -810,7 +810,7 @@
    "series": "bo-hay-me",
    "title": "Bạn giành đồ chơi",
    "posted": "2026-12-17T18:00:00+07:00",
-   "age_hours": 128.2,
+   "age_hours": 152.0,
    "length_s": 68,
    "facebook": {
     "plays": 697,
@@ -824,7 +824,7 @@
    "series": "hoc-ngoan",
    "title": "Bóng lăn ra đường",
    "posted": "2026-12-18T07:00:00+07:00",
-   "age_hours": 115.2,
+   "age_hours": 139.0,
    "length_s": 56,
    "facebook": {
     "plays": 102,
@@ -838,11 +838,11 @@
    "series": "funny",
    "title": "Cô Lan nói…",
    "posted": "2026-12-18T12:00:00+07:00",
-   "age_hours": 110.2,
+   "age_hours": 134.0,
    "length_s": 49,
    "facebook": {
-    "plays": 4972,
-    "avg_watch_ms": 9095,
+    "plays": 4973,
+    "avg_watch_ms": 9093,
     "new_followers": 9,
     "likes": 33,
     "comments": 0
@@ -852,7 +852,7 @@
    "series": "bo-hay-me",
    "title": "Mía nói \"đồ khùng\"",
    "posted": "2026-12-18T18:00:00+07:00",
-   "age_hours": 104.2,
+   "age_hours": 128.0,
    "length_s": 63,
    "facebook": {
     "plays": 2601,
@@ -866,11 +866,11 @@
    "series": "hoc-ngoan",
    "title": "Giận thì nói, hông đánh",
    "posted": "2026-12-19T07:00:00+07:00",
-   "age_hours": 91.2,
+   "age_hours": 115.0,
    "length_s": 61,
    "facebook": {
-    "plays": 226,
-    "avg_watch_ms": 9997,
+    "plays": 227,
+    "avg_watch_ms": 9958,
     "new_followers": 0,
     "likes": 2,
     "comments": 0
@@ -880,11 +880,11 @@
    "series": "funny",
    "title": "Mía đau bụng… trên đầu",
    "posted": "2026-12-19T12:00:00+07:00",
-   "age_hours": 86.2,
+   "age_hours": 110.0,
    "length_s": 62,
    "facebook": {
-    "plays": 19,
-    "avg_watch_ms": 15917,
+    "plays": 20,
+    "avg_watch_ms": 15307,
     "new_followers": 0,
     "likes": 1,
     "comments": 0
@@ -894,7 +894,7 @@
    "series": "bo-hay-me",
    "title": "Khoanh tay chào Ông",
    "posted": "2026-12-19T18:00:00+07:00",
-   "age_hours": 80.2,
+   "age_hours": 104.0,
    "length_s": 54,
    "facebook": {
     "plays": 214,
@@ -908,11 +908,11 @@
    "series": "hoc-ngoan",
    "title": "Thuốc hông phải kẹo",
    "posted": "2026-12-20T07:00:00+07:00",
-   "age_hours": 67.2,
+   "age_hours": 91.0,
    "length_s": 59,
    "facebook": {
-    "plays": 269,
-    "avg_watch_ms": 15734,
+    "plays": 270,
+    "avg_watch_ms": 15680,
     "new_followers": 0,
     "likes": 6,
     "comments": 0
@@ -922,11 +922,11 @@
    "series": "funny",
    "title": "Nóc ơi, ngồi!",
    "posted": "2026-12-20T12:00:00+07:00",
-   "age_hours": 62.2,
+   "age_hours": 86.0,
    "length_s": 57,
    "facebook": {
-    "plays": 218,
-    "avg_watch_ms": 5993,
+    "plays": 219,
+    "avg_watch_ms": 6058,
     "new_followers": 0,
     "likes": 2,
     "comments": 0
@@ -936,7 +936,7 @@
    "series": "bo-hay-me",
    "title": "Bế hay tự đi?",
    "posted": "2026-12-20T18:00:00+07:00",
-   "age_hours": 56.2,
+   "age_hours": 80.0,
    "length_s": 64,
    "facebook": {
     "plays": 247,
@@ -950,7 +950,7 @@
    "series": "hoc-ngoan",
    "title": "Muốn coi thì gọi Mẹ bế",
    "posted": "2026-12-21T07:00:00+07:00",
-   "age_hours": 43.2,
+   "age_hours": 67.0,
    "length_s": 56,
    "facebook": {
     "plays": 199,
@@ -964,11 +964,11 @@
    "series": "funny",
    "title": "Nóc giựt cái remote",
    "posted": "2026-12-21T12:00:00+07:00",
-   "age_hours": 38.2,
+   "age_hours": 62.0,
    "length_s": 50,
    "facebook": {
-    "plays": 717,
-    "avg_watch_ms": 14816,
+    "plays": 720,
+    "avg_watch_ms": 14829,
     "new_followers": 0,
     "likes": 7,
     "comments": 0
@@ -978,11 +978,11 @@
    "series": "bo-hay-me",
    "title": "Chích ngừa có đau hông?",
    "posted": "2026-12-21T18:00:00+07:00",
-   "age_hours": 32.2,
+   "age_hours": 56.0,
    "length_s": 103,
    "facebook": {
-    "plays": 244,
-    "avg_watch_ms": 23119,
+    "plays": 246,
+    "avg_watch_ms": 22938,
     "new_followers": 1,
     "likes": 8,
     "comments": 0
@@ -992,11 +992,11 @@
    "series": "hoc-ngoan",
    "title": "Mắc tè thì đi liền",
    "posted": "2026-12-22T07:00:00+07:00",
-   "age_hours": 19.2,
+   "age_hours": 43.0,
    "length_s": 56,
    "facebook": {
-    "plays": 223,
-    "avg_watch_ms": 9512,
+    "plays": 228,
+    "avg_watch_ms": 9696,
     "new_followers": 0,
     "likes": 2,
     "comments": 0
@@ -1006,11 +1006,11 @@
    "series": "funny",
    "title": "Ông trăng của Mía",
    "posted": "2026-12-22T12:00:00+07:00",
-   "age_hours": 14.2,
+   "age_hours": 38.0,
    "length_s": 46,
    "facebook": {
-    "plays": 235,
-    "avg_watch_ms": 11445,
+    "plays": 236,
+    "avg_watch_ms": 11409,
     "new_followers": 0,
     "likes": 4,
     "comments": 0
@@ -1020,11 +1020,53 @@
    "series": "bo-hay-me",
    "title": "Bạn hông chơi với Mía",
    "posted": "2026-12-22T18:00:00+07:00",
-   "age_hours": 8.2,
+   "age_hours": 32.0,
    "length_s": 102,
    "facebook": {
-    "plays": 201,
-    "avg_watch_ms": 10090,
+    "plays": 214,
+    "avg_watch_ms": 9644,
+    "new_followers": 0,
+    "likes": 4,
+    "comments": 0
+   }
+  },
+  "hn25-muon-lay-thi-hoi": {
+   "series": "hoc-ngoan",
+   "title": "Muốn lấy thì hỏi trước",
+   "posted": "2026-12-23T07:00:00+07:00",
+   "age_hours": 19.0,
+   "length_s": 40,
+   "facebook": {
+    "plays": 274,
+    "avg_watch_ms": 6050,
+    "new_followers": 0,
+    "likes": 5,
+    "comments": 0
+   }
+  },
+  "fn27-tiem-bong-cua-mia": {
+   "series": "funny",
+   "title": "Tiệm bông của Mía",
+   "posted": "2026-12-23T12:00:00+07:00",
+   "age_hours": 14.0,
+   "length_s": 50,
+   "facebook": {
+    "plays": 268,
+    "avg_watch_ms": 12401,
+    "new_followers": 0,
+    "likes": 11,
+    "comments": 0
+   }
+  },
+  "bm26-cho-con-phu-nau-an": {
+   "series": "bo-hay-me",
+   "title": "Cho con phụ nấu hông?",
+   "posted": "2026-12-23T18:00:00+07:00",
+   "age_hours": 8.0,
+   "length_s": 86,
+   "facebook": {
+    "plays": 185,
+    "avg_watch_ms": 14286,
     "new_followers": 0,
     "likes": 3,
     "comments": 0
