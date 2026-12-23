@@ -419,6 +419,16 @@
       "slot": "2026-12-26T07:00:00+07:00",
       "file": "hn28-keo-hong-cho-noc.json",
       "video_id": "2095891911127277"
+    },
+    {
+      "slot": "2026-12-26T12:00:00+07:00",
+      "file": "fn30-co-giao-mia.json",
+      "video_id": "1221024277016296"
+    },
+    {
+      "slot": "2026-12-26T18:00:00+07:00",
+      "file": "bm29-om-noc-chat-qua.json",
+      "video_id": "1891130678556873"
     }
   ]
 }
