@@ -434,6 +434,16 @@
       "slot": "2026-12-27T07:00:00+07:00",
       "file": "hn29-choi-xong-roi-cho-ban.json",
       "video_id": "1877491446710667"
+    },
+    {
+      "slot": "2026-12-27T12:00:00+07:00",
+      "file": "fn31-noc-ghet-tam.json",
+      "video_id": "2197168660927786"
+    },
+    {
+      "slot": "2026-12-27T18:00:00+07:00",
+      "file": "bm27-dung-choi-voi-tin.json",
+      "video_id": "1712606560218226"
     }
   ]
 }
