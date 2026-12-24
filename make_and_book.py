@@ -23,9 +23,18 @@ REMAKE = ROOT / "state" / "remake.txt"
 EPISODES = ROOT / "episodes"
 
 
-def slot_series():
+# Test asked for by Liam (24 Dec 2026): is it the 07:00 slot or the hoc-ngoan series that wins on YouTube?
+# On these days (first and last included) 07:00 and 18:00 trade series; after that the normal plan returns.
+SWAP_DAYS = ("2026-12-28", "2027-01-03")
+
+
+def slot_series(day=None):
+    """Series of each posting time on this day (YYYY-MM-DD)."""
     raw = os.environ.get("SLOT_SERIES", "07:00=hoc-ngoan,12:00=funny,18:00=bo-hay-me")
-    return dict(p.split("=") for p in raw.split(","))
+    ss = dict(p.split("=") for p in raw.split(","))
+    if day and SWAP_DAYS[0] <= day <= SWAP_DAYS[1]:
+        ss["07:00"], ss["18:00"] = ss["18:00"], ss["07:00"]
+    return ss
 
 
 def load_made():
@@ -181,10 +190,9 @@ def main():
             lines.append(f"- ⚠️ YouTube status check failed: {str(e)[:200]}")
     now = datetime.now(cfg.tz)
     slots = autopost.free_slots(cfg, {b["slot"] for b in state["booked"]}, now)[:a.max]
-    ss = slot_series()
     taken = set()
     for slot in slots:
-        series = ss.get(slot.strftime("%H:%M"), "funny")
+        series = slot_series(slot.date().isoformat()).get(slot.strftime("%H:%M"), "funny")
         urgent = (slot - now).total_seconds() < 18 * 3600
         path = pick(series, made, taken, urgent, slot.date())
         if not path:
