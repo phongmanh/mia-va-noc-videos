@@ -1,0 +1,598 @@
+{
+  "id": "hn33-noi-bang-loi",
+  "series": "hoc-ngoan",
+  "title": "Nói bằng lời, hông ư ư",
+  "tags": [
+    "whining",
+    "asking-for-help",
+    "communication"
+  ],
+  "story": {
+    "topic": "whining-instead-of-asking",
+    "shape": "habit-lesson"
+  },
+  "lesson": "Whining makes grown-ups guess. Say it in words in your normal voice: \"Mẹ ơi, giúp Mía mở kẹo\", and help comes faster.",
+  "caption": "Mía cầm viên kẹo hông mở được, chỉ biết \"Ư ư ư!\" 😩 Bố đoán đủ thứ: banh, sách, cả Nóc… sai hết! Mẹ dạy Mía nói bằng lời bằng giọng thường. Tới tối Bố kiếm remote cũng \"ư ư\", Mía liền nhắc Bố 😂 Bé nhà bạn hay ư ư hay nói bằng lời? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #daycon",
+  "question": "Bé nhà bạn hay ư ư hay nói bằng lời?",
+  "meaning": {
+    "worry": "Con mè nheo ư ư thay vì nói ra mình cần gì",
+    "mia_does": "cầm kẹo hông mở được, chỉ ư ư ư mà hông nói cần gì",
+    "why_line": "Con ư ư là Bố phải đoán, đoán sai hoài, con càng bực.",
+    "pushback_line": "Mà Mía bực! Mía hông nói được!",
+    "answer_line": "Bực thì hít một cái, rồi nói: Mẹ ơi, mở giúp Mía. Mẹ nghe liền.",
+    "adult_caused": true,
+    "adult_owns_line": "Mấy bữa con ư ư là Bố đưa liền, nên con quen ư ư. Lỗi Bố.",
+    "mia_uses_line": "Mẹ ơi, mở kẹo giúp Mía!",
+    "parent_takeaway": "Đừng chiều khi con ư ư (con sẽ quen); dạy câu cụ thể bằng giọng thường và đáp ngay khi con nói được"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 30,
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "hold": "candy",
+          "pose": "hold",
+          "mood": "flat"
+        },
+        "bo": {
+          "x": 680,
+          "face": -1,
+          "hold": "ball",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 910,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "toys": [
+        {
+          "item": "book",
+          "x": 180
+        }
+      ],
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.8
+        ],
+        [
+          0.1,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          0.2,
+          "mia",
+          "say",
+          "Ư ư ư! Ư ư ư!",
+          "Ugh ugh ugh! Ugh!"
+        ],
+        [
+          2.0,
+          "mia",
+          "shake",
+          0.8
+        ],
+        [
+          3.2,
+          "bo",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          3.3,
+          "bo",
+          "say",
+          "Con muốn banh hả? Nè!",
+          "You want the ball? Here!"
+        ],
+        [
+          5.4,
+          "bo",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          5.4,
+          "mia",
+          "set",
+          {
+            "hold": "ball"
+          }
+        ],
+        [
+          5.5,
+          "sfx",
+          "pop"
+        ],
+        [
+          5.8,
+          "mia",
+          "say",
+          "Hông phải! Ư ư!",
+          "No! Ugh ugh!"
+        ],
+        [
+          7.6,
+          "mia",
+          "set",
+          {
+            "hold": "candy"
+          }
+        ],
+        [
+          7.6,
+          "bo",
+          "set",
+          {
+            "hold": "ball",
+            "pose": "hold"
+          }
+        ],
+        [
+          8.0,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          8.1,
+          "bo",
+          "say",
+          "Vậy… cuốn sách? Hay con muốn ôm Nóc?",
+          "Then… the book? Or a hug with Nóc?"
+        ],
+        [
+          11.0,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          11.0,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          11.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          11.6,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          11.6,
+          "sfx",
+          "sad"
+        ],
+        [
+          11.8,
+          "mia",
+          "say",
+          "Hông phải! Huhu! Ư ư ư!",
+          "Nooo! Waah! Ugh!"
+        ],
+        [
+          14.6,
+          "bo",
+          "set",
+          {
+            "eyes": "open"
+          }
+        ],
+        [
+          14.7,
+          "bo",
+          "say",
+          "Con ư ư là Bố phải đoán, đoán sai hoài, con càng bực.",
+          "When you whine I have to guess, I keep guessing wrong, and you get madder."
+        ],
+        [
+          18.8,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          18.9,
+          "mia",
+          "say",
+          "Mà Mía bực! Mía hông nói được!",
+          "But I'm mad! I can't say it!"
+        ],
+        [
+          21.4,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          21.5,
+          "bo",
+          "say",
+          "Mấy bữa con ư ư là Bố đưa liền, nên con quen ư ư. Lỗi Bố.",
+          "Lately when you whined I gave you things right away, so you learned to whine. My fault."
+        ],
+        [
+          26.0,
+          "bo",
+          "face",
+          1
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 30,
+      "cast": {
+        "me": {
+          "x": -200,
+          "face": 1
+        },
+        "mia": {
+          "x": 440,
+          "face": -1,
+          "hold": "candy",
+          "pose": "hold",
+          "mood": "flat"
+        },
+        "bo": {
+          "x": 700,
+          "face": -1
+        },
+        "noc": {
+          "x": 920,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "me",
+          "walk",
+          200,
+          1.0
+        ],
+        [
+          1.2,
+          "me",
+          "say",
+          "Mía đưa Mẹ coi. À, viên kẹo hông mở được hả?",
+          "Show me, Mía. Ah, the candy won't open?"
+        ],
+        [
+          4.2,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          4.2,
+          "mia",
+          "shake",
+          0.5
+        ],
+        [
+          4.4,
+          "me",
+          "say",
+          "Bực thì hít một cái, rồi nói: Mẹ ơi, mở giúp Mía. Mẹ nghe liền.",
+          "When you're mad, take one breath, then say: Mẹ ơi, please open it for me. I'll hear you right away."
+        ],
+        [
+          9.4,
+          "mia",
+          "set",
+          {
+            "eyes": "closed"
+          }
+        ],
+        [
+          9.4,
+          "fx",
+          "bubbles",
+          "mia",
+          1.0
+        ],
+        [
+          10.6,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "smile"
+          }
+        ],
+        [
+          10.7,
+          "mia",
+          "say",
+          "Mẹ ơi, mở kẹo giúp Mía!",
+          "Mẹ ơi, please open my candy!"
+        ],
+        [
+          13.0,
+          "mia",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          13.0,
+          "me",
+          "set",
+          {
+            "hold": "candy",
+            "pose": "hold"
+          }
+        ],
+        [
+          13.4,
+          "sfx",
+          "pop"
+        ],
+        [
+          13.6,
+          "me",
+          "say",
+          "Nói vậy Mẹ hiểu liền! Nè!",
+          "When you say it like that I get it at once! Here!"
+        ],
+        [
+          15.8,
+          "me",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          15.8,
+          "mia",
+          "set",
+          {
+            "hold": "candy",
+            "pose": "hold"
+          }
+        ],
+        [
+          16.0,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          16.0,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          16.1,
+          "sfx",
+          "ting"
+        ],
+        [
+          16.4,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          17.0,
+          "mia",
+          "say",
+          "Nói bằng lời nhanh hơn ư ư!",
+          "Words are faster than whining!"
+        ],
+        [
+          19.6,
+          "fx",
+          "hearts",
+          "mia",
+          1.4
+        ],
+        [
+          21.4,
+          "fx",
+          "tip",
+          "Ư ư là phải đoán:",
+          "nói bằng lời nha con",
+          4.5
+        ],
+        [
+          26.4,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          26.4,
+          "noc",
+          "jump",
+          0.3
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": true,
+      "length": 20,
+      "cast": {
+        "bo": {
+          "x": 260,
+          "face": 1,
+          "pose": "shrug"
+        },
+        "mia": {
+          "x": 560,
+          "face": -1,
+          "hold": "remote",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 860,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Tối hôm đó",
+          1.4
+        ],
+        [
+          1.6,
+          "bo",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          1.8,
+          "bo",
+          "say",
+          "Ư ư… cái remote đâu rồi… ư ư…",
+          "Ugh ugh… where's the remote… ugh…"
+        ],
+        [
+          4.6,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          4.8,
+          "mia",
+          "say",
+          "Bố! Nói bằng lời!",
+          "Daddy! Use your words!"
+        ],
+        [
+          7.0,
+          "bo",
+          "set",
+          {
+            "mood": "smile",
+            "pose": "stand"
+          }
+        ],
+        [
+          7.1,
+          "bo",
+          "say",
+          "Dạ… Mía ơi, đưa Bố cái remote giúp nha!",
+          "Yes… Mía, please pass me the remote!"
+        ],
+        [
+          10.2,
+          "mia",
+          "walk",
+          470,
+          0.6
+        ],
+        [
+          11.0,
+          "mia",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          11.0,
+          "bo",
+          "set",
+          {
+            "hold": "remote",
+            "pose": "hold"
+          }
+        ],
+        [
+          11.2,
+          "sfx",
+          "tada"
+        ],
+        [
+          11.6,
+          "mia",
+          "say",
+          "Thấy hông? Nhanh liền!",
+          "See? Super fast!"
+        ],
+        [
+          13.8,
+          "bo",
+          "laugh",
+          1.0
+        ],
+        [
+          13.8,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          14.2,
+          "noc",
+          "jump",
+          0.3
+        ]
+      ]
+    }
+  ]
+}

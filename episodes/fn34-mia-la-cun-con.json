@@ -1,0 +1,662 @@
+{
+  "id": "fn34-mia-la-cun-con",
+  "series": "funny",
+  "title": "Mía là cún con",
+  "tags": [
+    "pretend-play",
+    "mealtime",
+    "imagination"
+  ],
+  "story": {
+    "topic": "pretends-to-be-dog-all-day",
+    "shape": "pretend-animal"
+  },
+  "caption": "Sáng nay Mía hông nói tiếng người nữa: \"Gâu gâu!\" 🐶 Nóc ngơ ngác, Bố gọi gì cũng \"Gâu!\". Tới bữa cơm, cún Mía đòi ăn dưới đất như Nóc… Mẹ hông cấm chơi, chỉ thêm một luật: cún nhà mình ngồi bàn, ăn bằng muỗng 😂 Bé nhà bạn từng giả làm con gì? 👇\n#MiaVaNoc #MiaVuiVe #hoathinh #giadinh #funny",
+  "question": "Bé nhà bạn từng giả làm con gì?",
+  "meaning": {
+    "worry": "Con giả làm con vật cả ngày, tới bữa cũng đòi ăn dưới đất",
+    "mia_does": "giả làm cún, chỉ sủa gâu gâu và đòi ăn dưới đất như Nóc",
+    "why_line": "Dưới đất là chỗ Nóc đi, dơ lắm. Mía ăn dưới đất là đau bụng đó.",
+    "pushback_line": "Gâu! Cún hông biết ngồi bàn!",
+    "answer_line": "Cún nhà mình là cún giỏi. Cún giỏi ngồi bàn, ăn bằng muỗng.",
+    "adult_caused": false,
+    "mia_uses_line": "Gâu! Cún giỏi ăn muỗng nè!",
+    "parent_takeaway": "Giả làm con vật là trò tưởng tượng tốt cho trẻ; cứ chơi cùng con, chỉ đặt một luật rõ cho bữa ăn và an toàn"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 32,
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 680,
+          "face": -1,
+          "hold": "phone",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 910,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.8
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Gâu gâu! Gâu gâu gâu!",
+          "Woof woof! Woof woof woof!"
+        ],
+        [
+          1.8,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          1.9,
+          "sfx",
+          "boing"
+        ],
+        [
+          2.8,
+          "noc",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          2.8,
+          "fx",
+          "mark",
+          "noc",
+          "?",
+          1.0
+        ],
+        [
+          3.2,
+          "bo",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          3.3,
+          "bo",
+          "say",
+          "Mía ơi, ăn sáng chưa con?",
+          "Mía, have you had breakfast?"
+        ],
+        [
+          5.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          5.5,
+          "mia",
+          "say",
+          "Gâu!",
+          "Woof!"
+        ],
+        [
+          6.4,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          6.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          7.0,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          7.4,
+          "noc",
+          "say",
+          "Gâu?",
+          "Woof?"
+        ],
+        [
+          8.6,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          8.7,
+          "bo",
+          "say",
+          "Mía hả? Hay là… cún mới?",
+          "Is that Mía? Or… a new puppy?"
+        ],
+        [
+          11.4,
+          "mia",
+          "run",
+          250,
+          0.6
+        ],
+        [
+          11.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          12.2,
+          "noc",
+          "run",
+          650,
+          0.6
+        ],
+        [
+          12.8,
+          "mia",
+          "say",
+          "Gâu gâu! Hai cún chơi!",
+          "Woof woof! Two puppies play!"
+        ],
+        [
+          15.0,
+          "mia",
+          "run",
+          430,
+          0.5
+        ],
+        [
+          15.0,
+          "noc",
+          "run",
+          910,
+          0.5
+        ],
+        [
+          15.2,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          16.0,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          16.0,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          17.2,
+          "bo",
+          "set",
+          {
+            "hold": null,
+            "pose": "hips",
+            "sweat": false
+          }
+        ],
+        [
+          17.4,
+          "bo",
+          "say",
+          "Bố hỏi gì cũng gâu. Nhà mình có hai con cún rồi!",
+          "Whatever I ask, it's woof. We have two dogs now!"
+        ],
+        [
+          21.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          21.0,
+          "mia",
+          "set",
+          {
+            "eyes": "smug"
+          }
+        ],
+        [
+          21.2,
+          "mia",
+          "say",
+          "Gâu! Cún Mía hông nói tiếng người!",
+          "Woof! Puppy Mía doesn't speak human!"
+        ],
+        [
+          24.4,
+          "bo",
+          "laugh",
+          1.0
+        ],
+        [
+          24.6,
+          "sfx",
+          "ting"
+        ],
+        [
+          25.4,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          25.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          26.4,
+          "mia",
+          "shake",
+          0.6
+        ],
+        [
+          27.0,
+          "fx",
+          "hearts",
+          "mia",
+          1.2
+        ],
+        [
+          28.4,
+          "mia",
+          "jump",
+          0.3
+        ]
+      ]
+    },
+    {
+      "set": "dining",
+      "night": false,
+      "length": 40,
+      "cast": {
+        "me": {
+          "x": 210,
+          "face": 1,
+          "hold": "spoon"
+        },
+        "mia": {
+          "x": 450,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 690,
+          "face": -1
+        },
+        "noc": {
+          "x": 910,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Bữa trưa",
+          1.4
+        ],
+        [
+          1.6,
+          "me",
+          "say",
+          "Mía ơi, ăn cơm nè!",
+          "Mía, lunch time!"
+        ],
+        [
+          3.4,
+          "mia",
+          "say",
+          "Gâu! Cún ăn dưới đất, như Nóc!",
+          "Woof! Puppies eat on the floor, like Nóc!"
+        ],
+        [
+          6.0,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          6.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          6.6,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          6.6,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          6.7,
+          "fx",
+          "mark",
+          "noc",
+          "!",
+          0.8
+        ],
+        [
+          7.4,
+          "me",
+          "set",
+          {
+            "brow": 0.6
+          }
+        ],
+        [
+          7.5,
+          "me",
+          "say",
+          "Dưới đất là chỗ Nóc đi, dơ lắm. Mía ăn dưới đất là đau bụng đó.",
+          "The floor is where Nóc walks, it's dirty. Eat on the floor and your tummy will hurt."
+        ],
+        [
+          12.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          12.5,
+          "mia",
+          "say",
+          "Gâu! Cún hông biết ngồi bàn!",
+          "Woof! Puppies can't sit at the table!"
+        ],
+        [
+          15.0,
+          "bo",
+          "laugh",
+          0.8
+        ],
+        [
+          16.0,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          16.1,
+          "me",
+          "say",
+          "Cún nhà mình là cún giỏi. Cún giỏi ngồi bàn, ăn bằng muỗng.",
+          "Our puppy is a clever puppy. Clever puppies sit at the table and eat with a spoon."
+        ],
+        [
+          20.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "happy"
+          }
+        ],
+        [
+          20.6,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          21.0,
+          "mia",
+          "say",
+          "Gâu! Cún giỏi ăn muỗng nè!",
+          "Woof! Clever puppy eats with a spoon!"
+        ],
+        [
+          23.2,
+          "mia",
+          "eat",
+          1.4
+        ],
+        [
+          25.0,
+          "sfx",
+          "ting"
+        ],
+        [
+          25.0,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          25.6,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          25.7,
+          "bo",
+          "say",
+          "Cún giỏi ơi, ăn thêm muỗng nữa hông?",
+          "Clever puppy, one more spoon?"
+        ],
+        [
+          28.2,
+          "mia",
+          "say",
+          "Gâu gâu! Hai gâu là hai muỗng!",
+          "Woof woof! Two woofs means two spoons!"
+        ],
+        [
+          30.6,
+          "mia",
+          "eat",
+          1.4
+        ],
+        [
+          32.2,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          32.3,
+          "noc",
+          "say",
+          "Gâu!",
+          "Woof!"
+        ],
+        [
+          33.4,
+          "me",
+          "laugh",
+          1.0
+        ],
+        [
+          33.4,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          33.6,
+          "sfx",
+          "tada"
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": true,
+      "length": 18,
+      "cast": {
+        "me": {
+          "x": 220,
+          "face": 1
+        },
+        "mia": {
+          "x": 480,
+          "face": 1,
+          "eyes": "sleepy"
+        },
+        "noc": {
+          "x": 760,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Tối",
+          1.2
+        ],
+        [
+          1.4,
+          "me",
+          "say",
+          "Cún con ơi, tới giờ ngủ rồi nha!",
+          "Little puppy, it's sleep time!"
+        ],
+        [
+          4.0,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          4.1,
+          "mia",
+          "say",
+          "Gâu! Mai Mía làm con mèo! Meo meo!",
+          "Woof! Tomorrow I'll be a cat! Meow meow!"
+        ],
+        [
+          7.0,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          7.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          7.6,
+          "noc",
+          "set",
+          {
+            "sit": false,
+            "eyes": "shock"
+          }
+        ],
+        [
+          7.6,
+          "fx",
+          "mark",
+          "noc",
+          "!",
+          1.0
+        ],
+        [
+          8.0,
+          "noc",
+          "run",
+          1300,
+          0.8
+        ],
+        [
+          8.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          9.6,
+          "me",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          9.7,
+          "me",
+          "say",
+          "Nóc sợ mèo chạy mất tiêu rồi kìa!",
+          "Nóc is scared of cats, he ran off!"
+        ],
+        [
+          12.4,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          12.4,
+          "me",
+          "laugh",
+          1.2
+        ],
+        [
+          12.6,
+          "sfx",
+          "ting"
+        ]
+      ]
+    }
+  ]
+}

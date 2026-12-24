@@ -1,0 +1,784 @@
+{
+  "id": "bm33-dem-nguoc-nam-moi",
+  "series": "bo-hay-me",
+  "title": "Đếm ngược năm mới lúc tám giờ",
+  "post_on": "2027-01-01",
+  "tags": [
+    "new-year",
+    "bedtime",
+    "honesty"
+  ],
+  "story": {
+    "topic": "new-years-eve-fake-early-countdown",
+    "shape": "two-ways"
+  },
+  "caption": "Giao thừa Dương lịch: Mía đòi thức tới 12 giờ coi pháo bông 🎆 Mẹ bày \"đếm ngược sớm\" lúc 8 giờ: Mía ngủ ngon… tới 12 giờ pháo bông nổ bùm bùm, Mía biết bị gạt. Bố bế con coi pháo bông thiệt: đẹp quá trời, mà sáng mùng 1 Mía quạu từ cái muỗng. Năm mới nhà bạn cho con thức khuya hay đếm ngược sớm? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #NamMoi2027",
+  "question": "Năm mới nhà bạn cho con thức khuya hay đếm ngược sớm?",
+  "meaning": {
+    "worry": "Con đòi thức khuya đón năm mới, mai mệt và quạu",
+    "mia_does": "đòi thức tới 12 giờ vì muốn coi pháo bông năm mới thiệt",
+    "why_line": "Con nhỏ ngủ trễ là mai mệt, quạu cả ngày đó con.",
+    "pushback_line": "Mà Mía muốn coi năm mới thiệt!",
+    "answer_line": "Năm mới thiệt là mười hai giờ. Năm sau Mẹ nói thật, rồi mình tính.",
+    "adult_caused": true,
+    "adult_owns_line": "Mẹ nói tám giờ là năm mới, là Mẹ gạt con. Mẹ xin lỗi.",
+    "mia_uses_line": "Năm sau Mía ngủ sớm, Mẹ kêu Mía dậy coi pháo bông chút xíu nha!",
+    "parent_takeaway": "Đếm ngược sớm giúp con ngủ đủ, nhưng nói dối sẽ lộ khi pháo nổ; nói thật và tìm cách giữa (ngủ sớm, gọi dậy coi chút) bền hơn"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": true,
+      "length": 30,
+      "cast": {
+        "me": {
+          "x": 200,
+          "face": 1
+        },
+        "mia": {
+          "x": 440,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 680,
+          "face": -1,
+          "hold": "remote",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 910,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.8
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Tối nay Mía thức tới mười hai giờ coi pháo bông!",
+          "Tonight I'm staying up till midnight for fireworks!"
+        ],
+        [
+          2.8,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          2.9,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.4,
+          "me",
+          "set",
+          {
+            "brow": 0.6
+          }
+        ],
+        [
+          3.5,
+          "me",
+          "say",
+          "Con nhỏ ngủ trễ là mai mệt, quạu cả ngày đó con.",
+          "Little kids who stay up late are tired and grumpy all day."
+        ],
+        [
+          7.0,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          7.1,
+          "mia",
+          "say",
+          "Mà Mía muốn coi năm mới thiệt!",
+          "But I want to see the real New Year!"
+        ],
+        [
+          9.4,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "eyes": "smug",
+            "mood": "grin"
+          }
+        ],
+        [
+          9.5,
+          "me",
+          "say",
+          "Vậy nhà mình đếm ngược liền! Mười, chín, tám…",
+          "Then let's count down now! Ten, nine, eight…"
+        ],
+        [
+          12.6,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          12.6,
+          "bo",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          12.7,
+          "bo",
+          "say",
+          "Em… mới tám giờ tối mà…",
+          "Honey… it's only eight o'clock…"
+        ],
+        [
+          14.8,
+          "mia",
+          "set",
+          {
+            "pose": "armsup",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          14.9,
+          "mia",
+          "say",
+          "Ba, hai, một! Chúc mừng năm mới!",
+          "Three, two, one! Happy New Year!"
+        ],
+        [
+          17.4,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          17.4,
+          "sfx",
+          "tada"
+        ],
+        [
+          17.5,
+          "fx",
+          "sparkle",
+          "mia",
+          1.4
+        ],
+        [
+          17.6,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          17.6,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          18.6,
+          "bo",
+          "laugh",
+          1.0
+        ],
+        [
+          19.8,
+          "me",
+          "say",
+          "Năm mới rồi! Giờ đi ngủ nha con.",
+          "It's New Year! Now off to bed."
+        ],
+        [
+          22.4,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          22.5,
+          "mia",
+          "say",
+          "Dạ! Năm mới Mía ngủ ngoan!",
+          "Okay! New Year me sleeps nicely!"
+        ],
+        [
+          24.8,
+          "mia",
+          "run",
+          1300,
+          0.9
+        ],
+        [
+          24.8,
+          "sfx",
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "set": "bedroom",
+      "night": true,
+      "length": 38,
+      "cast": {
+        "mia": {
+          "x": 300,
+          "face": 1,
+          "inbed": true,
+          "eyes": "closed",
+          "mood": "smile"
+        },
+        "me": {
+          "x": 1300,
+          "face": -1
+        },
+        "bo": {
+          "x": 1300,
+          "face": -1,
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Mười hai giờ đêm",
+          1.6
+        ],
+        [
+          1.0,
+          "mia",
+          "sleep",
+          2.0
+        ],
+        [
+          2.0,
+          "sfx",
+          "thud"
+        ],
+        [
+          2.5,
+          "sfx",
+          "thud"
+        ],
+        [
+          3.0,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.3,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          3.3,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          3.5,
+          "mia",
+          "say",
+          "Bùm bùm! Pháo bông! Ủa, Mẹ nói năm mới rồi mà?",
+          "Boom boom! Fireworks! But you said it was already New Year?"
+        ],
+        [
+          6.8,
+          "me",
+          "enter",
+          860,
+          0.8
+        ],
+        [
+          7.8,
+          "me",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          7.9,
+          "me",
+          "say",
+          "Ờ… năm mới thiệt là mười hai giờ, bây giờ nè.",
+          "Um… the real New Year is midnight. Right now."
+        ],
+        [
+          11.0,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          11.1,
+          "mia",
+          "say",
+          "Vậy Mẹ gạt Mía hả?",
+          "So you tricked me?"
+        ],
+        [
+          13.0,
+          "me",
+          "set",
+          {
+            "mood": "sad",
+            "eyes": "open"
+          }
+        ],
+        [
+          13.1,
+          "me",
+          "say",
+          "Mẹ nói tám giờ là năm mới, là Mẹ gạt con. Mẹ xin lỗi.",
+          "Saying eight o'clock was New Year was a trick. I'm sorry."
+        ],
+        [
+          16.8,
+          "me",
+          "say",
+          "Năm mới thiệt là mười hai giờ. Năm sau Mẹ nói thật, rồi mình tính.",
+          "The real New Year is midnight. Next year I'll tell the truth, and we'll plan."
+        ],
+        [
+          20.6,
+          "sfx",
+          "thud"
+        ],
+        [
+          21.0,
+          "sfx",
+          "thud"
+        ],
+        [
+          21.2,
+          "bo",
+          "say",
+          "Thôi em, cho con coi chút đi. Anh bế cho!",
+          "Come on, let her watch a bit. I'll carry her!"
+        ],
+        [
+          24.0,
+          "mia",
+          "set",
+          {
+            "inbed": false,
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          24.2,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          24.3,
+          "sfx",
+          "boing"
+        ],
+        [
+          24.6,
+          "mia",
+          "say",
+          "Coi pháo bông thiệt! Bố ơi!",
+          "Real fireworks! Daddy!"
+        ],
+        [
+          26.8,
+          "mia",
+          "run",
+          1300,
+          0.9
+        ],
+        [
+          26.8,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          28.0,
+          "me",
+          "set",
+          {
+            "sweat": false
+          }
+        ],
+        [
+          28.1,
+          "me",
+          "say",
+          "Chút xíu thôi nha…",
+          "Just a little bit…"
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": true,
+      "length": 18,
+      "cast": {
+        "bo": {
+          "x": 460,
+          "face": -1
+        },
+        "mia": {
+          "x": 240,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 700,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "sfx",
+          "thud"
+        ],
+        [
+          0.0,
+          "fx",
+          "sparkle",
+          "mia",
+          1.6
+        ],
+        [
+          0.4,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          0.6,
+          "mia",
+          "say",
+          "Đẹp quá! Bùm! Năm mới thiệt nè!",
+          "So pretty! Boom! The real New Year!"
+        ],
+        [
+          3.0,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.2,
+          "fx",
+          "sparkle",
+          "bo",
+          1.4
+        ],
+        [
+          3.4,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          3.5,
+          "bo",
+          "say",
+          "Chúc mừng năm mới, con gái!",
+          "Happy New Year, my girl!"
+        ],
+        [
+          5.8,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          5.9,
+          "sfx",
+          "pop"
+        ],
+        [
+          6.2,
+          "noc",
+          "run",
+          650,
+          0.4
+        ],
+        [
+          6.8,
+          "fx",
+          "hearts",
+          "mia",
+          1.6
+        ],
+        [
+          7.2,
+          "fx",
+          "title",
+          "Mười hai giờ mười lăm",
+          1.4
+        ],
+        [
+          8.8,
+          "mia",
+          "set",
+          {
+            "eyes": "sleepy"
+          }
+        ],
+        [
+          9.0,
+          "mia",
+          "say",
+          "Coi nữa… Mía hông buồn ngủ…",
+          "More… I'm not sleepy…"
+        ],
+        [
+          11.4,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          11.5,
+          "bo",
+          "say",
+          "Mắt con díp lại rồi kìa…",
+          "Your eyes are closing…"
+        ],
+        [
+          13.6,
+          "mia",
+          "sleep",
+          2.0
+        ]
+      ]
+    },
+    {
+      "set": "dining",
+      "night": false,
+      "length": 34,
+      "cast": {
+        "me": {
+          "x": 210,
+          "face": 1
+        },
+        "mia": {
+          "x": 450,
+          "face": 1,
+          "hold": "spoon",
+          "eyes": "sleepy",
+          "mood": "flat"
+        },
+        "bo": {
+          "x": 690,
+          "face": -1,
+          "eyes": "sleepy"
+        },
+        "noc": {
+          "x": 910,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Sáng mùng 1",
+          1.4
+        ],
+        [
+          1.6,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          1.6,
+          "sfx",
+          "sad"
+        ],
+        [
+          1.8,
+          "mia",
+          "say",
+          "Hông chịu cái muỗng này! Huhu!",
+          "I don't want this spoon! Waaah!"
+        ],
+        [
+          4.0,
+          "mia",
+          "shake",
+          0.8
+        ],
+        [
+          4.6,
+          "me",
+          "say",
+          "Thức khuya là sáng nay quạu đó con.",
+          "Stay up late, and you're grumpy this morning."
+        ],
+        [
+          7.2,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          7.3,
+          "bo",
+          "say",
+          "Cách anh coi được pháo bông, mà sáng nay con quạu.",
+          "My way, she saw fireworks, but she's grumpy this morning."
+        ],
+        [
+          10.8,
+          "me",
+          "set",
+          {
+            "brow": 0.6
+          }
+        ],
+        [
+          10.9,
+          "me",
+          "say",
+          "Cách em con ngủ sớm, mà con biết em gạt.",
+          "My way, she slept early, but she caught my trick."
+        ],
+        [
+          14.2,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          14.2,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          14.3,
+          "sfx",
+          "boing"
+        ],
+        [
+          14.8,
+          "mia",
+          "set",
+          {
+            "mood": "smile",
+            "eyes": "open"
+          }
+        ],
+        [
+          14.9,
+          "mia",
+          "say",
+          "Năm sau Mía ngủ sớm, Mẹ kêu Mía dậy coi pháo bông chút xíu nha!",
+          "Next year I'll sleep early, and you wake me to watch fireworks a little!"
+        ],
+        [
+          19.2,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "mood": "smile"
+          }
+        ],
+        [
+          19.3,
+          "me",
+          "say",
+          "Chịu! Mẹ hứa nói thật.",
+          "Deal! I promise to tell the truth."
+        ],
+        [
+          21.6,
+          "bo",
+          "set",
+          {
+            "eyes": "open"
+          }
+        ],
+        [
+          21.7,
+          "bo",
+          "say",
+          "Kêu dậy coi… rồi ngủ lại được hông đó?",
+          "Wake her to watch… and then she'll fall back asleep?"
+        ],
+        [
+          24.4,
+          "mia",
+          "eat",
+          1.4
+        ],
+        [
+          26.0,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          26.0,
+          "mia",
+          "laugh",
+          1.0
+        ]
+      ]
+    }
+  ]
+}
