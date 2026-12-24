@@ -14,13 +14,15 @@ import cairo
 import numpy as np
 
 from . import chars as C
+from . import outfits as O
 from . import sound
 from . import voice
 
 FPS, W, H, SR = 30, 1080, 1920, 48000
 END_CARD = 3.5
-ACTORS = ("bo", "me", "mia", "noc", "ba", "ong")
-ADULTS = ("bo", "me", "ba", "ong")
+ACTORS = ("bo", "me", "mia", "noc", "ba", "ong", "ba_noi", "ong_noi")   # ba / ong = Ngoại
+GRANDS = ("ba", "ong", "ba_noi", "ong_noi")
+ADULTS = ("bo", "me") + GRANDS
 SERIES_SHAPES = {"two-ways", "habit-lesson", "safety-lesson", "feelings-lesson"}
 MOVES = {"walk", "run", "tiptoe", "enter", "exit", "jump", "fall", "getup", "shake", "laugh", "point", "wave",
          "eat", "brush", "sleep", "hide", "show"}
@@ -30,16 +32,17 @@ LIVELY_MOVES_PER_MIN = 8.0
 MEANING_TEXT = ("worry", "mia_does", "why_line", "pushback_line", "answer_line", "parent_takeaway")
 BAD_WORDS = ["đồ khùng", "đồ ngốc", "đồ điên", "đồ quỷ"]
 NAMES = {"me": ("Mẹ Heo", "#3FA36B"), "mia": ("Mía", "#FF5C9A"), "bo": ("Bố Ỉn", "#3D6FE0"), "noc": ("Nóc", "#A86B3C"),
-         "ba": ("Bà Ngoại", "#A4507F"), "ong": ("Ông Ngoại", "#8C6A4A")}
+         "ba": ("Bà Ngoại", "#A4507F"), "ong": ("Ông Ngoại", "#8C6A4A"),
+         "ba_noi": ("Bà Nội", "#3B8884"), "ong_noi": ("Ông Nội", "#4F76A8")}
 SERIES = {
     "hoc-ngoan": ("Mía học ngoan", "#FF7FB0"),
     "funny": ("Nhà có Nóc", "#3FB5A8"),
     "bo-hay-me": ("Bố hay Mẹ?", "#F08A3C"),
 }
 MAX_LENGTH = 150             # hard stop: well under YouTube's 3-minute Shorts limit
-SETS = ("living", "living_door", "bathroom", "kitchen", "dining", "bedroom", "garden", "tooth")
+SETS = ("living", "living_door", "bathroom", "kitchen", "dining", "bedroom", "garden", "que", "tooth")
 # feet y on each set; scale per actor; head height (for camera / marks)
-FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "dining": 1700, "bedroom": 1700, "garden": 1700, "bathroom": 1540, "tooth": 1700}
+FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "dining": 1700, "bedroom": 1700, "garden": 1700, "que": 1700, "bathroom": 1540, "tooth": 1700}
 # Where people sleep: a "sleep" of SLEEP_MIN seconds or more puts them in the bed (bedroom) or on the sofa
 # (living room). head_x = where the head rests, y = body line, slot = shift for a 2nd/3rd person.
 # A shorter "sleep" is nodding off where they stand.
@@ -49,24 +52,25 @@ SLEEP_MIN = 2.5
 LAUGH_S = 1.5             # default length of a laugh on screen
 # "dining" set: everyone except Nóc sits on a chair behind the dinner table (feet y while seated).
 # Nóc stays on the floor in front of the table. Walking in/out is done standing, then they sit.
-SIT_Y = {"bo": 1622, "me": 1618, "ba": 1582, "ong": 1588, "mia": 1585}
-CHAIR_TOP = {"bo": 1209, "me": 1209, "ba": 1208, "ong": 1214, "mia": 1300}
+SIT_Y = {"bo": 1622, "me": 1618, "ba": 1582, "ong": 1588, "ba_noi": 1582, "ong_noi": 1588, "mia": 1585}
+CHAIR_TOP = {"bo": 1209, "me": 1209, "ba": 1208, "ong": 1214, "ba_noi": 1208, "ong_noi": 1214, "mia": 1300}
 
 
 def seated(name, s, set_name):
     return set_name == "dining" and name in SIT_Y and not s.get("move") and s.get("visible", True)
 BED_EASE = 0.6
-ACTOR_DY = {"me": -40, "bo": 0, "mia": 30, "noc": 100, "ba": -30, "ong": -20}
-SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.05, "noc": 1.05, "ba": 0.9, "ong": 0.92}
-BATH_SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.15, "noc": 1.25, "ba": 0.9, "ong": 0.92}
-HEAD = {"me": 485, "bo": 475, "mia": 240, "noc": 215, "ba": 468, "ong": 462}
+ACTOR_DY = {"me": -40, "bo": 0, "mia": 30, "noc": 100, "ba": -30, "ong": -20, "ba_noi": -30, "ong_noi": -20}
+SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.05, "noc": 1.05, "ba": 0.9, "ong": 0.92, "ba_noi": 0.88, "ong_noi": 0.95}
+BATH_SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.15, "noc": 1.25, "ba": 0.9, "ong": 0.92, "ba_noi": 0.88, "ong_noi": 0.95}
+HEAD = {"me": 485, "bo": 475, "mia": 240, "noc": 215, "ba": 468, "ong": 462, "ba_noi": 468, "ong_noi": 461}
 # Default camera: zoom in a little and lift the floor, so faces stay above the Reels caption/buttons
 # (bottom ~350 px of the phone screen is covered by the page name, caption and buttons).
 BASE_ZOOM = 1.15
 FEET_ON_SCREEN = 1560
 SAFE_X = (170, 910)          # stand inside this so nobody is cut by the zoomed edges
-HALF_W = {"bo": 105, "me": 115, "mia": 105, "noc": 100, "ba": 110, "ong": 115}   # body half-width (x scale) for overlap checks
-SHOULDER = {"bo": (82, -355, 150), "me": (80, -365, 145), "ba": (78, -352, 140), "ong": (84, -345, 145)}  # local shoulder x, y, arm length
+HALF_W = {"bo": 105, "me": 115, "mia": 105, "noc": 100, "ba": 110, "ong": 115, "ba_noi": 118, "ong_noi": 115}   # body half-width (x scale) for overlap checks
+SHOULDER = {"bo": (82, -355, 150), "me": (80, -365, 145), "ba": (78, -352, 140), "ong": (84, -345, 145),
+            "ba_noi": (80, -352, 140), "ong_noi": (84, -345, 145)}  # local shoulder x, y, arm length
 SPOON = 92
 EAT_SPEED = 5.0              # spoon bowl -> mouth -> bowl, radians per second (one bite ~1.25 s)
 SPOON_REACH = 40             # audit: the spoon must get this close (world px) to the eater's mouth
@@ -86,7 +90,7 @@ EYES = {"open", "happy", "shock", "sleepy", "smug", "closed"}
 MOODS = {"smile", "grin", "sad", "flat", "cry"}
 TOOTH_MOODS = {"happy", "worried", "hurt"}
 ITEMS = {"toothbrush", "toothbrush_blue", "bowl", "phone", "book", "ball", "candy", "remote", "flower", "spoon", "car", "duck",
-         "bauble", "drum"}
+         "bauble", "drum", "candle"}
 VERBS = {"say", "laugh", "walk", "run", "tiptoe", "face", "set", "shake", "jump", "fall", "getup", "brush", "point",
          "enter", "exit", "eat", "sleep", "wave", "hide", "show", "climb"}
 FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title", "think", "outside"}
@@ -117,8 +121,9 @@ AUDIT_RULES = [
     ("ornament", r"trái châu", {"bauble"}, 0),
     ("drum", r"cái trống|đánh trống", {"drum"}, 0),
     ("gift box", r"hộp quà|mở quà", {"gift"}, 0),
+    ("candle", r"thắp nến|cây nến|ngọn nến", {"candle"}, 0),
     ("bedroom", r"lên giường|giường", {"set:bedroom"}, 1),
-    ("garden", r"\bvườn\b|ngoài sân|ra sân|\bsân\b|ra ngoài chơi|tưới cây|tưới hoa", {"set:garden"}, 0),
+    ("garden", r"\bvườn\b|ngoài sân|ra sân|\bsân\b|ra ngoài chơi|tưới cây|tưới hoa", {"set:garden", "set:que"}, 0),
 ]
 TOY_Y = 1735                 # where floor toys sit (just in front of the sofa, behind people's feet)
 TREE_DROP = 0.45             # seconds an ornament takes to fall off the tree
@@ -148,7 +153,9 @@ class Episode:
         self.path = Path(path)
         self.d = json.loads(self.path.read_text(encoding="utf-8"))
         self.series = self.d.get("series", "hoc-ngoan")
+        self.outfit = self.d.get("outfit")      # holiday clothes for the whole episode (engine/outfits.py)
         self.scenes = self.d["scenes"]
+        self.birthday = self.d.get("birthday")  # who has the birthday (with outfit "sinh-nhat")
         self.starts = []
         t = 0.0
         for sc in self.scenes:
@@ -174,7 +181,7 @@ class Episode:
                 if len(ev) > 4 and ev[1] in ACTORS and ev[2] in ("walk", "run", "tiptoe", "enter"):
                     spots.setdefault(ev[1], []).append((ev[0] + float(ev[4]), float(ev[3])))
             for ev in sc.get("events", []):
-                if len(ev) > 2 and ev[1] in ("bo", "me", "mia", "ba", "ong") and ev[2] == "fall":
+                if len(ev) > 2 and ev[1] in ("mia",) + ADULTS and ev[2] == "fall":
                     xs = [max([p for p in spots[o] if p[0] <= ev[0] + 0.01], default=spots[o][0])[1]
                           for o in spots]
                     me_x = max([p for p in spots[ev[1]] if p[0] <= ev[0] + 0.01], default=spots[ev[1]][0])[1]
@@ -216,6 +223,8 @@ class Episode:
             out.add(ty.get("item") if isinstance(ty, dict) else ty)
         if toys:
             out.add("floor_toys")
+        if sc.get("call"):         # a video call: the whole scene is the phone screen
+            out.add("phone")
         if sc.get("tree"):
             out.add("tree")
             if sc["tree"].get("balls"):
@@ -303,7 +312,29 @@ class Episode:
                         if dur >= SLEEP_MIN and sc.get("set") not in BEDS:
                             out.append(f"scene {si + 1}: {ev[1]} sleeps {dur:g}s in the {sc.get('set')}, where "
                                        f"there is no bed or sofa (use set bedroom or living)")
-        return out + self.meaning_audit() + self.story_audit() + self.lively_audit() + self.climb_audit()
+        return out + self.meaning_audit() + self.story_audit() + self.lively_audit() + self.climb_audit() + self.outfit_audit()
+
+    def outfits_used(self):
+        """(where, outfit) for every place the script names one: episode, scene, cast and set events."""
+        out = [("episode", self.outfit)] if "outfit" in self.d else []
+        for si, sc in enumerate(self.scenes):
+            where = f"scene {si + 1}"
+            if "outfit" in sc:
+                out.append((where, sc["outfit"]))
+            out += [(f"{where}: {a}", st["outfit"]) for a, st in sc.get("cast", {}).items() if "outfit" in st]
+            out += [(f"{where}: {e[1]}", e[3]["outfit"]) for e in sc.get("events", [])
+                    if isinstance(e, list) and len(e) > 3 and e[2] == "set" and isinstance(e[3], dict) and "outfit" in e[3]]
+        return out
+
+    def outfit_audit(self):
+        """On a holiday the family dresses for it (Liam, 24 Dec 2026). An episode held for a dress-up day
+        ("post_on", see outfits.for_day) must use that day's clothes at least once."""
+        want = O.for_day(self.d.get("post_on", ""))
+        used = [o for _, o in self.outfits_used()]
+        if not want or "outfit" in self.d.get("audit_ok", {}) or want in used or O.BIRTHDAY in used:
+            return []
+        return [f"outfit: posts on {self.d['post_on']}, a day the family dresses up, but nobody wears \"{want}\"; add "
+                f"\"outfit\": \"{want}\" to the episode or scene (or say why not in audit_ok \"outfit\")"]
 
     def climb_audit(self):
         """Climbing and looking out must be real (Liam, 21 Dec 2026: hn23 Mía "leo" but floated in mid-air,
@@ -564,6 +595,13 @@ class Episode:
                        "(YouTube only treats videos up to 3 min as Shorts)")
         elif self.length < 15:
             warn.append(f"total length {self.length:.1f}s is very short; is the story complete?")
+        for where, o in self.outfits_used():
+            if o is not None and o not in O.WARDROBE:
+                err.append(f"{where}: outfit '{o}' unknown ({sorted(O.WARDROBE)}, or null for everyday clothes)")
+        if self.birthday is not None and self.birthday not in ACTORS:
+            err.append(f"birthday must be one of {ACTORS}")
+        if (self.birthday is None) == (O.BIRTHDAY in [o for _, o in self.outfits_used()]):
+            err.append(f"\"birthday\": \"<who>\" and outfit \"{O.BIRTHDAY}\" go together: add the missing one")
         for si, sc in enumerate(self.scenes):
             where = f"scene {si + 1}"
             if sc.get("set") not in SETS:
@@ -579,6 +617,14 @@ class Episode:
                 err.append(f"{where}: window \"sofa\" only works in {CLIMB_SETS}")
             if toys and sc.get("set") in ("bathroom", "tooth"):
                 err.append(f"{where}: floor toys only work in sets with a floor (not {sc.get('set')})")
+            call = sc.get("call", [])
+            if call and (not isinstance(call, list) or len(call) > 2 or any(c not in sc.get("cast", {}) for c in call)):
+                err.append(f"{where}: \"call\" is a list of one or two people from the cast (the ones at our end)")
+            elif call:
+                if sc.get("set") in ("tooth", "bathroom", "dining"):
+                    err.append(f"{where}: a video call doesn't work in the {sc.get('set')} set")
+                if any(sc["cast"][c].get("visible", True) for c in call):
+                    err.append(f"{where}: people in \"call\" need \"visible\": false (they are in the small picture)")
             tree = sc.get("tree")
             if tree is not None and sc.get("set") not in ("living", "living_door"):
                 err.append(f"{where}: the Christmas tree only works in living / living_door")
@@ -918,7 +964,7 @@ class Renderer:
         for si, sc in enumerate(ep.scenes):
             actors = {}
             for name, start in sc.get("cast", {}).items():
-                a = Actor(name, start, sc["set"])
+                a = Actor(name, {"outfit": O.default_for(name, sc.get("outfit", ep.outfit), ep.birthday), **start}, sc["set"])
                 a.events = sorted([e for e in sc.get("events", []) if e[1] == name], key=lambda e: e[0])
                 actors[name] = a
             order = list(sc.get("cast", {}).keys())
@@ -1132,7 +1178,9 @@ class Renderer:
             if e[1] == "fx" and e[2] == "outside" and e[0] <= t < outside_end(e):
                 dur = float(e[4]) if len(e) > 4 else 2.0
                 u = seg(t, e[0], e[0] + dur)
-                C.outside_view(cr, sc.get("night", True), u, wave=u >= 1, t=t)
+                C.outside_view(cr, sc.get("night", True), u, wave=u >= 1, t=t, wear=O.resolve(
+                    sc.get("cast", {}).get("bo", {}).get(
+                        "outfit", O.default_for("bo", sc.get("outfit", self.ep.outfit), self.ep.birthday)), "bo"))
                 x, y, w, h = C.SOFA_WINDOW   # window bars back on top of the view
                 C.line(cr, [(x + w / 2, y), (x + w / 2, y + h)], 10, C.hexc("#8C5A3C"))
                 C.rrect(cr, x, y, w, h, 20)
@@ -1153,7 +1201,7 @@ class Renderer:
              "living_door": lambda: C.living_room(c, True, night, win),
              "bathroom": lambda: C.bathroom(c), "kitchen": lambda: C.kitchen(c, night),
              "dining": lambda: C.kitchen(c, night, table=False),
-             "bedroom": lambda: C.bedroom(c, night), "garden": lambda: C.garden(c, night),
+             "bedroom": lambda: C.bedroom(c, night), "garden": lambda: C.garden(c, night), "que": lambda: C.que(c, night),
              "tooth": lambda: C.mouth_bg(c)}[sc["set"]]()
             self.bg[key] = s
         return self.bg[key]
@@ -1298,6 +1346,7 @@ class Renderer:
             mouth = max(mouth, abs(math.sin(t * 6)) * 0.6)
         eyes = "sleepy" if s["sleeping"] else s["eyes"]
         common = dict(t=t, mouth_op=mouth)
+        common["wear"] = O.resolve(s.get("outfit"), a.name, in_bed=s.get("bed", 0) > 0)
         if a.name != "noc":
             common["cover"] = s["pose"] == "elbow" and not s["move"] and not s["brushing"] and not s["eating"]
             common["eat"] = eat_k
@@ -1310,9 +1359,9 @@ class Renderer:
             C.me(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brow=s["brow"],
                  brush=spoon_ang, hold=hold, item_s=spoon_s, hips=s["pose"] == "hips" and not s["move"] and not hold,
                  step=s["step"], sweat=s["sweat"], lie=s["lie"], **common)
-        elif a.name in ("ba", "ong"):
+        elif a.name in GRANDS:
             ey = {"sleepy": "closed"}.get(eyes, eyes)
-            (C.ba if a.name == "ba" else C.ong)(
+            getattr(C, a.name)(
                 cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brush=spoon_ang, hold=hold,
                 item_s=spoon_s, hips=s["pose"] == "hips" and not s["move"] and not hold, step=s["step"],
                 sweat=s["sweat"], lie=s["lie"], **common)
@@ -1359,13 +1408,15 @@ class Renderer:
             center_text(cr, "z", x + u * 60 + i * 10, y - u * 120, 36 + u * 30, (0.4, 0.45, 0.8), outline=(1, 1, 1))
 
     @staticmethod
-    def base_view(set_name):
+    def base_view(set_name, call=False):
+        if call:       # closer, and a little to the right: the small picture is at the bottom left
+            return 1.45, 490, 1326
         if set_name == "tooth":
             return 1.0, 540, 960
         return BASE_ZOOM, 540, FLOOR[set_name] - (FEET_ON_SCREEN - 960) / BASE_ZOOM
 
-    def camera(self, cr, sc_events, actors, t, set_name):
-        z0, cx0, cy0 = self.base_view(set_name)
+    def camera(self, cr, sc_events, actors, t, set_name, call=False):
+        z0, cx0, cy0 = self.base_view(set_name, call)
         z, cx, cy = z0, cx0, cy0
         for e in sc_events:
             if e[1] != "camera":
@@ -1384,6 +1435,32 @@ class Renderer:
         cr.translate(540, 960)
         cr.scale(z, z)
         cr.translate(-cx, -cy)
+
+    def draw_call(self, cr, who, actors, states, t, abs_t):
+        """A video call ("call": ["mia"]): the scene is what our phone shows; the people holding it are in the
+        small picture at the bottom left, with their own faces, clothes and lip sync."""
+        px, py, pw, ph = 48, 1130, 280, 370
+        sts = [dict(states[n], x=540.0 if len(who) == 1 else 425.0 + 235 * i, visible=True, move=None, lie=0.0, bed=0.0)
+               for i, n in enumerate(who)]
+        heads = [self.head(actors[n], st, "living")[1] for n, st in zip(who, sts)]
+        z = 0.95 if len(who) == 1 else 0.56
+        cr.save()
+        C.rrect(cr, px, py, pw, ph, 30)
+        cr.clip()
+        cr.set_source_rgb(*C.hexc("#FBE7D6")); cr.paint()
+        cr.translate(px + pw / 2, py + ph * 0.52)
+        cr.scale(z, z)
+        cr.translate(-540, -(min(heads) + max(heads)) / 2 - 30)
+        for n, st in zip(who, sts):
+            self.draw_actor(cr, actors[n], st, t, abs_t, "living")
+        cr.restore()
+        C.rrect(cr, px, py, pw, ph, 30)
+        cr.set_source_rgb(1, 1, 1); cr.set_line_width(12); cr.stroke()
+        C.ell(cr, 540, 1640, 62, 62, C.hexc("#E8433F"), 0)            # hang-up button
+        cr.new_sub_path(); cr.arc(540, 1668, 40, 1.2 * math.pi, 1.8 * math.pi)
+        cr.set_source_rgb(1, 1, 1); cr.set_line_width(17); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke()
+        C.rrect(cr, 12, 12, W - 24, H - 24, 70)                       # the phone's edge
+        cr.set_source_rgb(*C.hexc("#2B2B3A")); cr.set_line_width(26); cr.stroke()
 
     def fx(self, cr, sc_events, actors, t, set_name, screen=False):
         for e in sc_events:
@@ -1559,8 +1636,10 @@ class Renderer:
         if q:
             for i, ln in enumerate(wrap(cr, q, 46, 900)):
                 center_text(cr, ln, 540, 880 + i * 60, 46, C.hexc(col))
-        C.mia(cr, 400, 1500, 1.35, 1, t, 0, mood="grin", teeth=True, eyes="happy", arm_l=-2.4, arm_r=2.4)
-        C.noc(cr, 720, 1530, 1.3, -1, t, 0, eyes="happy", crown=True, chin=0.5)
+        C.mia(cr, 400, 1500, 1.35, 1, t, 0, mood="grin", teeth=True, eyes="happy", arm_l=-2.4, arm_r=2.4,
+              wear=O.resolve(O.default_for("mia", self.ep.outfit, self.ep.birthday), "mia"))
+        C.noc(cr, 720, 1530, 1.3, -1, t, 0, eyes="happy", crown=True, chin=0.5,
+              wear=O.resolve(O.default_for("noc", self.ep.outfit, self.ep.birthday), "noc"))
         center_text(cr, "Theo dõi page: 7h · 12h · 18h mỗi ngày", 540, 1720, 42)
 
     # -------------------------------------------------------------- frame
@@ -1578,7 +1657,7 @@ class Renderer:
             in_bed = self.to_bed(states, order, sc["set"])
             self._frame = ((t, sc["set"]), states)
             cr.save()
-            self.camera(cr, other, actors, t, sc["set"])
+            self.camera(cr, other, actors, t, sc["set"], bool(sc.get("call")))
             cr.set_source_surface(self.background(sc))
             cr.get_source().set_extend(cairo.EXTEND_PAD)   # the zoom can show a bit past the drawn floor
             cr.paint()
@@ -1636,6 +1715,8 @@ class Renderer:
                     self.draw_actor(cr, actors[n], states[n], t, abs_t, sc["set"])
             self.fx(cr, other, actors, t, sc["set"])
             cr.restore()
+            if sc.get("call"):
+                self.draw_call(cr, sc["call"], actors, states, t, abs_t)
             self.fx(cr, other, actors, t, sc["set"], screen=True)
             self.badge(cr)
             self.subtitles(cr, abs_t)

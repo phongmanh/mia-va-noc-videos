@@ -52,10 +52,32 @@ The scorecard never overrides meaning: a script that fails the `meaning` check i
   in its series' slot on that day, ahead of the queue. Write it at least 4 days early (posts are booked 3 days
   ahead). Held episodes don't count toward the "4 waiting" of a series. Everything said must still be on screen
   (no peach blossom, lantern or envelope props yet: say what the engine can show, or let the title card carry it).
+  **Dress for the day (Liam, 24 Dec: "consider change the characters' clothes to match").** Every holiday episode sets
+  `"outfit"` (`tet`, `nam-moi`, `noel`, `trung-thu`, `quoc-khanh`, `vu-lan`, `khai-giang`,
+  `valentine`, `phu-nu`, `nha-giao`, `sinh-nhat`; table in README "Holiday
+  clothes"). Everyday clothes for scenes of sleeping, bathing, cooking or cleaning, and for the days before the holiday.
+  **Research the day deeply before writing (Liam, 24 Dec: "MUST deeply investigate to write good story").** On top of the
+  parenting sources for the lesson, read at least 3 sources about the day itself (2+ Vietnamese) and answer in your notes:
+  (1) what is remembered or celebrated, and since when; (2) what do families and preschools really do that day;
+  (3) what does a 3-year-old see and misunderstand (that is the story's want); (4) what must stay respectful. If a
+  source and your memory disagree, trust the source; never state a fact you did not read. List the sources in the
+  commit. A story that would work on any other day fails: the day must cause the plot.
   Calendar to end 2027 (lunar days worked out for UTC+7): 1 Jan Tết Dương lịch · 30 Jan ông Công ông Táo ·
   5 Feb giao thừa · 6 Feb mùng 1 Tết · 20 Feb rằm tháng Giêng · 8 Mar · 16 Apr giỗ Tổ · 30 Apr–1 May ·
-  1 Jun Thiếu nhi · 9 Jun Đoan Ngọ · 28 Jun Gia đình VN · 16 Aug Vu Lan · 2 Sep · ~5 Sep khai giảng ·
-  15 Sep Trung thu · 20 Oct · 20 Nov · 24–25 Dec Noel.
+  14 Feb Valentine · 1 Jun Thiếu nhi · 9 Jun Đoan Ngọ · 28 Jun Gia đình VN · 27 Jul Thương binh Liệt sĩ · 16 Aug Vu Lan · 2 Sep · ~5 Sep khai giảng ·
+  15 Sep Trung thu · 20 Oct · 20 Nov · 22 Dec Quân đội NDVN · 24–25 Dec Noel.
+- **Research notes: 27/7 and 22/12 (24 Dec; read before writing either story, then research further).**
+  - *27/7 Thương binh Liệt sĩ:* first held 27/7/1947 in Đại Từ, Thái Nguyên, for wounded soldiers; "Thương binh, Liệt sĩ"
+    since 1955 (Nhân Dân). People bring incense, flowers and candles to martyrs' cemeteries (Báo Lào Cai); young people cook
+    a "bữa cơm tri ân" for a veteran's family, and one veteran said what he valued most was their affection (Tiền Phong).
+  - *22/12 Quân đội Nhân dân:* 34 fighters under Võ Nguyên Giáp in a Cao Bằng forest, 22/12/1944 (Hà Tĩnh portal); also
+    Ngày hội Quốc phòng toàn dân since 1989 (Báo Đầu tư). Preschools visit soldiers: they watch drills, carry relief
+    goods to a pretend flood zone, make cơm nắm and muối đậu (Nhân Dân). Veterans in uniform and medals tell short
+    stories, "Grandparents tell, grandchildren listen" (Báo Gia Lai).
+  - *For age 3:* gratitude and helping, not war. Link it to someone she knows ("like grandpa, who was in the Army") and
+    to other helpers (Zero to Three); no history lesson, no violent pictures, "we remember with love" (Aussie Childcare
+    Network). So: no shooting games, no enemies, no wounds shown; 27/7 has a quiet ending and no gag on the soldiers.
+  - A grown-up holds the lit `candle`; Mía brings the flower.
 - **Never repeat a story (Liam, 15 Dec).** Before writing, read `episodes/STORIES.tsv` (every episode's topic and
   plot shape, up to 15 Dec) and the `"story"` block of every later episode, pick a topic nobody has told, and give
   your script `"story": {"topic", "shape"}`. `audit` refuses a repeated topic, and
@@ -129,6 +151,7 @@ what fails (`state/remake.txt`; set the old YouTube copies to Private by hand), 
 
 | Date | What Liam saw | Why it slipped | New rule / check | Episodes swept |
 |---|---|---|---|---|
+| 24 Dec | Holiday episodes: everyone still in everyday clothes (Noel bm26b) | characters had one fixed set of clothes; the holiday rule only covered the story | `engine/outfits.py` + `"outfit"`; `audit` outfit check on dress-up days | bm33 (1 Jan) dressed; bm26b already posted, left as is |
 | 21 Dec | hn23 (posted): Mía "leo lên coi" but floats in mid-air in front of the sofa; window far away; nothing outside; "ghế sát cửa sổ" not true on screen | engine had no climb, only `dy`; `audit` checked things (ball, candy) but not actions (leo) or places (cửa sổ) | Climbing and looking out must be real: `climb` verb, `"window": "sofa"`, `fx outside`; `audit` climb check (nobody floats, "leo/trèo" needs a climb, "sát cửa sổ" needs the sofa window, "thấy Bố" at the window needs someone outside, nobody in two places). Rule: every action a line names (leo, ngồi, nằm, chạy…) must be done on screen, on a real thing | all unposted + booked episodes: only hn23 fails (posted 21 Dec, left as is, Liam) |
 | 15 Dec | Fun episodes feel flat; same stories again | no check for liveliness; no list of told stories, writer only compared the last 3 tags | `lively` check for funny; `STORIES.tsv` + `story` check (topic once, shape not within 10) | fn21 (3rd leaked secret) and fn23 (4th copied words) removed before posting; fn22 livened up; new fn24 "Nóc ơi, ngồi!"; posted/booked ones left (fn18, fn19 fail lively, already made) |
 | 15 Dec | bm18 "Mía muốn luôn thắng": explanation not reasonable (posted) | why was said Mẹ→Bố, not to Mía; answer "Thua thì chơi lại" ignored her "Mẹ ăn gian!"; ending "Em cũng hông biết" + Nóc gag; "no winner" rule read as "no answer" | bo-hay-me still answers Mía; `mia_uses_line` required by `audit`; `audit` flags an adult "hông biết" in the last 4 lines; win/lose research notes | bm18 left as posted (Liam: don't rewrite public episodes); bm20 already made, left as is (no remakes, Liam 16 Dec); all unmade have `mia_uses_line` |

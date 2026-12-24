@@ -27,6 +27,8 @@ EDGE = {
     "noc": ("vi-VN-NamMinhNeural", "-20%", "-25Hz"),
     "ba": ("vi-VN-HoaiMyNeural", "-15%", "-15Hz"),
     "ong": ("vi-VN-NamMinhNeural", "-15%", "-12Hz"),
+    "ba_noi": ("vi-VN-HoaiMyNeural", "-18%", "-25Hz"),
+    "ong_noi": ("vi-VN-NamMinhNeural", "-18%", "-20Hz"),
 }
 # Main voices: Kokoro-Vietnamese (chosen Nov 2026). character -> (voice, speed, extra ffmpeg filter)
 # Mẹ and Bố are left natural; Mía is a little higher and quicker so she sounds like a small kid.
@@ -37,6 +39,9 @@ KOKORO = {
     # Bà Ngoại / Ông Ngoại (chosen Dec 2026): slower, a little lower, so they sound older than Mẹ / Bố.
     "ba": ("my_yen", 0.86, "rubberband=pitch=0.94:formant=preserved,"),
     "ong": ("duc_duy", 0.86, "rubberband=pitch=0.92:formant=preserved,"),
+    # Bà Nội / Ông Nội (Dec 2026): first pick, not yet approved in a listening test.
+    "ba_noi": ("mai_loan", 0.86, "rubberband=pitch=0.92:formant=preserved,"),
+    "ong_noi": ("duc_an", 0.86, "rubberband=pitch=0.92:formant=preserved,"),
 }
 ENGINE = os.environ.get("VOICE_ENGINE", "kokoro")   # "kokoro", "edge" or "piper"
 _kokoro_ok = None
@@ -95,13 +100,16 @@ CHARS = {
     "noc": (1.3, 0.76, 1.0, ",aecho=0.8:0.5:40:0.15"),
     "ba": (1.2, 0.92, 1.0, ""),
     "ong": (1.2, 0.72, 1.0, ""),
+    "ba_noi": (1.25, 0.88, 1.0, ""),
+    "ong_noi": (1.25, 0.76, 1.0, ""),
 }
 
 _voice = None
 
 # Laughs (Dec 2026): each character's own voice says a short laugh, a little faster than talking.
 # Liam picked these from a listening test. Mẹ has none yet (her laugh stays silent on screen).
-LAUGH = {"bo": "Ha ha ha!", "mia": "Hí hí hí!", "ong": "Hà hà hà!", "ba": "Hì hì hì!"}
+LAUGH = {"bo": "Ha ha ha!", "mia": "Hí hí hí!", "ong": "Hà hà hà!", "ba": "Hì hì hì!",
+         "ong_noi": "Khà khà khà!", "ba_noi": "Hí hí hí!"}
 LAUGH_SPEED = 1.15
 for _w in list(KOKORO):
     _v, _sp, _ex = KOKORO[_w]

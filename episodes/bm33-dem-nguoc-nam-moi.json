@@ -3,6 +3,7 @@
   "series": "bo-hay-me",
   "title": "Đếm ngược năm mới lúc tám giờ",
   "post_on": "2027-01-01",
+  "outfit": "nam-moi",
   "tags": [
     "new-year",
     "bedtime",
@@ -45,7 +46,7 @@
           "x": 680,
           "face": -1,
           "hold": "remote",
-          "pose": "hold"
+          "pose": "stand"
         },
         "noc": {
           "x": 910,
@@ -246,6 +247,7 @@
       "length": 38,
       "cast": {
         "mia": {
+          "outfit": null,
           "x": 300,
           "face": 1,
           "inbed": true,
@@ -459,6 +461,7 @@
           "face": -1
         },
         "mia": {
+          "outfit": null,
           "x": 240,
           "face": -1,
           "eyes": "happy",
@@ -595,6 +598,7 @@
     },
     {
       "set": "dining",
+      "outfit": null,
       "night": false,
       "length": 34,
       "cast": {

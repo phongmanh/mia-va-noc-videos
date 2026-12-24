@@ -54,11 +54,39 @@ ball that isn't there; a tip card with numbers for the wrong age (Mía is 3).
 | **Nóc** (brown toy poodle) | `noc` | Tiny but acts like the boss of the house. **Never talks — only barks.** Teddy-bear face, pom-pom ears, red collar + gold bell | barks |
 | **Bà Ngoại** (Mẹ's mother, ~65) | `ba` | Southern grandma ("hông", "nè"). Teaches Mía manners ("Nói trống không là hư nha!") but calls Ông short and plain herself. Warm, a little bossy. Grey bun with a hairpin, plum áo bà ba with little flowers, jade bracelet | Mỹ Yến, slow, older |
 | **Ông Ngoại** (Mẹ's father, ~68) | `ong` | Easy-going Southern grandpa ("tui", "hả"), a bit afraid of Bà, spoils Mía. Bald top, white side hair, bushy white brows + moustache, cream áo bà ba, khăn rằn scarf | Đức Duy, slow, low |
+| **Bà Nội** (Bố's mother) | `ba_noi` | Lives in the countryside. Spoils Mía ("Cháu Bà mà!"), tells on Bố's childhood. Short grey curls, round gold glasses, teal áo bà ba with white dots | Mai Loan, slow, older |
+| **Ông Nội** (Bố's father) | `ong_noi` | Lives in the countryside with Bà Nội. Bố's spiky hair gone white, square glasses, little white beard, striped pyjama shirt | Đức An, slow, low |
 
 Voices: Kokoro-Vietnamese on GitHub (Mẹ = Mai Linh, Bố = Mạnh Dũng, Mía = Thục Trinh, Bà = Mỹ Yến,
 Ông = Đức Duy); Edge neural voices and offline Piper voices are the backups.
 Bà and Ông live in their own house: use the `living` / `kitchen` sets with a `"Nhà Bà Ngoại"` title, and
 don't put them in every episode — they are guests, not the main family.
+
+**Holiday clothes.** On a holiday the family dresses for it. Put `"outfit": "tet"` at the top of the episode; the end
+card wears it too. The drawings are in `engine/outfits.py` (people without an entry keep their everyday clothes):
+
+| `outfit` | When | Who wears what |
+|---|---|---|
+| `tet` | giao thừa, mùng 1–3 Tết | everyone in áo dài; the men and Nóc in khăn đóng, the women and Mía in mấn |
+| `nam-moi` | 1 Jan | party clothes, party hats and bow ties |
+| `noel` | 24–25 Dec | red / green sweaters, scarves, Santa hats |
+| `trung-thu` | rằm tháng Tám | Mía: yellow áo dài + thỏ ngọc ears; Nóc: đầu lân; adults as usual |
+| `quoc-khanh` | 30 Apr, 2 Sep | red shirt with the yellow star; Nóc a bandana |
+| `vu-lan` | rằm tháng Bảy | everyday clothes + a rose: red (Bố, Mẹ, Mía), white (all four grandparents: their parents have passed away) |
+| `khai-giang` | ~5 Sep | only Mía: white shirt, red skirt |
+| `valentine` | 14 Feb | Bố and Mẹ match in pink and red; hearts for Mía and Nóc |
+| `phu-nu` | 8 Mar, 20 Oct | the women and Mía in áo dài; the men in a neat shirt |
+| `nha-giao` | 20 Nov | Mía: light blue áo dài for class |
+| `tri-an` | 27 Jul | quiet clothes: white shirts, dark tops; Ông Nội in his uniform with medals. No jokes with the clothes |
+| `bo-doi` | 22 Dec | Ông Nội in uniform, medals and mũ cối; Mía and Nóc as little soldiers in mũ tai bèo |
+| `sinh-nhat` | a birthday | party hats; add `"birthday": "mia"` (who it is) and that person gets party clothes + a crown |
+
+Change it for one scene (`"outfit"` in the scene), one person (in the cast), or in the middle of a scene
+(`[t, "mia", "set", {"outfit": "tet"}]`, e.g. trying on the new áo dài). `null` = everyday clothes. **Clothes must fit
+the moment:** sleeping, bathing, cooking and cleaning are done in everyday clothes (Mía's onesie is her pyjamas), so set
+`null` there. Hats come off in bed by themselves. `audit` fails an episode whose `post_on` is one of these days if
+nobody wears that day's outfit; other holidays (ông Công ông Táo, giỗ Tổ…) are normal-clothes days. Family birthdays
+are kept in the project notes, not here (this repo is public).
 
 **Nóc only barks.** A `say` line for `noc` becomes 2–3 small barks, and the subtitle shows "Gâu! Gâu!" with
 what he means underneath (write that meaning as his line, max ~6 words, e.g. "Để boss cho xem."). Anything
@@ -110,6 +138,7 @@ and timing — **not templates to copy**. Vary the shape.
   "lesson": "Say thank you when you get something",
   "caption": "Facebook caption (Vietnamese, 1-2 lines + question + hashtags)",
   "question": "One line on the end card",
+  "outfit": "tet",                            // optional: holiday clothes, see "Holiday clothes" above
   "scenes": [ { scene }, ... ]
 }
 ```
@@ -118,7 +147,7 @@ Scene:
 
 ```json
 {
-  "set": "living",          // living | living_door (with bedroom door) | bathroom | kitchen | dining | bedroom | garden | tooth
+  "set": "living",          // living | living_door (with bedroom door) | bathroom | kitchen | dining | bedroom | garden | que | tooth
   "night": true,            // window shows night (default true)
   "window": "sofa",         // living / living_door only: the window sits right behind the sofa (for climbing
                             // up to look out, or "the sofa is by the window"); default "left" (far wall)
@@ -161,6 +190,7 @@ of an empty table is a mistake.
 | Sleeping, bedtime, waking up, a bedtime story, scared at night | `bedroom` (there is a bed). Bố's nap can be on the sofa in `living`. |
 | Playing outside, ball games, watering flowers, running around, a neighbour at the gate | `garden` (house front, fence, tree, flowers, grass; `"night"` works too) |
 | A meal at the table (family dinner, eating together) | `dining`: everyone sits on a chair behind the dinner table (rice pot, fish, nước mắm, vegetables on it). Nóc stands on the floor in front of the table. People who walk in or out walk standing, then sit when they stop. Keep people ~220 px apart, between x=170 and 910. |
+| At Ông Bà Nội's home in the countryside | `que` (tiled house, rice field, coconut tree, brick yard) |
 | Cooking, hot things, feeding Mía with a spoon | `kitchen` |
 | Brushing teeth, washing hands, bath | `bathroom` |
 | Playing with toys, TV, the phone, someone at the door | `living` / `living_door` |
@@ -171,6 +201,18 @@ of an empty table is a mistake.
 - In the bedroom the bed covers x ≈ 150–790. While someone is in bed, keep standing people at x ≥ 820 (or briefly
   in front of the foot of the bed) so they don't hide the sleeper's face. On the sofa (x ≈ 500–1020) do the same:
   stand at x ≤ 350.
+
+### Video call (someone far away)
+
+`"call": ["mia"]` in a scene turns the whole screen into the phone: the scene shows the people far away, and the
+people at our end (one or two, `["mia", "noc"]`) are in a small picture at the bottom left. Put them in the cast with
+`"visible": false`; they still talk (lip sync), change `eyes` / `mood` / `pose` and wear their outfit. Stand two people
+at x 430 and 720, one at 560. Cut back to the `living` set to show our family holding the phone.
+
+```json
+{ "set": "que", "night": false, "length": 12, "call": ["mia"],
+  "cast": { "ba_noi": {"x": 440}, "ong_noi": {"x": 700, "face": -1}, "mia": {"visible": false, "eyes": "happy"} }, "events": [] }
+```
 
 ### Toys on the floor (+ toy box)
 
@@ -195,10 +237,10 @@ In `bathroom` everyone stands behind the sink counter (only the top half shows) 
 `x`, `face` (1 = looks right, -1 = left), `pose` (`stand`, `hold`, `raise`, `armsup`, `shrug`, `hips`,
 `wave`, `hug`, `cheek` = hand on cheek (toothache) — **never** a stand-in for covering the mouth,
 `elbow` = sneeze/cough into the elbow, right sleeve over nose and mouth (all people, not Nóc)), `hold` (`toothbrush`, `toothbrush_blue`, `bowl`, `spoon`, `phone`, `book`, `ball`, `candy`,
-`remote`, `flower`, or `null`), `eyes` (`open`, `happy`, `shock`, `sleepy`, `smug`, `closed`),
+`remote`, `flower`, `candle` (memorial candle), `car`, `duck`, `bauble`, `drum`, or `null`), `eyes` (`open`, `happy`, `shock`, `sleepy`, `smug`, `closed`),
 `mood` (`smile`, `grin`, `sad`, `flat`, `cry` = tears), `brow` (Mẹ only, 0–1: the raised eyebrow), `sweat` (true/false),
 `crown` (Nóc), `chin` (Nóc 0–1, proud), `mood: sad` also works for Nóc (frown), `teeth` (show teeth with `grin`), `visible`, `dy` (move up/down px),
-`sit` (Nóc).
+`sit` (Nóc), `outfit` (holiday clothes, or `null`).
 
 ### Events
 

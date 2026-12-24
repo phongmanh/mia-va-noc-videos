@@ -1,6 +1,7 @@
 """Mía và Nóc — code-drawn characters and sets (flat pastel cartoon, thick outlines)."""
 import math
 import cairo
+from . import outfits as O
 
 OUT = (0.23, 0.16, 0.16)
 SKIN = (0.98, 0.84, 0.72)
@@ -116,6 +117,13 @@ def item(cr, name, x, y, ang=0.0, s=1.0, wet=True):
             a = k * 2 * math.pi / 5
             ell(cr, math.cos(a) * 18, -100 + math.sin(a) * 18, 14, 14, hexc("#FF9EB5"), 4)
         ell(cr, 0, -100, 10, 10, hexc("#FFD25A"), 4)
+    elif name == "candle":     # a memorial candle in a paper cup
+        rrect(cr, -9, -78, 18, 60, 4); shape(cr, hexc("#FFF6E6"), 4)
+        cr.move_to(-24, -34); cr.line_to(24, -34); cr.line_to(15, 10); cr.line_to(-15, 10); cr.close_path()
+        shape(cr, hexc("#F06B5B"), 4)
+        cr.set_source_rgba(1, 0.85, 0.4, 0.3); cr.arc(0, -98, 34, 0, 2 * math.pi); cr.fill()
+        cr.move_to(0, -124); cr.curve_to(20, -98, 10, -80, 0, -80); cr.curve_to(-10, -80, -20, -98, 0, -124)
+        shape(cr, hexc("#FFB52E"), 3)
     elif name == "bauble":
         bauble(cr, 0, 4, 27)
     elif name == "drum":
@@ -429,7 +437,8 @@ def rest_arms(arm_l, arm_r):
 # ------------------------------------------------------------------ Bố Ỉn
 def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile",
        arm_l=0.25, arm_r=-0.25, lie=0.0, brush=None, sweat=False, step=0.0, tilt=0.0, hold=None, item_s=1.0,
-       cover=False, eat=None):
+       cover=False, eat=None, wear=None):
+    w = wear or {}
     cr.save()
     cr.translate(x, y)
     cr.rotate(lie * -math.pi / 2 + tilt)
@@ -437,15 +446,17 @@ def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile"
     bob = math.sin(t * 3) * 3
     # legs
     lx = math.sin(step) * 22
-    for dx, sgn in ((-35, 1), (35, -1)):
+    for dx, sgn in () if w.get("pants") else ((-35, 1), (35, -1)):
         rrect(cr, dx - 22 + lx * sgn, -125, 44, 125, 18)
         shape(cr, SKIN)
         ell(cr, dx + lx * sgn + 8, -6, 34, 16, (0.35, 0.35, 0.4))
-    # shorts
-    rrect(cr, -82, -195, 164, 95, 26)
-    shape(cr, hexc("#8D939C"))
+    if w.get("pants"):
+        O.legs(cr, w, 35, lx)
+    else:   # shorts
+        rrect(cr, -82, -195, 164, 95, 26)
+        shape(cr, hexc("#8D939C"))
     arm_l, arm_r = rest_arms(arm_l, arm_r)
-    blue = hexc("#5B8DEF")
+    blue = hexc(w.get("top", "#5B8DEF"))
     sh_y = -355 + bob
     # left arm always behind the body; right arm behind too while it just hangs
     hl = parent_arm(cr, -82, sh_y, arm_l, 150, blue, thumb=1)
@@ -454,12 +465,16 @@ def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile"
     if r_behind and not cover and not eating:
         hr = parent_arm(cr, 82, sh_y, arm_r, 150, blue, thumb=-1)
     # body polo
-    rrect(cr, -95, -375 + bob, 190, 200, 50)
-    shape(cr, blue)
-    line(cr, [(-22, -372 + bob), (0, -335 + bob), (22, -372 + bob)], 6)
-    # pig keychain
-    ell(cr, 70, -190, 16, 14, hexc("#FF9EB5"), 4)
-    ell(cr, 70, -187, 7, 5, hexc("#FF7A9C"), 3)
+    if w.get("top"):
+        O.adult_top(cr, w, -375 + bob, 95, 200, 50, lx)
+    else:
+        rrect(cr, -95, -375 + bob, 190, 200, 50)
+        shape(cr, blue)
+        line(cr, [(-22, -372 + bob), (0, -335 + bob), (22, -372 + bob)], 6)
+        O.extras(cr, w, -375 + bob, 95)
+    if w.get("style") != "aodai":   # pig keychain
+        ell(cr, 70, -190, 16, 14, hexc("#FF9EB5"), 4)
+        ell(cr, 70, -187, 7, 5, hexc("#FF7A9C"), 3)
     mitten(cr, hl[0], hl[1], arm_l, thumb=1)
     if not cover and not eating:
         if not r_behind:
@@ -475,10 +490,13 @@ def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile"
     pts = [(-118, hy - 70), (-80, hy - 120), (-50, hy - 108), (-20, hy - 140), (15, hy - 112),
            (45, hy - 138), (75, hy - 104), (112, hy - 112), (118, hy - 30), (95, hy - 55),
            (40, hy - 70), (-10, hy - 62), (-60, hy - 72), (-100, hy - 40)]
+    if w.get("hat") in ("khan", "santa", "crown", "coi", "taibeo"):   # a hat that covers the head flattens the spikes
+        pts = [(-108, hy - 48), (-80, hy - 100), (80, hy - 100), (108, hy - 48), (112, hy - 8)] + pts[10:]
     for p in pts:
         cr.line_to(*p)
     cr.close_path()
     shape(cr, (0.12, 0.1, 0.1), 6)
+    O.hat(cr, w, hy - 105, 112)
     ex = 40
     mode = {"sleepy": "closed", "open": "open", "shock": "big", "happy": "happy"}[eyes]
     if eyes == "sleepy":
@@ -517,19 +535,22 @@ def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile"
 # ------------------------------------------------------------------ Mẹ Heo
 def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
        arm_l=0.2, arm_r=-0.2, brow=0.0, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0,
-       lie=0.0, cover=False, eat=None):
+       lie=0.0, cover=False, eat=None, wear=None):
+    w = wear or {}
     cr.save()
     cr.translate(x, y)
     cr.rotate(lie * -math.pi / 2)
     cr.scale(s * face, s)
     bob = math.sin(t * 2.6 + 1) * 3
     lx = math.sin(step) * 20
-    for dx, sgn in ((-30, 1), (30, -1)):
+    if w.get("pants"):
+        O.legs(cr, w, 30, lx)
+    for dx, sgn in () if w.get("pants") else ((-30, 1), (30, -1)):
         rrect(cr, dx - 20 + lx * sgn, -170, 40, 170, 16)
         shape(cr, hexc("#3E4C7A"))
         ell(cr, dx + lx * sgn + 6, -8, 32, 14, hexc("#FF9EB5"))
     sh_y = -365 + bob
-    green = hexc("#6CC58A")
+    green = hexc(w.get("top", "#6CC58A"))
     arm_l, arm_r = rest_arms(arm_l, arm_r)
     hl = hr = None
     eating = eat is not None
@@ -542,8 +563,12 @@ def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         hl = parent_arm(cr, -80, sh_y, arm_l, 145, green, thumb=1)
         if r_behind and not cover and not eating:
             hr = parent_arm(cr, 80, sh_y, arm_r, 145, green, thumb=-1)
-    rrect(cr, -88, -385 + bob, 176, 225, 50)
-    shape(cr, green)
+    if w.get("top"):
+        O.adult_top(cr, w, -385 + bob, 88, 225, 50, lx)
+    else:
+        rrect(cr, -88, -385 + bob, 176, 225, 50)
+        shape(cr, green)
+        O.extras(cr, w, -385 + bob, 88)
     if hips:
         line(cr, [(80, sh_y), (130, sh_y + 80), (78, sh_y + 140)], 42)
         line(cr, [(80, sh_y), (130, sh_y + 80), (78, sh_y + 140)], 30, green)
@@ -564,6 +589,7 @@ def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
     cr.curve_to(-60, hy - 45, -100, hy - 30, -108, hy - 2)
     cr.close_path()
     shape(cr, (0.12, 0.1, 0.1), 6)
+    O.hat(cr, w, hy - 102, 108)
     # pig clip
     ell(cr, 52, hy - 118, 26, 22, hexc("#FF9EB5"), 4)
     ell(cr, 52, hy - 113, 11, 8, hexc("#FF7A9C"), 3)
@@ -679,16 +705,25 @@ def _grand(cr, x, y, s, face, lie, step, t, body, head, sx, sh0, length, col, ar
 
 def ba(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
        arm_l=0.2, arm_r=-0.2, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0, lie=0.0,
-       cover=False, eat=None):
+       cover=False, eat=None, wear=None):
     """Bà Ngoại: grey bun with a hairpin, plum áo bà ba with little flowers, jade bracelet."""
+    w = wear or {}
+    top_col = hexc(w["top"]) if w.get("top") else BA_TOP
+
     def body(part, bob, lx):
         if part == "legs":
+            if w.get("pants"):
+                O.legs(cr, w, 28, lx)
+                return
             for dx, sgn in ((-28, 1), (28, -1)):
                 rrect(cr, dx - 21 + lx * sgn, -165, 42, 165, 14)
                 shape(cr, BA_PANTS)
                 ell(cr, dx + lx * sgn + 6, -8, 30, 13, hexc("#B07A4F"))
             return
         top = -372 + bob
+        if w.get("top"):
+            O.adult_top(cr, w, top, 86, 232, 44, lx)
+            return
         rrect(cr, -86, top, 172, 232, 44)
         cr.save()
         cr.clip_preserve()
@@ -714,6 +749,7 @@ def ba(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         for sgn in (-1, 1):
             rrect(cr, sgn * 52 - 24, top + 165, 48, 38, 8)
             shape(cr, BA_TOP, 4)
+        O.extras(cr, w, top, 86)
 
     def head(bob):
         hy = -468 + bob
@@ -733,6 +769,7 @@ def ba(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         line(cr, [(0, hy - 98), (0, hy - 68)], 4, GREY_D)
         for sgn in (-1, 1):
             line(cr, [(sgn * 18, hy - 92), (sgn * 52, hy - 62)], 3, GREY_D)
+        O.hat(cr, w, hy - 96, 100)
         ex = 36
         old_eye(cr, -ex, hy + 6, 12, eyes)
         old_eye(cr, ex, hy + 6, 12, eyes)
@@ -752,22 +789,31 @@ def ba(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
             cr.curve_to(76, hy - 16, 116, hy - 16, 96, hy - 56)
             shape(cr, (0.6, 0.85, 1.0), 4)
 
-    _grand(cr, x, y, s, face, lie, step, t, body, head, 78, -352, 140, BA_TOP, arm_l, arm_r, hips, hold, brush,
+    _grand(cr, x, y, s, face, lie, step, t, body, head, 78, -352, 140, top_col, arm_l, arm_r, hips, hold, brush,
            item_s, bracelet=JADE, cover=cover, mouth_dy=56, eat=eat)
 
 
 def ong(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         arm_l=0.2, arm_r=-0.2, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0, lie=0.0,
-       cover=False, eat=None):
+       cover=False, eat=None, wear=None):
     """Ông Ngoại: bald top, white side hair, bushy white brows + moustache, cream áo bà ba, khăn rằn."""
+    w = wear or {}
+    top_col = hexc(w["top"]) if w.get("top") else ONG_TOP
+
     def body(part, bob, lx):
         if part == "legs":
+            if w.get("pants"):
+                O.legs(cr, w, 32, lx)
+                return
             for dx, sgn in ((-32, 1), (32, -1)):
                 rrect(cr, dx - 22 + lx * sgn, -160, 44, 160, 14)
                 shape(cr, ONG_PANTS)
                 ell(cr, dx + lx * sgn + 6, -8, 32, 14, hexc("#4A3A30"))
             return
         top = -365 + bob
+        if w.get("top"):
+            O.adult_top(cr, w, top, 92, 222, 52, lx)
+            return
         rrect(cr, -92, top, 184, 222, 52)
         shape(cr, ONG_TOP)
         line(cr, [(0, top + 20), (0, top + 218)], 4, hexc("#C9B98F"))
@@ -801,6 +847,8 @@ def ong(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         cr.stroke()
         for fx in range(38, 62, 7):   # fringe
             line(cr, [(fx, top + 122), (fx, top + 134)], 3, KHAN)
+        if w.get("pin"):       # the scarf hangs on this side, so his rose sits on the other
+            O.rose(cr, -50, top + 72, w["pin"])
 
     def head(bob):
         hy = -462 + bob
@@ -819,6 +867,7 @@ def ong(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         for k in range(2):
             cr.arc(0, hy + 60 - k * 12, 120, 1.38 * math.pi, 1.62 * math.pi)
             cr.set_source_rgb(*GREY_D); cr.set_line_width(3); cr.stroke()
+        O.hat(cr, w, hy - 98, 104)
         ex = 38
         old_eye(cr, -ex, hy + 6, 12, eyes)
         old_eye(cr, ex, hy + 6, 12, eyes)
@@ -843,8 +892,184 @@ def ong(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
             cr.curve_to(80, hy - 12, 120, hy - 12, 100, hy - 52)
             shape(cr, (0.6, 0.85, 1.0), 4)
 
-    _grand(cr, x, y, s, face, lie, step, t, body, head, 84, -345, 145, ONG_TOP, arm_l, arm_r, hips, hold, brush,
+    _grand(cr, x, y, s, face, lie, step, t, body, head, 84, -345, 145, top_col, arm_l, arm_r, hips, hold, brush,
            item_s, cover=cover, mouth_dy=60, eat=eat)
+
+
+# ------------------------------------------------------------------ Bà Nội / Ông Nội (Bố's parents, they live in the countryside)
+CURL = hexc("#BDB7B2")
+CURL_D = hexc("#8F8984")
+BA_NOI_TOP = hexc("#5FA9A5")       # teal áo bà ba with white dots
+ONG_NOI_TOP = hexc("#F2F6FA")      # striped pyjama shirt
+ONG_NOI_STRIPE = hexc("#8FB3D9")
+
+
+def glasses(cr, ex, y, r, col, square=False):
+    for sgn in (-1, 1):
+        if square:
+            rrect(cr, sgn * ex - r, y - r * 0.8, 2 * r, 1.6 * r, 8)
+        else:
+            cr.new_sub_path()
+            cr.arc(sgn * ex, y, r, 0, 2 * math.pi)
+        cr.set_source_rgb(*col)
+        cr.set_line_width(5)
+        cr.stroke()
+    line(cr, [(-ex + r, y - 3), (ex - r, y - 3)], 5, col)
+
+
+def ba_noi(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
+           arm_l=0.2, arm_r=-0.2, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0, lie=0.0,
+           cover=False, eat=None, wear=None):
+    """Bà Nội: short permed grey curls, round gold glasses, teal áo bà ba with white dots."""
+    w = wear or {}
+    top_col = hexc(w["top"]) if w.get("top") else BA_NOI_TOP
+
+    def body(part, bob, lx):
+        if part == "legs":
+            if w.get("pants"):
+                O.legs(cr, w, 28, lx)
+                return
+            for dx, sgn in ((-28, 1), (28, -1)):
+                rrect(cr, dx - 21 + lx * sgn, -165, 42, 165, 14)
+                shape(cr, hexc("#3A3530"))
+                ell(cr, dx + lx * sgn + 6, -8, 30, 13, hexc("#6E8B5B"))
+            return
+        top = -372 + bob
+        if w.get("top"):
+            O.adult_top(cr, w, top, 88, 230, 44, lx)
+            return
+        rrect(cr, -88, top, 176, 230, 44)
+        cr.save()
+        cr.clip_preserve()
+        cr.set_source_rgb(*BA_NOI_TOP)
+        cr.fill()
+        for i, fy in enumerate(range(int(top) + 30, int(top) + 230, 34)):
+            for fx in range(-80 + (i % 2) * 20, 100, 40):
+                ell(cr, fx, fy, 5, 5, (1, 1, 1), 0)
+        cr.restore()
+        rrect(cr, -88, top, 176, 230, 44)
+        cr.set_source_rgb(*OUT); cr.set_line_width(7); cr.stroke()
+        line(cr, [(0, top + 18), (0, top + 226)], 4, hexc("#3F7F7B"))
+        for by in (top + 50, top + 100, top + 150):
+            ell(cr, 0, by, 6, 6, hexc("#F5C542"), 3)
+        for sgn in (-1, 1):
+            rrect(cr, sgn * 52 - 24, top + 165, 48, 38, 8)
+            shape(cr, BA_NOI_TOP, 4)
+        O.extras(cr, w, top, 88)
+
+    def head(bob):
+        hy = -468 + bob
+        for k in range(9):          # permed curls around the head
+            a = math.pi * (1.0 + k / 8)
+            ell(cr, math.cos(a) * 96, hy - 6 + math.sin(a) * 92, 32, 30, CURL, 6)
+        for sgn in (-1, 1):
+            ell(cr, sgn * 98, hy + 20, 24, 24, CURL, 6)
+            ell(cr, sgn * 97, hy + 42, 6, 6, (1, 1, 1), 3)       # pearl earrings
+        ell(cr, 0, hy, 98, 95, SKIN)
+        for k, (dx, dy, r) in enumerate(((-70, -58, 24), (-38, -76, 27), (0, -82, 28), (38, -76, 27), (70, -58, 24))):
+            ell(cr, dx, hy + dy, r, r * 0.88, CURL, 5)           # fringe
+            cr.new_sub_path(); cr.arc(dx, hy + dy, r * 0.45, 0.4, 4.2)
+            cr.set_source_rgb(*CURL_D); cr.set_line_width(3); cr.stroke()
+        O.hat(cr, w, hy - 104, 104)
+        ex = 37
+        for sgn in (-1, 1):
+            old_eye(cr, sgn * ex, hy + 8, 12, eyes)
+            line(cr, [(sgn * (ex + 16), hy - 30), (sgn * ex, hy - 35), (sgn * (ex - 16), hy - 31)], 5, CURL_D)
+        glasses(cr, ex, hy + 8, 29, hexc("#C9982E"))
+        for sgn in (-1, 1):
+            ell(cr, sgn * 60, hy + 48, 15, 9, CHEEK, 0)
+            line(cr, [(sgn * 40, hy + 46), (sgn * 44, hy + 58)], 3, GREY_D)
+        mouth(cr, 0, hy + 57, 38, mouth_op, mood)
+        if sweat:
+            cr.move_to(106, hy - 56)
+            cr.curve_to(86, hy - 16, 126, hy - 16, 106, hy - 56)
+            shape(cr, (0.6, 0.85, 1.0), 4)
+
+    _grand(cr, x, y, s, face, lie, step, t, body, head, 80, -352, 140, top_col, arm_l, arm_r, hips, hold, brush,
+           item_s, cover=cover, mouth_dy=57, eat=eat)
+
+
+def ong_noi(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
+            arm_l=0.2, arm_r=-0.2, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0, lie=0.0,
+            cover=False, eat=None, wear=None):
+    """Ông Nội: Bố's spiky hair gone white, square glasses, a little white beard, striped pyjama shirt."""
+    w = wear or {}
+    top_col = hexc(w["top"]) if w.get("top") else hexc("#C9DCEF")
+
+    def body(part, bob, lx):
+        if part == "legs":
+            if w.get("pants"):
+                O.legs(cr, w, 32, lx)
+                return
+            for dx, sgn in ((-32, 1), (32, -1)):
+                rrect(cr, dx - 23 + lx * sgn, -160, 46, 160, 14)
+                shape(cr, hexc("#5F7FA6"))
+                ell(cr, dx + lx * sgn + 6, -8, 32, 14, hexc("#8C5A3C"))
+            return
+        top = -365 + bob
+        if w.get("top"):
+            O.adult_top(cr, w, top, 92, 222, 52, lx)
+            return
+        rrect(cr, -92, top, 184, 222, 52)
+        cr.save()
+        cr.clip_preserve()
+        cr.set_source_rgb(*ONG_NOI_TOP)
+        cr.fill()
+        for fx in range(-84, 100, 28):
+            cr.rectangle(fx - 5, top, 10, 230)
+        cr.set_source_rgb(*ONG_NOI_STRIPE)
+        cr.fill()
+        cr.restore()
+        rrect(cr, -92, top, 184, 222, 52)
+        cr.set_source_rgb(*OUT); cr.set_line_width(7); cr.stroke()
+        line(cr, [(0, top + 40), (0, top + 218)], 4, hexc("#5F7FA6"))
+        for by in (top + 70, top + 115, top + 160):
+            ell(cr, 0, by, 6, 6, (1, 1, 1), 3)
+        for sgn in (-1, 1):         # open pyjama collar
+            cr.move_to(0, top + 44); cr.line_to(sgn * 46, top + 34); cr.line_to(sgn * 40, top - 2); cr.line_to(sgn * 14, top - 2)
+            cr.close_path()
+            shape(cr, hexc("#C9DCEF"), 5)
+        O.extras(cr, w, top, 92)
+
+    def head(bob):
+        hy = -461 + bob
+        for sgn in (-1, 1):
+            ell(cr, sgn * 100, hy + 12, 16, 20, SKIN, 6)
+        ell(cr, 0, hy, 103, 98, SKIN)
+        # Bố's spiky hair, white and a little thinner
+        cr.move_to(-104, hy + 2)
+        spikes = [(-112, hy - 58), (-84, hy - 98), (-54, hy - 92), (-24, hy - 122), (10, hy - 98), (40, hy - 120), (68, hy - 92),
+                  (104, hy - 88)]
+        if w.get("hat") in ("khan", "santa", "crown", "coi", "taibeo"):
+            spikes = [(-100, hy - 46), (-74, hy - 94), (74, hy - 94), (100, hy - 46)]
+        for p in spikes + [(106, hy + 2), (88, hy - 44), (40, hy - 66), (-6, hy - 60), (-52, hy - 68), (-90, hy - 38)]:
+            cr.line_to(*p)
+        cr.close_path()
+        shape(cr, hexc("#ECE9E4"), 6)
+        O.hat(cr, w, hy - 98, 104)
+        ex = 38
+        up = 8 if eyes == "shock" else 0
+        for sgn in (-1, 1):
+            old_eye(cr, sgn * ex, hy + 8, 12, eyes)
+            line(cr, [(sgn * (ex + 20), hy - 27 - up), (sgn * (ex - 16), hy - 32 - up)], 9, hexc("#A8A29B"))
+        glasses(cr, ex, hy + 8, 30, (0.25, 0.22, 0.24), square=True)
+        ell(cr, -64, hy + 46, 14, 8, CHEEK, 0)
+        ell(cr, 64, hy + 46, 14, 8, CHEEK, 0)
+        # little white beard on the chin, under the mouth
+        cr.move_to(-26, hy + 82)
+        cr.curve_to(-22, hy + 74, 22, hy + 74, 26, hy + 82)
+        cr.curve_to(24, hy + 112, 10, hy + 124, 0, hy + 134)
+        cr.curve_to(-10, hy + 124, -24, hy + 112, -26, hy + 82)
+        cr.close_path()
+        shape(cr, (0.97, 0.97, 0.95), 5)
+        mouth(cr, 0, hy + 56, 38, mouth_op, mood)
+        if sweat:
+            cr.move_to(100, hy - 52)
+            cr.curve_to(80, hy - 12, 120, hy - 12, 100, hy - 52)
+            shape(cr, (0.6, 0.85, 1.0), 4)
+
+    _grand(cr, x, y, s, face, lie, step, t, body, head, 84, -345, 145, top_col, arm_l, arm_r, hips, hold, brush,
+           item_s, cover=cover, mouth_dy=56, eat=eat)
 
 
 # ------------------------------------------------------------------ Mía (girl) — matches the page profile picture
@@ -868,7 +1093,7 @@ def mia_eye(cr, x, y, mode="open", outer=1):
     line(cr, [(ox + outer * 4, y - 6 * r), (ox + outer * 14, y - 11 * r)], 4)
 
 
-def mia_bow(cr, x, y, ang):
+def mia_bow(cr, x, y, ang, col=None):
     cr.save()
     cr.translate(x, y)
     cr.rotate(ang)
@@ -877,25 +1102,28 @@ def mia_bow(cr, x, y, ang):
         cr.line_to(sgn * 26, -14)
         cr.line_to(sgn * 26, 14)
         cr.close_path()
-        shape(cr, MIA_BOW, 5)
-    ell(cr, 0, 0, 9, 9, hexc("#E8448C"), 4)
+        shape(cr, hexc(col) if col else MIA_BOW, 5)
+    ell(cr, 0, 0, 9, 9, tuple(c * 0.88 for c in hexc(col)) if col else hexc("#E8448C"), 4)
     cr.restore()
 
 
 def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         arm_l=0.3, arm_r=-0.3, brush=None, head_rot=0.0, step=0.0, teeth=False, point=False, hold=None,
-        lie=0.0, sweat=False, hold_l=None, brushing=False, hips=False, cover=False, eat=None):
+        lie=0.0, sweat=False, hold_l=None, brushing=False, hips=False, cover=False, eat=None, wear=None):
+    w = wear or {}
+    green = hexc(w["top"]) if w.get("top") else MIA_GREEN      # sleeves and onesie
+    dressed = w.get("style") in ("aodai", "dress")
     cr.save()
     cr.translate(x, y)
     cr.rotate(lie * -math.pi / 2)
     cr.scale(s * face, s)
     bob = abs(math.sin(step)) * -14 + math.sin(t * 4) * 2
     lx = math.sin(step) * 16
-    for dx, sgn in ((-30, 1), (30, -1)):
-        ell(cr, dx + lx * sgn, -16 + bob * 0.3, 32, 20, MIA_GREEN)
+    for dx, sgn in () if dressed else ((-30, 1), (30, -1)):
+        ell(cr, dx + lx * sgn, -16 + bob * 0.3, 32, 20, green)
     sh_y = -140 + bob
     if point:
-        arm(cr, 55, sh_y, -math.pi * 0.5, 85, MIA_GREEN, lw=28)
+        arm(cr, 55, sh_y, -math.pi * 0.5, 85, green, lw=28)
     # round onesie with horizontal stripes
     cy = -88 + bob
 
@@ -905,22 +1133,28 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         cr.scale(74, 84)
         cr.arc(0, 0, 1, 0, 2 * math.pi)
         cr.restore()
-    body_path()
-    cr.save()
-    cr.clip_preserve()
-    cr.set_source_rgb(*MIA_GREEN)
-    cr.fill()
-    for k in range(4):
-        cr.rectangle(-90, cy - 58 + k * 40, 180, 13)
-    cr.set_source_rgb(*MIA_STRIPE)
-    cr.fill()
-    cr.restore()
-    body_path()
-    cr.set_source_rgb(*OUT)
-    cr.set_line_width(7)
-    cr.stroke()
+    if dressed:
+        O.mia_body(cr, w, cy, bob, lx)
+    else:
+        body_path()
+        cr.save()
+        cr.clip_preserve()
+        cr.set_source_rgb(*green)
+        cr.fill()
+        stripe = w["stripe"] and hexc(w["stripe"]) if "stripe" in w else MIA_STRIPE
+        if stripe:
+            for k in range(4):
+                cr.rectangle(-90, cy - 58 + k * 40, 180, 13)
+            cr.set_source_rgb(*stripe)
+            cr.fill()
+        cr.restore()
+        body_path()
+        cr.set_source_rgb(*OUT)
+        cr.set_line_width(7)
+        cr.stroke()
+        O.extras(cr, w, cy - 78, 74, 0.8, child=True)
     if hold_l == "bowl":   # small bowl held in front of her tummy
-        arm(cr, -60, sh_y, -0.9, 62, MIA_GREEN, lw=28)
+        arm(cr, -60, sh_y, -0.9, 62, green, lw=28)
         cr.save()
         cr.translate(-20, sh_y + 72)
         cr.scale(0.75, 0.75)
@@ -934,12 +1168,12 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
                 continue
             pts = [(sgn * 58, sh_y), (sgn * 104, sh_y + 34), (sgn * 70, sh_y + 66)]
             line(cr, pts, 40)
-            line(cr, pts, 28, MIA_GREEN)
+            line(cr, pts, 28, green)
             ell(cr, sgn * 70, sh_y + 66, 17, 17, SKIN, 5)
     else:
-        arm(cr, -60, sh_y, arm_l, 70, MIA_GREEN, lw=28)
+        arm(cr, -60, sh_y, arm_l, 70, green, lw=28)
     if not point and not brushing and not hips and not cover and eat is None:
-        hr = arm(cr, 60, sh_y, arm_r, 70, MIA_GREEN, lw=28)
+        hr = arm(cr, 60, sh_y, arm_r, 70, green, lw=28)
         if hold:
             item(cr, hold, hr[0], hr[1] + 8, brush or 0.0, s=0.8)
     # head
@@ -960,8 +1194,9 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
     cr.curve_to(-46, hy - 64, -78, hy - 52, -92, hy - 34)
     cr.close_path()
     shape(cr, HAIR, 6)
-    mia_bow(cr, -70, hy - 66, -0.35)
-    mia_bow(cr, 70, hy - 66, 0.35)
+    O.hat(cr, w, hy - 95, 90)
+    mia_bow(cr, -70, hy - 66, -0.35, w.get("bows"))
+    mia_bow(cr, 70, hy - 66, 0.35, w.get("bows"))
     ex = 38
     mia_eye(cr, -ex, hy + 8, eyes, -1)
     mia_eye(cr, ex, hy + 8, eyes, 1)
@@ -993,15 +1228,15 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         w = math.sin(t * 20) * 12
         hx, hy2 = 74 + w * 0.5, my + 24
         dx, dy = hx - 60, hy2 - sh_y
-        arm(cr, 60, sh_y, math.atan2(dx, dy), max(20.0, math.hypot(dx, dy)), MIA_GREEN, lw=28)
+        arm(cr, 60, sh_y, math.atan2(dx, dy), max(20.0, math.hypot(dx, dy)), green, lw=28)
         tx, ty = w, my + 2
         ddx, ddy = tx - hx, ty - hy2
         toothbrush(cr, hx, hy2, math.atan2(ddx, -ddy), hexc("#FF8FB8"),
                    length=max(30.0, math.hypot(ddx, ddy) - 17), wet=True)
     if cover:
-        elbow_cover(cr, 60, sh_y, hy, 98, my - hy, MIA_GREEN, lw=30)
+        elbow_cover(cr, 60, sh_y, hy, 98, my - hy, green, lw=30)
     elif eat is not None and not brushing and not point:
-        spoon_eat(cr, 60, sh_y, my, eat, MIA_GREEN, lw=28, child=True)
+        spoon_eat(cr, 60, sh_y, my, eat, green, lw=28, child=True)
     cr.restore()
 
 
@@ -1012,8 +1247,9 @@ NOC_M = hexc("#E0AE7E")
 
 
 def noc(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", chin=0.0, step=0.0,
-        brush=None, crown=False, point=False, sit=False, hold=None, lie=0.0, sweat=False, mood="smile"):
+        brush=None, crown=False, point=False, sit=False, hold=None, lie=0.0, sweat=False, mood="smile", wear=None):
     """Teddy-bear poodle seen from the front; face=1 turns the face a little to the right."""
+    w = wear or {}
     cr.save()
     cr.translate(x, y)
     cr.rotate(lie * -math.pi / 2)
@@ -1028,6 +1264,7 @@ def noc(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", chin=0.0, ste
     # body
     by = -82 + bob + (6 if sit else 0)
     ell(cr, 0, by + 6, 58, 64, NOC_C)
+    O.noc_body(cr, w, by + 6)
     paw = None
     if point:
         rrect(cr, 30, by - 48, 100, 30, 15)
@@ -1094,6 +1331,8 @@ def noc(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", chin=0.0, ste
         ell(cr, bx, by_ + 4, 17, 17, NOC_C, 5)                     # paw
     elif hold and not paw:
         item(cr, hold, look + 30, 50, 0.0, s=0.7)
+    if not crown:
+        O.hat(cr, w, -78, 70)
     if crown:
         cr.move_to(-32, -112)
         for px, py in ((-36, -150), (-16, -130), (2, -158), (20, -130), (40, -150), (36, -112)):
@@ -1115,6 +1354,9 @@ def noc(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", chin=0.0, ste
     cr.curve_to(20, cy + 24, -20, cy + 24, -48, cy + 8)
     cr.close_path()
     shape(cr, hexc("#E8433F"), 5)
+    O.noc_neck(cr, w, cy)
+    if w.get("bowtie"):
+        O.bowtie(cr, 0, cy + 10, w["bowtie"], 0.8)
     ell(cr, 0, cy + 30, 13, 13, hexc("#F5C542"), 4)
     line(cr, [(-6, cy + 32), (6, cy + 32)], 3)
     cr.restore()
@@ -1141,7 +1383,7 @@ SOFA_SEAT_Y = 1150                        # feet of someone standing on the sofa
 SOFA_X = (600, 940)                       # where someone can stand on the seat
 
 
-def outside_view(cr, night, u, wave=0.0, t=0.0):
+def outside_view(cr, night, u, wave=0.0, t=0.0, wear=None):
     """Bố riding home on his motorbike, seen through the sofa window. u: 0 = off to the right, 1 = parked."""
     x, y, w, h = SOFA_WINDOW
     cr.save()
@@ -1158,7 +1400,7 @@ def outside_view(cr, night, u, wave=0.0, t=0.0):
     by = y + h - 80
     s = 0.42
     bo(cr, bx + 10, by + 10, s, -1, t=t, eyes="happy", mood="grin",
-       arm_l=0.25, arm_r=2.5 + math.sin(t * 14) * 0.3 if wave else -1.2)
+       arm_l=0.25, arm_r=2.5 + math.sin(t * 14) * 0.3 if wave else -1.2, wear=wear)
     # the scooter in front of his legs
     for wx in (bx - 70, bx + 60):
         ell(cr, wx, by + 20, 26, 26, hexc("#333333"), 5)
@@ -1481,6 +1723,61 @@ def garden(cr, night=False):
             a = k * 2 * math.pi / 5
             ell(cr, fx + math.cos(a) * 13, 1312 + math.sin(a) * 13, 10, 10, hexc(col), 3)
         ell(cr, fx, 1312, 8, 8, hexc("#FFF2B0"), 3)
+
+
+def que(cr, night=False):
+    """Ông Bà Nội's home in the countryside: tiled house on the left, rice field, coconut tree, brick yard."""
+    cr.set_source_rgb(*(hexc("#2C3E73") if night else hexc("#C7EAF9")))
+    cr.paint()
+    if night:
+        ell(cr, 860, 560, 50, 50, hexc("#FFF2B0"), 0)
+        for sx, sy in ((620, 420), (760, 700), (540, 600), (980, 780)):
+            ell(cr, sx, sy, 6, 6, (1, 1, 0.85), 0)
+    else:
+        ell(cr, 700, 560, 60, 60, hexc("#FFD25A"), 0)
+        ell(cr, 560, 760, 80, 28, (1, 1, 1), 0); ell(cr, 610, 742, 50, 28, (1, 1, 1), 0)
+    dim = (lambda c: tuple(v * 0.6 for v in hexc(c))) if night else hexc
+    # far trees, rice field
+    for k in range(9):
+        ell(cr, 420 + k * 85, 1130, 62, 44, dim("#6FB36A"), 0)
+    cr.rectangle(0, 1130, W, 230); cr.set_source_rgb(*dim("#B9D96A")); cr.fill()
+    for j in range(3):
+        for k in range(18):
+            gx, gy = 370 + k * 44 + (j % 2) * 20, 1180 + j * 56
+            line(cr, [(gx - 8, gy - 18), (gx, gy), (gx + 8, gy - 18)], 4, dim("#86B548"))
+    # coconut tree (right)
+    cr.move_to(968, 1360); cr.curve_to(950, 1150, 975, 980, 1000, 840); cr.line_to(1030, 846)
+    cr.curve_to(1005, 990, 990, 1160, 1012, 1360); cr.close_path(); shape(cr, dim("#A9764A"), 6)
+    for a in (-2.9, -2.4, -1.7, -1.1, -0.5, 0.1):
+        ex, ey = 1014 + math.cos(a) * 170, 836 + math.sin(a) * 120 + 46
+        cr.move_to(1014, 840); cr.curve_to(1014 + math.cos(a) * 80, 800 + math.sin(a) * 90, ex, ey - 60, ex, ey)
+        cr.curve_to(ex - 20 * math.cos(a), ey - 30, 1014 + math.cos(a) * 60, 850 + math.sin(a) * 50, 1014, 840)
+        cr.close_path(); shape(cr, dim("#5FA84E"), 5)
+    for dx in (-14, 12):
+        ell(cr, 1014 + dx, 860, 17, 18, dim("#8FB84A"), 4)
+    # house (left): wall, wooden door, window, red tile roof
+    cr.rectangle(-60, 860, 440, 500); shape(cr, dim("#F7E3B5"), 8)
+    rrect(cr, 60, 990, 170, 370, 8); shape(cr, dim("#9C6238"), 7)
+    line(cr, [(145, 990), (145, 1360)], 6)
+    rrect(cr, 262, 1010, 90, 120, 6); shape(cr, hexc("#FFE08A") if night else dim("#A9DDF7"), 7, hexc("#8C5A3C"))
+    cr.move_to(-80, 870); cr.line_to(430, 870); cr.line_to(330, 690); cr.line_to(-80, 690); cr.close_path()
+    shape(cr, dim("#D9694A"), 8)
+    for j in range(3):
+        for k in range(10):
+            cx_ = -40 + k * 48 + (j % 2) * 24
+            if cx_ < 330 + j * 28:
+                cr.new_sub_path(); cr.arc(cx_, 730 + j * 48, 20, 0, math.pi)
+        cr.set_source_rgb(*dim("#B24F35")); cr.set_line_width(5); cr.stroke()
+    # brick yard + water jar
+    cr.rectangle(0, 1350, W, H - 1350); cr.set_source_rgb(*dim("#E2A277")); cr.fill()
+    cr.set_source_rgb(*dim("#CC8A60")); cr.set_line_width(4)
+    for j, yy in enumerate(range(1350, H + 60, 60)):
+        cr.move_to(0, yy); cr.line_to(W, yy)
+        for xx in range((j % 2) * 70, W, 140):
+            cr.move_to(xx, yy); cr.line_to(xx, yy + 60)
+    cr.stroke()
+    ell(cr, 330, 1330, 62, 66, dim("#8C5A3C"), 7)
+    ell(cr, 330, 1272, 44, 13, dim("#7FC8E8"), 6)
 
 
 # ------------------------------------------------------------------ inside the mouth (tooth close-up)
