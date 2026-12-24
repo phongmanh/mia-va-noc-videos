@@ -88,9 +88,12 @@ TOOTH_MOODS = {"happy", "worried", "hurt"}
 ITEMS = {"toothbrush", "toothbrush_blue", "bowl", "phone", "book", "ball", "candy", "remote", "flower", "spoon", "car", "duck",
          "bauble", "drum"}
 VERBS = {"say", "laugh", "walk", "run", "tiptoe", "face", "set", "shake", "jump", "fall", "getup", "brush", "point",
-         "enter", "exit", "eat", "sleep", "wave", "hide", "show"}
-FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title", "think"}
+         "enter", "exit", "eat", "sleep", "wave", "hide", "show", "climb"}
+FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title", "think", "outside"}
 TREE_VERBS = {"hang", "drop", "take", "star", "lights", "shake"}
+CLIMB_SETS = ("living", "living_door")   # sets with a sofa to climb on
+CLIMB_S = 0.8                # seconds a climb up / down takes
+LIFT_NEAR = 200              # audit: an adult this close with pose hug / armsup counts as lifting a child
 SFX_NAMES = set(sound.SFX)
 # Story audit: a thing the dialogue or a title talks about must be on screen (held, on the floor, or the set).
 # (label, words that mention it, things that count as showing it, how far: 0 = same scene, 1 = also the next one)
@@ -120,6 +123,11 @@ AUDIT_RULES = [
 TOY_Y = 1735                 # where floor toys sit (just in front of the sofa, behind people's feet)
 TREE_DROP = 0.45             # seconds an ornament takes to fall off the tree
 TOY_FLY = 0.55               # seconds a toy takes to fly into the toy box
+
+
+def outside_end(e):
+    """When a [t, "fx", "outside", who, arrive, stay] view ends (stay defaults to the rest of the scene)."""
+    return e[0] + float(e[4] if len(e) > 4 else 2.0) + float(e[5] if len(e) > 5 else 1e9)
 
 
 def seg(t, a, b):
@@ -295,7 +303,81 @@ class Episode:
                         if dur >= SLEEP_MIN and sc.get("set") not in BEDS:
                             out.append(f"scene {si + 1}: {ev[1]} sleeps {dur:g}s in the {sc.get('set')}, where "
                                        f"there is no bed or sofa (use set bedroom or living)")
-        return out + self.meaning_audit() + self.story_audit() + self.lively_audit()
+        return out + self.meaning_audit() + self.story_audit() + self.lively_audit() + self.climb_audit()
+
+    def climb_audit(self):
+        """Climbing and looking out must be real (Liam, 21 Dec 2026: hn23 Mía "leo" but floated in mid-air,
+        far from the window, with nothing outside). Checks:
+        - nobody hangs in the air: up more than 40 px needs climb sofa, or an adult close by with pose hug
+        - a line that says someone climbs (leo / trèo, not "hông leo") needs a climb in that scene
+        - climbing to the window, or a line about the sofa being by the window, needs "window": "sofa"
+        - a line that sees someone come home through the window needs fx outside in that scene"""
+        import re
+        if "climb" in self.d.get("audit_ok", {}):
+            return []
+        out = []
+        climb_rx = r"\b(leo|trèo)\b"
+        not_rx = r"(hông|không|đừng|cấm|chưa|thôi)\s+(được\s+|có\s+)?(leo|trèo)"
+        for si, sc in enumerate(self.scenes):
+            if sc.get("set") == "tooth":
+                continue
+            where = f"scene {si + 1}"
+            evs = sc.get("events", [])
+            climbs = [e for e in evs if len(e) > 3 and e[2] == "climb" and e[3] == "sofa"]
+            sofa_win = sc.get("window") == "sofa"
+            outside = any(len(e) > 2 and e[1] == "fx" and e[2] == "outside" for e in evs)
+            # 1. floating
+            actors = {}
+            for name, start in sc.get("cast", {}).items():
+                if name in ACTORS:
+                    a = Actor(name, start, sc.get("set"))
+                    a.events = sorted([e for e in evs if e[1] == name], key=lambda e: e[0])
+                    actors[name] = a
+            told = set()
+            views = [e for e in evs if len(e) > 3 and e[1] == "fx" and e[2] == "outside"]
+            for k in range(int(float(sc.get("length", 0)) * 4) + 1):
+                t = k / 4
+                st = {n: a.state(t) for n, a in actors.items()}
+                for e in views:
+                    o = st.get(e[3])
+                    if (e[0] <= t < outside_end(e) and o and o["visible"] and -60 < o["x"] < 1140
+                            and ("two", e[3]) not in told):
+                        told.add(("two", e[3]))
+                        out.append(f"{where}: {e[3]} is outside the window and in the room at {t:g}s; end the "
+                                   f"outside view (its 6th value = seconds to stay) before {e[3]} comes in")
+                for n, s_ in st.items():
+                    if n in told or not s_["visible"] or s_.get("inbed") or s_.get("bed", 0) > 0:
+                        continue
+                    if s_["dy"] < -40 and not s_.get("on"):
+                        lifted = n in ("mia", "noc") and any(
+                            m in ADULTS and o["visible"] and o["pose"] in ("hug", "armsup") and abs(o["x"] - s_["x"]) <= LIFT_NEAR
+                            for m, o in st.items() if m != n)
+                        if not lifted:
+                            told.add(n)
+                            out.append(f"{where}: {n} is {-s_['dy']:.0f} px up in the air at {t:g}s with nothing "
+                                       f"under them; use [t, \"{n}\", \"climb\", \"sofa\"] or have an adult "
+                                       f"next to them lift them (pose hug or armsup)")
+            # 2.-4. what the lines say
+            for ev in evs:
+                if len(ev) < 4 or ev[2] != "say" or ev[1] not in ACTORS:
+                    continue
+                text = str(ev[3])
+                low = text.lower()
+                if re.search(climb_rx, low) and not re.search(not_rx, low) and not climbs and ev[1] != "noc":
+                    out.append(f"{where}: \"{text}\" says someone climbs, but nobody climbs in this scene "
+                               f"(use [t, who, \"climb\", \"sofa\"])")
+                if re.search(r"(sát|gần|cạnh|kế)\s+cửa sổ", low) and not sofa_win:
+                    out.append(f"{where}: \"{text}\" puts the sofa by the window, but the window is on the far "
+                               f"wall; add \"window\": \"sofa\" to the scene")
+                if re.search(r"thấy (bố|mẹ|ông|bà)|(bố|mẹ|ông|bà) về rồi", low) and sofa_win and not outside:
+                    out.append(f"{where}: \"{text}\" sees someone outside, but nothing is in the window; "
+                               f"add [t, \"fx\", \"outside\", \"bo\", 2]")
+            text_all = " ".join(str(e[3]).lower() for e in evs if len(e) > 3 and e[2] == "say")
+            if climbs and "cửa sổ" in (text_all + " " + json.dumps(self.d.get("meaning", {}), ensure_ascii=False).lower()) \
+                    and not sofa_win:
+                out.append(f"{where}: someone climbs to look out of the window, but the window is far from the "
+                           f"sofa; add \"window\": \"sofa\" to the scene")
+        return out
 
     def story_audit(self):
         """Never repeat a story (Liam, 15 Dec 2026). episodes/STORIES.tsv lists every episode's topic (the
@@ -491,6 +573,10 @@ class Episode:
                 name = ty.get("item") if isinstance(ty, dict) else ty
                 if name not in C.FLOOR_TOYS:
                     err.append(f"{where}: toy {k} '{name}' unknown ({list(C.FLOOR_TOYS)})")
+            if sc.get("window", "left") not in ("left", "sofa"):
+                err.append(f"{where}: window must be \"left\" or \"sofa\"")
+            if sc.get("window") == "sofa" and sc.get("set") not in CLIMB_SETS:
+                err.append(f"{where}: window \"sofa\" only works in {CLIMB_SETS}")
             if toys and sc.get("set") in ("bathroom", "tooth"):
                 err.append(f"{where}: floor toys only work in sets with a floor (not {sc.get('set')})")
             tree = sc.get("tree")
@@ -525,6 +611,10 @@ class Episode:
                         err.append(f"{where}: say needs Vietnamese and English text: {ev}")
                     if verb == "set" and (len(ev) < 4 or not isinstance(ev[3], dict)):
                         err.append(f"{where}: set needs an object: {ev}")
+                    if verb == "climb" and (len(ev) < 4 or ev[3] not in ("sofa", "down")):
+                        err.append(f"{where}: climb needs \"sofa\" or \"down\": {ev}")
+                    elif verb == "climb" and sc.get("set") not in CLIMB_SETS:
+                        err.append(f"{where}: climb needs a sofa (set {' or '.join(CLIMB_SETS)}): {ev}")
                     if verb in ("walk", "run", "tiptoe", "enter", "exit") and len(ev) < 5:
                         err.append(f"{where}: {verb} needs x and duration: {ev}")
                 elif who == "fx":
@@ -532,6 +622,8 @@ class Episode:
                         err.append(f"{where}: unknown fx '{verb}' ({sorted(FX)})")
                     if verb == "think" and (len(ev) < 5 or ev[4] not in C.FLOOR_TOYS):
                         err.append(f"{where}: think needs an actor and a thing ({list(C.FLOOR_TOYS)}): {ev}")
+                    elif verb == "outside" and sc.get("window") != "sofa":
+                        err.append(f"{where}: fx outside is seen through the sofa window; add \"window\": \"sofa\"")
                 elif who == "tree":
                     if tree is None:
                         err.append(f"{where}: 'tree' event but the scene has no \"tree\"")
@@ -668,9 +760,30 @@ class Actor:
             elif verb == "laugh":
                 if t < et + (float(args[0]) if args else LAUGH_S):
                     s["laughing"] = True
+            elif verb == "climb":
+                # [t, who, "climb", "sofa" | "down", (seconds)]: really stand on the sofa seat, with a little hop
+                dur = float(args[1]) if len(args) > 1 else CLIMB_S
+                u = seg(t, et, et + dur)
+                up = args[0] != "down"
+                x0, dy0 = s["x"], s["dy"]
+                if up:
+                    x1 = min(max(x0, C.SOFA_X[0]), C.SOFA_X[1])
+                    dy1 = C.SOFA_SEAT_Y - FLOOR.get(self.set_name, 1700) - ACTOR_DY[self.name]
+                else:
+                    x1, dy1 = x0, 0.0
+                s["x"] = lerp(x0, x1, ease(u))
+                s["dy"] = lerp(dy0, dy1, ease(u))
+                if u < 1:
+                    s["jump"] = math.sin(u * math.pi) * 60
+                    s["pose"] = "armsup" if up else s["pose"]
+                s["on"] = "sofa" if up else None
             elif verb == "fall":
                 s["lie"] = ease(seg(t, et, et + 0.5)) * (1 if self.name != "noc" else 0.3)
                 s["sweat"] = True
+                if s.get("on"):     # falling off the sofa: drop to the floor first
+                    s["dy"] = lerp(s["dy"], 0.0, ease(seg(t, et, et + 0.35)))
+                    if t >= et + 0.35:
+                        s["on"] = None
             elif verb == "getup":
                 s["lie"] = s["lie"] * (1 - ease(seg(t, et, et + 0.5)))
             elif verb == "brush":
@@ -1010,14 +1123,34 @@ class Renderer:
                 C.bauble(cr, x + bx + 60 * (u + v) / 2, lerp(y0, y1, u * u) - math.sin(v * math.pi) * 60,
                          col=b.get("color", "red"))
 
+    def draw_outside(self, cr, sc, other, t):
+        """[t, "fx", "outside", "bo", (seconds to arrive), (seconds to stay)]: Bố rides home and waves, seen
+        through the sofa window, then is gone (so he can walk in the door)."""
+        if sc.get("window") != "sofa":
+            return
+        for e in other:
+            if e[1] == "fx" and e[2] == "outside" and e[0] <= t < outside_end(e):
+                dur = float(e[4]) if len(e) > 4 else 2.0
+                u = seg(t, e[0], e[0] + dur)
+                C.outside_view(cr, sc.get("night", True), u, wave=u >= 1, t=t)
+                x, y, w, h = C.SOFA_WINDOW   # window bars back on top of the view
+                C.line(cr, [(x + w / 2, y), (x + w / 2, y + h)], 10, C.hexc("#8C5A3C"))
+                C.rrect(cr, x, y, w, h, 20)
+                cr.set_source_rgb(*C.hexc("#8C5A3C"))
+                cr.set_line_width(10)
+                cr.stroke()
+                return
+
     # -------------------------------------------------------------- pieces
     def background(self, sc):
-        key = (sc["set"], sc.get("night", True))
+        win = sc.get("window", "left")
+        key = (sc["set"], sc.get("night", True), win)
         if key not in self.bg:
             s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
             c = cairo.Context(s)
             night = sc.get("night", True)
-            {"living": lambda: C.living_room(c, False, night), "living_door": lambda: C.living_room(c, True, night),
+            {"living": lambda: C.living_room(c, False, night, win),
+             "living_door": lambda: C.living_room(c, True, night, win),
              "bathroom": lambda: C.bathroom(c), "kitchen": lambda: C.kitchen(c, night),
              "dining": lambda: C.kitchen(c, night, table=False),
              "bedroom": lambda: C.bedroom(c, night), "garden": lambda: C.garden(c, night),
@@ -1452,6 +1585,7 @@ class Renderer:
             if sc["set"] == "tooth":
                 self.draw_tooth(cr, sc, t)
             self.draw_tree(cr, sc, other, t)
+            self.draw_outside(cr, sc, other, t)
             self.draw_toys(cr, sc, other, t)
             for n in order:   # fall away from the nearest person
                 st = states[n]

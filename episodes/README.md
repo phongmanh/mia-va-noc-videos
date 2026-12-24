@@ -120,6 +120,8 @@ Scene:
 {
   "set": "living",          // living | living_door (with bedroom door) | bathroom | kitchen | dining | bedroom | garden | tooth
   "night": true,            // window shows night (default true)
+  "window": "sofa",         // living / living_door only: the window sits right behind the sofa (for climbing
+                            // up to look out, or "the sofa is by the window"); default "left" (far wall)
   "length": 12,             // seconds
   "cast": {                 // who is in the scene + how they start
     "me":  {"x": 250, "face": 1, "pose": "hips"},
@@ -218,6 +220,8 @@ In `bathroom` everyone stands behind the sink counter (only the top half shows) 
 | `[t, "me", "wave", 1.5]` | Wave. |
 | `[t, "mia", "hide"]` / `"show"` | Disappear / appear. |
 | `[t, "camera", "zoom", "me", 1.7, 2]` | Zoom on Mẹ's face ×1.7 for 2 s (use for reactions). |
+| `[t, "mia", "climb", "sofa", 0.8]` | Really climb up and stand on the sofa seat (living / living_door), with a hop. `"down"` climbs back down; a `fall` from the sofa drops to the floor first. Never fake climbing with `"dy"`: `audit` fails anyone up in the air with nothing under them (a child is fine only if an adult right next to them has pose `hug` or `armsup` = lifting). |
+| `[t, "fx", "outside", "bo", 1.5, 3]` | Bố rides home on his motorbike and waves, seen through the sofa window (needs `"window": "sofa"`): arrives in 1.5 s, stays 3 s, then is gone. End it before Bố walks in, or he is in two places. A line like "Thấy Bố chưa?" / "Bố về rồi!" next to the sofa window needs this. |
 | `[t, "fx", "mark", "bo", "!", 1.2]` | Big "!", "?", "!?" over someone's head. |
 | `[t, "fx", "sparkle", "mia", 1.5]` | Sparkles + "ting" (clean teeth, good job). |
 | `[t, "fx", "hearts", "mia", 2]` / `"zzz"` / `"bubbles"` | Floating hearts / zzz / bubbles. |

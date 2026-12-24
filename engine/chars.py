@@ -1135,7 +1135,57 @@ def window(cr, x, y, w, h, night=True):
     line(cr, [(x + w / 2, y), (x + w / 2, y + h)], 10, hexc("#8C5A3C"))
 
 
-def living_room(cr, door=False, night=True):
+# Living-room window behind the sofa (scene "window": "sofa"), for stories where someone looks out of it.
+SOFA_WINDOW = (600, 610, 340, 380)        # x, y, w, h; ends just above the sofa back (top y=1000)
+SOFA_SEAT_Y = 1150                        # feet of someone standing on the sofa seat
+SOFA_X = (600, 940)                       # where someone can stand on the seat
+
+
+def outside_view(cr, night, u, wave=0.0, t=0.0):
+    """Bố riding home on his motorbike, seen through the sofa window. u: 0 = off to the right, 1 = parked."""
+    x, y, w, h = SOFA_WINDOW
+    cr.save()
+    rrect(cr, x + 5, y + 5, w - 10, h - 10, 16)
+    cr.clip()
+    # road and a far hedge so the bike stands on something
+    cr.rectangle(x, y + h - 120, w, 120)
+    cr.set_source_rgb(*hexc("#6F6A74") if night else hexc("#B7B2AA"))
+    cr.fill()
+    cr.rectangle(x, y + h - 150, w, 32)
+    cr.set_source_rgb(*hexc("#2E5B3E") if night else hexc("#7CC36B"))
+    cr.fill()
+    bx = lerp(x + w + 160, x + w * 0.5, ease(u))
+    by = y + h - 80
+    s = 0.42
+    bo(cr, bx + 10, by + 10, s, -1, t=t, eyes="happy", mood="grin",
+       arm_l=0.25, arm_r=2.5 + math.sin(t * 14) * 0.3 if wave else -1.2)
+    # the scooter in front of his legs
+    for wx in (bx - 70, bx + 60):
+        ell(cr, wx, by + 20, 26, 26, hexc("#333333"), 5)
+        ell(cr, wx, by + 20, 10, 10, hexc("#BBBBBB"), 3)
+    cr.move_to(bx - 95, by + 5)
+    cr.line_to(bx + 85, by + 5)
+    cr.line_to(bx + 60, by - 45)
+    cr.line_to(bx - 20, by - 45)
+    cr.line_to(bx - 50, by - 95)
+    cr.line_to(bx - 75, by - 95)
+    cr.close_path()
+    shape(cr, hexc("#E8433F"), 5)
+    if night:
+        ell(cr, bx - 92, by - 40, 12, 9, hexc("#FFF2B0"), 3)
+    cr.restore()
+
+
+def lerp(a, b, u):
+    return a + (b - a) * u
+
+
+def ease(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def living_room(cr, door=False, night=True, window_at="left"):
     cr.set_source_rgb(*hexc("#FBE7D6"))
     cr.paint()
     # wallpaper dots
@@ -1144,7 +1194,10 @@ def living_room(cr, door=False, night=True):
         for j in range(0, 1350, 90):
             cr.arc(i + (j // 90 % 2) * 45, j, 6, 0, 2 * math.pi)
             cr.fill()
-    window(cr, 120, 330, 330, 380, night)
+    if window_at == "sofa":
+        window(cr, *SOFA_WINDOW, night)
+    else:
+        window(cr, 120, 330, 330, 380, night)
     # floor
     cr.rectangle(0, 1350, W, H - 1350)
     cr.set_source_rgb(*hexc("#DDB38A"))
