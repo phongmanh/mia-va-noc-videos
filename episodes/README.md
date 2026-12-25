@@ -236,7 +236,9 @@ In `bathroom` everyone stands behind the sink counter (only the top half shows) 
 
 `x`, `face` (1 = looks right, -1 = left), `pose` (`stand`, `hold`, `raise`, `armsup`, `shrug`, `hips`,
 `wave`, `hug`, `cheek` = hand on cheek (toothache) — **never** a stand-in for covering the mouth,
-`elbow` = sneeze/cough into the elbow, right sleeve over nose and mouth (all people, not Nóc)), `hold` (`toothbrush`, `toothbrush_blue`, `bowl`, `spoon`, `phone`, `book`, `ball`, `candy`,
+`elbow` = sneeze/cough into the elbow, right sleeve over nose and mouth (all people, not Nóc),
+`call` = voice call, phone pressed to the ear; needs `"hold": "phone"` (all people, not Nóc). Keep pose `hold` for video
+calls, photos, games and watching), `hold` (`toothbrush`, `toothbrush_blue`, `bowl`, `spoon`, `phone`, `book`, `ball`, `candy`,
 `remote`, `flower`, `candle` (memorial candle), `car`, `duck`, `bauble`, `drum`, or `null`), `eyes` (`open`, `happy`, `shock`, `sleepy`, `smug`, `closed`),
 `mood` (`smile`, `grin`, `sad`, `flat`, `cry` = tears), `brow` (Mẹ only, 0–1: the raised eyebrow), `sweat` (true/false),
 `crown` (Nóc), `chin` (Nóc 0–1, proud), `mood: sad` also works for Nóc (frown), `teeth` (show teeth with `grin`), `visible`, `dy` (move up/down px),

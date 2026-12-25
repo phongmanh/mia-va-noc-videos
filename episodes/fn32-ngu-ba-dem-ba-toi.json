@@ -33,7 +33,7 @@
           "x": 230,
           "face": 1,
           "hold": "phone",
-          "pose": "hold"
+          "pose": "call"
         },
         "mia": {
           "x": 470,
@@ -114,6 +114,14 @@
           7.2,
           "sfx",
           "whoosh"
+        ],
+        [
+          7.3,
+          "me",
+          "set",
+          {
+            "pose": "hold"
+          }
         ],
         [
           7.8,

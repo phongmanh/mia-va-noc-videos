@@ -23,6 +23,7 @@ The scorecard never overrides meaning: a script that fails the `meaning` check i
 - Story banks 1 and 2 are used up. Write new stories: Topic test first, then the Meaning test.
 - Ban for now: Bố sleeping/snoring as the joke, "Năm phút nữa", Nóc saying "boss", "Cách của Bố / Cách của Mẹ" title cards in every bo-hay-me.
 - Bố hay Mẹ?: both ways work a bit and both cost something; end on the cost or a shared moment, never a winner.
+- **Voice call = phone at the ear** (pose `call`); pose `hold` only for video calls, photos, games, watching (Liam, 25 Dec).
 - **Bố hay Mẹ? still answers Mía (Liam, 15 Dec: bm18 "Nhường hay chơi thiệt" explanation not reasonable).**
   "No winner" is about Bố vs Mẹ, never about the child. Even when the parents disagree:
   - the reason is said **to Mía**, tied to her own life ("Ở lớp chơi banh, bạn có nhường con hông?"), not only
@@ -151,6 +152,7 @@ what fails (`state/remake.txt`; set the old YouTube copies to Private by hand), 
 
 | Date | What Liam saw | Why it slipped | New rule / check | Episodes swept |
 |---|---|---|---|---|
+| 25 Dec | bm28 (posted): Bố and Mẹ talk on the phone but hold it out in front, not at the ear | the engine had one phone pose (arm out); `audit` only checked that a phone was on screen, not how it was used | Voice call = pose `call` (phone at the ear); video call, photo, game = pose `hold`. `audit` phone check. Rule: a thing must be **used** the way people really use it, not only be on screen | every episode: fn32 (booked 28 Dec) fixed; posted fn09, fn14, fn15, fn17, bm28 also fail, left as they are |
 | 24 Dec | Holiday episodes: everyone still in everyday clothes (Noel bm26b) | characters had one fixed set of clothes; the holiday rule only covered the story | `engine/outfits.py` + `"outfit"`; `audit` outfit check on dress-up days | bm33 (1 Jan) dressed; bm26b already posted, left as is |
 | 21 Dec | hn23 (posted): Mía "leo lên coi" but floats in mid-air in front of the sofa; window far away; nothing outside; "ghế sát cửa sổ" not true on screen | engine had no climb, only `dy`; `audit` checked things (ball, candy) but not actions (leo) or places (cửa sổ) | Climbing and looking out must be real: `climb` verb, `"window": "sofa"`, `fx outside`; `audit` climb check (nobody floats, "leo/trèo" needs a climb, "sát cửa sổ" needs the sofa window, "thấy Bố" at the window needs someone outside, nobody in two places). Rule: every action a line names (leo, ngồi, nằm, chạy…) must be done on screen, on a real thing | all unposted + booked episodes: only hn23 fails (posted 21 Dec, left as is, Liam) |
 | 15 Dec | Fun episodes feel flat; same stories again | no check for liveliness; no list of told stories, writer only compared the last 3 tags | `lively` check for funny; `STORIES.tsv` + `story` check (topic once, shape not within 10) | fn21 (3rd leaked secret) and fn23 (4th copied words) removed before posting; fn22 livened up; new fn24 "Nóc ơi, ngồi!"; posted/booked ones left (fn18, fn19 fail lively, already made) |

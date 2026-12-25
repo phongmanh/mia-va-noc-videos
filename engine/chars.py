@@ -380,6 +380,28 @@ def elbow_cover(cr, sx, sy, hy, r, mouth_dy, col, lw=36):
     ell(cr, hand[0] - 6, hand[1] - 4, lw * 0.5, lw * 0.45, SKIN, 6)
 
 
+def phone_ear(cr, sx, sy, hy, ear, col, lw=30, child=False):
+    """A voice call: the phone pressed to the ear, arm bent, elbow out. Drawn over the head.
+    Local coords of the character: shoulder (sx, sy), head centre at (0, hy), ear at (+-ear, hy + 12)."""
+    k = 0.8 if child else 1.0
+    px, py = ear + 2, hy + 24                      # middle of the phone
+    hand = (px + 9 * k, py + 20 * k)
+    elbow = (max(sx, ear) + 52 * k, min(sy + 26 * k, hand[1] + 100 * k))
+    pts = [(sx, sy), elbow, hand]
+    line(cr, pts, lw + 12)
+    line(cr, pts, lw, col)
+    cr.save()
+    cr.translate(px, py)
+    cr.rotate(0.22)                                # the bottom end leans in toward the mouth
+    cr.scale(k, k)
+    rrect(cr, -17, -58, 34, 112, 10); shape(cr, hexc("#2B2B3A"), 5)      # seen from the side: the screen faces the ear
+    rrect(cr, -13, -50, 6, 92, 3); shape(cr, hexc("#9ED8FF"), 0)
+    cr.restore()
+    for j in range(3):                             # fingers wrapped around the back of the phone
+        ell(cr, hand[0] - (8 - j * 2) * k, hand[1] - (20 - j * 15) * k, 13 * k, 9 * k, SKIN, 4)
+    ell(cr, hand[0] + 9 * k, hand[1] - 2 * k, 17 * k, 23 * k, SKIN, 5)
+
+
 REST = 0.2   # parents' arms hang a little outward, so both hands show beside the body
 
 
@@ -437,7 +459,7 @@ def rest_arms(arm_l, arm_r):
 # ------------------------------------------------------------------ Bố Ỉn
 def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile",
        arm_l=0.25, arm_r=-0.25, lie=0.0, brush=None, sweat=False, step=0.0, tilt=0.0, hold=None, item_s=1.0,
-       cover=False, eat=None, wear=None):
+       cover=False, call=False, eat=None, wear=None):
     w = wear or {}
     cr.save()
     cr.translate(x, y)
@@ -462,7 +484,7 @@ def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile"
     hl = parent_arm(cr, -82, sh_y, arm_l, 150, blue, thumb=1)
     eating = eat is not None
     r_behind = abs(arm_r) < 0.6 and not hold
-    if r_behind and not cover and not eating:
+    if r_behind and not cover and not call and not eating:
         hr = parent_arm(cr, 82, sh_y, arm_r, 150, blue, thumb=-1)
     # body polo
     if w.get("top"):
@@ -476,7 +498,7 @@ def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile"
         ell(cr, 70, -190, 16, 14, hexc("#FF9EB5"), 4)
         ell(cr, 70, -187, 7, 5, hexc("#FF7A9C"), 3)
     mitten(cr, hl[0], hl[1], arm_l, thumb=1)
-    if not cover and not eating:
+    if not cover and not call and not eating:
         if not r_behind:
             hr = parent_arm(cr, 82, sh_y, arm_r, 150, blue, thumb=-1)
         if hold:
@@ -527,6 +549,8 @@ def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile"
         shape(cr, (0.6, 0.85, 1.0), 4)
     if cover:
         elbow_cover(cr, 82, sh_y, hy, 112, 55, blue)
+    elif call:
+        phone_ear(cr, 82, sh_y, hy, 112, blue)
     elif eating:
         spoon_eat(cr, 82, sh_y, hy + 55, eat, blue, length=150)
     cr.restore()
@@ -535,7 +559,7 @@ def bo(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="sleepy", mood="smile"
 # ------------------------------------------------------------------ Mẹ Heo
 def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
        arm_l=0.2, arm_r=-0.2, brow=0.0, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0,
-       lie=0.0, cover=False, eat=None, wear=None):
+       lie=0.0, cover=False, call=False, eat=None, wear=None):
     w = wear or {}
     cr.save()
     cr.translate(x, y)
@@ -561,7 +585,7 @@ def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         line(cr, [(-80, sh_y), (-130, sh_y + 80), (-78, sh_y + 140)], 30, green)
     else:
         hl = parent_arm(cr, -80, sh_y, arm_l, 145, green, thumb=1)
-        if r_behind and not cover and not eating:
+        if r_behind and not cover and not call and not eating:
             hr = parent_arm(cr, 80, sh_y, arm_r, 145, green, thumb=-1)
     if w.get("top"):
         O.adult_top(cr, w, -385 + bob, 88, 225, 50, lx)
@@ -574,7 +598,7 @@ def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         line(cr, [(80, sh_y), (130, sh_y + 80), (78, sh_y + 140)], 30, green)
     else:
         mitten(cr, hl[0], hl[1], arm_l, thumb=1)
-        if not cover and not eating:
+        if not cover and not call and not eating:
             if not r_behind:
                 hr = parent_arm(cr, 80, sh_y, arm_r, 145, green, thumb=-1)
             if hold:
@@ -612,6 +636,8 @@ def me(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         shape(cr, (0.6, 0.85, 1.0), 4)
     if cover:
         elbow_cover(cr, 80, sh_y, hy, 108, 55, green)
+    elif call:
+        phone_ear(cr, 80, sh_y, hy, 108, green)
     elif eating:
         spoon_eat(cr, 80, sh_y, hy + 55, eat, green, length=145)
     cr.restore()
@@ -655,7 +681,7 @@ def crows_feet(cr, ex, hy):
 
 
 def _grand(cr, x, y, s, face, lie, step, t, body, head, sx, sh0, length, col, arm_l, arm_r, hips, hold, brush,
-           item_s, bracelet=None, cover=False, mouth_dy=58, eat=None):
+           item_s, bracelet=None, cover=False, call=False, mouth_dy=58, eat=None):
     cr.save()
     cr.translate(x, y)
     cr.rotate(lie * -math.pi / 2)
@@ -676,7 +702,7 @@ def _grand(cr, x, y, s, face, lie, step, t, body, head, sx, sh0, length, col, ar
             line(cr, pts, 30, col)
     else:
         hl = parent_arm(cr, -sx, sh_y, arm_l, length, col, thumb=1)
-        if r_behind and not cover and not eating:
+        if r_behind and not cover and not call and not eating:
             hr = parent_arm(cr, sx, sh_y, arm_r, length, col, thumb=-1)
     body("top", bob, lx)
     if hips:
@@ -689,7 +715,7 @@ def _grand(cr, x, y, s, face, lie, step, t, body, head, sx, sh0, length, col, ar
         if bracelet:
             ell(cr, hl[0], hl[1] - 6, 17, 7, bracelet, 4)
         mitten(cr, hl[0], hl[1], arm_l, thumb=1)
-        if not cover and not eating:
+        if not cover and not call and not eating:
             if not r_behind:
                 hr = parent_arm(cr, sx, sh_y, arm_r, length, col, thumb=-1)
             if hold:
@@ -698,6 +724,8 @@ def _grand(cr, x, y, s, face, lie, step, t, body, head, sx, sh0, length, col, ar
     head(bob)
     if cover:
         elbow_cover(cr, sx, sh_y, sh0 - 116 + bob, 105, mouth_dy, col)
+    elif call:
+        phone_ear(cr, sx, sh_y, sh0 - 116 + bob, 104, col)
     elif eating:
         spoon_eat(cr, sx, sh_y, sh0 - 116 + bob + mouth_dy, eat, col, length=length)
     cr.restore()
@@ -705,7 +733,7 @@ def _grand(cr, x, y, s, face, lie, step, t, body, head, sx, sh0, length, col, ar
 
 def ba(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
        arm_l=0.2, arm_r=-0.2, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0, lie=0.0,
-       cover=False, eat=None, wear=None):
+       cover=False, call=False, eat=None, wear=None):
     """Bà Ngoại: grey bun with a hairpin, plum áo bà ba with little flowers, jade bracelet."""
     w = wear or {}
     top_col = hexc(w["top"]) if w.get("top") else BA_TOP
@@ -790,12 +818,12 @@ def ba(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
             shape(cr, (0.6, 0.85, 1.0), 4)
 
     _grand(cr, x, y, s, face, lie, step, t, body, head, 78, -352, 140, top_col, arm_l, arm_r, hips, hold, brush,
-           item_s, bracelet=JADE, cover=cover, mouth_dy=56, eat=eat)
+           item_s, bracelet=JADE, cover=cover, call=call, mouth_dy=56, eat=eat)
 
 
 def ong(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         arm_l=0.2, arm_r=-0.2, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0, lie=0.0,
-       cover=False, eat=None, wear=None):
+       cover=False, call=False, eat=None, wear=None):
     """Ông Ngoại: bald top, white side hair, bushy white brows + moustache, cream áo bà ba, khăn rằn."""
     w = wear or {}
     top_col = hexc(w["top"]) if w.get("top") else ONG_TOP
@@ -893,7 +921,7 @@ def ong(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
             shape(cr, (0.6, 0.85, 1.0), 4)
 
     _grand(cr, x, y, s, face, lie, step, t, body, head, 84, -345, 145, top_col, arm_l, arm_r, hips, hold, brush,
-           item_s, cover=cover, mouth_dy=60, eat=eat)
+           item_s, cover=cover, call=call, mouth_dy=60, eat=eat)
 
 
 # ------------------------------------------------------------------ Bà Nội / Ông Nội (Bố's parents, they live in the countryside)
@@ -919,7 +947,7 @@ def glasses(cr, ex, y, r, col, square=False):
 
 def ba_noi(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
            arm_l=0.2, arm_r=-0.2, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0, lie=0.0,
-           cover=False, eat=None, wear=None):
+           cover=False, call=False, eat=None, wear=None):
     """Bà Nội: short permed grey curls, round gold glasses, teal áo bà ba with white dots."""
     w = wear or {}
     top_col = hexc(w["top"]) if w.get("top") else BA_NOI_TOP
@@ -986,12 +1014,12 @@ def ba_noi(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smil
             shape(cr, (0.6, 0.85, 1.0), 4)
 
     _grand(cr, x, y, s, face, lie, step, t, body, head, 80, -352, 140, top_col, arm_l, arm_r, hips, hold, brush,
-           item_s, cover=cover, mouth_dy=57, eat=eat)
+           item_s, cover=cover, call=call, mouth_dy=57, eat=eat)
 
 
 def ong_noi(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
             arm_l=0.2, arm_r=-0.2, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0, lie=0.0,
-            cover=False, eat=None, wear=None):
+            cover=False, call=False, eat=None, wear=None):
     """Ông Nội: Bố's spiky hair gone white, square glasses, a little white beard, striped pyjama shirt."""
     w = wear or {}
     top_col = hexc(w["top"]) if w.get("top") else hexc("#C9DCEF")
@@ -1069,7 +1097,7 @@ def ong_noi(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smi
             shape(cr, (0.6, 0.85, 1.0), 4)
 
     _grand(cr, x, y, s, face, lie, step, t, body, head, 84, -345, 145, top_col, arm_l, arm_r, hips, hold, brush,
-           item_s, cover=cover, mouth_dy=56, eat=eat)
+           item_s, cover=cover, call=call, mouth_dy=56, eat=eat)
 
 
 # ------------------------------------------------------------------ Mía (girl) — matches the page profile picture
@@ -1109,7 +1137,7 @@ def mia_bow(cr, x, y, ang, col=None):
 
 def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         arm_l=0.3, arm_r=-0.3, brush=None, head_rot=0.0, step=0.0, teeth=False, point=False, hold=None,
-        lie=0.0, sweat=False, hold_l=None, brushing=False, hips=False, cover=False, eat=None, wear=None):
+        lie=0.0, sweat=False, hold_l=None, brushing=False, hips=False, cover=False, call=False, eat=None, wear=None):
     w = wear or {}
     green = hexc(w["top"]) if w.get("top") else MIA_GREEN      # sleeves and onesie
     dressed = w.get("style") in ("aodai", "dress")
@@ -1172,7 +1200,7 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
             ell(cr, sgn * 70, sh_y + 66, 17, 17, SKIN, 5)
     else:
         arm(cr, -60, sh_y, arm_l, 70, green, lw=28)
-    if not point and not brushing and not hips and not cover and eat is None:
+    if not point and not brushing and not hips and not cover and not call and eat is None:
         hr = arm(cr, 60, sh_y, arm_r, 70, green, lw=28)
         if hold:
             item(cr, hold, hr[0], hr[1] + 8, brush or 0.0, s=0.8)
@@ -1235,6 +1263,8 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
                    length=max(30.0, math.hypot(ddx, ddy) - 17), wet=True)
     if cover:
         elbow_cover(cr, 60, sh_y, hy, 98, my - hy, green, lw=30)
+    elif call:
+        phone_ear(cr, 60, sh_y, hy, 94, green, lw=28, child=True)
     elif eat is not None and not brushing and not point:
         spoon_eat(cr, 60, sh_y, my, eat, green, lw=28, child=True)
     cr.restore()

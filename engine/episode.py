@@ -85,6 +85,7 @@ POSES = {  # (arm_l, arm_r, item angle)
     "hug": (-1.4, 1.4, 0.0),
     "cheek": (0.25, 3.0, 0.0),
     "elbow": (0.25, -0.25, 0.0),   # cough/sneeze into the elbow: right sleeve over nose and mouth
+    "call": (0.25, -0.25, 0.0),    # voice call: the phone (hold "phone") pressed to the ear
 }
 EYES = {"open", "happy", "shock", "sleepy", "smug", "closed"}
 MOODS = {"smile", "grin", "sad", "flat", "cry"}
@@ -312,7 +313,8 @@ class Episode:
                         if dur >= SLEEP_MIN and sc.get("set") not in BEDS:
                             out.append(f"scene {si + 1}: {ev[1]} sleeps {dur:g}s in the {sc.get('set')}, where "
                                        f"there is no bed or sofa (use set bedroom or living)")
-        return out + self.meaning_audit() + self.story_audit() + self.lively_audit() + self.climb_audit() + self.outfit_audit()
+        return out + self.meaning_audit() + self.story_audit() + self.lively_audit() + self.climb_audit() + self.outfit_audit() \
+            + self.phone_audit()
 
     def outfits_used(self):
         """(where, outfit) for every place the script names one: episode, scene, cast and set events."""
@@ -335,6 +337,53 @@ class Episode:
             return []
         return [f"outfit: posts on {self.d['post_on']}, a day the family dresses up, but nobody wears \"{want}\"; add "
                 f"\"outfit\": \"{want}\" to the episode or scene (or say why not in audit_ok \"outfit\")"]
+
+    def phone_audit(self):
+        """A voice call is held to the ear (Liam, 25 Dec 2026: bm28 Bố and Mẹ talked on a phone held out in front).
+        - whoever holds a phone and talks to someone on it needs pose "call" at that line
+        - a line about someone talking on the phone needs somebody in pose "call" in that scene
+        - pose "call" needs the phone in the hand
+        Video calls, games and photos keep the phone in front. Fine on purpose: audit_ok "phone call"."""
+        import re
+        if "phone call" in self.d.get("audit_ok", {}):
+            return []
+        out = []
+        video_rx = r"video|thấy mặt"
+        any_rx = r"\ba ?l[ôo]\b|cúp máy|chào (anh|chị|cô|chú|sếp) (nha|nhé|ạ)|\b(bà|ông) nói"
+        # a grown-up says "Dạ" to a boss, customer, teacher or parent, so with a phone in hand it is a call
+        # (but "Dạ… con." is said to Mía)
+        adult_rx = r"^\W*dạ\b(?!.*\bcon\W*$)"
+        about_rx = r"(nói chuyện|nói|nghe) (qua )?điện thoại|nói chuyện với (bà|ông|cô|chú|sếp|khách)|đang gọi (cho )?(bà|ông|cô|chú|sếp)"
+        for si, sc in enumerate(self.scenes):
+            evs = sorted([e for e in sc.get("events", []) if len(e) > 2], key=lambda e: e[0])
+            says = [e for e in evs if len(e) > 3 and e[2] == "say" and e[1] in ACTORS]
+            if sc.get("call") or any(re.search(video_rx, str(e[3]).lower()) for e in says):
+                continue
+            actors = {}
+            for n, start in sc.get("cast", {}).items():
+                if n in ACTORS and n != "noc":
+                    actors[n] = a = Actor(n, start, sc.get("set"))
+                    a.events = [e for e in evs if e[1] == n]
+            where, told = f"scene {si + 1}", set()
+            for t in sorted({0.0} | {float(e[0]) for e in evs}):
+                for n, a in actors.items():
+                    st = a.state(t)
+                    if st["pose"] == "call" and st["hold"] != "phone" and n not in told:
+                        told.add(n)
+                        out.append(f"{where}: {n} has pose call at {t:g}s but holds no phone (add \"hold\": \"phone\")")
+            for e in says:
+                low = str(e[3]).lower()
+                st = {n: a.state(float(e[0])) for n, a in actors.items()}
+                me = st.get(e[1])
+                if me and me["hold"] == "phone" and me["pose"] != "call" and (
+                        re.search(any_rx, low) or (e[1] in ADULTS and re.search(adult_rx, low))):
+                    out.append(f"{where}: {e[1]} says \"{e[3]}\" on the phone, but the phone is not at the ear "
+                               f"(use pose \"call\" with hold \"phone\")")
+                elif re.search(about_rx, low) and any(o["hold"] == "phone" for o in st.values()) and not any(
+                        o["pose"] == "call" for o in st.values()):
+                    out.append(f"{where}: \"{e[3]}\" is about a phone call, but nobody holds the phone to the ear "
+                               f"(use pose \"call\")")
+        return out
 
     def climb_audit(self):
         """Climbing and looking out must be real (Liam, 21 Dec 2026: hn23 Mía "leo" but floated in mid-air,
@@ -1349,6 +1398,7 @@ class Renderer:
         common["wear"] = O.resolve(s.get("outfit"), a.name, in_bed=s.get("bed", 0) > 0)
         if a.name != "noc":
             common["cover"] = s["pose"] == "elbow" and not s["move"] and not s["brushing"] and not s["eating"]
+            common["call"] = s["pose"] == "call" and hold == "phone" and not s["brushing"] and not s["eating"]
             common["eat"] = eat_k
         if a.name == "bo":
             ey = {"closed": "sleepy", "smug": "happy"}.get(eyes, eyes)
