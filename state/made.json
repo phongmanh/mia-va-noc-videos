@@ -536,16 +536,16 @@
     "cover": true,
     "youtube_id": "oP9lqkrfKoE"
   },
-  "fn32-ngu-ba-dem-ba-toi": {
-    "slot": "2026-12-28T12:00:00+07:00",
-    "video_id": "1217943994241596",
-    "cover": true,
-    "youtube_id": "qB06hAkxkMo"
-  },
   "hn30-rot-dat-thi-bo": {
     "slot": "2026-12-28T18:00:00+07:00",
     "video_id": "1913548753160516",
     "cover": true,
     "youtube_id": "BTX1ImFV_AQ"
+  },
+  "fn32-ngu-ba-dem-ba-toi": {
+    "slot": "2026-12-28T12:00:00+07:00",
+    "video_id": "1481932356849399",
+    "cover": true,
+    "youtube_id": "mtEZXGLvsN8"
   }
 }
