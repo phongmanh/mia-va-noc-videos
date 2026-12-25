@@ -1,0 +1,492 @@
+{
+  "id": "bm35-tai-noc-an",
+  "series": "bo-hay-me",
+  "title": "Tại Nóc ăn!",
+  "tags": [
+    "lying",
+    "blaming-others",
+    "honesty"
+  ],
+  "story": {
+    "topic": "blames-the-dog-first-lies",
+    "shape": "two-ways"
+  },
+  "caption": "Kẹo của Mẹ hết sạch, miệng Mía còn dính kẹo mà nói \"Tại Nóc ăn!\" 🐶 Bố phạt đứng góc vì tội nói dối: hôm sau Mía giấu kẹo kỹ hơn. Mẹ nói \"con nói thật, Mẹ hông la\": Mía khai liền, mà kẹo vẫn bị ăn trước bữa cơm, Bố thấy vậy là dễ quá 😅 Con nói dối lần đầu, bạn làm sao? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #noidoi",
+  "question": "Con nói dối lần đầu, bạn làm sao?",
+  "meaning": {
+    "worry": "Con bắt đầu nói dối, đổ thừa cho người khác",
+    "mia_does": "ăn vụng kẹo rồi đổ cho Nóc vì sợ bị la",
+    "why_line": "Con nói Nóc ăn, là Nóc bị oan. Coi kìa, Nóc buồn hiu.",
+    "pushback_line": "Mà nói thật là bị phạt đứng góc!",
+    "answer_line": "Nói thật thì Mẹ hông phạt. Mình chỉ tính coi sửa sao.",
+    "adult_caused": true,
+    "adult_owns_line": "Hôm qua Bố phạt, nên hôm nay con giấu. Bố hiểu rồi.",
+    "mia_uses_line": "Mía ăn kẹo… hai viên. Mía xin lỗi Nóc.",
+    "parent_takeaway": "Trẻ 3 tuổi nói dối là bình thường; phạt nặng làm con giấu giỏi hơn, khen khi con nói thật và cùng sửa thì con dám nói thật"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 26,
+      "cast": {
+        "mia": {
+          "x": 430,
+          "face": 1,
+          "hold": "candy",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": -200,
+          "face": 1
+        },
+        "noc": {
+          "x": 880,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Kẹo của Mẹ… ngon quá… viên nữa!",
+          "Mommy's candy… so yummy… one more!"
+        ],
+        [
+          2.6,
+          "bo",
+          "walk",
+          200,
+          0.9
+        ],
+        [
+          3.0,
+          "mia",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand",
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          3.0,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          3.6,
+          "bo",
+          "set",
+          {
+            "brow": 0.6
+          }
+        ],
+        [
+          3.8,
+          "bo",
+          "say",
+          "Ai ăn hết kẹo của Mẹ? Miệng con dính kẹo kìa!",
+          "Who ate Mommy's candy? There's candy on your mouth!"
+        ],
+        [
+          7.4,
+          "mia",
+          "point",
+          1.2
+        ],
+        [
+          7.6,
+          "mia",
+          "say",
+          "Tại Nóc ăn! Hông phải Mía!",
+          "Nóc ate it! Not me!"
+        ],
+        [
+          9.8,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          9.8,
+          "fx",
+          "mark",
+          "noc",
+          "?",
+          1.0
+        ],
+        [
+          10.6,
+          "bo",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          10.8,
+          "bo",
+          "say",
+          "Nói dối hả? Đứng vô góc, năm phút!",
+          "Lying? Go stand in the corner, five minutes!"
+        ],
+        [
+          14.0,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          14.0,
+          "sfx",
+          "sad"
+        ],
+        [
+          14.2,
+          "mia",
+          "say",
+          "Huhu! Mía hông chơi với Bố!",
+          "Waah! I'm not playing with you!"
+        ],
+        [
+          16.8,
+          "mia",
+          "walk",
+          650,
+          0.8
+        ],
+        [
+          17.8,
+          "mia",
+          "face",
+          1
+        ]
+      ]
+    },
+    {
+      "set": "living_door",
+      "night": false,
+      "length": 20,
+      "cast": {
+        "mia": {
+          "x": 400,
+          "face": 1,
+          "hold": "candy",
+          "pose": "hold",
+          "mood": "smile"
+        },
+        "noc": {
+          "x": 170,
+          "face": 1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Hôm sau",
+          1.2
+        ],
+        [
+          1.4,
+          "mia",
+          "set",
+          {
+            "eyes": "smug"
+          }
+        ],
+        [
+          1.6,
+          "mia",
+          "say",
+          "Suỵt… lần này ăn chỗ kín, hông ai thấy.",
+          "Shh… this time I'll eat it where nobody sees."
+        ],
+        [
+          4.8,
+          "mia",
+          "tiptoe",
+          890,
+          1.6
+        ],
+        [
+          6.6,
+          "mia",
+          "hide",
+          1.0
+        ],
+        [
+          8.0,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          8.0,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          8.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          8.6,
+          "noc",
+          "say",
+          "Gâu?",
+          "Woof?"
+        ]
+      ]
+    },
+    {
+      "set": "kitchen",
+      "night": false,
+      "length": 40,
+      "cast": {
+        "me": {
+          "x": 220,
+          "face": 1
+        },
+        "mia": {
+          "x": 470,
+          "face": -1,
+          "mood": "flat"
+        },
+        "bo": {
+          "x": 720,
+          "face": -1,
+          "hold": "candy",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 930,
+          "face": -1,
+          "sit": true,
+          "mood": "sad"
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          0.2,
+          "bo",
+          "say",
+          "Kẹo của Mẹ còn đúng một viên! Mà hông thấy dấu gì hết!",
+          "Only one of Mommy's candies left! And no clues this time!"
+        ],
+        [
+          3.8,
+          "bo",
+          "say",
+          "Hôm qua Bố phạt, nên hôm nay con giấu. Bố hiểu rồi.",
+          "I punished her yesterday, so today she hides it. I get it now."
+        ],
+        [
+          7.4,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "smile"
+          }
+        ],
+        [
+          7.6,
+          "me",
+          "say",
+          "Mía ơi, con nói thật, Mẹ hông la đâu.",
+          "Mía, tell me the truth, I won't get mad."
+        ],
+        [
+          10.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          10.6,
+          "mia",
+          "say",
+          "Mà nói thật là bị phạt đứng góc!",
+          "But telling the truth means the corner!"
+        ],
+        [
+          13.2,
+          "me",
+          "say",
+          "Nói thật thì Mẹ hông phạt. Mình chỉ tính coi sửa sao.",
+          "If you tell the truth, no punishment. We just work out how to fix it."
+        ],
+        [
+          17.2,
+          "me",
+          "point",
+          1.0
+        ],
+        [
+          17.4,
+          "me",
+          "say",
+          "Con nói Nóc ăn, là Nóc bị oan. Coi kìa, Nóc buồn hiu.",
+          "When you say Nóc ate it, Nóc gets blamed for nothing. Look how sad he is."
+        ],
+        [
+          21.4,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          21.4,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "sad"
+          }
+        ],
+        [
+          22.0,
+          "mia",
+          "say",
+          "Mía ăn kẹo… hai viên. Mía xin lỗi Nóc.",
+          "I ate the candy… two pieces. Sorry, Nóc."
+        ],
+        [
+          25.2,
+          "noc",
+          "set",
+          {
+            "sit": false,
+            "mood": "smile"
+          }
+        ],
+        [
+          25.2,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          25.3,
+          "fx",
+          "hearts",
+          "noc",
+          1.2
+        ],
+        [
+          26.4,
+          "me",
+          "say",
+          "Cảm ơn con nói thật. Viên này cất lên cao, tối nay hết kẹo nha.",
+          "Thank you for telling the truth. This one goes up high, no more tonight."
+        ],
+        [
+          29.6,
+          "bo",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          29.6,
+          "me",
+          "set",
+          {
+            "hold": "candy",
+            "pose": "hold"
+          }
+        ],
+        [
+          29.7,
+          "sfx",
+          "pop"
+        ],
+        [
+          30.6,
+          "bo",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          30.8,
+          "bo",
+          "say",
+          "Ăn hai viên trước bữa cơm, vậy là xong hả em?",
+          "Two candies before dinner, and that's it?"
+        ],
+        [
+          34.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          34.0,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          34.2,
+          "mia",
+          "say",
+          "Mai Mía nói thật nữa, Mẹ cho kẹo hông?",
+          "If I tell the truth again tomorrow, do I get candy?"
+        ],
+        [
+          37.4,
+          "me",
+          "set",
+          {
+            "sweat": true
+          }
+        ]
+      ]
+    }
+  ]
+}

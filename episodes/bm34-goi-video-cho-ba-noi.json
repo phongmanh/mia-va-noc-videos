@@ -1,0 +1,502 @@
+{
+  "id": "bm34-goi-video-cho-ba-noi",
+  "series": "bo-hay-me",
+  "title": "Gọi video cho Bà Nội",
+  "tags": [
+    "video-call",
+    "grandparents",
+    "attention-span"
+  ],
+  "story": {
+    "topic": "toddler-wont-stay-on-video-call",
+    "shape": "two-ways"
+  },
+  "caption": "Bà Nội dưới quê gọi video, Mía chào một tiếng rồi chạy đi chơi xe 🚗 Bố bắt ngồi yên nói chuyện: Bà thấy mặt cháu, mà cháu khóc. Mẹ cho Mía cầm điện thoại khoe xe: Mía nói quá trời, mà Bà chóng mặt vì toàn thấy trần nhà 😂 Bé nhà bạn gọi video với ông bà ra sao? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #ongba",
+  "question": "Bé nhà bạn gọi video với ông bà ra sao?",
+  "meaning": {
+    "worry": "Con hông chịu ngồi gọi video với ông bà ở xa",
+    "mia_does": "chào Bà một tiếng rồi bỏ đi chơi xe vì ngồi nhìn điện thoại thấy chán",
+    "why_line": "Bà ở xa, nhớ Mía lắm. Bà muốn coi Mía làm gì đó con.",
+    "pushback_line": "Mà Mía đang chơi xe! Hông muốn ngồi!",
+    "answer_line": "Vậy con khỏi ngồi. Cầm điện thoại cho Bà coi xe con chạy.",
+    "adult_caused": false,
+    "mia_uses_line": "Bà ơi, coi xe Mía chạy nè! Vù vù!",
+    "parent_takeaway": "Trẻ 3 tuổi khó ngồi yên trước màn hình; cho con khoe đồ, làm cùng ông bà thì con nói nhiều hơn, chỉ cần người lớn giữ máy giùm"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 12,
+      "cast": {
+        "bo": {
+          "x": 640,
+          "face": -1,
+          "hold": "phone",
+          "pose": "hold"
+        },
+        "mia": {
+          "x": 360,
+          "face": 1,
+          "hold": "car",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 880,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Xe Mía chạy nè! Vù vù!",
+          "My car goes! Vroom vroom!"
+        ],
+        [
+          2.4,
+          "sfx",
+          "jingle"
+        ],
+        [
+          2.4,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.8
+        ],
+        [
+          2.8,
+          "bo",
+          "say",
+          "Mía ơi, Bà Nội gọi nè! Chào Bà đi con!",
+          "Mía, Grandma's calling! Say hi!"
+        ],
+        [
+          5.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          5.8,
+          "mia",
+          "say",
+          "Chào Bà!",
+          "Hi Grandma!"
+        ],
+        [
+          7.0,
+          "mia",
+          "run",
+          170,
+          0.6
+        ],
+        [
+          7.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          7.8,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          7.8,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          8.4,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          8.5,
+          "bo",
+          "say",
+          "Ủa, đi đâu vậy con?",
+          "Hey, where are you going?"
+        ]
+      ]
+    },
+    {
+      "set": "que",
+      "night": false,
+      "length": 20,
+      "call": [
+        "bo",
+        "mia"
+      ],
+      "cast": {
+        "ba_noi": {
+          "x": 430,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "ong_noi": {
+          "x": 720,
+          "face": -1
+        },
+        "bo": {
+          "visible": false
+        },
+        "mia": {
+          "visible": false,
+          "mood": "flat"
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "ba_noi",
+          "say",
+          "Cháu Bà đâu rồi? Bà nhớ quá!",
+          "Where's my grandbaby? I miss her so!"
+        ],
+        [
+          2.8,
+          "bo",
+          "say",
+          "Mía! Ngồi đây nói chuyện với Bà!",
+          "Mía! Sit here and talk to Grandma!"
+        ],
+        [
+          5.4,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          5.4,
+          "sfx",
+          "sad"
+        ],
+        [
+          5.6,
+          "mia",
+          "say",
+          "Hông chịu! Mía muốn chơi xe! Huhu!",
+          "No! I want to play with my car! Waah!"
+        ],
+        [
+          8.6,
+          "ba_noi",
+          "set",
+          {
+            "mood": "sad",
+            "eyes": "open"
+          }
+        ],
+        [
+          8.8,
+          "ba_noi",
+          "say",
+          "Thôi thôi, cháu khóc là Bà buồn lắm.",
+          "Oh no, it makes me sad when she cries."
+        ],
+        [
+          11.8,
+          "ong_noi",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          12.0,
+          "ong_noi",
+          "say",
+          "Mai gọi lại nha con.",
+          "Call again tomorrow."
+        ],
+        [
+          14.2,
+          "sfx",
+          "pop"
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 26,
+      "cast": {
+        "me": {
+          "x": 200,
+          "face": 1
+        },
+        "mia": {
+          "x": 440,
+          "face": -1,
+          "hold": "car",
+          "pose": "hold",
+          "mood": "sad"
+        },
+        "bo": {
+          "x": 690,
+          "face": -1,
+          "hold": "phone",
+          "pose": "hold",
+          "sweat": true
+        },
+        "noc": {
+          "x": 910,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Hôm sau",
+          1.2
+        ],
+        [
+          1.4,
+          "me",
+          "say",
+          "Bà ở xa, nhớ Mía lắm. Bà muốn coi Mía làm gì đó con.",
+          "Grandma lives far away and misses you. She wants to see what you do."
+        ],
+        [
+          5.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          5.6,
+          "mia",
+          "say",
+          "Mà Mía đang chơi xe! Hông muốn ngồi!",
+          "But I'm playing with my car! I don't want to sit!"
+        ],
+        [
+          8.4,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "smile"
+          }
+        ],
+        [
+          8.5,
+          "me",
+          "say",
+          "Vậy con khỏi ngồi. Cầm điện thoại cho Bà coi xe con chạy.",
+          "Then don't sit. Hold the phone and show Grandma your car."
+        ],
+        [
+          12.2,
+          "bo",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          12.3,
+          "bo",
+          "say",
+          "Đưa con cầm luôn hả em?",
+          "Let her hold it herself?"
+        ],
+        [
+          14.4,
+          "bo",
+          "walk",
+          620,
+          0.4
+        ],
+        [
+          15.0,
+          "mia",
+          "set",
+          {
+            "hold": "phone",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          15.0,
+          "bo",
+          "set",
+          {
+            "hold": "car"
+          }
+        ],
+        [
+          15.1,
+          "sfx",
+          "ting"
+        ],
+        [
+          15.6,
+          "mia",
+          "jump",
+          0.3
+        ]
+      ]
+    },
+    {
+      "set": "que",
+      "night": false,
+      "length": 24,
+      "call": [
+        "mia",
+        "noc"
+      ],
+      "cast": {
+        "ba_noi": {
+          "x": 430,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "ong_noi": {
+          "x": 720,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "mia": {
+          "visible": false,
+          "eyes": "happy",
+          "mood": "grin",
+          "hold": "car",
+          "pose": "hold"
+        },
+        "noc": {
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "say",
+          "Bà ơi, coi xe Mía chạy nè! Vù vù!",
+          "Grandma, watch my car go! Vroom vroom!"
+        ],
+        [
+          2.8,
+          "ba_noi",
+          "laugh",
+          1.0
+        ],
+        [
+          3.4,
+          "mia",
+          "say",
+          "Còn đây là Nóc! Nóc ơi, chào Bà!",
+          "And this is Nóc! Nóc, say hi to Grandma!"
+        ],
+        [
+          5.8,
+          "noc",
+          "say",
+          "Gâu!",
+          "Woof!"
+        ],
+        [
+          6.8,
+          "ong_noi",
+          "say",
+          "Ha ha! Mía nói nhiều quá trời!",
+          "Ha ha! Mía's chatting so much!"
+        ],
+        [
+          8.8,
+          "camera",
+          "zoom",
+          "ba_noi",
+          1.4,
+          1.4
+        ],
+        [
+          9.0,
+          "ba_noi",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          9.2,
+          "ba_noi",
+          "say",
+          "Ơ… mà Bà thấy toàn trần nhà… chóng mặt quá!",
+          "Oh… but all I see is the ceiling… I'm so dizzy!"
+        ],
+        [
+          12.6,
+          "ba_noi",
+          "shake",
+          0.8
+        ],
+        [
+          13.6,
+          "ong_noi",
+          "laugh",
+          1.0
+        ],
+        [
+          14.4,
+          "ong_noi",
+          "say",
+          "Mười phút rồi đó bà! Cháu nói chưa có dừng!",
+          "It's been ten minutes! She hasn't stopped talking!"
+        ],
+        [
+          17.6,
+          "ba_noi",
+          "set",
+          {
+            "eyes": "happy",
+            "sweat": false
+          }
+        ],
+        [
+          17.8,
+          "ba_noi",
+          "say",
+          "Mai gọi nữa nha… mà cầm chậm chậm cho Bà!",
+          "Call again tomorrow… but hold it slowly for me!"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,605 @@
+{
+  "id": "fn35-bo-tap-the-duc",
+  "series": "funny",
+  "title": "Bố tập thể dục",
+  "audit_ok": {
+    "garden": "Mía is calling Bố out to the garden from the living room; the garden scene follows / Bố is still on the sofa"
+  },
+  "tags": [
+    "exercise",
+    "role-model",
+    "active-play"
+  ],
+  "story": {
+    "topic": "dad-preaches-exercise-from-sofa",
+    "shape": "mia-holds-adult-to-word"
+  },
+  "caption": "Bố đứng bấm điện thoại mà dặn Mía \"phải vận động mới khỏe\" 📱 Mía kéo Bố ra vườn tập liền: Mía với Nóc nhảy hai chục cái, Bố nhảy ba cái là thở hổng ra hơi 😂 Con nít học cái mình làm, hông phải cái mình nói. Nhà bạn ai chịu vận động nhất? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #funny",
+  "question": "Nhà bạn ai chịu vận động nhất?",
+  "meaning": {
+    "worry": "Bố mẹ dặn con vận động mà mình thì nằm bấm điện thoại",
+    "mia_does": "bắt Bố tập thể dục y như lời Bố dặn",
+    "why_line": "Phải chạy nhảy mỗi ngày mới khỏe, mới cao đó con.",
+    "pushback_line": "Vậy sao Bố bấm điện thoại hoài? Bố hông muốn khỏe hả?",
+    "answer_line": "Bố cũng phải tập. Từ nay chiều nào Bố cũng ra vườn chơi với con.",
+    "adult_caused": true,
+    "adult_owns_line": "Bố nói mà Bố hông làm. Mía nói đúng.",
+    "mia_uses_line": "Bố ơi, năm giờ rồi! Ra vườn nhảy với Mía!",
+    "parent_takeaway": "Trẻ mẫu giáo cần chạy nhảy nhiều mỗi ngày, và con bắt chước cái bố mẹ làm; cách dạy dễ nhất là vận động cùng con"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 20,
+      "cast": {
+        "bo": {
+          "x": 250,
+          "face": 1,
+          "hold": "phone",
+          "pose": "hold"
+        },
+        "mia": {
+          "x": 560,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 860,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.5,
+          1.4
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bố ơi! Chơi với Mía!",
+          "Daddy! Play with me!"
+        ],
+        [
+          1.8,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          2.4,
+          "bo",
+          "say",
+          "Mía, phải chạy nhảy mỗi ngày mới khỏe, mới cao đó con.",
+          "Mía, you have to run and jump every day to be strong and tall."
+        ],
+        [
+          7.0,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "smug"
+          }
+        ],
+        [
+          7.2,
+          "mia",
+          "say",
+          "Vậy sao Bố bấm điện thoại hoài? Bố hông muốn khỏe hả?",
+          "Then why are you always on your phone? Don't you want to be strong?"
+        ],
+        [
+          10.2,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          10.2,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          10.3,
+          "sfx",
+          "boing"
+        ],
+        [
+          10.8,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          10.8,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.8
+        ],
+        [
+          11.2,
+          "bo",
+          "say",
+          "Ờ… Bố… đang nghỉ giữa hiệp.",
+          "Uh… I'm… on a break."
+        ],
+        [
+          13.6,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          13.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          14.0,
+          "mia",
+          "say",
+          "Ra vườn! Bố tập với Mía!",
+          "To the garden! Exercise with me!"
+        ],
+        [
+          16.2,
+          "mia",
+          "run",
+          1300,
+          0.8
+        ],
+        [
+          16.2,
+          "noc",
+          "run",
+          1300,
+          0.8
+        ],
+        [
+          16.3,
+          "sfx",
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 36,
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 180,
+          "face": 1
+        },
+        "noc": {
+          "x": 680,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "say",
+          "Nhảy nè! Một, hai, ba!",
+          "Jump! One, two, three!"
+        ],
+        [
+          0.6,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          1.2,
+          "bo",
+          "jump",
+          0.4
+        ],
+        [
+          1.4,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          1.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          2.0,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          2.6,
+          "bo",
+          "jump",
+          0.4
+        ],
+        [
+          2.8,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          2.9,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.4,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          3.6,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          4.2,
+          "bo",
+          "set",
+          {
+            "sweat": true,
+            "mood": "flat",
+            "eyes": "sleepy"
+          }
+        ],
+        [
+          4.4,
+          "bo",
+          "say",
+          "Hộc… hộc… ba cái rồi… nghỉ!",
+          "Huff… huff… that's three… break!"
+        ],
+        [
+          6.8,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          7.0,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          7.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          7.6,
+          "mia",
+          "say",
+          "Mía với Nóc nhảy hai chục cái rồi nè!",
+          "Nóc and I did twenty already!"
+        ],
+        [
+          10.2,
+          "mia",
+          "run",
+          900,
+          0.8
+        ],
+        [
+          10.2,
+          "noc",
+          "run",
+          680,
+          0.6
+        ],
+        [
+          10.3,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          11.4,
+          "mia",
+          "run",
+          790,
+          0.6
+        ],
+        [
+          11.4,
+          "noc",
+          "run",
+          1300,
+          0.6
+        ],
+        [
+          12.6,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          12.7,
+          "sfx",
+          "ting"
+        ],
+        [
+          13.8,
+          "bo",
+          "fall",
+          0.6
+        ],
+        [
+          13.9,
+          "sfx",
+          "thud"
+        ],
+        [
+          14.6,
+          "bo",
+          "say",
+          "Bố… nằm đây… ngắm mây chút…",
+          "I'll… just lie here… watch the clouds…"
+        ],
+        [
+          17.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          17.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          17.6,
+          "mia",
+          "say",
+          "Bố lại nằm nữa rồi!",
+          "You're lying down again!"
+        ],
+        [
+          20.2,
+          "noc",
+          "say",
+          "Gâu gâu!",
+          "Woof woof!"
+        ],
+        [
+          21.6,
+          "bo",
+          "getup",
+          0.6
+        ],
+        [
+          22.6,
+          "mia",
+          "walk",
+          560,
+          0.6
+        ],
+        [
+          23.0,
+          "noc",
+          "run",
+          860,
+          0.6
+        ],
+        [
+          22.4,
+          "bo",
+          "set",
+          {
+            "sweat": false,
+            "eyes": "open",
+            "mood": "smile"
+          }
+        ],
+        [
+          22.6,
+          "bo",
+          "say",
+          "Bố nói mà Bố hông làm. Mía nói đúng.",
+          "I said it but didn't do it. You're right."
+        ],
+        [
+          25.8,
+          "bo",
+          "say",
+          "Bố cũng phải tập. Từ nay chiều nào Bố cũng ra vườn chơi với con.",
+          "I have to exercise too. From now on, every afternoon I'll play in the garden with you."
+        ],
+        [
+          30.6,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin",
+            "pose": "armsup"
+          }
+        ],
+        [
+          30.6,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          30.7,
+          "sfx",
+          "tada"
+        ],
+        [
+          31.2,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          31.4,
+          "noc",
+          "jump",
+          0.4
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 16,
+      "cast": {
+        "bo": {
+          "x": 250,
+          "face": 1,
+          "hold": "phone",
+          "pose": "hold"
+        },
+        "mia": {
+          "x": -200,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": -200,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Chiều hôm sau",
+          1.4
+        ],
+        [
+          1.6,
+          "mia",
+          "run",
+          560,
+          0.6
+        ],
+        [
+          1.7,
+          "noc",
+          "run",
+          820,
+          0.7
+        ],
+        [
+          1.8,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          2.6,
+          "mia",
+          "say",
+          "Bố ơi, năm giờ rồi! Ra vườn nhảy với Mía!",
+          "Daddy, it's five o'clock! Come jump with me in the garden!"
+        ],
+        [
+          5.4,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          5.5,
+          "noc",
+          "say",
+          "Gâu!",
+          "Woof!"
+        ],
+        [
+          6.8,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          7.0,
+          "bo",
+          "say",
+          "Chân Bố… còn đau từ hôm qua…",
+          "My legs… still hurt from yesterday…"
+        ],
+        [
+          9.8,
+          "mia",
+          "set",
+          {
+            "eyes": "smug"
+          }
+        ],
+        [
+          10.0,
+          "mia",
+          "say",
+          "Ba cái mà đau? Đi Bố!",
+          "Three jumps and you're sore? Let's go!"
+        ],
+        [
+          12.4,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          12.4,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          12.6,
+          "sfx",
+          "ting"
+        ],
+        [
+          13.2,
+          "bo",
+          "laugh",
+          1.0
+        ]
+      ]
+    }
+  ]
+}
