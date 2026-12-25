@@ -449,6 +449,16 @@
       "slot": "2026-12-28T07:00:00+07:00",
       "file": "bm30-len-di-hay-noi-bai.json",
       "video_id": "1924814022027993"
+    },
+    {
+      "slot": "2026-12-28T12:00:00+07:00",
+      "file": "fn32-ngu-ba-dem-ba-toi.json",
+      "video_id": "1217943994241596"
+    },
+    {
+      "slot": "2026-12-28T18:00:00+07:00",
+      "file": "hn30-rot-dat-thi-bo.json",
+      "video_id": "1913548753160516"
     }
   ]
 }
