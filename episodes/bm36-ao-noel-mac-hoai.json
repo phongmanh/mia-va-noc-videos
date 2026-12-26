@@ -1,0 +1,513 @@
+{
+  "id": "bm36-ao-noel-mac-hoai",
+  "series": "bo-hay-me",
+  "title": "Áo Noel mặc hoài",
+  "tags": [
+    "choosing-clothes",
+    "autonomy",
+    "morning-routine"
+  ],
+  "story": {
+    "topic": "child-picks-own-clothes-same-outfit",
+    "shape": "two-ways"
+  },
+  "caption": "Noel qua rồi mà Mía nhất định mặc áo Noel đi học 🎅 Bố: \"con thích thì mặc\": ba ngày liền, áo hôi, Mẹ giặt khuya mà sáng ra áo chưa khô, Mía khóc. Mẹ cho chọn: một bữa áo Noel, một bữa áo khác: Mía chịu, mà đứng chọn tới trễ giờ học 😅 Bé nhà bạn có đòi tự chọn đồ hông? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #daycon",
+  "question": "Bé nhà bạn có đòi tự chọn đồ hông?",
+  "meaning": {
+    "worry": "Con đòi mặc một bộ đồ hoài, hông chịu thay",
+    "mia_does": "đòi mặc áo Noel đi học mỗi ngày vì thích nó nhất",
+    "why_line": "Áo mặc ba ngày là hôi, phải giặt. Giặt rồi thì chưa khô kịp.",
+    "pushback_line": "Mà Mía thích áo Noel nhất!",
+    "answer_line": "Thích thì vẫn mặc, mà xen kẽ: một bữa áo Noel, một bữa áo khác.",
+    "adult_caused": false,
+    "mia_uses_line": "Hôm nay áo xanh, mai áo Noel!",
+    "parent_takeaway": "Cho con tự chọn đồ giúp con tự lập, nhưng cần luật nhỏ (giặt, thời tiết); cho chọn trong hai món thì nhanh hơn, mà con vẫn cần thời gian"
+  },
+  "scenes": [
+    {
+      "set": "bedroom",
+      "night": false,
+      "length": 22,
+      "cast": {
+        "mia": {
+          "x": 320,
+          "face": 1,
+          "outfit": "noel",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "me": {
+          "x": 580,
+          "face": -1
+        },
+        "bo": {
+          "x": 840,
+          "face": -1
+        },
+        "noc": {
+          "x": 120,
+          "face": 1,
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Mía mặc áo Noel đi học!",
+          "I'm wearing my Christmas outfit to school!"
+        ],
+        [
+          2.4,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          2.5,
+          "sfx",
+          "jingle"
+        ],
+        [
+          3.2,
+          "me",
+          "set",
+          {
+            "brow": 0.6
+          }
+        ],
+        [
+          3.4,
+          "me",
+          "say",
+          "Noel qua rồi mà con.",
+          "Christmas is over, sweetie."
+        ],
+        [
+          5.6,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          5.8,
+          "mia",
+          "say",
+          "Mà Mía thích áo Noel nhất!",
+          "But the Christmas one is my favourite!"
+        ],
+        [
+          8.2,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          8.4,
+          "bo",
+          "say",
+          "Con thích thì cho con mặc. Đẹp mà!",
+          "If she likes it, let her wear it. It's cute!"
+        ],
+        [
+          11.4,
+          "mia",
+          "set",
+          {
+            "pose": "armsup",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          11.4,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          11.5,
+          "sfx",
+          "tada"
+        ],
+        [
+          12.0,
+          "fx",
+          "hearts",
+          "mia",
+          1.2
+        ],
+        [
+          13.0,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "sweat": true
+          }
+        ],
+        [
+          13.2,
+          "me",
+          "say",
+          "Ờ… mặc một bữa thôi nha.",
+          "Um… just for one day."
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": true,
+      "length": 26,
+      "cast": {
+        "mia": {
+          "x": 400,
+          "face": -1,
+          "outfit": "noel",
+          "eyes": "sleepy"
+        },
+        "me": {
+          "x": 180,
+          "face": 1
+        },
+        "bo": {
+          "x": 860,
+          "face": -1
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Ba ngày sau",
+          1.4
+        ],
+        [
+          1.4,
+          "noc",
+          "walk",
+          620,
+          1.0
+        ],
+        [
+          2.6,
+          "noc",
+          "say",
+          "Gâu… khịt khịt…",
+          "Woof… sniff sniff…"
+        ],
+        [
+          4.4,
+          "me",
+          "set",
+          {
+            "brow": 0.6
+          }
+        ],
+        [
+          4.6,
+          "me",
+          "say",
+          "Áo mặc ba ngày là hôi, phải giặt. Giặt rồi thì chưa khô kịp.",
+          "Three days in one top, it smells, it needs washing. And it won't dry in time."
+        ],
+        [
+          9.0,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          9.0,
+          "sfx",
+          "sad"
+        ],
+        [
+          9.2,
+          "mia",
+          "say",
+          "Hông chịu! Mai Mía mặc nữa!",
+          "No! I'm wearing it tomorrow too!"
+        ],
+        [
+          11.6,
+          "mia",
+          "shake",
+          0.8
+        ],
+        [
+          12.6,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          12.8,
+          "bo",
+          "say",
+          "Vậy em giặt ngay tối nay đi…",
+          "Then wash it tonight…"
+        ],
+        [
+          15.2,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "eyes": "sleepy",
+            "mood": "flat"
+          }
+        ],
+        [
+          15.4,
+          "me",
+          "say",
+          "Mười giờ đêm rồi đó anh.",
+          "It's ten at night, honey."
+        ],
+        [
+          17.8,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          17.9,
+          "sfx",
+          "boing"
+        ]
+      ]
+    },
+    {
+      "set": "bedroom",
+      "night": false,
+      "length": 40,
+      "cast": {
+        "mia": {
+          "x": 320,
+          "face": 1,
+          "mood": "cry"
+        },
+        "me": {
+          "x": 580,
+          "face": -1
+        },
+        "bo": {
+          "x": 840,
+          "face": -1,
+          "sweat": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Sáng hôm sau",
+          1.4
+        ],
+        [
+          1.6,
+          "sfx",
+          "sad"
+        ],
+        [
+          1.8,
+          "mia",
+          "say",
+          "Áo Noel còn ướt! Huhu!",
+          "My Christmas top is still wet! Waah!"
+        ],
+        [
+          4.2,
+          "bo",
+          "say",
+          "Bữa nay mặc áo xanh đi con, áo Noel chưa khô.",
+          "Wear the green one today, the Christmas one isn't dry."
+        ],
+        [
+          7.4,
+          "me",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          7.6,
+          "me",
+          "say",
+          "Thích thì vẫn mặc, mà xen kẽ: một bữa áo Noel, một bữa áo khác.",
+          "You can still wear it, but take turns: one day Christmas, one day another."
+        ],
+        [
+          12.4,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          12.4,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          1.0
+        ],
+        [
+          13.0,
+          "mia",
+          "say",
+          "Vậy… Mía chọn hả?",
+          "So… I get to choose?"
+        ],
+        [
+          15.0,
+          "me",
+          "say",
+          "Con chọn. Mà chỉ hai cái đó thôi.",
+          "You choose. Just those two."
+        ],
+        [
+          17.4,
+          "mia",
+          "set",
+          {
+            "outfit": "noel"
+          }
+        ],
+        [
+          17.4,
+          "sfx",
+          "pop"
+        ],
+        [
+          17.6,
+          "mia",
+          "say",
+          "Cái này… hông, ướt.",
+          "This one… no, wet."
+        ],
+        [
+          19.6,
+          "mia",
+          "set",
+          {
+            "outfit": null
+          }
+        ],
+        [
+          19.6,
+          "sfx",
+          "pop"
+        ],
+        [
+          19.8,
+          "mia",
+          "say",
+          "Cái này… để Mía nghĩ…",
+          "This one… let me think…"
+        ],
+        [
+          22.4,
+          "mia",
+          "set",
+          {
+            "eyes": "closed"
+          }
+        ],
+        [
+          22.6,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          1.2
+        ],
+        [
+          24.2,
+          "bo",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          24.4,
+          "bo",
+          "say",
+          "Mười lăm phút rồi! Trễ giờ học rồi con ơi!",
+          "It's been fifteen minutes! You're late for school!"
+        ],
+        [
+          27.6,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          27.6,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          27.7,
+          "sfx",
+          "ting"
+        ],
+        [
+          28.0,
+          "mia",
+          "say",
+          "Hôm nay áo xanh, mai áo Noel!",
+          "Today the green one, tomorrow Christmas!"
+        ],
+        [
+          30.6,
+          "me",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          30.8,
+          "me",
+          "say",
+          "Chọn được rồi… mà mai lại chọn nữa hả trời…",
+          "She chose… and tomorrow we choose again…"
+        ]
+      ]
+    }
+  ]
+}

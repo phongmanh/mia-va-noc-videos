@@ -1,0 +1,536 @@
+{
+  "id": "fn36-mia-chup-hinh",
+  "series": "funny",
+  "title": "Mía chụp hình",
+  "tags": [
+    "photos",
+    "asking-permission",
+    "social-media"
+  ],
+  "story": {
+    "topic": "photos-ask-before-taking-and-posting",
+    "shape": "mia-photographer"
+  },
+  "caption": "Mía mượn điện thoại làm \"thợ chụp hình\": chụp Nóc, chụp Mẹ đang ngáp 📸 Bố đòi đăng Facebook cho cả xóm cười… Mẹ dạy: chụp ai phải hỏi người đó trước. Tới lượt Bố tạo dáng đẹp trai, Mía chụp trúng… lỗ mũi 😂 Nhà bạn có hỏi con trước khi đăng hình con hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #funny",
+  "question": "Nhà bạn có hỏi con trước khi đăng hình con hông?",
+  "meaning": {
+    "worry": "Con chụp hình người khác, người lớn đăng hình lên mạng mà hông hỏi",
+    "mia_does": "chụp hình Mẹ đang ngáp, Bố đòi đăng lên Facebook",
+    "why_line": "Hình xấu mà đăng lên, ai cũng thấy, Mẹ mắc cỡ lắm.",
+    "pushback_line": "Mà hình Mẹ ngáp mắc cười mà!",
+    "answer_line": "Chụp ai thì hỏi người đó trước. Người ta chịu mới chụp, mới đăng.",
+    "adult_caused": true,
+    "adult_owns_line": "Ờ… Bố đòi đăng mà hông hỏi Mẹ. Bố sai.",
+    "mia_uses_line": "Nóc ơi, cho Mía chụp hình hông?",
+    "parent_takeaway": "Hỏi trước khi chụp và đăng hình là cách dạy con tôn trọng người khác và chính mình; bố mẹ làm gương bằng cách hỏi con trước khi đăng hình con"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 36,
+      "cast": {
+        "mia": {
+          "x": 430,
+          "face": 1,
+          "hold": "phone",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "me": {
+          "x": 180,
+          "face": 1
+        },
+        "bo": {
+          "x": -200,
+          "face": 1
+        },
+        "noc": {
+          "x": 700,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Mía là thợ chụp hình! Nóc cười lên! Tách!",
+          "I'm a photographer! Smile, Nóc! Click!"
+        ],
+        [
+          2.8,
+          "sfx",
+          "pop"
+        ],
+        [
+          2.8,
+          "fx",
+          "sparkle",
+          "noc",
+          0.6
+        ],
+        [
+          3.2,
+          "noc",
+          "set",
+          {
+            "sit": false,
+            "eyes": "shock"
+          }
+        ],
+        [
+          3.2,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          3.4,
+          "noc",
+          "run",
+          900,
+          0.5
+        ],
+        [
+          3.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          4.4,
+          "me",
+          "set",
+          {
+            "eyes": "closed"
+          }
+        ],
+        [
+          4.4,
+          "me",
+          "say",
+          "Oáp… oáp…",
+          "Yaaawn… yawn…"
+        ],
+        [
+          5.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          5.4,
+          "sfx",
+          "pop"
+        ],
+        [
+          5.4,
+          "fx",
+          "sparkle",
+          "me",
+          0.6
+        ],
+        [
+          6.0,
+          "me",
+          "set",
+          {
+            "eyes": "open"
+          }
+        ],
+        [
+          6.2,
+          "mia",
+          "say",
+          "Mẹ ngáp to quá! Tách!",
+          "Mommy yawned so big! Click!"
+        ],
+        [
+          7.2,
+          "bo",
+          "walk",
+          650,
+          1.0
+        ],
+        [
+          8.4,
+          "mia",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          8.4,
+          "bo",
+          "set",
+          {
+            "hold": "phone",
+            "pose": "hold"
+          }
+        ],
+        [
+          8.5,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          8.8,
+          "bo",
+          "laugh",
+          1.0
+        ],
+        [
+          9.2,
+          "bo",
+          "say",
+          "Ha ha! Hình này Bố đăng Facebook, cả xóm cười!",
+          "Ha ha! I'll post this on Facebook, the whole street will laugh!"
+        ],
+        [
+          12.8,
+          "me",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          12.8,
+          "fx",
+          "mark",
+          "me",
+          "!",
+          0.8
+        ],
+        [
+          13.0,
+          "me",
+          "say",
+          "Đừng đăng! Hình xấu mà đăng lên, ai cũng thấy, Mẹ mắc cỡ lắm.",
+          "Don't post it! An ugly photo online, everyone sees it, I'd be so embarrassed."
+        ],
+        [
+          15.6,
+          "bo",
+          "shake",
+          0.5
+        ],
+        [
+          17.6,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          17.8,
+          "mia",
+          "say",
+          "Mà hình Mẹ ngáp mắc cười mà!",
+          "But Mommy yawning is funny!"
+        ],
+        [
+          19.4,
+          "mia",
+          "shake",
+          0.5
+        ],
+        [
+          20.2,
+          "me",
+          "set",
+          {
+            "mood": "smile",
+            "eyes": "open"
+          }
+        ],
+        [
+          20.3,
+          "me",
+          "point",
+          1.0
+        ],
+        [
+          20.4,
+          "me",
+          "say",
+          "Chụp ai thì hỏi người đó trước. Người ta chịu mới chụp, mới đăng.",
+          "Ask a person before you take their photo. Only if they say yes do you take it, or post it."
+        ],
+        [
+          24.6,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          24.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          25.0,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          25.2,
+          "bo",
+          "say",
+          "Ờ… Bố đòi đăng mà hông hỏi Mẹ. Bố sai.",
+          "Um… I wanted to post it without asking Mommy. My bad."
+        ],
+        [
+          28.6,
+          "bo",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          28.6,
+          "mia",
+          "set",
+          {
+            "hold": "phone",
+            "pose": "hold"
+          }
+        ],
+        [
+          28.7,
+          "sfx",
+          "ting"
+        ],
+        [
+          29.2,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          29.4,
+          "mia",
+          "say",
+          "Nóc ơi, cho Mía chụp hình hông?",
+          "Nóc, can I take your photo?"
+        ],
+        [
+          32.0,
+          "noc",
+          "run",
+          1300,
+          0.6
+        ],
+        [
+          32.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          32.8,
+          "mia",
+          "say",
+          "Nóc chạy là nói hông!",
+          "Nóc ran, that means no!"
+        ],
+        [
+          34.6,
+          "me",
+          "laugh",
+          1.0
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 24,
+      "cast": {
+        "bo": {
+          "x": 640,
+          "face": -1,
+          "pose": "hips",
+          "eyes": "smug",
+          "mood": "grin"
+        },
+        "mia": {
+          "x": 330,
+          "face": 1,
+          "hold": "phone",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 900,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "say",
+          "Bố ơi, cho Mía chụp Bố hông?",
+          "Daddy, can I take your photo?"
+        ],
+        [
+          2.4,
+          "bo",
+          "jump",
+          0.3
+        ],
+        [
+          2.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          2.8,
+          "bo",
+          "say",
+          "Chụp đi! Chụp góc đẹp trai nhất của Bố!",
+          "Go ahead! Get my most handsome angle!"
+        ],
+        [
+          5.8,
+          "mia",
+          "walk",
+          450,
+          0.6
+        ],
+        [
+          6.6,
+          "camera",
+          "zoom",
+          "bo",
+          2.4,
+          2.2
+        ],
+        [
+          6.8,
+          "mia",
+          "say",
+          "Gần nữa… gần nữa… Tách!",
+          "Closer… closer… Click!"
+        ],
+        [
+          9.4,
+          "sfx",
+          "pop"
+        ],
+        [
+          9.4,
+          "fx",
+          "sparkle",
+          "bo",
+          0.6
+        ],
+        [
+          9.8,
+          "mia",
+          "walk",
+          330,
+          0.5
+        ],
+        [
+          10.4,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          10.6,
+          "mia",
+          "say",
+          "Hình này đăng được hông Bố?",
+          "Can I post this one, Daddy?"
+        ],
+        [
+          13.0,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true,
+            "pose": "stand"
+          }
+        ],
+        [
+          13.0,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.8
+        ],
+        [
+          13.2,
+          "bo",
+          "say",
+          "Ơ… toàn lỗ mũi Bố! Thôi, đừng đăng!",
+          "Oh… it's all my nostrils! No, don't post it!"
+        ],
+        [
+          16.4,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          16.6,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          16.6,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          16.8,
+          "sfx",
+          "ting"
+        ],
+        [
+          17.8,
+          "mia",
+          "say",
+          "Bố hông chịu thì Mía hông đăng!",
+          "You said no, so I won't post it!"
+        ],
+        [
+          20.4,
+          "bo",
+          "laugh",
+          1.0
+        ]
+      ]
+    }
+  ]
+}

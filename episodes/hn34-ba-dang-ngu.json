@@ -1,0 +1,435 @@
+{
+  "id": "hn34-ba-dang-ngu",
+  "series": "hoc-ngoan",
+  "title": "Suỵt, Bà đang ngủ",
+  "audit_ok": {
+    "garden": "Mẹ suggests taking the drum out to the garden; the next scene is in the garden"
+  },
+  "tags": [
+    "quiet",
+    "consideration",
+    "grandparents"
+  ],
+  "story": {
+    "topic": "quiet-when-someone-sleeps",
+    "shape": "habit-lesson"
+  },
+  "lesson": "When someone is sleeping, use a whisper voice and play loud games somewhere else, because waking up tired makes people feel bad.",
+  "caption": "Bà Ngoại thức trông Mía từ sáng, mới chợp mắt trên sofa… thì Mía đánh trống tùng tùng 🥁 Bà giật mình, nhức đầu. Mía học \"giọng thì thầm\" và mang trống ra vườn, còn nhắc cả Nóc đừng sủa 🤫 Bé nhà bạn biết nói nhỏ khi có người ngủ chưa? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #daycon",
+  "question": "Bé nhà bạn biết nói nhỏ khi có người ngủ chưa?",
+  "meaning": {
+    "worry": "Con la hét, chơi ồn khi người lớn đang ngủ",
+    "mia_does": "đánh trống tùng tùng ngay bên Bà đang ngủ vì muốn chơi",
+    "why_line": "Bà mới ngủ mà bị đánh thức là Bà mệt, nhức đầu đó con.",
+    "pushback_line": "Mà Mía muốn chơi trống bây giờ!",
+    "answer_line": "Được, mình mang trống ra vườn. Trong nhà thì nói thì thầm.",
+    "adult_caused": false,
+    "mia_uses_line": "Suỵt, Nóc ơi! Bà đang ngủ, sủa thì thầm thôi!",
+    "parent_takeaway": "Trẻ 3 tuổi hiểu được tiếng ồn làm người khác khó chịu nếu được chỉ ra; cho con chỗ khác để chơi ồn và tập giọng thì thầm"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 26,
+      "cast": {
+        "ba": {
+          "x": 760,
+          "face": -1
+        },
+        "mia": {
+          "x": 370,
+          "face": 1,
+          "hold": "drum",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "me": {
+          "x": -200,
+          "face": 1
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1,
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "ba",
+          "sleep",
+          6.2
+        ],
+        [
+          0.2,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          0.4,
+          "sfx",
+          "drum"
+        ],
+        [
+          0.4,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          0.6,
+          "mia",
+          "say",
+          "Tùng tùng tùng! Mía đánh trống nè!",
+          "Boom boom boom! I'm playing the drum!"
+        ],
+        [
+          3.2,
+          "sfx",
+          "drum"
+        ],
+        [
+          3.4,
+          "sfx",
+          "drum"
+        ],
+        [
+          4.0,
+          "noc",
+          "say",
+          "Gâu gâu!",
+          "Woof woof!"
+        ],
+        [
+          5.4,
+          "sfx",
+          "drum"
+        ],
+        [
+          5.6,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          6.2,
+          "ba",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          6.2,
+          "fx",
+          "mark",
+          "ba",
+          "!",
+          0.8
+        ],
+        [
+          6.8,
+          "ba",
+          "say",
+          "Ui da… Bà mới chợp mắt…",
+          "Oh dear… I just closed my eyes…"
+        ],
+        [
+          9.6,
+          "me",
+          "walk",
+          150,
+          1.0
+        ],
+        [
+          10.8,
+          "me",
+          "set",
+          {
+            "brow": 0.6
+          }
+        ],
+        [
+          11.0,
+          "me",
+          "say",
+          "Bà mới ngủ mà bị đánh thức là Bà mệt, nhức đầu đó con.",
+          "When Grandma is woken right after she falls asleep, she feels tired and her head hurts."
+        ],
+        [
+          15.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          15.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          15.6,
+          "mia",
+          "say",
+          "Mà Mía muốn chơi trống bây giờ!",
+          "But I want to play the drum now!"
+        ],
+        [
+          18.2,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "mood": "smile"
+          }
+        ],
+        [
+          18.4,
+          "me",
+          "say",
+          "Được, mình mang trống ra vườn. Trong nhà thì nói thì thầm.",
+          "Okay, let's take the drum to the garden. Inside, we whisper."
+        ],
+        [
+          22.6,
+          "mia",
+          "set",
+          {
+            "pose": "hold",
+            "mood": "smile"
+          }
+        ],
+        [
+          22.8,
+          "mia",
+          "say",
+          "Dạ… thì thầm…",
+          "Okay… whisper…"
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 18,
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "hold": "drum",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 700,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "sfx",
+          "drum"
+        ],
+        [
+          0.2,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          0.4,
+          "mia",
+          "say",
+          "Ngoài vườn thì đánh to được! Tùng tùng!",
+          "In the garden I can play loud! Boom boom!"
+        ],
+        [
+          3.2,
+          "sfx",
+          "drum"
+        ],
+        [
+          3.4,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          3.6,
+          "sfx",
+          "drum"
+        ],
+        [
+          4.4,
+          "mia",
+          "run",
+          620,
+          0.6
+        ],
+        [
+          4.4,
+          "noc",
+          "run",
+          900,
+          0.6
+        ],
+        [
+          4.5,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          5.6,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          6.8,
+          "fx",
+          "tip",
+          "Có người ngủ: nói thì thầm,",
+          "chơi ồn ra chỗ khác",
+          4.5
+        ],
+        [
+          11.8,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          11.9,
+          "sfx",
+          "drum"
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 20,
+      "cast": {
+        "ba": {
+          "x": 760,
+          "face": -1
+        },
+        "mia": {
+          "x": 175,
+          "face": 1,
+          "mood": "smile"
+        },
+        "noc": {
+          "x": 380,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "ba",
+          "sleep",
+          24.0
+        ],
+        [
+          1.0,
+          "sfx",
+          "ding"
+        ],
+        [
+          1.0,
+          "fx",
+          "mark",
+          "noc",
+          "!",
+          0.8
+        ],
+        [
+          1.4,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          1.6,
+          "noc",
+          "say",
+          "Gâu…",
+          "Woof…"
+        ],
+        [
+          2.8,
+          "mia",
+          "set",
+          {
+            "eyes": "open"
+          }
+        ],
+        [
+          3.0,
+          "mia",
+          "say",
+          "Suỵt, Nóc ơi! Bà đang ngủ, sủa thì thầm thôi!",
+          "Shh, Nóc! Grandma's sleeping, bark in a whisper!"
+        ],
+        [
+          6.4,
+          "noc",
+          "set",
+          {
+            "sit": true
+          }
+        ],
+        [
+          6.6,
+          "fx",
+          "mark",
+          "noc",
+          "?",
+          1.0
+        ],
+        [
+          8.0,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          9.6,
+          "mia",
+          "say",
+          "Giỏi lắm Nóc. Mình đi nhón chân nha.",
+          "Good boy, Nóc. Let's tiptoe."
+        ],
+        [
+          12.4,
+          "mia",
+          "tiptoe",
+          -200,
+          2.0
+        ],
+        [
+          12.6,
+          "noc",
+          "run",
+          -200,
+          2.2
+        ]
+      ]
+    }
+  ]
+}
