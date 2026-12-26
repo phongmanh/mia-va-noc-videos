@@ -464,6 +464,16 @@
       "slot": "2026-12-29T07:00:00+07:00",
       "file": "bm31-ngam-com-ca-tieng.json",
       "video_id": "1373692618152002"
+    },
+    {
+      "slot": "2026-12-29T12:00:00+07:00",
+      "file": "fn33-me-dem-toi-ba.json",
+      "video_id": "2391097705087637"
+    },
+    {
+      "slot": "2026-12-29T18:00:00+07:00",
+      "file": "hn31-go-cua-truoc-khi-vo.json",
+      "video_id": "1671647001360177"
     }
   ]
 }
