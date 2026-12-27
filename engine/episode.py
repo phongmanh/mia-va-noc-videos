@@ -14,15 +14,18 @@ import cairo
 import numpy as np
 
 from . import chars as C
+from . import friends as F
 from . import outfits as O
 from . import sound
 from . import voice
 
 FPS, W, H, SR = 30, 1080, 1920, 48000
 END_CARD = 3.5
-ACTORS = ("bo", "me", "mia", "noc", "ba", "ong", "ba_noi", "ong_noi")   # ba / ong = Ngoại
+ACTORS = ("bo", "me", "mia", "noc", "ba", "ong", "ba_noi", "ong_noi",   # ba / ong = Ngoại
+          "be_bo", "su", "tin", "co")                                      # friends and the teacher (friends.py)
 GRANDS = ("ba", "ong", "ba_noi", "ong_noi")
-ADULTS = ("bo", "me") + GRANDS
+ADULTS = ("bo", "me") + GRANDS + ("co",)
+KIDS = ("mia",) + F.KIDS          # same body rig, so the same size, poses and props
 SERIES_SHAPES = {"two-ways", "habit-lesson", "safety-lesson", "feelings-lesson"}
 MOVES = {"walk", "run", "tiptoe", "enter", "exit", "jump", "fall", "getup", "shake", "laugh", "point", "wave",
          "eat", "brush", "sleep", "hide", "show"}
@@ -33,44 +36,50 @@ MEANING_TEXT = ("worry", "mia_does", "why_line", "pushback_line", "answer_line",
 BAD_WORDS = ["đồ khùng", "đồ ngốc", "đồ điên", "đồ quỷ"]
 NAMES = {"me": ("Mẹ Heo", "#3FA36B"), "mia": ("Mía", "#FF5C9A"), "bo": ("Bố Ỉn", "#3D6FE0"), "noc": ("Nóc", "#A86B3C"),
          "ba": ("Bà Ngoại", "#A4507F"), "ong": ("Ông Ngoại", "#8C6A4A"),
-         "ba_noi": ("Bà Nội", "#3B8884"), "ong_noi": ("Ông Nội", "#4F76A8")}
+         "ba_noi": ("Bà Nội", "#3B8884"), "ong_noi": ("Ông Nội", "#4F76A8"),
+         "be_bo": ("Bơ", "#6E9E3F"), "su": ("Su", "#8F6BD9"), "tin": ("Tin", "#3F87CF"), "co": ("Cô giáo", "#D9861F")}
 SERIES = {
     "hoc-ngoan": ("Mía học ngoan", "#FF7FB0"),
     "funny": ("Nhà có Nóc", "#3FB5A8"),
     "bo-hay-me": ("Bố hay Mẹ?", "#F08A3C"),
 }
 MAX_LENGTH = 150             # hard stop: well under YouTube's 3-minute Shorts limit
-SETS = ("living", "living_door", "bathroom", "kitchen", "dining", "bedroom", "garden", "que", "tooth")
+SETS = ("living", "living_door", "bathroom", "kitchen", "dining", "bedroom", "garden", "que", "lop", "tooth")
 # feet y on each set; scale per actor; head height (for camera / marks)
-FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "dining": 1700, "bedroom": 1700, "garden": 1700, "que": 1700, "bathroom": 1540, "tooth": 1700}
+FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "dining": 1700, "bedroom": 1700, "garden": 1700, "que": 1700, "lop": 1700, "bathroom": 1540, "tooth": 1700}
 # Where people sleep: a "sleep" of SLEEP_MIN seconds or more puts them in the bed (bedroom) or on the sofa
 # (living room). head_x = where the head rests, y = body line, slot = shift for a 2nd/3rd person.
 # A shorter "sleep" is nodding off where they stand.
 BEDS = {"bedroom": dict(head_x=C.BED_X + 140, y=1200, slot=(70, -62), blanket=True),
         "living": dict(head_x=565, y=1110, slot=(0, 0), blanket=False)}
 SLEEP_MIN = 2.5
+NEW_FROM = {"bm": 37, "fn": 37, "hn": 35}     # first episodes that need "research" and the story's main event
 LAUGH_S = 1.5             # default length of a laugh on screen
 # "dining" set: everyone except Nóc sits on a chair behind the dinner table (feet y while seated).
 # Nóc stays on the floor in front of the table. Walking in/out is done standing, then they sit.
-SIT_Y = {"bo": 1622, "me": 1618, "ba": 1582, "ong": 1588, "ba_noi": 1582, "ong_noi": 1588, "mia": 1585}
-CHAIR_TOP = {"bo": 1209, "me": 1209, "ba": 1208, "ong": 1214, "ba_noi": 1208, "ong_noi": 1214, "mia": 1300}
+SIT_Y = {"bo": 1622, "me": 1618, "ba": 1582, "ong": 1588, "ba_noi": 1582, "ong_noi": 1588, "co": 1582, "mia": 1585,
+         **dict.fromkeys(F.KIDS, 1585)}
+CHAIR_TOP = {"bo": 1209, "me": 1209, "ba": 1208, "ong": 1214, "ba_noi": 1208, "ong_noi": 1214, "co": 1208, "mia": 1300,
+             **dict.fromkeys(F.KIDS, 1300)}
 
 
 def seated(name, s, set_name):
     return set_name == "dining" and name in SIT_Y and not s.get("move") and s.get("visible", True)
 BED_EASE = 0.6
-ACTOR_DY = {"me": -40, "bo": 0, "mia": 30, "noc": 100, "ba": -30, "ong": -20, "ba_noi": -30, "ong_noi": -20}
-SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.05, "noc": 1.05, "ba": 0.9, "ong": 0.92, "ba_noi": 0.88, "ong_noi": 0.95}
-BATH_SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.15, "noc": 1.25, "ba": 0.9, "ong": 0.92, "ba_noi": 0.88, "ong_noi": 0.95}
-HEAD = {"me": 485, "bo": 475, "mia": 240, "noc": 215, "ba": 468, "ong": 462, "ba_noi": 468, "ong_noi": 461}
+ACTOR_DY = {"me": -40, "bo": 0, "mia": 30, "noc": 100, "ba": -30, "ong": -20, "ba_noi": -30, "ong_noi": -20, "co": -30, **dict.fromkeys(F.KIDS, 30)}
+SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.05, "noc": 1.05, "ba": 0.9, "ong": 0.92, "ba_noi": 0.88, "ong_noi": 0.95, "co": 0.92,
+         "be_bo": 1.02, "su": 1.08, "tin": 1.04}
+BATH_SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.15, "noc": 1.25, "ba": 0.9, "ong": 0.92, "ba_noi": 0.88, "ong_noi": 0.95, "co": 0.92,
+              **dict.fromkeys(F.KIDS, 1.15)}
+HEAD = {"me": 485, "bo": 475, "mia": 240, "noc": 215, "ba": 468, "ong": 462, "ba_noi": 468, "ong_noi": 461, "co": 470, **dict.fromkeys(F.KIDS, 240)}
 # Default camera: zoom in a little and lift the floor, so faces stay above the Reels caption/buttons
 # (bottom ~350 px of the phone screen is covered by the page name, caption and buttons).
 BASE_ZOOM = 1.15
 FEET_ON_SCREEN = 1560
 SAFE_X = (170, 910)          # stand inside this so nobody is cut by the zoomed edges
-HALF_W = {"bo": 105, "me": 115, "mia": 105, "noc": 100, "ba": 110, "ong": 115, "ba_noi": 118, "ong_noi": 115}   # body half-width (x scale) for overlap checks
+HALF_W = {"bo": 105, "me": 115, "mia": 105, "noc": 100, "ba": 110, "ong": 115, "ba_noi": 118, "ong_noi": 115, "co": 112, **dict.fromkeys(F.KIDS, 105), "su": 120}   # body half-width (x scale) for overlap checks
 SHOULDER = {"bo": (82, -355, 150), "me": (80, -365, 145), "ba": (78, -352, 140), "ong": (84, -345, 145),
-            "ba_noi": (80, -352, 140), "ong_noi": (84, -345, 145)}  # local shoulder x, y, arm length
+            "ba_noi": (80, -352, 140), "ong_noi": (84, -345, 145), "co": (78, -352, 140)}  # local shoulder x, y, arm length
 SPOON = 92
 EAT_SPEED = 5.0              # spoon bowl -> mouth -> bowl, radians per second (one bite ~1.25 s)
 SPOON_REACH = 40             # audit: the spoon must get this close (world px) to the eater's mouth
@@ -98,6 +107,12 @@ FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title", "think", "o
 TREE_VERBS = {"hang", "drop", "take", "star", "lights", "shake"}
 CLIMB_SETS = ("living", "living_door")   # sets with a sofa to climb on
 CLIMB_S = 0.8                # seconds a climb up / down takes
+HUG_REACH = 330              # a hug closes around someone this near (px); further away = arms open, "come here"
+HUG_FADE = 160               # ...and lets go over this many px more
+HUG_EASE = 0.35              # seconds to step in / let go
+HUG_CROUCH = 150             # how far a grown-up bends down to hug a child (px, before scale)
+HUG_KNEEL = {"noc": 85}       # ...and steps down to their floor line (px; 40 for a child), so the shoulders are level
+HUG_ARM = 1.15               # longest arm in a hug, compared with the same arm hanging down
 LIFT_NEAR = 200              # audit: an adult this close with pose hug / armsup counts as lifting a child
 SFX_NAMES = set(sound.SFX)
 # Story audit: a thing the dialogue or a title talks about must be on screen (held, on the floor, or the set).
@@ -182,7 +197,7 @@ class Episode:
                 if len(ev) > 4 and ev[1] in ACTORS and ev[2] in ("walk", "run", "tiptoe", "enter"):
                     spots.setdefault(ev[1], []).append((ev[0] + float(ev[4]), float(ev[3])))
             for ev in sc.get("events", []):
-                if len(ev) > 2 and ev[1] in ("mia",) + ADULTS and ev[2] == "fall":
+                if len(ev) > 2 and ev[1] in KIDS + ADULTS and ev[2] == "fall":
                     xs = [max([p for p in spots[o] if p[0] <= ev[0] + 0.01], default=spots[o][0])[1]
                           for o in spots]
                     me_x = max([p for p in spots[ev[1]] if p[0] <= ev[0] + 0.01], default=spots[ev[1]][0])[1]
@@ -314,7 +329,140 @@ class Episode:
                             out.append(f"scene {si + 1}: {ev[1]} sleeps {dur:g}s in the {sc.get('set')}, where "
                                        f"there is no bed or sofa (use set bedroom or living)")
         return out + self.meaning_audit() + self.story_audit() + self.lively_audit() + self.climb_audit() + self.outfit_audit() \
-            + self.phone_audit()
+            + self.phone_audit() + self.hug_audit() + self.retold_audit() + self.opening_audit() \
+            + self.narrator_audit() + self.tip_audit() + self.research_audit()
+
+    def seen(self, si):
+        """{who: set of times} for everyone really in the picture during scene si (looked at 4 times a second)."""
+        sc = self.scenes[si]
+        out = {}
+        for n, start in sc.get("cast", {}).items():
+            if n not in ACTORS:
+                continue
+            a = Actor(n, start, sc.get("set"))
+            a.events = sorted([e for e in sc.get("events", []) if len(e) > 2 and e[1] == n], key=lambda e: e[0])
+            for k in range(int(float(sc.get("length", 0)) * 4) + 1):
+                st = a.state(k / 4)
+                if n in sc.get("call", []) or (st["visible"] and -40 < st["x"] < 1120):
+                    out.setdefault(n, set()).add(k / 4)
+        return out
+
+    def retold_audit(self):
+        """Act the story, don't retell it (Liam, 27 Dec 2026: hn29 Mía shows a car to Bơ, who is never seen; bm27
+        is about Tin being left out at school, told in the living room). Checks:
+        - a friend the lines are about (Bơ, Su, Tin, any "bạn/bé X") is on screen in the episode
+        - someone who is called or spoken to ("Bơ ơi!") is on screen in that very scene
+        - a story about school (2+ lines) has a scene at school (set lop)
+        - new episodes name the main event, the scene that acts it and who is in it ("story": event, event_scene,
+          event_who), and those people are really there
+        Fine on purpose: audit_ok "retold"."""
+        import re
+        if "retold" in self.d.get("audit_ok", {}):
+            return []
+        out = []
+        seen = [self.seen(si) for si in range(len(self.scenes))]
+        anyone = set().union(*seen) if seen else set()
+        lines = self.spoken()
+        for name, who in F.NAMES.items():
+            about = [(sn, t) for sn, w, t in lines if w != who and re.search(rf"\b{name}\b", t)]
+            if about and who not in anyone:
+                out.append(f"retold: {len(about)} line(s) are about {name} (\"{about[0][1]}\"), but {name} is never on "
+                           f"screen; put \"{who}\" in the scene and act it")
+                continue
+            for sn, t in about:
+                if re.search(rf"\b{name} ơi\b", t) and who not in seen[sn - 1]:
+                    out.append(f"retold: scene {sn}: \"{t}\" talks to {name}, but {name} is not in this scene")
+        other = {}
+        for sn, w, t in lines:
+            for m in re.findall(r"\b(?:[Bb]ạn|[Bb]é) ([A-ZĐÂÊÔƠƯ]\w*)", t):
+                if m not in F.NAMES and m not in ("Mía", "Nóc", "Bố", "Mẹ"):
+                    other.setdefault(m, []).append(t)
+        for m, ts in other.items():
+            if len(ts) >= 2:
+                out.append(f"retold: {len(ts)} lines are about \"{m}\", a child the engine can't draw; use Bơ, Su or Tin, "
+                           "or add the child to engine/friends.py")
+        school = [t for sn, w, t in lines if re.search(r"(ở|trên|vô|tới|trong|cả) (lớp|trường)\b|\bcô giáo\b", t.lower())]
+        if len(school) >= 2 and not any(sc.get("set") == "lop" for sc in self.scenes):
+            out.append(f"retold: {len(school)} lines are about school (\"{school[0]}\"), but no scene is at school; act it "
+                       "in the classroom (set lop)")
+        if self.is_new():
+            st = self.d.get("story") or {}
+            who, k = st.get("event_who"), st.get("event_scene")
+            if not (st.get("event") and isinstance(who, list) and who and isinstance(k, int) and 1 <= k <= len(self.scenes)):
+                out.append("retold: \"story\" needs \"event\" (the thing that happens), \"event_scene\" (1, 2...: the scene "
+                           "that acts it) and \"event_who\" (who is in it), so the story is shown and not only told")
+            else:
+                gone = [w for w in who if w not in seen[k - 1]]
+                if gone:
+                    out.append(f"retold: the main event is in scene {k}, but {', '.join(map(str, gone))} is not on screen there")
+        return out
+
+    def is_new(self):
+        """Written after 27 Dec 2026: rules that need extra fields only count from these numbers on."""
+        import re
+        m = re.match(r"([a-z]+)(\d+)", self.d.get("id", ""))
+        return bool(m) and int(m.group(2)) >= NEW_FROM.get(m.group(1), 0)
+
+    def opening_audit(self):
+        """The first seconds decide if people stay (YouTube Studio, 11 Dec 2026; Liam: action early, no title card).
+        A close-up from the first frame, words within 0.6 s, a real action by 10 s, no big title before 15 s."""
+        if "opening" in self.d.get("audit_ok", {}) or not self.scenes:
+            return []
+        out = []
+        evs, t0 = [], 0.0
+        for sc in self.scenes:
+            evs += [(t0 + float(e[0]), e) for e in sc.get("events", []) if len(e) > 2]
+            t0 += float(sc.get("length", 0))
+        if not any(t <= 0.3 and e[1] == "camera" for t, e in evs):
+            out.append("opening: no close-up at the start; add [0.0, \"camera\", \"zoom\", who, 1.5, 2]")
+        first = min([t for t, e in evs if e[2] == "say" and e[1] in ACTORS and e[1] != "noc"], default=99)
+        if first > 0.6:
+            out.append(f"opening: the first words come at {first:g}s; someone must talk within 0.6 s")
+        if not any(1.0 <= t <= 10.5 and e[1] in ACTORS and e[2] in MOVES - {"laugh"} | {"climb"} for t, e in evs):
+            out.append("opening: nobody does anything in the first 10 s; show Mía acting on what she wants")
+        for t, e in evs:
+            if e[1] == "fx" and e[2] == "title" and t < 15:
+                out.append(f"opening: big title \"{e[3]}\" at {t:g}s; no title card in the first 15 s")
+        return out
+
+    def narrator_audit(self):
+        """No invisible narrator (Liam, 11 Dec 2026: explanations are said by a parent to Mía, in the moment).
+        Someone out of the picture may call out once per scene ("Mía ơi!"), not explain."""
+        if "narrator" in self.d.get("audit_ok", {}):
+            return []
+        out = []
+        for si, sc in enumerate(self.scenes):
+            seen = self.seen(si)
+            hidden = [e for e in sc.get("events", []) if len(e) > 3 and e[2] == "say" and e[1] in ACTORS and e[1] != "noc"
+                      and not any(abs(t - float(e[0])) <= 1.0 for t in seen.get(e[1], ()))]
+            for who in {e[1] for e in hidden}:
+                mine = [e for e in hidden if e[1] == who]
+                if len(mine) > 1:
+                    out.append(f"scene {si + 1}: {who} says {len(mine)} lines without being on screen (\"{mine[0][3]}\"); "
+                               "bring them into the picture")
+        return out
+
+    def tip_audit(self):
+        """Tip cards stay readable (Liam, 11 Dec 2026: text ran out of the box). The engine shrinks long lines; a
+        line that has to shrink below 80 % is too long to read."""
+        cr = cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8))
+        out = []
+        for si, sc in enumerate(self.scenes):
+            for e in sc.get("events", []):
+                if len(e) > 3 and e[1] == "fx" and e[2] == "tip":
+                    for txt, size in zip([x for x in e[3:5] if isinstance(x, str)], (54, 46)):
+                        if txt and fit_size(cr, txt, size, TIP_TEXT_W) < size * 0.8:
+                            out.append(f"scene {si + 1}: tip line \"{txt}\" is too long for the box; shorten it (~26 letters)")
+        return out
+
+    def research_audit(self):
+        """Research before writing (project rule, 24 Dec 2026): new episodes list 2+ pages that were read."""
+        if not self.is_new():
+            return []
+        src = self.d.get("research")
+        ok = isinstance(src, list) and len([u for u in src if str(u).startswith("http")]) >= 2
+        return [] if ok else ["research: list the pages you read for this story in \"research\" (2+ links, 1+ Vietnamese "
+                              "when there is one); never add a link you did not open"]
 
     def outfits_used(self):
         """(where, outfit) for every place the script names one: episode, scene, cast and set events."""
@@ -385,6 +533,52 @@ class Episode:
                                f"(use pose \"call\")")
         return out
 
+    def hug_audit(self):
+        """A hug must touch (Liam, 26 Dec 2026: people "hugged" with their arms straight out, a step apart).
+        - pose "hug" needs someone within reach before it ends (arms open while they run in is fine)
+        - a line that says someone is hugged now (ôm) needs a hug in that scene
+        Fine on purpose: audit_ok "hug"."""
+        import re
+        if "hug" in self.d.get("audit_ok", {}):
+            return []
+        out = []
+        for si, sc in enumerate(self.scenes):
+            if sc.get("set") in ("dining", "tooth"):
+                continue
+            evs = sorted([e for e in sc.get("events", []) if len(e) > 2], key=lambda e: e[0])
+            actors = {}
+            for n, start in sc.get("cast", {}).items():
+                if n in ACTORS:
+                    actors[n] = a = Actor(n, start, sc.get("set"))
+                    a.events = [e for e in evs if e[1] == n]
+            touched, alone = set(), {}     # alone: who -> when the hug that reached nobody started
+            for k in range(int(float(sc.get("length", 0)) * 5) + 1):
+                st = {n: a.state(k / 5) for n, a in actors.items()}
+                for n, s_ in st.items():
+                    if s_["hug"] <= 0.5 or not -60 < s_["x"] < 1140:
+                        if n in alone and n not in touched:
+                            out.append(self._no_hug(si, n, alone[n]))
+                        alone.pop(n, None)
+                        touched.discard(n)
+                        continue
+                    alone.setdefault(n, k / 5)
+                    p = Renderer.hug_partner(n, st)
+                    if p and p[1] >= 1:
+                        touched.add(n)
+            out += [self._no_hug(si, n, t) for n, t in alone.items() if n not in touched]
+            hugged = any(c.get("pose") == "hug" for c in sc.get("cast", {}).values()) or any(
+                e[2] == "set" and len(e) > 3 and isinstance(e[3], dict) and e[3].get("pose") == "hug" for e in evs)
+            for e in evs:
+                if e[2] == "say" and len(e) > 3 and not hugged and re.search(
+                        r"\bôm\b.{0,12}\b(nè|nha|cái|đi|chặt)\b", str(e[3]).lower()):
+                    out.append(f"scene {si + 1}: \"{e[3]}\" is about a hug, but nobody hugs (use pose \"hug\")")
+        return out
+
+    @staticmethod
+    def _no_hug(si, n, t):
+        return (f"scene {si + 1}: {n} hugs the air at {t:g}s; bring the other person within {HUG_REACH} px "
+                f"(or use another pose)")
+
     def climb_audit(self):
         """Climbing and looking out must be real (Liam, 21 Dec 2026: hn23 Mía "leo" but floated in mid-air,
         far from the window, with nothing outside). Checks:
@@ -429,7 +623,7 @@ class Episode:
                     if n in told or not s_["visible"] or s_.get("inbed") or s_.get("bed", 0) > 0:
                         continue
                     if s_["dy"] < -40 and not s_.get("on"):
-                        lifted = n in ("mia", "noc") and any(
+                        lifted = n in KIDS + ("noc",) and any(
                             m in ADULTS and o["visible"] and o["pose"] in ("hug", "armsup") and abs(o["x"] - s_["x"]) <= LIFT_NEAR
                             for m, o in st.items() if m != n)
                         if not lifted:
@@ -819,12 +1013,21 @@ class Actor:
                  laughing=False)
         can_bed = self.set_name in BEDS and self.name != "noc"
         bed = 1.0 if (s["inbed"] and can_bed) else 0.0
+        hug, hug_t = (1.0 if s["pose"] == "hug" else 0.0), 0.0     # hug strength, and when it last changed
+
+        def hug_to(at, on):    # strength at time `at`, on its way to on / off since hug_t
+            step = (at - hug_t) / HUG_EASE
+            return min(1.0, hug + step) if on else max(0.0, hug - step)
         for ev in self.events:
             et, verb, args = ev[0], ev[2], ev[3:]
             if et > t:
                 break
             if verb in ("walk", "run", "tiptoe", "enter", "exit"):
                 x1, dur = float(args[0]), float(args[1])
+                hug, hug_t = hug_to(et, s["pose"] == "hug"), et    # nobody hugs while walking
+                if s["pose"] == "hug":
+                    end = min(t, et + dur)
+                    hug, hug_t = hug_to(end, False), end
                 x0 = s["x"]
                 u = seg(t, et, et + dur)
                 if x1 != x0:
@@ -844,7 +1047,12 @@ class Actor:
                 if "inbed" in args[0] and can_bed:   # get into / out of bed smoothly
                     b0, b1 = bed, 1.0 if args[0]["inbed"] else 0.0
                     bed = lerp(b0, b1, ease(seg(t, et, et + BED_EASE)))
+                if args[0].get("pose", s["pose"]) != s["pose"]:
+                    hug, hug_t = hug_to(et, s["pose"] == "hug"), et
+                dy0 = s["dy"]
                 s.update(args[0])
+                if "dy" in args[0] and self.name in KIDS + ("noc",):     # picked up / put down, not teleported
+                    s["dy"] = lerp(dy0, float(args[0]["dy"]), ease(seg(t, et, et + HUG_EASE)))
             elif verb == "shake":
                 if t < et + float(args[0] if args else 0.6):
                     s["shake"] = math.sin((t - et) * 28) * 0.18
@@ -898,6 +1106,10 @@ class Actor:
             elif verb == "point":
                 s["point"] = t < et + float(args[0] if args else 2)
             elif verb == "wave":
+                if s["pose"] == "hug":      # lets go to wave
+                    hug, hug_t = hug_to(et, True), et
+                    end = min(t, et + float(args[0] if args else 1.5))
+                    hug, hug_t = hug_to(end, False), end
                 if t < et + float(args[0] if args else 1.5):
                     s["pose"] = "wave"
                     s["wave_t"] = t - et
@@ -906,6 +1118,8 @@ class Actor:
             elif verb == "show":
                 s["visible"] = True
         s["bed"] = bed if s["visible"] else 0.0
+        busy = s["lie"] or s["bed"] or s["eating"] or s["brushing"] or s["point"] or not s["visible"] or self.name == "noc"
+        s["hug"] = 0.0 if busy else ease(hug_to(t, s["pose"] == "hug" and not s["move"]))
         return s
 
 
@@ -1251,6 +1465,7 @@ class Renderer:
              "bathroom": lambda: C.bathroom(c), "kitchen": lambda: C.kitchen(c, night),
              "dining": lambda: C.kitchen(c, night, table=False),
              "bedroom": lambda: C.bedroom(c, night), "garden": lambda: C.garden(c, night), "que": lambda: C.que(c, night),
+             "lop": lambda: F.lop(c, night),
              "tooth": lambda: C.mouth_bg(c)}[sc["set"]]()
             self.bg[key] = s
         return self.bg[key]
@@ -1285,7 +1500,7 @@ class Renderer:
     def mouth_pos(self, a: Actor, s, set_name):
         x, y, scale = self.pos(a, s, set_name)
         hx, hy = self.head(a, s, set_name)
-        return hx, hy + {"mia": 52, "noc": 30}.get(a.name, 55) * scale
+        return hx, hy + {**dict.fromkeys(KIDS, 52), "noc": 30}.get(a.name, 55) * scale
 
     def pos(self, a: Actor, s, set_name):
         scale = (BATH_SCALE if set_name == "bathroom" else SCALE)[a.name] * s.get("scale", 1.0)
@@ -1297,7 +1512,7 @@ class Renderer:
 
     def head(self, a: Actor, s, set_name):
         x, y, scale = self.pos(a, s, set_name)
-        hx, hy = x, y - HEAD[a.name] * scale
+        hx, hy = x, y - (HEAD[a.name] - s.get("crouch", 0.0)) * scale
         if s.get("lie", 0) != 0:  # lying down: the head swings to the side it falls to
             u, side = abs(s["lie"]), (1 if s["lie"] > 0 else -1)
             hx, hy = lerp(hx, x - side * HEAD[a.name] * scale * 0.95, u), lerp(hy, y - 90 * scale, u)
@@ -1335,6 +1550,108 @@ class Renderer:
 
     on_top = []
 
+    @staticmethod
+    def hug_partner(n, states):
+        """Who n hugs: whoever hugs back first, then the nearest one on the side n looks at. (name, closeness 0-1)"""
+        s, best = states[n], None
+        for m, o in states.items():
+            if m == n or not o["visible"] or s.get("with") not in (None, m):
+                continue
+            d = abs(o["x"] - s["x"])
+            near = (1 - seg(d, HUG_REACH, HUG_REACH + HUG_FADE)) * max(0.0, 1 - 2 * max(abs(o["lie"]), o.get("bed", 0)))
+            if near <= 0:
+                continue
+            score = d + (0 if (o["x"] - s["x"]) * s["face"] >= 0 else 150) - (300 if o["hug"] > 0 else 0)
+            if best is None or score < best[0]:
+                best = (score, m, near)
+        return best and best[1:]
+
+    def hugs(self, states, order, sc):
+        """Make every hug real: step in until they touch, a grown-up bends down to a child, and both arms go
+        around. Changes x / dy / crouch in `states`; returns ([hug], drawing order)."""
+        if sc["set"] in ("dining", "tooth"):
+            return [], order
+        found = []
+        for n in order:
+            if states[n]["hug"] > 0 and n not in (sc.get("call") or []):
+                p = self.hug_partner(n, states)
+                if p and p[0] not in (sc.get("call") or []):
+                    found.append(dict(who=n, to=p[0], w=states[n]["hug"] * p[1]))
+        moved = {n: 0.0 for n in order}
+        for h in found:
+            a, b = states[h["who"]], states[h["to"]]
+            grown, to_grown = h["who"] in ADULTS, h["to"] in ADULTS
+            h["side"] = 1 if b["x"] >= a["x"] else -1
+            kid = a if to_grown else b
+            h["lift"] = seg(-kid["dy"], 0, 100) if grown != to_grown and not kid.get("on") else 0.0      # 1 = carried
+            gap = 200 if grown and to_grown else (165 if grown else 138) if "noc" in (h["who"], h["to"]) else 180
+            back = max([o["w"] for o in found if o["who"] == h["to"] and o["to"] == h["who"]], default=0.0)
+            step = (abs(b["x"] - a["x"]) - gap) * h["w"] * (1 - 0.5 * back)      # both hug = meet halfway
+            moved[h["who"]] = step * h["side"]
+            if grown and not to_grown:
+                ao_dai = (O.resolve(a.get("outfit"), h["who"]) or {}).get("style") == "aodai"
+                a["crouch"] = max(a.get("crouch", 0.0), HUG_CROUCH * (0.9 if ao_dai else 1) * h["w"] * (1 - h["lift"]))
+                a["kneel"] = max(a.get("kneel", 0.0), HUG_KNEEL.get(h["to"], 40) * h["w"] * (1 - h["lift"]))
+                b["lift"] = max(b.get("lift", 0.0), 60 * h["w"] * h["lift"])     # up on the arm, face next to face
+            # they look at each other, not at us
+            for n, d in ((h["who"], h["side"]), (h["to"], -h["side"])):
+                if h["w"] > abs(states[n].get("turn", 0.0)):
+                    states[n]["turn"] = d * h["w"]
+        for n in order:
+            states[n]["x"] += moved[n]
+            states[n]["dy"] += states[n].pop("kneel", 0.0) - states[n].pop("lift", 0.0)
+        order = list(order)
+        for h in found:       # the smaller one stands in front, right after the bigger one
+            rank = {**dict.fromkeys(KIDS, 1), "noc": 2}
+            back_, front_ = sorted((h["who"], h["to"]), key=lambda n: (rank.get(n, 0), order.index(n)))
+            if order.index(front_) < order.index(back_):
+                order.remove(front_)
+                order.insert(order.index(back_) + 1, front_)
+        return found, order
+
+    def hug_points(self, h, actors, states, set_name):
+        """World points of one hug: [(shoulder, hand)] for the arm behind them and the arm in front, and the scale.
+        They stand side-on to us, so the front arm starts at the front of the chest, not at the far shoulder, and
+        no arm is longer than HUG_ARM times the arm hanging down."""
+        a, b = actors[h["who"]], actors[h["to"]]
+        x, y, sc = self.pos(a, states[a.name], set_name)
+        bx, by, bs = self.pos(b, states[b.name], set_name)
+        side, w = h["side"], h["w"]
+        kid = a.name in KIDS
+        (sx, sy), L = ((60, -140), 70) if kid else (SHOULDER[a.name][:2], SHOULDER[a.name][2])
+        sy += states[a.name].get("crouch", 0.0)
+        by += states[b.name].get("crouch", 0.0) * bs
+        back, front = (x + side * sx * sc, y + sy * sc), (x + side * sx * 0.5 * sc, y + (sy + (60 if b.name == "noc" and not kid else 14)) * sc)
+        # where the hand rests: the middle of their back / side, as high as this person can reach
+        if h["lift"] > 0.5 and not kid:                       # carried: one arm under her
+            goal = (bx + side * 6 * bs, by - 62 * bs)
+        elif b.name in ADULTS:
+            goal = (bx - side * 6 * bs, by + (-285 if not kid else -205) * bs)
+        elif b.name in KIDS:
+            goal = (bx + side * 4 * bs, by - 122 * bs)
+        else:
+            goal = (bx + side * 4 * bs, by - 96 * bs)
+
+        def reach(p, q):
+            """The hand on its way from hanging down (w = 0) to q (w = 1), never further than the arm is long."""
+            q = C.lerp2((p[0] + side * L * 0.6 * sc, p[1] + L * 0.8 * sc), q, w)
+            dx, dy = q[0] - p[0], q[1] - p[1]
+            k = min(1.0, L * HUG_ARM * sc / max(1.0, math.hypot(dx, dy)))
+            return p[0] + dx * k, p[1] + dy * k
+        return (back, reach(back, (goal[0], goal[1] - 20 * bs))), (front, reach(front, goal)), sc
+
+    def draw_hug(self, cr, h, part, actors, states, set_name):
+        n = h["who"]
+        behind, front, sc = self.hug_points(h, actors, states, set_name)
+        col = C.sleeve(n, O.resolve(states[n].get("outfit"), n))
+        child = n in KIDS
+        if part == "back":         # the arm that goes behind them (its hand is out of sight)
+            C.hug_arm(cr, *behind, col, h["side"], sc, 0, hand="", child=child)
+            return
+        C.hug_arm(cr, *front, col, h["side"], sc, (14 if child else 22) * sc * h["w"], child=child)
+        if states[n]["hold"] and states[n]["hold"] != "drum":
+            C.item(cr, states[n]["hold"], front[1][0], front[1][1] + 10, 0.0, s=0.8 if child else 1.0)
+
     def draw_actor(self, cr, a: Actor, s, t, abs_t, set_name, feed=None, fed=False):
         if not s["visible"]:
             return
@@ -1358,7 +1675,7 @@ class Renderer:
             # eating alone: the spoon really goes from the bowl into her/his own mouth (in front of the face)
             eat_k = 0.5 - 0.5 * math.cos(t * EAT_SPEED)       # 1 = spoon in the mouth
             hold = None
-            if a.name == "mia":
+            if a.name in KIDS:
                 hold_l = "bowl"
         elif s["eating"] and not fed:
             hold = hold or "spoon"
@@ -1396,7 +1713,9 @@ class Renderer:
         eyes = "sleepy" if s["sleeping"] else s["eyes"]
         common = dict(t=t, mouth_op=mouth)
         common["wear"] = O.resolve(s.get("outfit"), a.name, in_bed=s.get("bed", 0) > 0)
+        common["turn"] = s.get("turn", 0.0) * s["face"]
         if a.name != "noc":
+            common["hug"], common["crouch"] = s.get("hugging", False), s.get("crouch", 0.0)
             common["cover"] = s["pose"] == "elbow" and not s["move"] and not s["brushing"] and not s["eating"]
             common["call"] = s["pose"] == "call" and hold == "phone" and not s["brushing"] and not s["eating"]
             common["eat"] = eat_k
@@ -1409,13 +1728,14 @@ class Renderer:
             C.me(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brow=s["brow"],
                  brush=spoon_ang, hold=hold, item_s=spoon_s, hips=s["pose"] == "hips" and not s["move"] and not hold,
                  step=s["step"], sweat=s["sweat"], lie=s["lie"], **common)
-        elif a.name in GRANDS:
+        elif a.name in GRANDS + ("co",):
             ey = {"sleepy": "closed"}.get(eyes, eyes)
-            getattr(C, a.name)(
+            (F.co if a.name == "co" else getattr(C, a.name))(
                 cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brush=spoon_ang, hold=hold,
                 item_s=spoon_s, hips=s["pose"] == "hips" and not s["move"] and not hold, step=s["step"],
                 sweat=s["sweat"], lie=s["lie"], **common)
-        elif a.name == "mia":
+        elif a.name in KIDS:
+            common["look"] = F.LOOKS.get(a.name)
             ey = {"sleepy": "closed", "smug": "happy"}.get(eyes, eyes)
             C.mia(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brush=ang,
                   hold=None if s["brushing"] or hold == "drum" else hold, head_rot=s["shake"], step=s["step"], teeth=s["teeth"],
@@ -1427,7 +1747,7 @@ class Renderer:
             C.noc(cr, x, y, scale, s["face"], eyes=ey, chin=s["chin"], step=s["step"],
                   brush=nb, hold="toothbrush" if s["brushing"] else hold, crown=s["crown"], point=s["point"],
                   sit=s["sit"], lie=s["lie"], mood=mood_draw, **common)
-        if a.name == "mia" and hold == "drum":     # the drum sits in front of her tummy, sticks in both hands
+        if a.name in KIDS and hold == "drum":     # the drum sits in front of her tummy, sticks in both hands
             cr.save()
             cr.translate(x, y - 62 * scale)
             cr.scale(1.15 * scale, 1.15 * scale)
@@ -1444,7 +1764,7 @@ class Renderer:
             for k in range(3):
                 u = ((t * 1.3 + k / 3) % 1)
                 for sg in (-1, 1):
-                    ex, ey = hx + sg * 34 * scale, hy + 30 * scale + u * 90
+                    ex, ey = hx + (sg * 34 + 36 * s.get("turn", 0.0)) * scale, hy + 30 * scale + u * 90
                     cr.move_to(ex, ey)
                     cr.curve_to(ex - 8, ey + 16, ex + 8, ey + 16, ex, ey)
                     C.shape(cr, (0.55, 0.8, 1.0), 3)
@@ -1705,6 +2025,9 @@ class Renderer:
             t = abs_t - ep.starts[si]
             states = {n: actors[n].state(t) for n in order}
             in_bed = self.to_bed(states, order, sc["set"])
+            hugs, order = self.hugs(states, order, sc)
+            for h in hugs:
+                states[h["who"]]["hugging"] = True
             self._frame = ((t, sc["set"]), states)
             cr.save()
             self.camera(cr, other, actors, t, sc["set"], bool(sc.get("call")))
@@ -1738,9 +2061,9 @@ class Renderer:
             if dining:          # chair backs behind everyone who is sitting
                 for n in order:
                     if seated(n, states[n], "dining"):
-                        C.chair_back(cr, states[n]["x"], CHAIR_TOP[n], 190 if n == "mia" else 250)
+                        C.chair_back(cr, states[n]["x"], CHAIR_TOP[n], 190 if n in KIDS else 250)
             front = [n for n in order if dining and n == "noc"]   # Nóc stands in front of the table
-            self.on_top = []
+            self.on_top, drawn = [], set()
             for n in order:
                 if n in in_bed or n in front:
                     continue
@@ -1748,8 +2071,15 @@ class Renderer:
                 if n in feeds:
                     e = feeds[n]
                     feed = self.mouth_pos(actors[e], states[e], sc["set"])
+                for h in hugs:
+                    if h["to"] == n:
+                        self.draw_hug(cr, h, "back", actors, states, sc["set"])
                 self.draw_actor(cr, actors[n], states[n], t, abs_t, sc["set"], feed=feed,
                                 fed=n in feeds.values())
+                drawn.add(n)
+                for h in hugs:       # once both are drawn, the front arm goes around them
+                    if n in (h["who"], h["to"]) and {h["who"], h["to"]} <= drawn:
+                        self.draw_hug(cr, h, "front", actors, states, sc["set"])
             for x, y, scale, face, hx_, hy_, sa, ss, ar in self.on_top:   # feeding spoons over the eater's face
                 cr.save()
                 cr.translate(x, y)
@@ -1874,6 +2204,43 @@ class Renderer:
             w.setsampwidth(2)
             w.setframerate(SR)
             w.writeframes((mix * 32767).astype(np.int16).tobytes())
+
+    def hug_look_audit(self):
+        """How each hug looks (Liam, 27 Dec 2026: the teacher's arms were too long and both faces looked at us).
+        Measured on what is drawn: the visible arm is at most 1.25 times that person's arm, its hand rests on the
+        other one, and both heads are turned to each other."""
+        out = set()
+        for si, (sc, actors, order, other) in enumerate(self.scenes):
+            for k in range(int(float(sc["length"]) * 4)):
+                states = {n: actors[n].state(k / 4) for n in order}
+                if not any(st["hug"] > 0.98 for st in states.values()):
+                    continue
+                self.to_bed(states, order, sc["set"])
+                for h in self.hugs(states, order, sc)[0]:
+                    if h["w"] < 0.95:
+                        continue
+                    a, b = h["who"], h["to"]
+                    _, (p, q), s_ = self.hug_points(h, actors, states, sc["set"])
+                    arm = math.hypot(q[0] - p[0], q[1] - p[1]) / ((70 if a in KIDS else SHOULDER[a][2]) * s_)
+                    where = f"scene {si + 1}: {a} hugs {b}"
+                    if arm > 1.25:
+                        out.add(f"{where} with an arm {arm:.1f} times its real length")
+                    if abs(q[0] - states[b]["x"]) > HALF_W[b] * SCALE[b]:
+                        out.add(f"{where}, but the hand does not reach {b}")
+                    for n, d in ((a, h["side"]), (b, -h["side"])):
+                        if states[n].get("turn", 0.0) * d < 0.9:
+                            out.add(f"{where}, but {n} looks away; two people who hug look at each other")
+        return sorted(out)
+
+    def first_frame_audit(self):
+        """Shorts and Reels show frame 0 while people swipe (Liam, 11 Dec 2026: it looked gray). It must be the
+        bright opening scene, not a fade: compare it with the same scene a moment later."""
+        def light(t):
+            f = self.frame(t)
+            return float(np.frombuffer(f.get_data(), np.uint8).reshape(H, W, 4)[::16, ::16, :3].mean())
+        a, b = light(0.0), light(0.5)
+        return [f"first frame: much darker than the scene after it ({a:.0f} against {b:.0f}); no fade-in at the start"] \
+            if a < 0.8 * b else []
 
     def eating_audit(self, step=0.04):
         """Everyone (not Nóc) who eats must get a spoon into their mouth: their own spoon, or the feeder's.

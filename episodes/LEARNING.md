@@ -20,10 +20,23 @@ The scorecard never overrides meaning: a script that fails the `meaning` check i
 | 9 | **Real Vietnamese life** — real time of day + a real VN detail (mẫu giáo, ông bà, quỹ đen, đếm tới ba…) | none | one | both |
 
 ## Current rules (update these when the log proves something)
+- **Act it, don't retell it (Liam, 27 Dec: hn29 is about Bơ, bm27 about Su and Tin at school, and none of them was ever
+  on screen).** The thing the story is about happens in front of the viewer: in its real place, with everyone who is in it.
+  - Before writing, say the main event in one line, then fill `"story"`: `event`, `event_scene` (1, 2…) and `event_who`.
+    Write that scene first. At home, the characters may refer to it in one line; they never explain a scene we did not see.
+  - A friend who is named has a face: Bơ (`be_bo`, next door), Su (`su`) and Tin (`tin`) from class, cô giáo (`co`).
+    A school story has a scene in `lop`. A new place or person: draw it first (`engine/friends.py`), or choose another story.
+  - The other child acts and answers too (asks, gets sad, walks off, comes back), so the viewer sees the feeling before
+    a parent names it. The ending goes back to the same place: Mía uses the lesson with the friend, not in a rehearsal.
+  - No narrator: whoever explains is in the picture.
+  - When children leave someone out: the teacher notices and comforts, and names the rule ("Lớp mình ai cũng được chơi");
+    the child who excludes is never "bad" (NAEYC, relational aggression in preschool).
+- **Research is listed.** Every new episode has `"research": [links]`, 2+ pages you really opened, 1+ Vietnamese when there is one.
 - Story banks 1 and 2 are used up. Write new stories: Topic test first, then the Meaning test.
 - Ban for now: Bố sleeping/snoring as the joke, "Năm phút nữa", Nóc saying "boss", "Cách của Bố / Cách của Mẹ" title cards in every bo-hay-me.
 - Bố hay Mẹ?: both ways work a bit and both cost something; end on the cost or a shared moment, never a winner.
 - **Voice call = phone at the ear** (pose `call`); pose `hold` only for video calls, photos, games, watching (Liam, 25 Dec).
+- **A hug touches** (pose `hug`): bodies together, arms around, heads turned to each other (not to us), a grown-up bends down to the child. Give both people the pose when both hug. Never use `hug` for hiding or as a general gesture (Liam, 26 Dec).
 - **Bố hay Mẹ? still answers Mía (Liam, 15 Dec: bm18 "Nhường hay chơi thiệt" explanation not reasonable).**
   "No winner" is about Bố vs Mẹ, never about the child. Even when the parents disagree:
   - the reason is said **to Mía**, tied to her own life ("Ở lớp chơi banh, bạn có nhường con hông?"), not only
@@ -140,7 +153,8 @@ The scorecard never overrides meaning: a script that fails the `meaning` check i
   AAP HealthyChildren)? (2) where is the reason said, would Mía get it? (3) does the answer handle Mía's own
   objection? (4) if an adult caused it, where do they own it? (5) is the bad behaviour shown more than the fix?
   (6) in "Bố hay Mẹ?", is each way tested fairly, and is the reason said TO Mía? (7) where does Mía use it?
-  (8) is this story or its plot shape already in STORIES.tsv? (9) funny: would it still be fun with the sound off? Also compare the `lesson` field with the script: every claim in
+  (8) is this story or its plot shape already in STORIES.tsv? (9) funny: would it still be fun with the sound off?
+  (10) with the sound off, can you see what happened, where, and to whom? Also compare the `lesson` field with the script: every claim in
   it must be shown.
 - **Audit step for meaning:** after the picture check, read the script as a parent and answer: (1) what does Mía learn, (2) is the reason said on screen in words a 3-year-old gets, (3) does the parent's answer handle Mía's objection, (4) would a Vietnamese parent agree it's true and kind? Any "no" → rewrite before pushing.
 
@@ -152,6 +166,8 @@ what fails (`state/remake.txt`; set the old YouTube copies to Private by hand), 
 
 | Date | What Liam saw | Why it slipped | New rule / check | Episodes swept |
 |---|---|---|---|---|
+| 27 Dec | hn29 (posted): Mía shows off to Bơ, who is never seen; bm27: a school story only talked about at home. Also: "make rules for all the shortcomings, checked when creating" | the engine had no other children and no classroom, so writers kept friends "off screen"; `audit` checked things, never people | Bơ, Su, Tin, cô giáo + set `lop`; `audit`: retold, opening, narrator, tip length, first frame, research; notes: same skeleton, holiday with no story. All rules and their checks: the table below | all unposted + booked: only bm27 failed (rewritten with 2 classroom scenes); posted ones (hn29, fn15…) left as they are |
+| 26 Dec | Hugs: arms straight out to the sides, a step apart, nobody touches | pose `hug` was only two arm angles; `audit` never looked at contact between two people | Engine draws a real hug (step in, arms around, bend down, carry); `audit` hug check: nobody hugs the air, a line about "ôm" needs a hug. Rule: when two people touch in the story, look at the frame and check they really touch. 27 Dec: Liam saw both faces still looking at us, so the heads now turn to each other (`turn_face`). Again on 27 Dec (bm27, teacher and Tin): a half turn still looks at us and the arm was 1.5 times too long, so heads now turn fully to the side, the grown-up kneels, arms are capped. Rule: check where people look, and look at a frame close up before showing it | 33 hug scenes in 25 episodes looked at; posted and booked ones (up to bm32, 30 Dec) left as they are; every episode made later gets the new hug |
 | 25 Dec | bm28 (posted): Bố and Mẹ talk on the phone but hold it out in front, not at the ear | the engine had one phone pose (arm out); `audit` only checked that a phone was on screen, not how it was used | Voice call = pose `call` (phone at the ear); video call, photo, game = pose `hold`. `audit` phone check. Rule: a thing must be **used** the way people really use it, not only be on screen | every episode: fn32 (booked 28 Dec) fixed; posted fn09, fn14, fn15, fn17, bm28 also fail, left as they are |
 | 24 Dec | Holiday episodes: everyone still in everyday clothes (Noel bm26b) | characters had one fixed set of clothes; the holiday rule only covered the story | `engine/outfits.py` + `"outfit"`; `audit` outfit check on dress-up days | bm33 (1 Jan) dressed; bm26b already posted, left as is |
 | 21 Dec | hn23 (posted): Mía "leo lên coi" but floats in mid-air in front of the sofa; window far away; nothing outside; "ghế sát cửa sổ" not true on screen | engine had no climb, only `dy`; `audit` checked things (ball, candy) but not actions (leo) or places (cửa sổ) | Climbing and looking out must be real: `climb` verb, `"window": "sofa"`, `fx outside`; `audit` climb check (nobody floats, "leo/trèo" needs a climb, "sát cửa sổ" needs the sofa window, "thấy Bố" at the window needs someone outside, nobody in two places). Rule: every action a line names (leo, ngồi, nằm, chạy…) must be done on screen, on a real thing | all unposted + booked episodes: only hn23 fails (posted 21 Dec, left as is, Liam) |
@@ -161,6 +177,30 @@ what fails (`state/remake.txt`; set the old YouTube copies to Private by hand), 
 | 12 Dec | Spoon never reached Mía's mouth | eating drew a spoon beside the head | `audit` eating check | all eating scenes |
 | 11 Dec | Tip-card text ran past the yellow box | box is fixed width; nobody measured long lines | engine shrinks lines wider than 760 px; still keep tip lines short (~26 chars) and look at the tip frame in the audit picture | hn16, hn17, hn18 shortened; posted hn03/06/10/12/13 left as is (Liam) |
 | 11 Dec | Explanations felt unreal | narrator lectures, instant obedience | parent in the moment, real reason, Mía pushes back | — |
+
+## Every shortcoming and its check (Liam, 27 Dec: "rules for all the shortcomings, checked when creating")
+**BLOCK** = `audit` fails and the robot will not book it. **NOTE** = `audit` prints it, you decide. **READ** = only the second reader
+can judge it. When Liam points out something new, add a line here and, if a script can see it, a check in `audit`.
+
+| What went wrong | Rule | Check |
+|---|---|---|
+| Friends and places only talked about (27 Dec) | act the main event, with everyone in it | BLOCK `retold` |
+| Hugs that don't touch; arms too long; faces looking at us (26–27 Dec) | pose `hug`, near each other; the engine makes the grown-up kneel, turns both heads to the side and keeps arms at their real length | BLOCK `hug`, `hug_look` (measured on the drawing); READ the frame, close up |
+| Phone held out during a voice call (25 Dec) | pose `call` | BLOCK `phone` |
+| Everyday clothes on a holiday (24 Dec) | `outfit` | BLOCK `outfit` |
+| No story for a coming holiday (23 Dec) | `post_on`, written 4+ days early | NOTE |
+| Story written without research (24 Dec) | `research` links | BLOCK (from bm37, fn37, hn35) |
+| Climbing in the air, far window (21 Dec) | `climb`, `"window": "sofa"` | BLOCK `climb` |
+| Same story again (15 Dec) | new topic and shape; not the same places in the same order | BLOCK `story`; NOTE skeleton |
+| Flat funny episodes (15 Dec) | movement, sounds, a laugh | BLOCK `lively` |
+| No reason given, or not to Mía; ends on "hông biết" (12 and 15 Dec) | `meaning` block | BLOCK `meaning`; READ: is the reason true, does it answer her? |
+| Spoon beside the mouth (12 Dec) | the spoon reaches the mouth | BLOCK `eating` |
+| Lecture by an invisible narrator (11 Dec) | the speaker is on screen | BLOCK `narrator` |
+| Slow start, title card first (11 Dec) | close-up, words at once, action by 10 s, no title before 15 s | BLOCK `opening` |
+| Tip text too long for its box (11 Dec) | ~26 letters a line | BLOCK `tip` |
+| Gray picture while swiping (11 Dec) | first frame = the bright scene | BLOCK `first frame` |
+| Talking about things nobody sees | the thing is on screen | BLOCK, the word list in `audit` |
+| A covered sneeze that isn't one; sleeping standing up | pose `elbow`; bed or sofa | BLOCK |
 
 ## Story Bank 2 progress
 - [x] R1 Bí mật của Bố (funny)

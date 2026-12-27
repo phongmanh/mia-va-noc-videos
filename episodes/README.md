@@ -38,6 +38,10 @@ ball that isn't there; a tip card with numbers for the wrong age (Mía is 3).
    yours `"story": {"topic": "<the parent's worry>", "shape": "<the plot/joke engine>"}`. `audit` refuses a topic
    that was already told and a plot shape reused in the same series within 10 episodes.
    Funny episodes are also checked for life (moves, sounds, a laugh, no 10 s of standing still); see `LEARNING.md`.
+3c. **Act it, don't retell it.** `"story"` also needs `"event"` (the thing that happens, one line), `"event_scene"` (the number of
+   the scene that acts it) and `"event_who"` (everyone in it, e.g. `["mia", "su", "tin"]`). `audit` fails when a friend or the
+   school is talked about but never on screen. New episodes also list `"research": ["https://…", "https://…"]`.
+   Every rule and the check that covers it: `LEARNING.md`, "Every shortcoming and its check".
 4. **Actions count too, not only things.** If the story teaches an action (cover a sneeze, wash hands,
    brush teeth), the "right way" moment must show that action for real. Never swap in a pose that only
    looks close (`cheek` is not a cover). The audit checks sneezes and coughs: after a line or tip teaches
@@ -56,6 +60,12 @@ ball that isn't there; a tip card with numbers for the wrong age (Mía is 3).
 | **Ông Ngoại** (Mẹ's father, ~68) | `ong` | Easy-going Southern grandpa ("tui", "hả"), a bit afraid of Bà, spoils Mía. Bald top, white side hair, bushy white brows + moustache, cream áo bà ba, khăn rằn scarf | Đức Duy, slow, low |
 | **Bà Nội** (Bố's mother) | `ba_noi` | Lives in the countryside. Spoils Mía ("Cháu Bà mà!"), tells on Bố's childhood. Short grey curls, round gold glasses, teal áo bà ba with white dots | Mai Loan, slow, older |
 | **Ông Nội** (Bố's father) | `ong_noi` | Lives in the countryside with Bà Nội. Bố's spiky hair gone white, square glasses, little white beard, striped pyjama shirt | Đức An, slow, low |
+| **Bơ** (girl next door, 3) | `be_bo` | Mía's neighbour and playmate. Short bob, avocado clip, yellow T-shirt with an avocado | Diễm Trinh, higher |
+| **Su** (classmate, girl) | `su` | Bossy when she wants Mía for herself, sorry fast. Two long plaits, lilac dress | Ngọc Huyền, higher |
+| **Tin** (classmate, boy) | `tin` | Gentle, loves his ball. Spiky hair, blue T-shirt with a star | Mai Linh, much higher |
+| **Cô giáo** (Mía's teacher) | `co` | Kind, notices who is alone. Ponytail, blue blouse, sunflower apron | Diễm Trinh |
+
+The children use Mía's body, so every pose, prop, hug and move works for them. Their voices are a first pick, not yet approved.
 
 Voices: Kokoro-Vietnamese on GitHub (Mẹ = Mai Linh, Bố = Mạnh Dũng, Mía = Thục Trinh, Bà = Mỹ Yến,
 Ông = Đức Duy); Edge neural voices and offline Piper voices are the backups.
@@ -147,7 +157,7 @@ Scene:
 
 ```json
 {
-  "set": "living",          // living | living_door (with bedroom door) | bathroom | kitchen | dining | bedroom | garden | que | tooth
+  "set": "living",          // living | living_door (with bedroom door) | bathroom | kitchen | dining | bedroom | garden | que | lop | tooth
   "night": true,            // window shows night (default true)
   "window": "sofa",         // living / living_door only: the window sits right behind the sofa (for climbing
                             // up to look out, or "the sofa is by the window"); default "left" (far wall)
@@ -190,6 +200,7 @@ of an empty table is a mistake.
 | Sleeping, bedtime, waking up, a bedtime story, scared at night | `bedroom` (there is a bed). Bố's nap can be on the sofa in `living`. |
 | Playing outside, ball games, watering flowers, running around, a neighbour at the gate | `garden` (house front, fence, tree, flowers, grass; `"night"` works too) |
 | A meal at the table (family dinner, eating together) | `dining`: everyone sits on a chair behind the dinner table (rice pot, fish, nước mắm, vegetables on it). Nóc stands on the floor in front of the table. People who walk in or out walk standing, then sit when they stop. Keep people ~220 px apart, between x=170 and 910. |
+| At school: playing with classmates, the teacher, drop-off and pick-up | `lop` (Lớp Mầm: blackboard, shelf, foam tiles, door on the right) |
 | At Ông Bà Nội's home in the countryside | `que` (tiled house, rice field, coconut tree, brick yard) |
 | Cooking, hot things, feeding Mía with a spoon | `kitchen` |
 | Brushing teeth, washing hands, bath | `bathroom` |
@@ -235,7 +246,9 @@ In `bathroom` everyone stands behind the sink counter (only the top half shows) 
 ### Start state / `set` values
 
 `x`, `face` (1 = looks right, -1 = left), `pose` (`stand`, `hold`, `raise`, `armsup`, `shrug`, `hips`,
-`wave`, `hug`, `cheek` = hand on cheek (toothache) — **never** a stand-in for covering the mouth,
+`wave`, `hug` = a real hug: the engine steps them in to the nearest person within 330 px (whoever hugs back first, then the
+side they look at), wraps both arms around, turns both heads toward each other, and a grown-up bends down to a child; both with `hug` = they meet halfway. Nobody
+near = arms open ("come here"). Add `"with": "mia"` to choose who. Only for real hugs and carrying (child with `"dy": -120`), `cheek` = hand on cheek (toothache) — **never** a stand-in for covering the mouth,
 `elbow` = sneeze/cough into the elbow, right sleeve over nose and mouth (all people, not Nóc),
 `call` = voice call, phone pressed to the ear; needs `"hold": "phone"` (all people, not Nóc). Keep pose `hold` for video
 calls, photos, games and watching), `hold` (`toothbrush`, `toothbrush_blue`, `bowl`, `spoon`, `phone`, `book`, `ball`, `candy`,

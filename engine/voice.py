@@ -29,6 +29,10 @@ EDGE = {
     "ong": ("vi-VN-NamMinhNeural", "-15%", "-12Hz"),
     "ba_noi": ("vi-VN-HoaiMyNeural", "-18%", "-25Hz"),
     "ong_noi": ("vi-VN-NamMinhNeural", "-18%", "-20Hz"),
+    "be_bo": ("vi-VN-HoaiMyNeural", "-8%", "+38Hz"),
+    "su": ("vi-VN-HoaiMyNeural", "+4%", "+24Hz"),
+    "tin": ("vi-VN-NamMinhNeural", "+0%", "+60Hz"),
+    "co": ("vi-VN-HoaiMyNeural", "-6%", "+5Hz"),
 }
 # Main voices: Kokoro-Vietnamese (chosen Nov 2026). character -> (voice, speed, extra ffmpeg filter)
 # Mẹ and Bố are left natural; Mía is a little higher and quicker so she sounds like a small kid.
@@ -42,6 +46,12 @@ KOKORO = {
     # Bà Nội / Ông Nội (Dec 2026): first pick, not yet approved in a listening test.
     "ba_noi": ("mai_loan", 0.86, "rubberband=pitch=0.92:formant=preserved,"),
     "ong_noi": ("duc_an", 0.86, "rubberband=pitch=0.92:formant=preserved,"),
+    # Mía's friends and the teacher (27 Dec 2026): first pick, not yet approved in a listening test.
+    # Each child has another speaker than Mía, so you can tell who talks with your eyes shut.
+    "be_bo": ("diem_trinh", 0.95, "rubberband=pitch=1.20:tempo=1.04,"),
+    "su": ("ngoc_huyen", 1.0, "rubberband=pitch=1.16:tempo=1.06,"),
+    "tin": ("mai_linh", 0.96, "rubberband=pitch=1.26:tempo=1.02,"),
+    "co": ("diem_trinh", 0.95, ""),
 }
 ENGINE = os.environ.get("VOICE_ENGINE", "kokoro")   # "kokoro", "edge" or "piper"
 _kokoro_ok = None
@@ -102,6 +112,10 @@ CHARS = {
     "ong": (1.2, 0.72, 1.0, ""),
     "ba_noi": (1.25, 0.88, 1.0, ""),
     "ong_noi": (1.25, 0.76, 1.0, ""),
+    "be_bo": (1.25, 1.34, 1.0, ""),
+    "su": (1.1, 1.28, 1.0, ""),
+    "tin": (1.2, 1.1, 1.0, ""),
+    "co": (1.1, 0.95, 1.0, ""),
 }
 
 _voice = None
@@ -109,7 +123,8 @@ _voice = None
 # Laughs (Dec 2026): each character's own voice says a short laugh, a little faster than talking.
 # Liam picked these from a listening test. Mẹ has none yet (her laugh stays silent on screen).
 LAUGH = {"bo": "Ha ha ha!", "mia": "Hí hí hí!", "ong": "Hà hà hà!", "ba": "Hì hì hì!",
-         "ong_noi": "Khà khà khà!", "ba_noi": "Hí hí hí!"}
+         "ong_noi": "Khà khà khà!", "ba_noi": "Hí hí hí!",
+         "be_bo": "Hi hi hi!", "su": "Hí hí hí!", "tin": "Ha ha ha!"}
 LAUGH_SPEED = 1.15
 for _w in list(KOKORO):
     _v, _sp, _ex = KOKORO[_w]

@@ -93,6 +93,40 @@ def freshness(ep):
     return notes
 
 
+def reminders(ep):
+    """Notes (not blocking) for the rules a script can only half check."""
+    import json, re
+    from datetime import date, timedelta
+    notes = []
+    m = re.match(r"([a-z]+)(\d+)", ep.d["id"])
+    files = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in (ROOT / "episodes").glob("*.json")}
+    # the same skeleton: same places in the same order as a recent episode of the series
+    mine = [sc.get("set") for sc in ep.d["scenes"]]
+    if m and len(mine) >= 3:
+        for k, d in sorted(files.items()):
+            o = re.match(r"([a-z]+)(\d+)", k)
+            if o and k != ep.d["id"] and o.group(1) == m.group(1) and 0 < int(m.group(2)) - int(o.group(2)) <= 5 \
+                    and [sc.get("set") for sc in d.get("scenes", [])] == mine:
+                notes.append(f"{k} has the same places in the same order ({' > '.join(mine)}): change the skeleton")
+    # a holiday is coming and nobody has written its story
+    planned = {d.get("post_on") for d in files.values()}
+    today = date.today()
+    for k in range(5, 22):
+        day = (today + timedelta(days=k)).isoformat()
+        if day in HOLIDAYS and day not in planned:
+            notes.append(f"{HOLIDAYS[day]} is on {day}: no episode has \"post_on\": \"{day}\" yet")
+    return notes
+
+
+# Same calendar as episodes/LEARNING.md; add the next years there and here together.
+HOLIDAYS = {"2027-01-01": "Tết Dương lịch", "2027-01-30": "ông Công ông Táo", "2027-02-05": "giao thừa",
+            "2027-02-06": "mùng 1 Tết", "2027-02-14": "Valentine", "2027-02-20": "rằm tháng Giêng", "2027-03-08": "8/3",
+            "2027-04-16": "giỗ Tổ", "2027-04-30": "30/4", "2027-06-01": "Quốc tế Thiếu nhi", "2027-06-09": "Đoan Ngọ",
+            "2027-06-28": "ngày Gia đình VN", "2027-07-27": "27/7", "2027-08-16": "Vu Lan", "2027-09-02": "Quốc khánh",
+            "2027-09-05": "khai giảng", "2027-09-15": "Trung thu", "2027-10-20": "20/10", "2027-11-20": "20/11",
+            "2027-12-22": "22/12", "2027-12-24": "Noel"}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["check", "preview", "render", "audit"])
@@ -107,10 +141,10 @@ def main():
         sys.exit(1)
     r = Renderer(ep)
     if a.cmd == "audit":
-        problems = ep.audit() + r.eating_audit()
+        problems = ep.audit() + r.eating_audit() + r.first_frame_audit() + r.hug_look_audit()
         for p in problems:
             print(f"  AUDIT: {p}")
-        for n in freshness(ep):
+        for n in freshness(ep) + reminders(ep):
             print(f"  NOTE: {n}")
         out = contact_sheet(ep, r)
         print(f"  {out}  <- look at every frame: is what each line talks about really on screen?")
