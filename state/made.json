@@ -524,12 +524,6 @@
     "cover": true,
     "youtube_id": "VM0N2jjt0bc"
   },
-  "bm27-dung-choi-voi-tin": {
-    "slot": "2026-12-27T18:00:00+07:00",
-    "video_id": "1712606560218226",
-    "cover": true,
-    "youtube_id": "i8LgrfC2B-A"
-  },
   "bm30-len-di-hay-noi-bai": {
     "slot": "2026-12-28T07:00:00+07:00",
     "video_id": "1924814022027993",
@@ -571,5 +565,11 @@
     "video_id": "951120114658261",
     "cover": true,
     "youtube_id": "FMtlhkvWQ1s"
+  },
+  "bm27-dung-choi-voi-tin": {
+    "slot": "2026-12-27T18:00:00+07:00",
+    "video_id": "1492172812377695",
+    "cover": true,
+    "youtube_id": "wHzJImPXgmg"
   }
 }

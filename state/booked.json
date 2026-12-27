@@ -441,11 +441,6 @@
       "video_id": "2197168660927786"
     },
     {
-      "slot": "2026-12-27T18:00:00+07:00",
-      "file": "bm27-dung-choi-voi-tin.json",
-      "video_id": "1712606560218226"
-    },
-    {
       "slot": "2026-12-28T07:00:00+07:00",
       "file": "bm30-len-di-hay-noi-bai.json",
       "video_id": "1924814022027993"
@@ -479,6 +474,11 @@
       "slot": "2026-12-30T07:00:00+07:00",
       "file": "bm32-ba-map-qua.json",
       "video_id": "951120114658261"
+    },
+    {
+      "slot": "2026-12-27T18:00:00+07:00",
+      "file": "bm27-dung-choi-voi-tin.json",
+      "video_id": "1492172812377695"
     }
   ]
 }
