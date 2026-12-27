@@ -1,0 +1,693 @@
+{
+  "id": "fn37-noc-biet-noi",
+  "series": "funny",
+  "title": "Nóc biết nói đó!",
+  "tags": [
+    "bragging",
+    "tall-tales",
+    "friends"
+  ],
+  "story": {
+    "topic": "bragging-tall-tales-to-friend",
+    "shape": "mia-brags-to-friend",
+    "event": "Mía khoe với Bơ là Nóc biết nói, biết hát; Nóc chỉ gâu, Bơ hông tin và bỏ về; lần sau Mía khoe chuyện thật (Nóc nhảy cao) và Bơ thích",
+    "event_scene": 1,
+    "event_who": [
+      "mia",
+      "be_bo",
+      "noc"
+    ]
+  },
+  "research": [
+    "https://www.canr.msu.edu/resources/parenting-the-preschooler-how-do-you-respond-when-your-child-tells-tales",
+    "https://www.zerotothree.org/resource/when-young-children-lie/",
+    "https://www.first5california.com/en-us/articles/what-to-do-when-your-child-keeps-telling-tall-tales/",
+    "https://vnexpress.net/ung-pho-khi-be-hay-bia-chuyen-2276117.html",
+    "https://vnexpress.net/bo-me-vo-tinh-day-con-noi-doi-2266136.html"
+  ],
+  "caption": "Mía khoe với Bơ: \"Nóc nhà Mía biết nói, biết hát đó!\" 🐶 Nóc chỉ… gâu. Mía \"dịch\" từng tiếng gâu, Bơ hông tin, còn bỏ về. Mía méc \"Bố cũng nói Bố đá banh giỏi nhất xóm mà!\" Bố đỏ mặt 😂 Hôm sau Mía khoe chuyện thật: Nóc nhảy cao, Bơ vỗ tay quá trời. Bé nhà bạn có hay \"nói quá\" hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #funny",
+  "question": "Bé nhà bạn có hay \"nói quá\" hông?",
+  "meaning": {
+    "worry": "Con nói quá, bịa chuyện để khoe với bạn",
+    "mia_does": "khoe với Bơ là Nóc biết nói, biết hát để Bơ thích chơi với mình",
+    "why_line": "Con nói Nóc biết nói, mà Bơ thấy Nóc chỉ gâu. Nên Bơ hông tin con nữa.",
+    "pushback_line": "Mà Bố cũng nói Bố đá banh giỏi nhất xóm!",
+    "answer_line": "Kể chuyện thật thôi con. Chuyện thật của Nóc cũng hay mà.",
+    "adult_caused": true,
+    "adult_owns_line": "Ờ… cái đó Bố nói quá. Bố đá cũng thường thôi.",
+    "mia_uses_line": "Nóc hông biết nói. Mà Nóc biết nhảy cao nè!",
+    "parent_takeaway": "Trẻ 3 tuổi hay nói quá vì muốn được chú ý, chưa phải nói dối; đừng mắng, chỉ ra hậu quả thật và giúp con tìm điều thật để khoe; bố mẹ bớt nói quá trước mặt con"
+  },
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 34,
+      "toys": [
+        {
+          "item": "ball",
+          "x": 880
+        }
+      ],
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "be_bo": {
+          "x": 680,
+          "face": -1
+        },
+        "noc": {
+          "x": 190,
+          "face": 1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bơ ơi! Nóc nhà Mía biết nói đó!",
+          "Bơ! My dog Nóc can talk!"
+        ],
+        [
+          2.6,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          2.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.0,
+          "be_bo",
+          "set",
+          {
+            "eyes": "smug"
+          }
+        ],
+        [
+          3.2,
+          "be_bo",
+          "say",
+          "Xạo! Chó đâu có biết nói!",
+          "Liar! Dogs can't talk!"
+        ],
+        [
+          5.6,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          5.8,
+          "mia",
+          "say",
+          "Nóc, nói chào Bơ đi!",
+          "Nóc, say hi to Bơ!"
+        ],
+        [
+          7.8,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          7.8,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          8.0,
+          "noc",
+          "say",
+          "Gâu!",
+          "Woof!"
+        ],
+        [
+          9.2,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          9.2,
+          "mia",
+          "set",
+          {
+            "pose": "armsup"
+          }
+        ],
+        [
+          9.3,
+          "sfx",
+          "ting"
+        ],
+        [
+          9.4,
+          "mia",
+          "say",
+          "Đó! Nóc nói 'chào Bơ' đó!",
+          "See! Nóc said 'hi Bơ'!"
+        ],
+        [
+          11.8,
+          "be_bo",
+          "shake",
+          0.6
+        ],
+        [
+          11.8,
+          "fx",
+          "mark",
+          "be_bo",
+          "?",
+          1.0
+        ],
+        [
+          12.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          12.8,
+          "mia",
+          "say",
+          "Nóc còn biết hát nữa! Nóc, hát đi!",
+          "Nóc can sing too! Sing, Nóc!"
+        ],
+        [
+          15.2,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          15.4,
+          "noc",
+          "say",
+          "Gâu gâu gâu!",
+          "Woof woof woof!"
+        ],
+        [
+          16.4,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          16.6,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          16.6,
+          "sfx",
+          "jingle"
+        ],
+        [
+          17.6,
+          "be_bo",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          17.8,
+          "be_bo",
+          "say",
+          "Gâu thôi mà! Hông phải hát!",
+          "That's just woof! Not singing!"
+        ],
+        [
+          20.2,
+          "mia",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          20.4,
+          "mia",
+          "say",
+          "Bố Mía còn đá banh giỏi nhất thế giới!",
+          "And my daddy is the best football player in the world!"
+        ],
+        [
+          23.6,
+          "be_bo",
+          "set",
+          {
+            "mood": "flat",
+            "eyes": "open"
+          }
+        ],
+        [
+          23.8,
+          "be_bo",
+          "say",
+          "Mía xạo hoài. Bơ về nhà đây!",
+          "You keep fibbing. I'm going home!"
+        ],
+        [
+          26.4,
+          "be_bo",
+          "walk",
+          1300,
+          1.6
+        ],
+        [
+          27.6,
+          "mia",
+          "set",
+          {
+            "mood": "sad",
+            "sweat": false
+          }
+        ],
+        [
+          27.6,
+          "sfx",
+          "sad"
+        ],
+        [
+          28.0,
+          "noc",
+          "set",
+          {
+            "sit": true
+          }
+        ],
+        [
+          28.0,
+          "fx",
+          "mark",
+          "noc",
+          "?",
+          1.0
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 30,
+      "cast": {
+        "me": {
+          "x": 190,
+          "face": 1
+        },
+        "mia": {
+          "x": 430,
+          "face": -1,
+          "mood": "sad"
+        },
+        "bo": {
+          "x": 690,
+          "face": -1,
+          "hold": "ball",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 910,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "say",
+          "Bơ hông tin Mía! Bơ bỏ về rồi!",
+          "Bơ doesn't believe me! She went home!"
+        ],
+        [
+          2.8,
+          "mia",
+          "shake",
+          0.6
+        ],
+        [
+          3.4,
+          "me",
+          "say",
+          "Con nói Nóc biết nói, mà Bơ thấy Nóc chỉ gâu. Nên Bơ hông tin con nữa.",
+          "You said Nóc can talk, but Bơ saw he only barks. So she doesn't believe you now."
+        ],
+        [
+          8.6,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          8.8,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          9.0,
+          "mia",
+          "say",
+          "Mà Bố cũng nói Bố đá banh giỏi nhất xóm!",
+          "But Daddy says he's the best footballer on our street!"
+        ],
+        [
+          11.8,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          11.8,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.8
+        ],
+        [
+          12.4,
+          "bo",
+          "say",
+          "Ờ… cái đó Bố nói quá. Bố đá cũng thường thôi.",
+          "Um… I exaggerated that. I'm just okay at football."
+        ],
+        [
+          16.0,
+          "me",
+          "laugh",
+          1.0
+        ],
+        [
+          16.2,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          16.3,
+          "sfx",
+          "boing"
+        ],
+        [
+          17.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          17.4,
+          "me",
+          "say",
+          "Kể chuyện thật thôi con. Chuyện thật của Nóc cũng hay mà.",
+          "Just tell true things. Nóc's true stories are fun too."
+        ],
+        [
+          21.4,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "flat"
+          }
+        ],
+        [
+          21.4,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          1.0
+        ],
+        [
+          22.4,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          22.4,
+          "noc",
+          "jump",
+          0.6
+        ],
+        [
+          22.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          23.4,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          23.4,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          23.6,
+          "mia",
+          "say",
+          "Nóc nhảy cao thiệt nè!",
+          "Nóc really jumps high!"
+        ],
+        [
+          25.8,
+          "mia",
+          "run",
+          1300,
+          0.8
+        ],
+        [
+          25.8,
+          "sfx",
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 28,
+      "toys": [
+        {
+          "item": "ball",
+          "x": 880
+        }
+      ],
+      "cast": {
+        "mia": {
+          "x": -200,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "be_bo": {
+          "x": 680,
+          "face": -1,
+          "mood": "flat"
+        },
+        "noc": {
+          "x": -200,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "run",
+          420,
+          0.7
+        ],
+        [
+          0.2,
+          "noc",
+          "run",
+          190,
+          0.7
+        ],
+        [
+          0.2,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          1.2,
+          "mia",
+          "say",
+          "Bơ ơi! Nóc hông biết nói. Mà Nóc biết nhảy cao nè!",
+          "Bơ! Nóc can't talk. But he can jump high!"
+        ],
+        [
+          4.6,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          4.8,
+          "mia",
+          "say",
+          "Nóc, nhảy!",
+          "Nóc, jump!"
+        ],
+        [
+          5.8,
+          "noc",
+          "jump",
+          0.7
+        ],
+        [
+          5.9,
+          "sfx",
+          "boing"
+        ],
+        [
+          6.2,
+          "fx",
+          "sparkle",
+          "noc",
+          1.0
+        ],
+        [
+          7.0,
+          "noc",
+          "jump",
+          0.7
+        ],
+        [
+          7.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          7.8,
+          "be_bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          7.8,
+          "be_bo",
+          "jump",
+          0.3
+        ],
+        [
+          8.0,
+          "be_bo",
+          "say",
+          "Woa! Nóc nhảy cao quá trời!",
+          "Wow! Nóc jumps so high!"
+        ],
+        [
+          10.4,
+          "be_bo",
+          "laugh",
+          1.0
+        ],
+        [
+          10.4,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          10.6,
+          "sfx",
+          "tada"
+        ],
+        [
+          11.8,
+          "be_bo",
+          "say",
+          "Mía ơi, mai Bơ qua coi Nóc nhảy nữa nha!",
+          "Mía, can I come watch Nóc jump again tomorrow?"
+        ],
+        [
+          14.8,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          14.8,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          15.0,
+          "mia",
+          "say",
+          "Chịu! Mà Bố Mía đá banh… cũng thường thôi!",
+          "Deal! But my daddy plays football… just okay!"
+        ],
+        [
+          18.2,
+          "be_bo",
+          "laugh",
+          1.0
+        ],
+        [
+          18.4,
+          "sfx",
+          "ting"
+        ],
+        [
+          18.6,
+          "noc",
+          "jump",
+          0.4
+        ]
+      ]
+    }
+  ]
+}
