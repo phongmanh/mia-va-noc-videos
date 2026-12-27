@@ -1,0 +1,1527 @@
+{
+ "id": "bm37-bi-ban-choc",
+ "series": "bo-hay-me",
+ "title": "Bị bạn chọc, Mía khóc oà",
+ "tags": [
+  "teasing",
+  "crying",
+  "friends"
+ ],
+ "story": {
+  "topic": "teased-by-friend-bursts-into-tears",
+  "shape": "two-ways",
+  "event": "Bơ chọc Mía là em bé, Mía la lên rồi khóc oà; lần sau Mía nói \"Dừng lại! Mía hông thích!\" và Bơ dừng",
+  "event_scene": 1,
+  "event_who": [
+   "mia",
+   "be_bo",
+   "tin"
+  ]
+ },
+ "caption": "\"Em bé Mía! Lêu lêu!\" 😭 Bạn chọc một câu, con khóc oà. Bố: kệ đi, bạn chán là thôi. Mẹ: nhìn bạn, nói to một câu: \"Dừng lại! Mía hông thích!\" Khóc hông có gì sai, mà nói ra thì bạn mới biết con hông thích. Bạn vẫn hông dừng thì con đi chỗ khác, kêu người lớn. Bé nhà bạn bị chọc thì làm sao? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #daycon",
+ "question": "Con bị bạn chọc, nhà bạn dạy con làm sao?",
+ "meaning": {
+  "worry": "Con chơi với bạn, bị chọc là khóc oà, hông biết nói gì",
+  "mia_does": "la lên rồi khóc oà khi Bơ chọc là em bé, vì buồn thiệt mà chưa biết nói sao",
+  "bad_behavior": [
+   "lêu lêu"
+  ],
+  "why_line": "Bơ cũng vậy. Con la lên, Bơ thấy vui, Bơ chọc nữa.",
+  "pushback_line": "Mà Mía đâu phải con vịt! Mía buồn thiệt mà!",
+  "answer_line": "Mà Bơ hông biết con ghét bị chọc. Con nói cho Bơ biết.",
+  "adult_caused": true,
+  "adult_owns_line": "Hồi nãy Bố cũng chọc con. Bố sai rồi.",
+  "mia_uses_line": "Dừng lại! Mía hông thích!",
+  "parent_takeaway": "Đừng chê con khóc nhè (đó cũng là chọc). Công nhận con buồn, tập trước một câu ngắn nói to, rồi hai bước nếu bạn hông dừng: đi chỗ khác, kêu người lớn"
+ },
+ "scenes": [
+  {
+   "set": "garden",
+   "night": false,
+   "length": 18.8,
+   "cast": {
+    "be_bo": {
+     "x": -200,
+     "face": 1,
+     "mood": "grin"
+    },
+    "mia": {
+     "x": 440,
+     "face": 1,
+     "hold": "ball",
+     "pose": "hold",
+     "mood": "grin",
+     "eyes": "happy"
+    },
+    "tin": {
+     "x": 690,
+     "face": -1,
+     "mood": "grin"
+    },
+    "bo": {
+     "x": 1300,
+     "face": -1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "camera",
+     "zoom",
+     "mia",
+     1.5,
+     1.6
+    ],
+    [
+     0.1,
+     "mia",
+     "say",
+     "Tin ơi, bắt banh nè!",
+     "Tin, catch the ball!"
+    ],
+    [
+     1.38,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     1.38,
+     "mia",
+     "set",
+     {
+      "hold": null,
+      "pose": "armsup"
+     }
+    ],
+    [
+     1.43,
+     "tin",
+     "set",
+     {
+      "hold": "ball",
+      "pose": "hold",
+      "eyes": "happy"
+     }
+    ],
+    [
+     1.48,
+     "tin",
+     "jump",
+     0.4
+    ],
+    [
+     1.48,
+     "be_bo",
+     "run",
+     205,
+     0.9
+    ],
+    [
+     1.48,
+     "tin",
+     "say",
+     "Bắt được rồi!",
+     "Got it!"
+    ],
+    [
+     2.28,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     2.28,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     2.28,
+     "be_bo",
+     "say",
+     "Ê! Mía mặc đồ em bé! Lêu lêu!",
+     "Hey! Mía's wearing baby clothes! Nah nah!"
+    ],
+    [
+     3.52,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     3.62,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     1.0
+    ],
+    [
+     4.12,
+     "mia",
+     "set",
+     {
+      "pose": "hips",
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     4.12,
+     "sfx",
+     "thud"
+    ],
+    [
+     4.12,
+     "mia",
+     "say",
+     "Mía hông phải em bé!",
+     "I'm not a baby!"
+    ],
+    [
+     5.31,
+     "be_bo",
+     "laugh",
+     1.0
+    ],
+    [
+     5.41,
+     "be_bo",
+     "jump",
+     0.4
+    ],
+    [
+     6.31,
+     "be_bo",
+     "run",
+     900,
+     1.0
+    ],
+    [
+     6.31,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     6.31,
+     "be_bo",
+     "say",
+     "Em bé Mía! Em bé Mía!",
+     "Baby Mía! Baby Mía!"
+    ],
+    [
+     6.61,
+     "tin",
+     "set",
+     {
+      "mood": "flat",
+      "eyes": "open"
+     }
+    ],
+    [
+     6.81,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     7.01,
+     "tin",
+     "face",
+     1
+    ],
+    [
+     7.54,
+     "be_bo",
+     "run",
+     205,
+     1.0
+    ],
+    [
+     7.54,
+     "mia",
+     "set",
+     {
+      "pose": "armsup",
+      "mood": "sad"
+     }
+    ],
+    [
+     7.54,
+     "mia",
+     "say",
+     "Hông phải mà! Hông phải!",
+     "I'm not! I'm not!"
+    ],
+    [
+     7.94,
+     "tin",
+     "face",
+     -1
+    ],
+    [
+     8.04,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     8.5,
+     "be_bo",
+     "laugh",
+     0.9
+    ],
+    [
+     9.1,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "mood": "cry",
+      "eyes": "closed"
+     }
+    ],
+    [
+     9.1,
+     "camera",
+     "zoom",
+     "mia",
+     1.6,
+     2.4
+    ],
+    [
+     9.1,
+     "mia",
+     "say",
+     "Oa oa oa! Hu hu hu!",
+     "Waaah! Boo hoo hoo!"
+    ],
+    [
+     10.2,
+     "be_bo",
+     "set",
+     {
+      "mood": "flat",
+      "eyes": "open"
+     }
+    ],
+    [
+     10.2,
+     "tin",
+     "set",
+     {
+      "mood": "sad",
+      "eyes": "open"
+     }
+    ],
+    [
+     10.2,
+     "tin",
+     "walk",
+     650,
+     0.4
+    ],
+    [
+     10.2,
+     "tin",
+     "say",
+     "Mía ơi… đừng khóc mà.",
+     "Mía… don't cry."
+    ],
+    [
+     11.73,
+     "be_bo",
+     "say",
+     "Ủa… sao Mía hông rượt Bơ?",
+     "Huh… why isn't Mía chasing me?"
+    ],
+    [
+     12.77,
+     "bo",
+     "enter",
+     905,
+     0.8
+    ],
+    [
+     13.27,
+     "bo",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "smug",
+      "pose": "hips"
+     }
+    ],
+    [
+     13.27,
+     "bo",
+     "say",
+     "Giỡn chút mà khóc hả? Em bé khóc nhè kìa!",
+     "Crying over a little joke? What a crybaby!"
+    ],
+    [
+     13.37,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     13.37,
+     "tin",
+     "face",
+     1
+    ],
+    [
+     15.72,
+     "camera",
+     "zoom",
+     "mia",
+     1.5,
+     1.8
+    ],
+    [
+     15.72,
+     "mia",
+     "say",
+     "Bố cũng chọc Mía! Hu hu hu!",
+     "Daddy's teasing me too! Boo hoo!"
+    ],
+    [
+     16.95,
+     "mia",
+     "run",
+     1300,
+     0.9
+    ],
+    [
+     17.05,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat",
+      "pose": "stand",
+      "sweat": true
+     }
+    ],
+    [
+     17.05,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     1.2
+    ],
+    [
+     17.45,
+     "bo",
+     "face",
+     1
+    ],
+    [
+     17.45,
+     "bo",
+     "say",
+     "Ơ… Mía! Chết rồi…",
+     "Uh… Mía! Oh no…"
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 43.3,
+   "cast": {
+    "me": {
+     "x": 195,
+     "face": 1
+    },
+    "mia": {
+     "x": 1300,
+     "face": -1,
+     "mood": "cry",
+     "eyes": "closed"
+    },
+    "noc": {
+     "x": 925,
+     "face": -1,
+     "sit": true
+    },
+    "bo": {
+     "x": 1350,
+     "face": -1,
+     "hold": "duck",
+     "pose": "hold",
+     "mood": "sad"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "mia",
+     "run",
+     415,
+     1.1
+    ],
+    [
+     0.2,
+     "me",
+     "say",
+     "Ủa, sao con khóc? Lại đây Mẹ ôm nè.",
+     "Oh, why are you crying? Come, let me hug you."
+    ],
+    [
+     1.88,
+     "me",
+     "set",
+     {
+      "pose": "hug"
+     }
+    ],
+    [
+     1.88,
+     "mia",
+     "set",
+     {
+      "pose": "hug"
+     }
+    ],
+    [
+     2.18,
+     "mia",
+     "say",
+     "Bơ kêu Mía là em bé! Bố cũng chọc!",
+     "Bơ called me a baby! Daddy teased me too!"
+    ],
+    [
+     4.34,
+     "me",
+     "say",
+     "Bị chọc vậy, con buồn là đúng rồi.",
+     "Anyone would be sad to be teased like that."
+    ],
+    [
+     5.85,
+     "bo",
+     "enter",
+     660,
+     0.9
+    ],
+    [
+     6.55,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "mood": "sad",
+      "eyes": "open"
+     }
+    ],
+    [
+     6.55,
+     "me",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     6.55,
+     "bo",
+     "say",
+     "Hồi nãy Bố cũng chọc con. Bố sai rồi.",
+     "I teased you too just now. I was wrong."
+    ],
+    [
+     6.65,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     8.71,
+     "bo",
+     "walk",
+     645,
+     0.3
+    ],
+    [
+     8.71,
+     "bo",
+     "say",
+     "Con bóp thử con vịt này coi.",
+     "Here, squeeze this duck."
+    ],
+    [
+     10.31,
+     "bo",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand",
+      "mood": "smile"
+     }
+    ],
+    [
+     10.31,
+     "mia",
+     "set",
+     {
+      "hold": "duck",
+      "pose": "hold",
+      "mood": "flat"
+     }
+    ],
+    [
+     10.31,
+     "sfx",
+     "pop"
+    ],
+    [
+     10.41,
+     "bo",
+     "walk",
+     705,
+     0.3
+    ],
+    [
+     10.73,
+     "bo",
+     "face",
+     -1
+    ],
+    [
+     10.81,
+     "mia",
+     "jump",
+     0.3
+    ],
+    [
+     10.81,
+     "sfx",
+     "pop"
+    ],
+    [
+     10.81,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     10.81,
+     "bo",
+     "say",
+     "Cạp cạp cạp!",
+     "Quack quack quack!"
+    ],
+    [
+     11.47,
+     "mia",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     11.47,
+     "mia",
+     "laugh",
+     0.9
+    ],
+    [
+     12.37,
+     "mia",
+     "say",
+     "Nữa! Nữa!",
+     "Again! Again!"
+    ],
+    [
+     13.07,
+     "mia",
+     "jump",
+     0.3
+    ],
+    [
+     13.07,
+     "sfx",
+     "pop"
+    ],
+    [
+     13.07,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     13.07,
+     "bo",
+     "say",
+     "Cạp cạp cạp!",
+     "Quack quack quack!"
+    ],
+    [
+     13.73,
+     "mia",
+     "laugh",
+     0.8
+    ],
+    [
+     14.53,
+     "bo",
+     "set",
+     {
+      "eyes": "closed",
+      "mood": "flat"
+     }
+    ],
+    [
+     14.63,
+     "mia",
+     "jump",
+     0.3
+    ],
+    [
+     14.63,
+     "sfx",
+     "pop"
+    ],
+    [
+     15.23,
+     "mia",
+     "jump",
+     0.3
+    ],
+    [
+     15.23,
+     "sfx",
+     "pop"
+    ],
+    [
+     15.63,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     15.63,
+     "fx",
+     "mark",
+     "mia",
+     "?",
+     1.0
+    ],
+    [
+     15.83,
+     "mia",
+     "say",
+     "Ủa? Vịt hết kêu rồi. Chán quá!",
+     "Huh? The duck stopped quacking. Boring!"
+    ],
+    [
+     17.6,
+     "bo",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     17.6,
+     "bo",
+     "say",
+     "Bơ cũng vậy. Con la lên, Bơ thấy vui, Bơ chọc nữa.",
+     "Bơ's the same. You yell, she finds it fun, she teases more."
+    ],
+    [
+     20.69,
+     "bo",
+     "say",
+     "Con kệ, đi chỗ khác chơi, là Bơ chán liền.",
+     "Ignore it, play elsewhere, and she'll get bored."
+    ],
+    [
+     23.43,
+     "mia",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     23.43,
+     "camera",
+     "zoom",
+     "mia",
+     1.5,
+     2.8
+    ],
+    [
+     23.43,
+     "mia",
+     "say",
+     "Mà Mía đâu phải con vịt! Mía buồn thiệt mà!",
+     "But I'm not a duck! I'm really sad!"
+    ],
+    [
+     23.53,
+     "mia",
+     "shake",
+     0.6
+    ],
+    [
+     25.85,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     25.85,
+     "me",
+     "say",
+     "Ừ. Buồn thì con cứ khóc, hông sao hết.",
+     "Right. If you're sad, it's okay to cry."
+    ],
+    [
+     28.04,
+     "me",
+     "say",
+     "Mà Bơ hông biết con ghét bị chọc. Con nói cho Bơ biết.",
+     "But Bơ doesn't know you hate it. So tell her."
+    ],
+    [
+     30.51,
+     "me",
+     "set",
+     {
+      "pose": "hips"
+     }
+    ],
+    [
+     30.51,
+     "me",
+     "say",
+     "Nhìn Bơ, nói to: Dừng lại! Mía hông thích!",
+     "Look at her and say loudly: Stop! I don't like it!"
+    ],
+    [
+     32.55,
+     "me",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     32.55,
+     "mia",
+     "say",
+     "Dừng lại… Mía hông thích…",
+     "Stop… I don't like it…"
+    ],
+    [
+     33.94,
+     "bo",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy",
+      "pose": "armsup"
+     }
+    ],
+    [
+     33.94,
+     "bo",
+     "say",
+     "Giỏi quá, em bé của Bố!",
+     "Well done, Daddy's little baby!"
+    ],
+    [
+     35.71,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     35.71,
+     "mia",
+     "set",
+     {
+      "mood": "flat"
+     }
+    ],
+    [
+     35.71,
+     "camera",
+     "zoom",
+     "mia",
+     1.55,
+     2.0
+    ],
+    [
+     36.01,
+     "mia",
+     "say",
+     "Dừng lại! Mía hông thích!",
+     "Stop! I don't like it!"
+    ],
+    [
+     37.07,
+     "bo",
+     "jump",
+     0.3
+    ],
+    [
+     37.07,
+     "sfx",
+     "boing"
+    ],
+    [
+     37.07,
+     "fx",
+     "mark",
+     "bo",
+     "!",
+     1.0
+    ],
+    [
+     37.07,
+     "bo",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat",
+      "pose": "stand",
+      "sweat": true
+     }
+    ],
+    [
+     37.27,
+     "bo",
+     "say",
+     "Dạ! Bố dừng liền!",
+     "Yes ma'am! Stopping right now!"
+    ],
+    [
+     38.3,
+     "mia",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     38.3,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     38.3,
+     "mia",
+     "say",
+     "Bố dừng thiệt kìa!",
+     "He really stopped!"
+    ],
+    [
+     39.39,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     39.39,
+     "mia",
+     "set",
+     {
+      "mood": "flat",
+      "eyes": "open"
+     }
+    ],
+    [
+     39.39,
+     "mia",
+     "say",
+     "Lỡ Bơ hông dừng thì sao?",
+     "What if Bơ doesn't stop?"
+    ],
+    [
+     40.97,
+     "me",
+     "say",
+     "Thì con đi chỗ khác, kêu người lớn liền nha.",
+     "Then walk away and call a grown-up right away."
+    ]
+   ]
+  },
+  {
+   "set": "garden",
+   "night": false,
+   "length": 31.8,
+   "cast": {
+    "be_bo": {
+     "x": 205,
+     "face": 1,
+     "mood": "flat"
+    },
+    "tin": {
+     "x": 700,
+     "face": 1,
+     "hold": "ball",
+     "pose": "hold",
+     "mood": "grin"
+    },
+    "mia": {
+     "x": 1250,
+     "face": -1,
+     "mood": "smile"
+    },
+    "me": {
+     "x": -220,
+     "face": 1
+    },
+    "bo": {
+     "x": -450,
+     "face": 1
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "mia",
+     "run",
+     450,
+     1.0
+    ],
+    [
+     0.2,
+     "tin",
+     "say",
+     "Mía ơi, chơi banh tiếp nè!",
+     "Mía, let's keep playing ball!"
+    ],
+    [
+     0.6,
+     "tin",
+     "face",
+     -1
+    ],
+    [
+     1.8,
+     "be_bo",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     1.8,
+     "be_bo",
+     "jump",
+     0.4
+    ],
+    [
+     1.8,
+     "be_bo",
+     "say",
+     "A, em bé Mía ra rồi! Lêu lêu!",
+     "Ah, baby Mía's back! Nah nah!"
+    ],
+    [
+     3.11,
+     "mia",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     3.11,
+     "tin",
+     "set",
+     {
+      "mood": "flat"
+     }
+    ],
+    [
+     3.71,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     3.71,
+     "mia",
+     "say",
+     "Mía kệ! Chơi banh đi Tin!",
+     "I don't care! Let's play ball, Tin!"
+    ],
+    [
+     5.07,
+     "be_bo",
+     "walk",
+     245,
+     0.4
+    ],
+    [
+     5.07,
+     "be_bo",
+     "say",
+     "Em bé ơi! Em bé ơi!",
+     "Hey baby! Hey baby!"
+    ],
+    [
+     6.41,
+     "camera",
+     "zoom",
+     "mia",
+     1.6,
+     3.6
+    ],
+    [
+     6.41,
+     "mia",
+     "set",
+     {
+      "mood": "sad",
+      "eyes": "closed"
+     }
+    ],
+    [
+     7.11,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     7.11,
+     "mia",
+     "set",
+     {
+      "pose": "hips",
+      "mood": "flat",
+      "eyes": "open"
+     }
+    ],
+    [
+     7.36,
+     "mia",
+     "say",
+     "Dừng lại! Mía hông thích!",
+     "Stop! I don't like it!"
+    ],
+    [
+     8.42,
+     "be_bo",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     8.42,
+     "be_bo",
+     "jump",
+     0.3
+    ],
+    [
+     8.42,
+     "sfx",
+     "boing"
+    ],
+    [
+     8.42,
+     "fx",
+     "mark",
+     "be_bo",
+     "!",
+     1.1
+    ],
+    [
+     9.02,
+     "be_bo",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "sad"
+     }
+    ],
+    [
+     9.02,
+     "be_bo",
+     "say",
+     "Bơ giỡn mà… Bơ muốn Mía rượt Bơ!",
+     "I was joking… I wanted you to chase me!"
+    ],
+    [
+     11.21,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "mood": "sad"
+     }
+    ],
+    [
+     11.21,
+     "mia",
+     "say",
+     "Kêu em bé, Mía buồn lắm.",
+     "It makes me really sad when you call me a baby."
+    ],
+    [
+     12.95,
+     "be_bo",
+     "say",
+     "Bơ xin lỗi Mía nha.",
+     "I'm sorry, Mía."
+    ],
+    [
+     14.17,
+     "mia",
+     "set",
+     {
+      "mood": "smile"
+     }
+    ],
+    [
+     14.17,
+     "tin",
+     "set",
+     {
+      "mood": "grin"
+     }
+    ],
+    [
+     14.17,
+     "mia",
+     "say",
+     "Muốn rượt thì nói: Rượt Bơ đi!",
+     "If you want that, just say: Chase me!"
+    ],
+    [
+     15.94,
+     "be_bo",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     15.94,
+     "be_bo",
+     "jump",
+     0.4
+    ],
+    [
+     15.94,
+     "be_bo",
+     "say",
+     "Rượt Bơ đi!",
+     "Chase me!"
+    ],
+    [
+     16.53,
+     "be_bo",
+     "run",
+     1300,
+     1.1
+    ],
+    [
+     16.53,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     16.73,
+     "be_bo",
+     "laugh",
+     1.0
+    ],
+    [
+     16.83,
+     "mia",
+     "set",
+     {
+      "mood": "grin",
+      "eyes": "happy",
+      "pose": "armsup"
+     }
+    ],
+    [
+     16.88,
+     "mia",
+     "run",
+     1350,
+     1.0
+    ],
+    [
+     16.93,
+     "mia",
+     "laugh",
+     1.0
+    ],
+    [
+     17.13,
+     "tin",
+     "run",
+     1400,
+     0.9
+    ],
+    [
+     17.53,
+     "me",
+     "enter",
+     430,
+     1.0
+    ],
+    [
+     17.53,
+     "bo",
+     "enter",
+     190,
+     1.1
+    ],
+    [
+     18.43,
+     "bo",
+     "set",
+     {
+      "pose": "stand",
+      "mood": "flat"
+     }
+    ],
+    [
+     18.43,
+     "bo",
+     "say",
+     "Kệ như anh, Bơ cứ đi theo chọc hoài.",
+     "My ignoring trick? Bơ just followed her around."
+    ],
+    [
+     20.68,
+     "me",
+     "face",
+     -1
+    ],
+    [
+     20.68,
+     "me",
+     "set",
+     {
+      "brow": 1
+     }
+    ],
+    [
+     20.68,
+     "me",
+     "say",
+     "Anh cũng đừng kêu con là em bé nữa đó.",
+     "And you stop calling her a baby too."
+    ],
+    [
+     21.83,
+     "be_bo",
+     "run",
+     910,
+     0.8
+    ],
+    [
+     21.93,
+     "mia",
+     "run",
+     670,
+     1.0
+    ],
+    [
+     22.83,
+     "bo",
+     "set",
+     {
+      "pose": "stand",
+      "sweat": true
+     }
+    ],
+    [
+     22.83,
+     "me",
+     "set",
+     {
+      "brow": 0
+     }
+    ],
+    [
+     22.83,
+     "me",
+     "face",
+     1
+    ],
+    [
+     22.93,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "mood": "grin"
+     }
+    ],
+    [
+     23.03,
+     "me",
+     "say",
+     "Mía ơi, vô rửa mặt nè con!",
+     "Mía, come wash your face!"
+    ],
+    [
+     24.77,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     24.77,
+     "mia",
+     "set",
+     {
+      "pose": "hips",
+      "mood": "flat",
+      "eyes": "open"
+     }
+    ],
+    [
+     24.77,
+     "mia",
+     "say",
+     "Dừng lại! Mía hông thích!",
+     "Stop! I don't like it!"
+    ],
+    [
+     25.83,
+     "me",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     25.83,
+     "fx",
+     "mark",
+     "me",
+     "!?",
+     1.2
+    ],
+    [
+     25.83,
+     "sfx",
+     "boing"
+    ],
+    [
+     25.93,
+     "bo",
+     "laugh",
+     1.2
+    ],
+    [
+     25.93,
+     "be_bo",
+     "laugh",
+     1.0
+    ],
+    [
+     26.93,
+     "bo",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     26.93,
+     "bo",
+     "say",
+     "Câu này em dạy đó nha!",
+     "You taught her that one!"
+    ],
+    [
+     28.27,
+     "me",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     28.27,
+     "me",
+     "say",
+     "Câu đó để nói lúc bị chọc mà con!",
+     "That's for when someone teases you, sweetie!"
+    ],
+    [
+     30.28,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "mood": "grin",
+      "eyes": "happy"
+     }
+    ],
+    [
+     30.28,
+     "mia",
+     "laugh",
+     1.3
+    ],
+    [
+     30.28,
+     "me",
+     "laugh",
+     1.2
+    ],
+    [
+     30.28,
+     "fx",
+     "hearts",
+     "mia",
+     1.6
+    ],
+    [
+     30.28,
+     "sfx",
+     "tada"
+    ],
+    [
+     30.38,
+     "mia",
+     "jump",
+     0.4
+    ]
+   ]
+  }
+ ],
+ "research": [
+  "https://extension.psu.edu/programs/betterkidcare/early-care/tip-pages/all/teasing",
+  "https://raisingchildren.net.au/preschoolers/behaviour/bullying/preschool-bullying-helping",
+  "https://www.understood.org/en/articles/difference-between-teasing-and-bullying",
+  "https://vnexpress.net/giup-con-doi-pho-khi-bi-che-nhao-2264405.html",
+  "https://vnexpress.net/lam-gi-khi-con-bi-treu-choc-2263610.html",
+  "https://baohatinh.vn/day-con-chiu-dung-hay-choi-toi-khi-bi-choc-pha-post146918.html"
+ ]
+}
