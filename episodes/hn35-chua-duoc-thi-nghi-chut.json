@@ -1,0 +1,1100 @@
+{
+ "id": "hn35-chua-duoc-thi-nghi-chut",
+ "series": "hoc-ngoan",
+ "title": "Chưa được thì nghỉ chút, thử lại",
+ "tags": [
+  "frustration",
+  "puzzle",
+  "keep-trying"
+ ],
+ "story": {
+  "topic": "frustration-when-task-is-too-hard",
+  "shape": "feelings-lesson",
+  "event": "Mía ráp miếng hình cuối hoài hông vô, Bố giành làm giùm, Mía giận quá ném miếng hình",
+  "event_scene": 1,
+  "event_who": [
+   "mia",
+   "bo",
+   "me",
+   "noc"
+  ]
+ },
+ "research": [
+  "https://www.zerotothree.org/resource/parenting-strategies-for-a-child-who-is-easily-frustrated/",
+  "https://phys.org/news/2021-01-children-persist-parents.pdf",
+  "https://vnexpress.net/lam-gi-khi-con-an-va-3995578.html",
+  "https://www.gloucestershire.gov.uk/media/qsecsqvj/gets-easily-frustrated-if-a-task-is-too-difficult.pdf",
+  "https://raisingchildren.net.au/preschoolers/development/preschoolers-social-emotional-development/helping-children-calm-down-3-8-years",
+  "https://childmind.org/article/what-is-co-regulation",
+  "https://sesameworkshop.org/resources/frustration-and-persistence/",
+  "https://www.vinmec.com/vie/bai-viet/cach-giup-tre-binh-tinh-vi",
+  "https://news.osu.edu/breathe-dont-vent-turning-down-the-heat-is-key-to-managing-anger/"
+ ],
+ "method": {
+  "what": "để xuống, nghỉ chút có người lớn ở gần, rồi thử lại",
+  "line": "Mình nghỉ chút nha con.",
+  "why": "con đang giận thì chưa nghĩ ra cách khác được; dịu lại rồi mới chỉ một bước nhỏ",
+  "sources": [
+   "https://www.zerotothree.org/resource/parenting-strategies-for-a-child-who-is-easily-frustrated/",
+   "https://raisingchildren.net.au/preschoolers/development/preschoolers-social-emotional-development/helping-children-calm-down-3-8-years",
+   "https://sesameworkshop.org/resources/frustration-and-persistence/",
+   "https://www.vinmec.com/vie/bai-viet/cach-giup-tre-binh-tinh-vi",
+   "https://news.osu.edu/breathe-dont-vent-turning-down-the-heat-is-key-to-managing-anger/"
+  ]
+ },
+ "lesson": "When something won't work and you get mad: put it down, take a little break with someone close by, then try another way. Not being able to do it yet is fine, and you can finish tomorrow. Adults: don't say \"it's easy\" and don't take over.",
+ "caption": "Ráp hoài hông vô, Mía giận quá ném luôn miếng hình 😤 Bố nói \"Dễ ợt mà!\" rồi làm giùm, con còn khóc to hơn. Bé 3 tuổi bực vì muốn tự làm mà tay chưa theo kịp. Mẹ hông giảng liền: ôm con, nghỉ chút cho dịu, rồi mới chỉ con thử kiểu khác. Chưa xong thì mai làm tiếp 💛 Bé nhà bạn hay bực lúc làm gì? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #daycon",
+ "question": "Bé nhà bạn hay bực lúc làm gì?",
+ "meaning": {
+  "worry": "Con làm gì không được là cáu, ném đồ",
+  "mia_does": "ráp hoài hông vô nên nổi nóng, ném miếng hình",
+  "why_line": "Lúc giận, con cứ nhấn hoài một kiểu, nên nó hông vô.",
+  "pushback_line": "Mà Mía làm hoài hông được! Mía dở!",
+  "answer_line": "Con hông dở. Miếng này khó, con chưa làm được thôi.",
+  "adult_caused": true,
+  "adult_owns_line": "Ờ… khó thiệt mà. Bố giành làm là Bố sai.",
+  "mia_uses_line": "Để xuống! Nghỉ chút!",
+  "parent_takeaway": "Đừng nói 'dễ mà', đừng làm giùm; ở gần, ôm con, chờ con dịu rồi mới chỉ một bước nhỏ, khen con đã thử, chưa xong thì mai làm tiếp"
+ },
+ "scenes": [
+  {
+   "set": "living",
+   "night": false,
+   "length": 78.5,
+   "puzzle": {
+    "x": 680,
+    "picture": "noc",
+    "cols": 2,
+    "rows": 2,
+    "cell": 140,
+    "pieces": [
+     {
+      "k": 0,
+      "at": "mia",
+      "ang": 180
+     }
+    ]
+   },
+   "cast": {
+    "bo": {
+     "x": 905,
+     "face": -1,
+     "eyes": "open"
+    },
+    "me": {
+     "x": -200,
+     "face": 1
+    },
+    "mia": {
+     "x": 430,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 170,
+     "face": 1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "camera",
+     "zoom",
+     "mia",
+     1.5,
+     2.0
+    ],
+    [
+     0.1,
+     "mia",
+     "say",
+     "Miếng cuối nè! Vô đi, vô đi!",
+     "The last piece! Go in, go in!"
+    ],
+    [
+     0.9,
+     "puzzle",
+     "try",
+     0,
+     "mia",
+     1.8
+    ],
+    [
+     2.9,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     3.0,
+     "mia",
+     "say",
+     "Ủa? Sao hông vô?",
+     "Huh? Why won't it go in?"
+    ],
+    [
+     3.4,
+     "puzzle",
+     "try",
+     0,
+     "mia",
+     1.6
+    ],
+    [
+     5.2,
+     "mia",
+     "set",
+     {
+      "mood": "angry"
+     }
+    ],
+    [
+     5.3,
+     "mia",
+     "say",
+     "Vô! Vô đi mà!",
+     "In! Go IN!"
+    ],
+    [
+     5.4,
+     "puzzle",
+     "try",
+     0,
+     "mia",
+     1.4
+    ],
+    [
+     7.2,
+     "bo",
+     "walk",
+     890,
+     0.5
+    ],
+    [
+     7.3,
+     "bo",
+     "say",
+     "Dễ ợt mà con! Đưa Bố!",
+     "That's super easy! Give it to me!"
+    ],
+    [
+     8.4,
+     "puzzle",
+     "take",
+     0,
+     "bo",
+     0.6
+    ],
+    [
+     9.1,
+     "puzzle",
+     "turn",
+     0,
+     180,
+     0.4
+    ],
+    [
+     9.6,
+     "puzzle",
+     "fit",
+     0,
+     "bo",
+     0.6
+    ],
+    [
+     9.7,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     10.3,
+     "bo",
+     "set",
+     {
+      "mood": "grin"
+     }
+    ],
+    [
+     10.4,
+     "bo",
+     "say",
+     "Đó! Xong rồi!",
+     "There! All done!"
+    ],
+    [
+     11.9,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "cry"
+     }
+    ],
+    [
+     12.0,
+     "mia",
+     "say",
+     "Hông chịu! Của Mía mà! Mía ráp mà!",
+     "No fair! It's mine! I was doing it!"
+    ],
+    [
+     12.3,
+     "camera",
+     "zoom",
+     "mia",
+     1.5,
+     2.2
+    ],
+    [
+     14.9,
+     "bo",
+     "set",
+     {
+      "mood": "flat",
+      "sweat": true
+     }
+    ],
+    [
+     15.0,
+     "bo",
+     "say",
+     "Ủa? Bố giúp con mà?",
+     "Huh? But I was helping you?"
+    ],
+    [
+     16.9,
+     "mia",
+     "say",
+     "Bố nói dễ! Mà Mía làm hông được! Huhu!",
+     "You said it's easy! But I can't do it! Waah!"
+    ],
+    [
+     17.2,
+     "mia",
+     "shake",
+     0.8
+    ],
+    [
+     20.2,
+     "bo",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     20.3,
+     "bo",
+     "say",
+     "Ờ… khó thiệt mà. Bố giành làm là Bố sai.",
+     "Yeah… it really is hard. I was wrong to take over."
+    ],
+    [
+     21.4,
+     "puzzle",
+     "take",
+     0,
+     "bo",
+     0.6
+    ],
+    [
+     22.2,
+     "puzzle",
+     "turn",
+     0,
+     90,
+     0.4
+    ],
+    [
+     24.0,
+     "puzzle",
+     "take",
+     0,
+     "mia",
+     0.7
+    ],
+    [
+     24.1,
+     "bo",
+     "say",
+     "Trả con nè. Bố hông đụng nữa.",
+     "Here, it's yours. I won't touch it."
+    ],
+    [
+     26.6,
+     "mia",
+     "set",
+     {
+      "mood": "angry"
+     }
+    ],
+    [
+     26.7,
+     "bo",
+     "tiptoe",
+     1320,
+     1.6
+    ],
+    [
+     26.8,
+     "mia",
+     "say",
+     "Mía làm! Vô! Vô! VÔ!",
+     "I'll do it! In! In! IN!"
+    ],
+    [
+     26.9,
+     "puzzle",
+     "try",
+     0,
+     "mia",
+     2.2
+    ],
+    [
+     27.2,
+     "fx",
+     "steam",
+     "mia",
+     3.4
+    ],
+    [
+     29.7,
+     "mia",
+     "say",
+     "Hông chơi nữa! Ghét!",
+     "I quit! I hate it!"
+    ],
+    [
+     30.2,
+     "puzzle",
+     "throw",
+     0,
+     560,
+     0.6
+    ],
+    [
+     30.8,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     30.8,
+     "noc",
+     "set",
+     {
+      "sit": false,
+      "eyes": "shock"
+     }
+    ],
+    [
+     30.9,
+     "fx",
+     "mark",
+     "noc",
+     "!",
+     0.8
+    ],
+    [
+     31.5,
+     "noc",
+     "run",
+     1330,
+     0.9
+    ],
+    [
+     31.6,
+     "mia",
+     "set",
+     {
+      "mood": "cry"
+     }
+    ],
+    [
+     32.2,
+     "me",
+     "walk",
+     185,
+     0.9
+    ],
+    [
+     33.3,
+     "me",
+     "say",
+     "Mía giận vì nó hông vô, phải hông?",
+     "You're mad because it won't go in, right?"
+    ],
+    [
+     35.8,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     35.9,
+     "mia",
+     "say",
+     "Dạ… Huhu… Ôm Mía!",
+     "Yeah… Waah… Hug me!"
+    ],
+    [
+     38.0,
+     "me",
+     "set",
+     {
+      "pose": "hug"
+     }
+    ],
+    [
+     38.0,
+     "mia",
+     "set",
+     {
+      "pose": "hug"
+     }
+    ],
+    [
+     38.6,
+     "camera",
+     "zoom",
+     [
+      310,
+      1500
+     ],
+     1.55,
+     3.4
+    ],
+    [
+     40.4,
+     "mia",
+     "set",
+     {
+      "mood": "flat"
+     }
+    ],
+    [
+     41.6,
+     "me",
+     "say",
+     "Mình nghỉ chút nha con.",
+     "Let's take a little break."
+    ],
+    [
+     43.8,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     43.8,
+     "me",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     44.0,
+     "mia",
+     "say",
+     "Sao phải nghỉ? Mía muốn làm xong!",
+     "Why take a break? I want to finish!"
+    ],
+    [
+     46.8,
+     "me",
+     "say",
+     "Lúc giận, con cứ nhấn hoài một kiểu, nên nó hông vô.",
+     "When you're mad, you keep pushing the same way, so it won't go in."
+    ],
+    [
+     50.6,
+     "me",
+     "say",
+     "Hết giận rồi, mình mới nghĩ ra kiểu khác được.",
+     "Once the mad is gone, we can think of another way."
+    ],
+    [
+     53.8,
+     "mia",
+     "set",
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     53.9,
+     "mia",
+     "say",
+     "Mà Mía làm hoài hông được! Mía dở!",
+     "But I tried and tried and I can't! I'm bad at it!"
+    ],
+    [
+     57.0,
+     "me",
+     "say",
+     "Con hông dở. Miếng này khó, con chưa làm được thôi.",
+     "You're not bad at it. This piece is hard, you just can't do it yet."
+    ],
+    [
+     60.6,
+     "me",
+     "say",
+     "Hết giận chưa? Giờ con xoay nó thử coi.",
+     "Is the mad gone? Now try turning it."
+    ],
+    [
+     62.7,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     62.8,
+     "puzzle",
+     "take",
+     0,
+     "mia",
+     0.7
+    ],
+    [
+     62.8,
+     "mia",
+     "set",
+     {
+      "mood": "smile"
+     }
+    ],
+    [
+     63.6,
+     "mia",
+     "say",
+     "Xoay nè… Chưa được!",
+     "Turning… Not yet!"
+    ],
+    [
+     63.7,
+     "puzzle",
+     "turn",
+     0,
+     180,
+     0.5
+    ],
+    [
+     64.4,
+     "puzzle",
+     "try",
+     0,
+     "mia",
+     1.3
+    ],
+    [
+     66.0,
+     "mia",
+     "say",
+     "Xoay nữa nè…",
+     "Turning some more…"
+    ],
+    [
+     66.2,
+     "puzzle",
+     "turn",
+     0,
+     90,
+     0.5
+    ],
+    [
+     67.4,
+     "puzzle",
+     "fit",
+     0,
+     "mia",
+     0.8
+    ],
+    [
+     68.3,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     68.4,
+     "mia",
+     "say",
+     "Vô rồi! Mía làm được rồi!",
+     "It's in! I did it!"
+    ],
+    [
+     68.5,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     68.6,
+     "fx",
+     "sparkle",
+     "mia",
+     1.5
+    ],
+    [
+     68.8,
+     "noc",
+     "set",
+     {
+      "eyes": "open"
+     }
+    ],
+    [
+     68.9,
+     "noc",
+     "run",
+     905,
+     0.6
+    ],
+    [
+     69.7,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     70.6,
+     "me",
+     "set",
+     {
+      "mood": "grin"
+     }
+    ],
+    [
+     70.7,
+     "me",
+     "say",
+     "Con nghỉ chút rồi thử lại. Con ráng ghê!",
+     "You took a break and tried again. You worked so hard!"
+    ],
+    [
+     73.4,
+     "fx",
+     "tip",
+     "Giận thì để xuống, nghỉ chút",
+     "rồi thử kiểu khác",
+     4.0
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": true,
+   "length": 41,
+   "puzzle": {
+    "x": 690,
+    "picture": "family",
+    "cols": 3,
+    "rows": 2,
+    "cell": 112,
+    "pieces": [
+     {
+      "k": 0,
+      "at": "mia",
+      "ang": 180
+     }
+    ]
+   },
+   "cast": {
+    "bo": {
+     "x": 175,
+     "face": 1,
+     "eyes": "open"
+    },
+    "mia": {
+     "x": 430,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 905,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.1,
+     "mia",
+     "say",
+     "Hình nhà mình, sáu miếng lận!",
+     "Our family picture, six whole pieces!"
+    ],
+    [
+     2.4,
+     "mia",
+     "say",
+     "Còn mặt Bố nữa thôi!",
+     "Only Daddy's face is left!"
+    ],
+    [
+     2.7,
+     "puzzle",
+     "try",
+     0,
+     "mia",
+     1.6
+    ],
+    [
+     4.7,
+     "mia",
+     "set",
+     {
+      "mood": "flat"
+     }
+    ],
+    [
+     4.8,
+     "mia",
+     "say",
+     "Hông vô…",
+     "It won't go in…"
+    ],
+    [
+     6.2,
+     "bo",
+     "walk",
+     190,
+     0.4
+    ],
+    [
+     6.3,
+     "bo",
+     "say",
+     "Dễ… à hông! Khó thiệt!",
+     "That's ea— uh, no! It's really hard!"
+    ],
+    [
+     8.4,
+     "bo",
+     "set",
+     {
+      "pose": "hips"
+     }
+    ],
+    [
+     8.5,
+     "bo",
+     "say",
+     "Bố hông giành đâu nha.",
+     "I'm not taking over, okay."
+    ],
+    [
+     10.5,
+     "mia",
+     "set",
+     {
+      "mood": "angry"
+     }
+    ],
+    [
+     10.6,
+     "puzzle",
+     "try",
+     0,
+     "mia",
+     1.8
+    ],
+    [
+     10.7,
+     "mia",
+     "say",
+     "Vô! Vô đi! Hông đ…",
+     "In! Go in! I can't—"
+    ],
+    [
+     11.0,
+     "fx",
+     "steam",
+     "mia",
+     2.4
+    ],
+    [
+     13.2,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     13.3,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     0.9
+    ],
+    [
+     13.4,
+     "camera",
+     "zoom",
+     "mia",
+     1.5,
+     2.0
+    ],
+    [
+     14.8,
+     "puzzle",
+     "down",
+     0,
+     560,
+     0.6
+    ],
+    [
+     14.8,
+     "mia",
+     "say",
+     "Để xuống! Nghỉ chút!",
+     "Put it down! Take a break!"
+    ],
+    [
+     17.0,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     17.0,
+     "mia",
+     "set",
+     {
+      "eyes": "open"
+     }
+    ],
+    [
+     17.1,
+     "mia",
+     "say",
+     "Bố ơi, ôm Mía cái!",
+     "Daddy, give me a hug!"
+    ],
+    [
+     19.0,
+     "bo",
+     "set",
+     {
+      "pose": "hug",
+      "mood": "grin"
+     }
+    ],
+    [
+     19.0,
+     "mia",
+     "set",
+     {
+      "pose": "hug",
+      "mood": "smile"
+     }
+    ],
+    [
+     19.4,
+     "camera",
+     "zoom",
+     [
+      310,
+      1500
+     ],
+     1.55,
+     3.0
+    ],
+    [
+     19.8,
+     "fx",
+     "hearts",
+     "mia",
+     1.8
+    ],
+    [
+     20.4,
+     "bo",
+     "say",
+     "Bố ôm nè. Nghỉ chút xíu.",
+     "Here's a hug. A tiny break."
+    ],
+    [
+     22.8,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     22.8,
+     "bo",
+     "set",
+     {
+      "pose": "stand",
+      "mood": "smile"
+     }
+    ],
+    [
+     23.0,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     23.1,
+     "mia",
+     "say",
+     "Hết giận rồi! Thử lại!",
+     "Not mad anymore! Try again!"
+    ],
+    [
+     23.4,
+     "puzzle",
+     "take",
+     0,
+     "mia",
+     0.6
+    ],
+    [
+     24.2,
+     "puzzle",
+     "turn",
+     0,
+     90,
+     0.5
+    ],
+    [
+     25.0,
+     "puzzle",
+     "try",
+     0,
+     "mia",
+     1.4
+    ],
+    [
+     26.7,
+     "mia",
+     "set",
+     {
+      "eyes": "closed",
+      "mood": "flat"
+     }
+    ],
+    [
+     26.8,
+     "mia",
+     "say",
+     "Chưa được… Mía buồn ngủ quá.",
+     "Not yet… I'm so sleepy."
+    ],
+    [
+     29.4,
+     "bo",
+     "say",
+     "Con ráng quá trời rồi. Mai làm tiếp, chịu hông?",
+     "You tried so hard. Finish tomorrow, okay?"
+    ],
+    [
+     32.4,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     32.5,
+     "puzzle",
+     "down",
+     0,
+     560,
+     0.7
+    ],
+    [
+     32.6,
+     "mia",
+     "say",
+     "Dạ! Mặt Bố ngủ ngoan nha!",
+     "Okay! Sleep tight, Daddy's face!"
+    ],
+    [
+     32.9,
+     "camera",
+     "zoom",
+     [
+      540,
+      1600
+     ],
+     1.7,
+     2.2
+    ],
+    [
+     35.2,
+     "bo",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     35.3,
+     "bo",
+     "say",
+     "Vậy tối nay Bố hông có mặt hả?",
+     "So I have no face tonight?"
+    ],
+    [
+     37.6,
+     "mia",
+     "laugh",
+     1.6
+    ],
+    [
+     37.8,
+     "bo",
+     "set",
+     {
+      "eyes": "open"
+     }
+    ],
+    [
+     38.0,
+     "bo",
+     "laugh",
+     1.6
+    ],
+    [
+     38.0,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     38.4,
+     "fx",
+     "hearts",
+     "mia",
+     1.8
+    ]
+   ]
+  }
+ ]
+}

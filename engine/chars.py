@@ -321,7 +321,7 @@ def mouth(cr, x, y, w, op, mood="smile", teeth=False):
         cr.close_path()
         shape(cr, (1, 1, 1) if teeth else (0.55, 0.15, 0.2), 5)
         return
-    if mood == "sad":
+    if mood in ("sad", "angry"):
         line(cr, [(x - w * 0.4, y + 8), (x, y - 4), (x + w * 0.4, y + 8)], 5)
         return
     if mood == "flat":
@@ -1341,14 +1341,18 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
     boy = bool(look) and look["style"] == "short"        # no eyelashes
     mia_eye(cr, -ex, hy + 8, eyes, 0 if boy else -1)
     mia_eye(cr, ex, hy + 8, eyes, 0 if boy else 1)
-    for sgn in (-1, 1):  # thin arched brows
+    for sgn in (-1, 1):  # thin arched brows; angry: thick and pulled down toward the nose
+        if mood == "angry":
+            line(cr, [(sgn * (ex + 22), hy - 34), (sgn * (ex - 20), hy - 14)], 9)
+            continue
         cr.move_to(sgn * (ex + 18), hy - 24)
         cr.curve_to(sgn * (ex + 8), hy - 34, sgn * (ex - 8), hy - 34, sgn * (ex - 18), hy - 26)
         cr.set_source_rgb(*OUT)
         cr.set_line_width(5)
         cr.stroke()
-    ell(cr, -60, hy + 38, 20, 12, hexc("#F4A6A0"), 0)
-    ell(cr, 60, hy + 38, 20, 12, hexc("#F4A6A0"), 0)
+    cheek = (hexc("#EE6A62"), 25, 16) if mood == "angry" else (hexc("#F4A6A0"), 20, 12)
+    ell(cr, -60, hy + 38, cheek[1], cheek[2], cheek[0], 0)
+    ell(cr, 60, hy + 38, cheek[1], cheek[2], cheek[0], 0)
     my = hy + 50
     cr.translate(-turn * 18, 0)       # side view: the whole smile stays in the picture
     if mouth_op <= 0.08 and mood in ("smile", "grin"):

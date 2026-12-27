@@ -16,6 +16,7 @@ import numpy as np
 from . import chars as C
 from . import friends as F
 from . import outfits as O
+from . import puzzle as P
 from . import sound
 from . import voice
 
@@ -54,6 +55,7 @@ BEDS = {"bedroom": dict(head_x=C.BED_X + 140, y=1200, slot=(70, -62), blanket=Tr
         "living": dict(head_x=565, y=1110, slot=(0, 0), blanket=False)}
 SLEEP_MIN = 2.5
 NEW_FROM = {"bm": 37, "fn": 37, "hn": 35}     # first episodes that need "research" and the story's main event
+METHOD_FROM = {"bm": 38, "hn": 35}            # first episodes that need sources for what they teach ("method")
 LAUGH_S = 1.5             # default length of a laugh on screen
 # "dining" set: everyone except Nóc sits on a chair behind the dinner table (feet y while seated).
 # Nóc stays on the floor in front of the table. Walking in/out is done standing, then they sit.
@@ -97,13 +99,13 @@ POSES = {  # (arm_l, arm_r, item angle)
     "call": (0.25, -0.25, 0.0),    # voice call: the phone (hold "phone") pressed to the ear
 }
 EYES = {"open", "happy", "shock", "sleepy", "smug", "closed"}
-MOODS = {"smile", "grin", "sad", "flat", "cry"}
+MOODS = {"smile", "grin", "sad", "flat", "cry", "angry"}      # angry: children only
 TOOTH_MOODS = {"happy", "worried", "hurt"}
 ITEMS = {"toothbrush", "toothbrush_blue", "bowl", "phone", "book", "ball", "candy", "remote", "flower", "spoon", "car", "duck",
          "bauble", "drum", "candle"}
 VERBS = {"say", "laugh", "walk", "run", "tiptoe", "face", "set", "shake", "jump", "fall", "getup", "brush", "point",
          "enter", "exit", "eat", "sleep", "wave", "hide", "show", "climb"}
-FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title", "think", "outside"}
+FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title", "think", "outside", "steam"}
 TREE_VERBS = {"hang", "drop", "take", "star", "lights", "shake"}
 CLIMB_SETS = ("living", "living_door")   # sets with a sofa to climb on
 CLIMB_S = 0.8                # seconds a climb up / down takes
@@ -133,6 +135,7 @@ AUDIT_RULES = [
     ("toy car", r"xe đồ chơi|xe hơi", {"car"}, 0),
     ("duck", r"con vịt", {"duck"}, 0),
     ("blocks", r"xếp hình|khối gỗ", {"blocks"}, 0),
+    ("puzzle", r"miếng hình|ghép hình|ráp hình|miếng cuối", {"puzzle"}, 0),
     ("Christmas tree", r"cây thông|cây noel", {"tree"}, 0),
     ("ornament", r"trái châu", {"bauble"}, 0),
     ("drum", r"cái trống|đánh trống", {"drum"}, 0),
@@ -241,6 +244,8 @@ class Episode:
             out.add("floor_toys")
         if sc.get("call"):         # a video call: the whole scene is the phone screen
             out.add("phone")
+        if sc.get("puzzle"):
+            out.add("puzzle")
         if sc.get("tree"):
             out.add("tree")
             if sc["tree"].get("balls"):
@@ -456,13 +461,31 @@ class Episode:
         return out
 
     def research_audit(self):
-        """Research before writing (project rule, 24 Dec 2026): new episodes list 2+ pages that were read."""
+        """Research before writing (project rule, 24 Dec 2026): new episodes list 2+ pages that were read.
+        What the story TEACHES needs sources too (Liam, 27 Dec 2026: "why shake?" - the way to calm down in hn35 was
+        the writer's own idea): "method" = what is taught, the line that says it, why it works, and 2+ of those pages."""
+        import re
         if not self.is_new():
             return []
         src = self.d.get("research")
-        ok = isinstance(src, list) and len([u for u in src if str(u).startswith("http")]) >= 2
-        return [] if ok else ["research: list the pages you read for this story in \"research\" (2+ links, 1+ Vietnamese "
-                              "when there is one); never add a link you did not open"]
+        links = [u for u in src if str(u).startswith("http")] if isinstance(src, list) else []
+        out = [] if len(links) >= 2 else ["research: list the pages you read for this story in \"research\" (2+ links, 1+ "
+                                          "Vietnamese when there is one); never add a link you did not open"]
+        m = re.match(r"([a-z]+)(\d+)", self.d.get("id", ""))
+        if self.series == "funny" or int(m.group(2)) < METHOD_FROM.get(m.group(1), 0):
+            return out
+        me = self.d.get("method")
+        me = me if isinstance(me, dict) else {}
+        if not all(isinstance(me.get(k), str) and me[k].strip() for k in ("what", "line", "why")):
+            return out + ["method: add \"method\": {\"what\": the way to handle it that the story teaches, \"line\": the spoken line "
+                          "that teaches it, \"why\": why it works, \"sources\": [2+ links from \"research\" that recommend it]}"]
+        if me["line"] not in [t for _, _, t in self.spoken()]:
+            out.append(f"method: nobody says \"{me['line']}\" in the episode")
+        sites = {str(u).split("/")[2].removeprefix("www.") for u in me.get("sources") or [] if u in links}
+        if len(sites) < 2:
+            out.append(f"method: \"{me['what']}\" needs 2+ pages from different sites that recommend it (from \"research\"); "
+                       "if you can't find them, teach something the sources do recommend")
+        return out
 
     def outfits_used(self):
         """(where, outfit) for every place the script names one: episode, scene, cast and set events."""
@@ -884,6 +907,11 @@ class Episode:
                         err.append(f"{where}: {a} eyes '{v}' unknown ({sorted(EYES)})")
                     if k == "mood" and v not in MOODS:
                         err.append(f"{where}: {a} mood '{v}' unknown ({sorted(MOODS)})")
+            for a, moods in [(a, [st.get("mood")]) for a, st in sc.get("cast", {}).items()] + [
+                    (e[1], [e[3].get("mood")]) for e in sc.get("events", []) if len(e) > 3 and isinstance(e[3], dict)]:
+                if "angry" in moods and a not in KIDS:
+                    err.append(f"{where}: mood 'angry' is only drawn for children, not {a}")
+            err += [f"{where}: {m}" for m in P.errors(sc, ACTORS)]
             for ev in sc.get("events", []):
                 if not isinstance(ev, list) or len(ev) < 3:
                     err.append(f"{where}: bad event {ev}")
@@ -922,6 +950,8 @@ class Episode:
                             len(ev) > 3 and isinstance(ev[3], int) and 0 <= ev[3] < len(tree.get("balls", []))):
                         err.append(f"{where}: tree {verb} needs an ornament number "
                                    f"0..{len(tree.get('balls', [])) - 1}: {ev}")
+                elif who == "puzzle":
+                    pass          # checked by puzzle.errors
                 elif who == "sfx":
                     if verb not in SFX_NAMES:
                         err.append(f"{where}: unknown sfx '{verb}' ({sorted(SFX_NAMES)})")
@@ -950,7 +980,7 @@ class Episode:
                     if verb != "zoom":
                         err.append(f"{where}: camera only supports zoom")
                 else:
-                    err.append(f"{where}: unknown subject '{who}' (actor, fx, sfx, toys, tree or camera)")
+                    err.append(f"{where}: unknown subject '{who}' (actor, fx, sfx, toys, tree, puzzle or camera)")
         warn += self.layout_warnings()
         if err or not with_voice:
             return err, warn
@@ -1231,7 +1261,7 @@ class Renderer:
                 a.events = sorted([e for e in sc.get("events", []) if e[1] == name], key=lambda e: e[0])
                 actors[name] = a
             order = list(sc.get("cast", {}).keys())
-            other = sorted([e for e in sc.get("events", []) if e[1] in ("fx", "camera", "toys", "tree")], key=lambda e: e[0])
+            other = sorted([e for e in sc.get("events", []) if e[1] in ("fx", "camera", "toys", "tree", "puzzle")], key=lambda e: e[0])
             self.scenes.append((sc, actors, order, other))
 
     # -------------------------------------------------------------- tooth close-up
@@ -1510,6 +1540,11 @@ class Renderer:
             y = FLOOR[set_name] + (0 if set_name == "bathroom" else ACTOR_DY[a.name]) + s["dy"] - s["jump"]
         return s["x"], y, scale
 
+    def arm_base(self, a: Actor, s, set_name):
+        """Where the holding arm starts: feet x, y, scale, then the shoulder and arm length in the body's own units."""
+        x, y, scale = self.pos(a, s, set_name)
+        return (x, y, scale) + ((60, -140, 70, True) if a.name in KIDS else SHOULDER[a.name] + (False,))
+
     def head(self, a: Actor, s, set_name):
         x, y, scale = self.pos(a, s, set_name)
         hx, hy = x, y - (HEAD[a.name] - s.get("crouch", 0.0)) * scale
@@ -1664,6 +1699,8 @@ class Renderer:
             y -= abs(math.sin(t * 9)) * 25
         if s["pose"] == "wave":
             ar = 2.5 + math.sin(s.get("wave_t", 0) * 14) * 0.3
+        if s.get("reach") is not None:      # a hand on a puzzle piece
+            ar = s["reach"]
         hold = s["hold"]
         if s["brushing"]:
             hold = hold or "toothbrush"
@@ -1894,6 +1931,16 @@ class Renderer:
                         C.ell(cr, 0, 0, 84, 74, (1, 1, 1), 5)
                         C.floor_toy(cr, args[1], 0, 46, 0.95)
                         cr.restore()
+            elif kind == "steam":      # so angry that steam puffs out on both sides
+                dur = float(args[1]) if len(args) > 1 else 1.2
+                if t0 <= t < t0 + dur:
+                    for sg in (-1, 1):
+                        for i in range(3):
+                            u = ((t - t0) * 1.6 + i / 3) % 1
+                            cr.set_source_rgba(1, 1, 1, 0.9 * (1 - u))
+                            cr.arc(hx + sg * (105 + 75 * u), hy - 30 - 45 * u, 12 + 20 * u, 0, 2 * math.pi)
+                            cr.fill_preserve()
+                            cr.set_source_rgba(0.55, 0.55, 0.62, 0.95 * (1 - u)); cr.set_line_width(5); cr.stroke()
             elif kind == "sparkle":
                 dur = float(args[1]) if len(args) > 1 else 1.5
                 if t0 <= t < t0 + dur:
@@ -2028,6 +2075,8 @@ class Renderer:
             hugs, order = self.hugs(states, order, sc)
             for h in hugs:
                 states[h["who"]]["hugging"] = True
+            puzzle = P.View(sc, other, t, states, lambda n, st: self.arm_base(actors[n], st, sc["set"])) \
+                if sc.get("puzzle") else None          # also leans people in and aims their arm at the piece
             self._frame = ((t, sc["set"]), states)
             cr.save()
             self.camera(cr, other, actors, t, sc["set"], bool(sc.get("call")))
@@ -2039,6 +2088,8 @@ class Renderer:
             self.draw_tree(cr, sc, other, t)
             self.draw_outside(cr, sc, other, t)
             self.draw_toys(cr, sc, other, t)
+            if puzzle:
+                puzzle.draw_back(cr, self)
             for n in order:   # fall away from the nearest person
                 st = states[n]
                 if st["lie"] and n not in in_bed:
@@ -2080,6 +2131,8 @@ class Renderer:
                 for h in hugs:       # once both are drawn, the front arm goes around them
                     if n in (h["who"], h["to"]) and {h["who"], h["to"]} <= drawn:
                         self.draw_hug(cr, h, "front", actors, states, sc["set"])
+            if puzzle:
+                puzzle.draw_front(cr, self)
             for x, y, scale, face, hx_, hy_, sa, ss, ar in self.on_top:   # feeding spoons over the eater's face
                 cr.save()
                 cr.translate(x, y)
@@ -2158,6 +2211,19 @@ class Renderer:
                         add(sound.tada(), t0, 0.5)
                     elif verb == "shake":
                         add(sound.jingle(), t0)
+                elif who == "puzzle":
+                    dur = float(e[5]) if len(e) > 5 else P.DUR[verb]
+                    if verb == "try":            # knock, knock against the board
+                        for u in (0.3, 0.5, 0.7):
+                            add(sound.thud(), t0 + dur * u, 0.5)
+                    elif verb == "fit":
+                        add(sound.pop(), t0 + dur)
+                        add(sound.ting(2300, 0.6), t0 + dur, 0.6)
+                    elif verb == "throw":
+                        add(sound.whoosh(0.4), t0, 0.7)
+                        add(sound.thud(), t0 + dur)
+                    else:
+                        add(sound.pop(), t0 + dur, 0.4)
                 elif who == "toys" and verb == "take":
                     add(sound.pop(), t0, 0.5)
                 elif who == "toys" and verb == "roll":

@@ -32,6 +32,9 @@ The scorecard never overrides meaning: a script that fails the `meaning` check i
   - When children leave someone out: the teacher notices and comforts, and names the rule ("Lớp mình ai cũng được chơi");
     the child who excludes is never "bad" (NAEYC, relational aggression in preschool).
 - **Research is listed.** Every new episode has `"research": [links]`, 2+ pages you really opened, 1+ Vietnamese when there is one.
+- **Read first, decide after (Liam, 27 Dec: "research carefully from many sources, then decide").** The way of handling it
+  that a story teaches is never your own idea. Read several sources about that exact step, compare the ways, and take the one
+  most of them recommend for age 3. Write it in `"method"`; when sources disagree or only cover older children, say so to Liam.
 - Story banks 1 and 2 are used up. Write new stories: Topic test first, then the Meaning test.
 - Ban for now: Bố sleeping/snoring as the joke, "Năm phút nữa", Nóc saying "boss", "Cách của Bố / Cách của Mẹ" title cards in every bo-hay-me.
 - Bố hay Mẹ?: both ways work a bit and both cost something; end on the cost or a shared moment, never a winner.
@@ -59,6 +62,14 @@ The scorecard never overrides meaning: a script that fails the `meaning` check i
   - The reason a 3-year-old feels: "Mía thắng hoài thì bạn thua hoài. Bạn có vui hông?" (empathy for the loser).
   - Already told in bm18 (posted, not rewritten): a new game story needs a different situation AND a different
     shape (see STORIES.tsv).
+- **Angry because it won't work (Liam, 27 Dec; read before any "can't do it" story).** Sources in hn35 `"research"`:
+  - Order: name the feeling, stay close and wait, then one small step. Explaining comes after calm (Raising Children, VnExpress).
+  - A break, then back to the task (Zero to Three: a hug, then return; Sesame: walk away and try later). Calming things lower
+    anger, things that get the body going mostly don't (154 studies, mostly not about small children). No source says "shake it off"
+    is the way for a task that won't work. Raising Children: don't push "take deep breaths" in the middle of the anger.
+  - Don't take over: 4–5-year-olds gave up sooner after an adult finished the puzzle for them (Leonard 2021). No "Dễ ợt mà!".
+  - "Chưa được", not "dở" (Sesame: "not yet"). Praise the trying. Finishing tomorrow is fine.
+  - Told in hn35 (puzzle). Near it: hn21 (say it, don't hit) and hn33 (ask in words): pick another problem next time.
 - **Holidays (Liam, 23 Dec: "know the Vietnamese festivals and write stories for that time").** Before choosing
   ideas, look at the calendar below. Any holiday in the next 5–21 days gets a story in the series that fits
   (Tết dọn nhà / lì xì / chúc Tết, Trung thu lồng đèn, 1/6 Thiếu nhi, 8/3 & 20/10 tặng Mẹ, Vu Lan, khai giảng…).
@@ -166,6 +177,7 @@ what fails (`state/remake.txt`; set the old YouTube copies to Private by hand), 
 
 | Date | What Liam saw | Why it slipped | New rule / check | Episodes swept |
 |---|---|---|---|---|
+| 27 Dec | hn35 (not posted): "Why shake?" Mía calms down by shaking like Nóc | the writer read sources for the problem, not for the answer, and filled the gap with its own idea; `audit` only counted links | `"method"` block: what is taught needs 2+ different sites that recommend it; `audit` check `method` | hn35 rewritten (put it down, a break with a hug, try again); bm37 lists 6 pages, starts at bm38 |
 | 27 Dec | hn29 (posted): Mía shows off to Bơ, who is never seen; bm27: a school story only talked about at home. Also: "make rules for all the shortcomings, checked when creating" | the engine had no other children and no classroom, so writers kept friends "off screen"; `audit` checked things, never people | Bơ, Su, Tin, cô giáo + set `lop`; `audit`: retold, opening, narrator, tip length, first frame, research; notes: same skeleton, holiday with no story. All rules and their checks: the table below | all unposted + booked: only bm27 failed (rewritten with 2 classroom scenes); posted ones (hn29, fn15…) left as they are |
 | 26 Dec | Hugs: arms straight out to the sides, a step apart, nobody touches | pose `hug` was only two arm angles; `audit` never looked at contact between two people | Engine draws a real hug (step in, arms around, bend down, carry); `audit` hug check: nobody hugs the air, a line about "ôm" needs a hug. Rule: when two people touch in the story, look at the frame and check they really touch. 27 Dec: Liam saw both faces still looking at us, so the heads now turn to each other (`turn_face`). Again on 27 Dec (bm27, teacher and Tin): a half turn still looks at us and the arm was 1.5 times too long, so heads now turn fully to the side, the grown-up kneels, arms are capped. Rule: check where people look, and look at a frame close up before showing it | 33 hug scenes in 25 episodes looked at; posted and booked ones (up to bm32, 30 Dec) left as they are; every episode made later gets the new hug |
 | 25 Dec | bm28 (posted): Bố and Mẹ talk on the phone but hold it out in front, not at the ear | the engine had one phone pose (arm out); `audit` only checked that a phone was on screen, not how it was used | Voice call = pose `call` (phone at the ear); video call, photo, game = pose `hold`. `audit` phone check. Rule: a thing must be **used** the way people really use it, not only be on screen | every episode: fn32 (booked 28 Dec) fixed; posted fn09, fn14, fn15, fn17, bm28 also fail, left as they are |
@@ -189,6 +201,7 @@ can judge it. When Liam points out something new, add a line here and, if a scri
 | Phone held out during a voice call (25 Dec) | pose `call` | BLOCK `phone` |
 | Everyday clothes on a holiday (24 Dec) | `outfit` | BLOCK `outfit` |
 | No story for a coming holiday (23 Dec) | `post_on`, written 4+ days early | NOTE |
+| What the story teaches was made up, not researched (27 Dec) | `method` with 2+ sites that recommend it; compare first, decide after | BLOCK `method` (from bm38, hn35); READ: do the pages really say it? |
 | Story written without research (24 Dec) | `research` links | BLOCK (from bm37, fn37, hn35) |
 | Climbing in the air, far window (21 Dec) | `climb`, `"window": "sofa"` | BLOCK `climb` |
 | Same story again (15 Dec) | new topic and shape; not the same places in the same order | BLOCK `story`; NOTE skeleton |

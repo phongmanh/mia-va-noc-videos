@@ -41,6 +41,8 @@ ball that isn't there; a tip card with numbers for the wrong age (Mía is 3).
 3c. **Act it, don't retell it.** `"story"` also needs `"event"` (the thing that happens, one line), `"event_scene"` (the number of
    the scene that acts it) and `"event_who"` (everyone in it, e.g. `["mia", "su", "tin"]`). `audit` fails when a friend or the
    school is talked about but never on screen. New episodes also list `"research": ["https://…", "https://…"]`.
+   Teaching and Bố hay Mẹ? episodes also give `"method": {"what", "line", "why", "sources"}`: the way of handling it that the
+   story teaches, the spoken line that teaches it, why it works, and 2+ of those pages (different sites) that recommend it.
    Every rule and the check that covers it: `LEARNING.md`, "Every shortcoming and its check".
 4. **Actions count too, not only things.** If the story teaches an action (cover a sneeze, wash hands,
    brush teeth), the "right way" moment must show that action for real. Never swap in a pose that only
@@ -241,6 +243,21 @@ Events: `[t, "toys", "tidy", 1]` the toy hops into the toy box (or pops away if 
 `[t, "toys", "mess", [2, 3, 4], 0.15]` toys pop back onto the floor (list = one after another, 0.15 s apart).
 `"all"` instead of a number = every toy. Pop sounds are automatic. Have someone walk to a toy just before it is tidied.
 
+### A jigsaw puzzle (something hard to finish)
+
+`"puzzle"` in a scene stands a big wooden jigsaw on the floor. The loose piece is really in Mía's hand: it bumps against
+the board, gets turned, thrown, put down, and drops into its place. Pictures: `noc` (2 x 2), `family` (3 x 2, Bố's head is place 0).
+
+```json
+"puzzle": {"x": 680, "picture": "noc", "cols": 2, "rows": 2, "cell": 140,
+           "pieces": [{"k": 0, "at": "mia", "ang": 180}]}      // only the loose pieces; ang 0 = the right way up
+```
+
+Stand Mía ~250 px left of it, a grown-up ~225 px right. Events (last value = seconds, sounds are automatic):
+`[t, "puzzle", "try", 0, "mia", 1.6]` it does not go in and comes back to her hand; `"turn", 0, 90` turn it (degrees);
+`"fit", 0, "mia"` it goes in (`check` fails if it is still turned the wrong way); `"take", 0, "bo"` take it from the board,
+the floor or a hand; `"throw", 0, x` / `"down", 0, x` throw it / put it down calmly. More: `engine/puzzle.py`.
+
 In `bathroom` everyone stands behind the sink counter (only the top half shows) — use `mia` and `noc` there.
 
 ### Start state / `set` values
@@ -253,7 +270,7 @@ near = arms open ("come here"). Add `"with": "mia"` to choose who. Only for real
 `call` = voice call, phone pressed to the ear; needs `"hold": "phone"` (all people, not Nóc). Keep pose `hold` for video
 calls, photos, games and watching), `hold` (`toothbrush`, `toothbrush_blue`, `bowl`, `spoon`, `phone`, `book`, `ball`, `candy`,
 `remote`, `flower`, `candle` (memorial candle), `car`, `duck`, `bauble`, `drum`, or `null`), `eyes` (`open`, `happy`, `shock`, `sleepy`, `smug`, `closed`),
-`mood` (`smile`, `grin`, `sad`, `flat`, `cry` = tears), `brow` (Mẹ only, 0–1: the raised eyebrow), `sweat` (true/false),
+`mood` (`smile`, `grin`, `sad`, `flat`, `cry` = tears, `angry` = brows down and red cheeks, children only), `brow` (Mẹ only, 0–1: the raised eyebrow), `sweat` (true/false),
 `crown` (Nóc), `chin` (Nóc 0–1, proud), `mood: sad` also works for Nóc (frown), `teeth` (show teeth with `grin`), `visible`, `dy` (move up/down px),
 `sit` (Nóc), `outfit` (holiday clothes, or `null`).
 
@@ -282,6 +299,7 @@ calls, photos, games and watching), `hold` (`toothbrush`, `toothbrush_blue`, `bo
 | `[t, "fx", "mark", "bo", "!", 1.2]` | Big "!", "?", "!?" over someone's head. |
 | `[t, "fx", "sparkle", "mia", 1.5]` | Sparkles + "ting" (clean teeth, good job). |
 | `[t, "fx", "hearts", "mia", 2]` / `"zzz"` / `"bubbles"` | Floating hearts / zzz / bubbles. |
+| `[t, "fx", "steam", "mia", 1.5]` | Steam puffs: very angry (use with mood `angry`). |
 | `[t, "fx", "tip", "Line 1", "line 2", 4]` | The lesson card at the bottom (Mía học ngoan). |
 | `[t, "fx", "title", "Bố làm thế này...", 2]` | Big text in the middle (e.g. before each side in Bố hay Mẹ?). |
 | `[t, "tooth", "set", {"mood": "worried", "germs": 6, "food": true, "cavity": 1, "shine": false}]` | Only in the `tooth` set (inside the mouth): a big tooth with a face. `mood` happy / worried / hurt, `germs` 0–10 green germs (pop in), `food` leftover bits, `cavity` 0–1 black hole (grows), `shine` sparkles. Put a hidden actor in the cast (`{"noc": {"visible": false}}`) to narrate. |
