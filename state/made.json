@@ -571,5 +571,17 @@
     "video_id": "1492172812377695",
     "cover": true,
     "youtube_id": "wHzJImPXgmg"
+  },
+  "fn34-mia-la-cun-con": {
+    "slot": "2026-12-30T12:00:00+07:00",
+    "video_id": "1045116964663002",
+    "cover": true,
+    "youtube_id": "kRVJ0zod060"
+  },
+  "hn32-thoi-nguoi-roi-an": {
+    "slot": "2026-12-30T18:00:00+07:00",
+    "video_id": "2135818547064269",
+    "cover": true,
+    "youtube_id": "j9eAymPizb0"
   }
 }

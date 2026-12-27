@@ -479,6 +479,16 @@
       "slot": "2026-12-27T18:00:00+07:00",
       "file": "bm27-dung-choi-voi-tin.json",
       "video_id": "1492172812377695"
+    },
+    {
+      "slot": "2026-12-30T12:00:00+07:00",
+      "file": "fn34-mia-la-cun-con.json",
+      "video_id": "1045116964663002"
+    },
+    {
+      "slot": "2026-12-30T18:00:00+07:00",
+      "file": "hn32-thoi-nguoi-roi-an.json",
+      "video_id": "2135818547064269"
     }
   ]
 }
