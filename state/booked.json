@@ -494,6 +494,16 @@
       "slot": "2026-12-31T07:00:00+07:00",
       "file": "bm34-goi-video-cho-ba-noi.json",
       "video_id": "1168841932733835"
+    },
+    {
+      "slot": "2026-12-31T12:00:00+07:00",
+      "file": "fn35-bo-tap-the-duc.json",
+      "video_id": "1545392144180352"
+    },
+    {
+      "slot": "2026-12-31T18:00:00+07:00",
+      "file": "hn33-noi-bang-loi.json",
+      "video_id": "1191356886731771"
     }
   ]
 }
