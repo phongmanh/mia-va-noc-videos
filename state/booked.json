@@ -489,6 +489,11 @@
       "slot": "2026-12-30T18:00:00+07:00",
       "file": "hn32-thoi-nguoi-roi-an.json",
       "video_id": "2135818547064269"
+    },
+    {
+      "slot": "2026-12-31T07:00:00+07:00",
+      "file": "bm34-goi-video-cho-ba-noi.json",
+      "video_id": "1168841932733835"
     }
   ]
 }
