@@ -1,0 +1,670 @@
+{
+  "id": "bm38-qua-tang-ban",
+  "series": "bo-hay-me",
+  "title": "Quà tặng bạn",
+  "tags": [
+    "gift-giving",
+    "generosity",
+    "friends"
+  ],
+  "story": {
+    "topic": "choosing-gift-for-friend",
+    "shape": "two-ways",
+    "event": "Mía đưa Su cuốn sách Bố mua mà hông biết sách kể chuyện gì; tuần sau Mía tự hái bông tặng Tin, Tin vui mà nói thích banh hơn",
+    "event_scene": 2,
+    "event_who": [
+      "mia",
+      "su",
+      "tin"
+    ]
+  },
+  "research": [
+    "https://www.sciencedaily.com/releases/2013/08/130819090220.htm",
+    "https://amp.cnn.com/cnn/2018/08/01/health/birthday-presents-parenting-strauss",
+    "https://centerhealthyminds.org/news/kids-sharing-behaviors-more-complex-than-previously-thought"
+  ],
+  "method": {
+    "what": "Cho con tự chọn, tự chuẩn bị quà và tự đưa; nói rõ tặng là cho luôn",
+    "line": "Bạn vui vì con tự chọn, tự đưa. Hông cần đồ quý nhất của con.",
+    "why": "Trẻ mẫu giáo tự chọn cho đi (không bị ép) thì vui khi cho và hào phóng hơn về sau; quà con tự làm có ý nghĩa với con",
+    "sources": [
+      "https://www.sciencedaily.com/releases/2013/08/130819090220.htm",
+      "https://amp.cnn.com/cnn/2018/08/01/health/birthday-presents-parenting-strauss"
+    ]
+  },
+  "caption": "Sinh nhật Su, Mía đòi tặng con vịt yêu nhất rồi lại tiếc 🦆 Bố mua sẵn cuốn sách: nhanh gọn, mà Su hỏi \"sách kể chuyện gì?\" thì Mía… hông biết. Tới sinh nhật Tin, Mẹ cho Mía tự ra vườn hái bông: Mía tự hào lắm, mà Tin nói thật \"Tin thích banh hơn\" 😅 Nhà bạn chọn quà cho bạn của con thế nào? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #daycon",
+  "question": "Nhà bạn chọn quà cho bạn của con thế nào?",
+  "meaning": {
+    "worry": "Con muốn tặng quà bạn mà chưa hiểu tặng là cho luôn",
+    "mia_does": "đòi tặng Su con vịt yêu nhất, rồi lại tiếc hông muốn đưa",
+    "why_line": "Tặng bạn là cho luôn, hông lấy lại được. Con chịu hông?",
+    "pushback_line": "Mà Mía muốn bạn thích Mía!",
+    "answer_line": "Bạn vui vì con tự chọn, tự đưa. Hông cần đồ quý nhất của con.",
+    "adult_caused": false,
+    "mia_uses_line": "Tin ơi, Mía tự hái bông cho Tin đó!",
+    "parent_takeaway": "Mua sẵn thì nhanh mà con hông thấy mình cho; để con tự chọn thì con hào phóng thật, nhưng quà có khi hông vừa ý bạn"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": true,
+      "length": 30,
+      "cast": {
+        "mia": {
+          "x": 430,
+          "face": 1,
+          "hold": "duck",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 690,
+          "face": -1,
+          "hold": "book",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 910,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Mai sinh nhật Su! Mía tặng Su con vịt!",
+          "Su's birthday is tomorrow! I'll give her my duck!"
+        ],
+        [
+          2.8,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          2.9,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.6,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          3.6,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          1.0
+        ],
+        [
+          4.2,
+          "mia",
+          "say",
+          "Mà… vịt của Mía… Mía thương nó lắm…",
+          "But… it's my duck… I love it so much…"
+        ],
+        [
+          7.0,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          7.2,
+          "bo",
+          "say",
+          "Khỏi lo! Bố mua cuốn sách mới rồi nè!",
+          "Don't worry! I bought a new book!"
+        ],
+        [
+          10.0,
+          "sfx",
+          "tada"
+        ],
+        [
+          10.0,
+          "fx",
+          "sparkle",
+          "bo",
+          1.0
+        ],
+        [
+          10.6,
+          "mia",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          10.8,
+          "mia",
+          "say",
+          "Sách kể chuyện gì vậy Bố?",
+          "What's the story about, Daddy?"
+        ],
+        [
+          12.8,
+          "bo",
+          "say",
+          "Chuyện hay lắm! Con cứ đưa Su là được.",
+          "A great story! Just give it to Su."
+        ],
+        [
+          15.6,
+          "bo",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          15.6,
+          "mia",
+          "set",
+          {
+            "hold": "book"
+          }
+        ],
+        [
+          15.7,
+          "sfx",
+          "pop"
+        ],
+        [
+          16.4,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          16.4,
+          "noc",
+          "jump",
+          0.3
+        ]
+      ]
+    },
+    {
+      "set": "lop",
+      "night": false,
+      "length": 22,
+      "cast": {
+        "mia": {
+          "x": 250,
+          "face": 1,
+          "hold": "book",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "su": {
+          "x": 520,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "tin": {
+          "x": 800,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "say",
+          "Chúc mừng sinh nhật Su! Quà nè!",
+          "Happy birthday, Su! Here's a present!"
+        ],
+        [
+          3.0,
+          "mia",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          3.0,
+          "su",
+          "set",
+          {
+            "hold": "book",
+            "pose": "hold"
+          }
+        ],
+        [
+          3.1,
+          "sfx",
+          "pop"
+        ],
+        [
+          3.6,
+          "su",
+          "jump",
+          0.3
+        ],
+        [
+          3.8,
+          "su",
+          "say",
+          "Cảm ơn Mía! Sách kể chuyện gì vậy?",
+          "Thank you, Mía! What's the story about?"
+        ],
+        [
+          6.0,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          6.0,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          1.0
+        ],
+        [
+          6.4,
+          "mia",
+          "say",
+          "Mía… hông biết. Bố mua.",
+          "I… don't know. Daddy bought it."
+        ],
+        [
+          9.0,
+          "su",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          9.2,
+          "su",
+          "say",
+          "Mía hông biết luôn hả?",
+          "You don't even know?"
+        ],
+        [
+          11.4,
+          "tin",
+          "laugh",
+          0.8
+        ],
+        [
+          12.4,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          12.4,
+          "sfx",
+          "sad"
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 32,
+      "cast": {
+        "me": {
+          "x": 190,
+          "face": 1
+        },
+        "mia": {
+          "x": 440,
+          "face": -1,
+          "hold": "duck",
+          "pose": "hold",
+          "mood": "flat"
+        },
+        "noc": {
+          "x": 880,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Tuần sau: sinh nhật Tin",
+          1.6
+        ],
+        [
+          1.8,
+          "mia",
+          "say",
+          "Mẹ ơi, quà cho Tin nè. Con vịt…",
+          "Mommy, here's Tin's present. My duck…"
+        ],
+        [
+          4.2,
+          "me",
+          "say",
+          "Tặng bạn là cho luôn, hông lấy lại được. Con chịu hông?",
+          "A present is for keeps, you can't take it back. Is that okay?"
+        ],
+        [
+          8.4,
+          "mia",
+          "shake",
+          0.6
+        ],
+        [
+          9.0,
+          "mia",
+          "say",
+          "Mà Mía muốn bạn thích Mía!",
+          "But I want my friend to like me!"
+        ],
+        [
+          11.4,
+          "me",
+          "set",
+          {
+            "mood": "smile",
+            "eyes": "happy"
+          }
+        ],
+        [
+          11.6,
+          "me",
+          "say",
+          "Bạn vui vì con tự chọn, tự đưa. Hông cần đồ quý nhất của con.",
+          "Friends are happy because you chose it and gave it yourself. It doesn't need to be your dearest thing."
+        ],
+        [
+          16.0,
+          "mia",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          16.0,
+          "me",
+          "set",
+          {
+            "hold": "duck",
+            "pose": "hold"
+          }
+        ],
+        [
+          16.1,
+          "sfx",
+          "pop"
+        ],
+        [
+          16.4,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          16.4,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          16.8,
+          "mia",
+          "say",
+          "Vậy Mía hái bông cho Tin!",
+          "Then I'll pick a flower for Tin!"
+        ],
+        [
+          19.0,
+          "mia",
+          "run",
+          660,
+          0.6
+        ],
+        [
+          19.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          20.0,
+          "mia",
+          "set",
+          {
+            "hold": "flower",
+            "pose": "hold"
+          }
+        ],
+        [
+          20.1,
+          "sfx",
+          "ting"
+        ],
+        [
+          20.2,
+          "fx",
+          "sparkle",
+          "mia",
+          1.0
+        ],
+        [
+          20.8,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          20.8,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          21.6,
+          "me",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          21.8,
+          "me",
+          "say",
+          "Mà con chọn ba mươi phút rồi đó…",
+          "But you've been choosing for thirty minutes…"
+        ]
+      ]
+    },
+    {
+      "set": "lop",
+      "night": false,
+      "length": 22,
+      "toys": [
+        {
+          "item": "ball",
+          "x": 660
+        }
+      ],
+      "cast": {
+        "mia": {
+          "x": 250,
+          "face": 1,
+          "hold": "flower",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "tin": {
+          "x": 520,
+          "face": -1
+        },
+        "su": {
+          "x": 800,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "say",
+          "Tin ơi, Mía tự hái bông cho Tin đó!",
+          "Tin, I picked this flower for you myself!"
+        ],
+        [
+          2.8,
+          "mia",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          2.8,
+          "tin",
+          "set",
+          {
+            "hold": "flower",
+            "pose": "hold"
+          }
+        ],
+        [
+          2.9,
+          "sfx",
+          "pop"
+        ],
+        [
+          3.4,
+          "tin",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          3.4,
+          "tin",
+          "jump",
+          0.3
+        ],
+        [
+          3.6,
+          "tin",
+          "say",
+          "Mía tự hái hả? Cảm ơn Mía!",
+          "You picked it yourself? Thanks, Mía!"
+        ],
+        [
+          6.0,
+          "fx",
+          "hearts",
+          "mia",
+          1.2
+        ],
+        [
+          6.6,
+          "tin",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          6.8,
+          "tin",
+          "say",
+          "Mà… Tin thích banh hơn bông.",
+          "But… I like balls more than flowers."
+        ],
+        [
+          9.2,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          9.2,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          9.8,
+          "su",
+          "laugh",
+          0.8
+        ],
+        [
+          10.6,
+          "mia",
+          "say",
+          "Vậy sinh nhật sau Mía hỏi Tin trước!",
+          "Then next birthday I'll ask you first!"
+        ],
+        [
+          13.2,
+          "tin",
+          "laugh",
+          0.8
+        ],
+        [
+          13.2,
+          "mia",
+          "laugh",
+          0.8
+        ]
+      ]
+    }
+  ]
+}

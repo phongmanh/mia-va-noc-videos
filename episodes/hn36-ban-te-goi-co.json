@@ -1,0 +1,524 @@
+{
+  "id": "hn36-ban-te-goi-co",
+  "series": "hoc-ngoan",
+  "title": "Bạn té, gọi cô liền",
+  "tags": [
+    "getting-help",
+    "school",
+    "friend-hurt"
+  ],
+  "story": {
+    "topic": "friend-hurt-tell-teacher",
+    "shape": "safety-lesson",
+    "event": "Tin té trong lớp, Su bảo đừng nói cô kẻo bị la; Mía chạy gọi cô, cô giúp Tin; sau đó Su kẹt tay, Mía gọi cô liền",
+    "event_scene": 1,
+    "event_who": [
+      "mia",
+      "tin",
+      "su",
+      "co"
+    ]
+  },
+  "research": [
+    "https://gelds.decal.ga.gov/Activity/Detail/1462",
+    "https://headstart.gov/safety-practices/article/tips-keeping-children-safe-developmental-guide-preschoolers",
+    "https://childrenswi.org/-/media/elearning/tattlingandtelling-k/documents/tattling-and-telling-lesson-educator-guide.pdf",
+    "https://vinwonders.com/vi/wonderpedia/news/ky-nang-song-cho-tre-mam-non/"
+  ],
+  "method": {
+    "what": "Khi bạn bị đau: hông kéo bạn dậy, hông giấu, gọi cô hoặc người lớn liền",
+    "line": "Cô hông la đâu. Bạn đau thì gọi cô liền, cô giúp.",
+    "why": "Trẻ 3 tuổi chưa biết sơ cứu và có thể làm bạn đau thêm; người lớn biết cách giúp, và nói để giúp bạn khác với mách",
+    "sources": [
+      "https://gelds.decal.ga.gov/Activity/Detail/1462",
+      "https://childrenswi.org/-/media/elearning/tattlingandtelling-k/documents/tattling-and-telling-lesson-educator-guide.pdf"
+    ]
+  },
+  "lesson": "When a friend is hurt, don't pull them up or hide it: call the teacher or a grown-up right away. Telling to get help is not tattling, and the teacher won't be angry.",
+  "caption": "Giờ chơi ở lớp, Tin té đau khóc ré, Su còn nói \"đừng nói cô, cô la Tin đó!\" 😟 Mía chạy đi gọi cô liền. Cô dạy: bạn đau thì gọi cô, nói để giúp bạn chứ hông phải mách. Lát sau Su kẹt tay, Mía biết làm gì liền 💪 Bé nhà bạn biết gọi người lớn khi bạn bị đau chưa? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #kynangsong",
+  "question": "Bé nhà bạn biết gọi người lớn khi bạn bị đau chưa?",
+  "meaning": {
+    "worry": "Bạn bị đau mà con hông dám nói người lớn",
+    "mia_does": "thấy Tin té khóc, nghe Su nói đừng nói cô vì sợ bị la",
+    "why_line": "Bạn té mà hông ai nói, cô hông biết để giúp bạn.",
+    "pushback_line": "Mà Su nói nói cô là Tin bị la!",
+    "answer_line": "Cô hông la đâu. Bạn đau thì gọi cô liền, cô giúp.",
+    "adult_caused": false,
+    "mia_uses_line": "Su đừng sợ! Cô ơi, Su kẹt tay!",
+    "parent_takeaway": "Dạy con: bạn bị đau thì đừng kéo bạn dậy hay giấu, gọi cô hoặc người lớn liền; nói để giúp bạn khác với mách"
+  },
+  "scenes": [
+    {
+      "set": "lop",
+      "night": false,
+      "length": 50,
+      "cast": {
+        "mia": {
+          "x": 170,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "su": {
+          "x": 410,
+          "face": 1
+        },
+        "tin": {
+          "x": 900,
+          "face": -1,
+          "hold": "ball",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "co": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "tin",
+          1.5,
+          1.5
+        ],
+        [
+          0.1,
+          "tin",
+          "say",
+          "Coi Tin chạy nhanh nè!",
+          "Watch how fast I run!"
+        ],
+        [
+          1.8,
+          "tin",
+          "jump",
+          0.3
+        ],
+        [
+          1.9,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          2.4,
+          "tin",
+          "fall",
+          0.6
+        ],
+        [
+          2.5,
+          "sfx",
+          "thud"
+        ],
+        [
+          3.0,
+          "tin",
+          "set",
+          {
+            "hold": null,
+            "mood": "cry"
+          }
+        ],
+        [
+          3.0,
+          "sfx",
+          "sad"
+        ],
+        [
+          3.2,
+          "tin",
+          "say",
+          "Oa! Đau quá!",
+          "Waah! It hurts!"
+        ],
+        [
+          5.0,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          5.0,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          5.4,
+          "su",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          5.6,
+          "su",
+          "say",
+          "Suỵt! Đừng nói cô, cô la Tin đó!",
+          "Shh! Don't tell the teacher, she'll scold Tin!"
+        ],
+        [
+          8.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          8.8,
+          "mia",
+          "say",
+          "Tin đứng dậy đi! Mía kéo nha!",
+          "Get up, Tin! I'll pull you!"
+        ],
+        [
+          11.2,
+          "tin",
+          "say",
+          "Hông được… chân Tin đau…",
+          "I can't… my leg hurts…"
+        ],
+        [
+          13.6,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          13.6,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          0.8
+        ],
+        [
+          14.4,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          14.6,
+          "mia",
+          "say",
+          "Cô ơi! Cô ơi! Tin té rồi!",
+          "Teacher! Teacher! Tin fell down!"
+        ],
+        [
+          17.0,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          17.1,
+          "sfx",
+          "ding"
+        ],
+        [
+          17.4,
+          "tin",
+          "getup",
+          0.6
+        ],
+        [
+          17.4,
+          "co",
+          "walk",
+          660,
+          1.2
+        ],
+        [
+          18.8,
+          "co",
+          "say",
+          "Cô tới đây! Tin để cô coi nè.",
+          "I'm here! Tin, let me look."
+        ],
+        [
+          22.2,
+          "co",
+          "face",
+          1
+        ],
+        [
+          22.2,
+          "co",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          22.2,
+          "tin",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          22.2,
+          "tin",
+          "face",
+          -1
+        ],
+        [
+          22.6,
+          "co",
+          "say",
+          "Đầu gối trầy chút thôi. Cô thổi, cô dán băng nha.",
+          "Just a little scrape on your knee. I'll blow on it and put a plaster on."
+        ],
+        [
+          26.6,
+          "tin",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          26.6,
+          "fx",
+          "hearts",
+          "tin",
+          1.0
+        ],
+        [
+          27.4,
+          "co",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          27.4,
+          "tin",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          27.8,
+          "co",
+          "say",
+          "Bạn té mà hông ai nói, cô hông biết để giúp bạn.",
+          "If a friend falls and nobody tells me, I can't know to help."
+        ],
+        [
+          31.8,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          31.8,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          32.0,
+          "mia",
+          "say",
+          "Mà Su nói nói cô là Tin bị la!",
+          "But Su said if we tell you, Tin gets scolded!"
+        ],
+        [
+          34.8,
+          "su",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          35.2,
+          "co",
+          "set",
+          {
+            "mood": "smile",
+            "eyes": "happy"
+          }
+        ],
+        [
+          35.4,
+          "co",
+          "say",
+          "Cô hông la đâu. Bạn đau thì gọi cô liền, cô giúp.",
+          "I won't scold. When a friend is hurt, call me right away, and I'll help."
+        ],
+        [
+          39.6,
+          "su",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          39.8,
+          "su",
+          "say",
+          "Dạ… lần sau Su gọi cô.",
+          "Okay… next time I'll call you."
+        ],
+        [
+          42.2,
+          "fx",
+          "tip",
+          "Bạn té đau: đừng kéo,",
+          "gọi cô, người lớn liền",
+          4.5
+        ]
+      ]
+    },
+    {
+      "set": "lop",
+      "night": false,
+      "length": 20,
+      "cast": {
+        "mia": {
+          "x": 200,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "su": {
+          "x": 460,
+          "face": 1,
+          "hold": "book",
+          "pose": "hold"
+        },
+        "co": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Chiều hôm đó",
+          1.2
+        ],
+        [
+          1.4,
+          "sfx",
+          "thud"
+        ],
+        [
+          1.4,
+          "su",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          1.6,
+          "su",
+          "say",
+          "Ui da! Kẹt tay Su rồi!",
+          "Ouch! I pinched my hand!"
+        ],
+        [
+          3.6,
+          "su",
+          "shake",
+          0.6
+        ],
+        [
+          4.0,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          4.0,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          4.4,
+          "mia",
+          "say",
+          "Su đừng sợ! Cô ơi, Su kẹt tay!",
+          "Don't be scared, Su! Teacher, Su pinched her hand!"
+        ],
+        [
+          7.4,
+          "co",
+          "walk",
+          720,
+          1.0
+        ],
+        [
+          8.6,
+          "co",
+          "say",
+          "Cô tới liền! Giỏi lắm Mía.",
+          "Coming! Well done, Mía."
+        ],
+        [
+          10.8,
+          "su",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          11.0,
+          "su",
+          "say",
+          "Cảm ơn Mía!",
+          "Thank you, Mía!"
+        ],
+        [
+          12.8,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          12.8,
+          "fx",
+          "sparkle",
+          "mia",
+          1.0
+        ]
+      ]
+    }
+  ]
+}

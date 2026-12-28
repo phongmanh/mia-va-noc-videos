@@ -1,0 +1,623 @@
+{
+  "id": "fn38-doi-dien-thoai-lay-bong",
+  "series": "funny",
+  "title": "Đổi điện thoại lấy bông",
+  "tags": [
+    "trading",
+    "ownership",
+    "friends"
+  ],
+  "story": {
+    "topic": "trades-parents-things-with-friend",
+    "shape": "bad-trade",
+    "event": "Mía đổi điện thoại của Bố lấy bông của Bơ; Bố gọi điện thoại mình thì Bơ bắt máy; Mía đem con vịt của mình qua đổi lại",
+    "event_scene": 1,
+    "event_who": [
+      "mia",
+      "be_bo"
+    ]
+  },
+  "research": [
+    "https://www.scientificamerican.com/blog/streams-of-consciousness/toddlers-stand-up-for-property-rights/",
+    "https://raisingchildren.net.au/preschoolers/play-learning/playing-with-others/sharing",
+    "https://parents.highlights.com/its-mine-why-even-generous-toddlers-become-possessive"
+  ],
+  "caption": "Bơ có bông đẹp, Mía hông có gì đổi… nên đổi luôn điện thoại của Bố 📱🌸 Bố kiếm khắp nhà, gọi thử số mình thì… \"Alô, Bơ nghe nè!\" 😂 Mẹ dạy Mía: đồ của ai thì người đó đổi. Bé nhà bạn từng đem đồ của bố mẹ cho bạn chưa? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #funny",
+  "question": "Bé nhà bạn từng đem đồ của bố mẹ cho bạn chưa?",
+  "meaning": {
+    "worry": "Con đem đồ của người lớn đi đổi, đi cho bạn",
+    "mia_does": "đổi điện thoại của Bố lấy cái bông của Bơ vì thích bông",
+    "why_line": "Điện thoại là của Bố. Con đổi rồi, Bố hông gọi ai được.",
+    "pushback_line": "Mà Bơ cho Mía bông đẹp mà!",
+    "answer_line": "Đồ của ai thì người đó đổi. Con đổi đồ của con thôi.",
+    "adult_caused": false,
+    "mia_uses_line": "Bơ ơi, trả điện thoại Bố nha. Mía đổi con vịt của Mía!",
+    "parent_takeaway": "Trẻ 3 tuổi mới học \"của ai\"; dạy con chỉ đổi, chỉ cho đồ của mình, còn đồ người khác thì phải hỏi chủ"
+  },
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 20,
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "hold": "phone",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "be_bo": {
+          "x": 680,
+          "face": -1,
+          "hold": "flower",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 190,
+          "face": 1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bơ ơi, bông đẹp quá! Mía đổi cái này nha!",
+          "Bơ, what a pretty flower! I'll trade you this!"
+        ],
+        [
+          3.0,
+          "be_bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          3.0,
+          "be_bo",
+          "jump",
+          0.3
+        ],
+        [
+          3.1,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.4,
+          "be_bo",
+          "say",
+          "Điện thoại hả? Chịu liền!",
+          "A phone? Deal!"
+        ],
+        [
+          5.4,
+          "mia",
+          "set",
+          {
+            "hold": "flower"
+          }
+        ],
+        [
+          5.4,
+          "be_bo",
+          "set",
+          {
+            "hold": "phone"
+          }
+        ],
+        [
+          5.5,
+          "sfx",
+          "pop"
+        ],
+        [
+          6.0,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          6.0,
+          "fx",
+          "hearts",
+          "mia",
+          1.0
+        ],
+        [
+          6.6,
+          "mia",
+          "say",
+          "Bông của Mía! Thơm quá!",
+          "My flower! It smells so nice!"
+        ],
+        [
+          8.8,
+          "be_bo",
+          "walk",
+          1300,
+          1.4
+        ],
+        [
+          8.9,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          9.6,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          9.6,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          9.7,
+          "fx",
+          "mark",
+          "noc",
+          "?",
+          1.0
+        ],
+        [
+          10.6,
+          "noc",
+          "say",
+          "Gâu?",
+          "Woof?"
+        ],
+        [
+          12.0,
+          "mia",
+          "laugh",
+          1.0
+        ]
+      ]
+    },
+    {
+      "set": "kitchen",
+      "night": false,
+      "length": 34,
+      "cast": {
+        "bo": {
+          "x": 700,
+          "face": -1,
+          "sweat": true
+        },
+        "me": {
+          "x": 190,
+          "face": 1,
+          "hold": "phone",
+          "pose": "hold"
+        },
+        "mia": {
+          "x": -200,
+          "face": 1,
+          "hold": "flower",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 910,
+          "face": -1,
+          "sit": true
+        },
+        "be_bo": {
+          "x": 1300,
+          "face": -1,
+          "visible": false
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "bo",
+          "say",
+          "Điện thoại Bố đâu rồi? Kiếm hoài hông thấy!",
+          "Where's my phone? I can't find it anywhere!"
+        ],
+        [
+          2.6,
+          "bo",
+          "walk",
+          600,
+          0.4
+        ],
+        [
+          3.0,
+          "bo",
+          "walk",
+          700,
+          0.4
+        ],
+        [
+          3.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          3.6,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          3.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          4.2,
+          "me",
+          "say",
+          "Để em gọi số anh thử.",
+          "Let me call your number."
+        ],
+        [
+          6.2,
+          "me",
+          "set",
+          {
+            "pose": "call"
+          }
+        ],
+        [
+          6.4,
+          "sfx",
+          "jingle"
+        ],
+        [
+          7.4,
+          "be_bo",
+          "say",
+          "Alô! Bơ nghe nè!",
+          "Hello! Bơ speaking!"
+        ],
+        [
+          9.4,
+          "bo",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          9.4,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.8
+        ],
+        [
+          9.4,
+          "bo",
+          "jump",
+          0.3
+        ],
+        [
+          9.8,
+          "bo",
+          "say",
+          "Bơ?! Sao Bơ cầm điện thoại Bố?",
+          "Bơ?! Why does Bơ have my phone?"
+        ],
+        [
+          12.6,
+          "mia",
+          "walk",
+          440,
+          0.8
+        ],
+        [
+          13.6,
+          "mia",
+          "say",
+          "Mía đổi lấy bông nè! Đẹp hông Bố?",
+          "I traded it for a flower! Pretty, right Daddy?"
+        ],
+        [
+          16.4,
+          "bo",
+          "shake",
+          0.8
+        ],
+        [
+          16.5,
+          "sfx",
+          "thud"
+        ],
+        [
+          16.4,
+          "bo",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          17.2,
+          "me",
+          "set",
+          {
+            "pose": "hold",
+            "eyes": "open"
+          }
+        ],
+        [
+          17.4,
+          "me",
+          "say",
+          "Điện thoại là của Bố. Con đổi rồi, Bố hông gọi ai được.",
+          "The phone is Daddy's. You traded it, so Daddy can't call anyone."
+        ],
+        [
+          21.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          21.4,
+          "mia",
+          "set",
+          {
+            "pose": "hold",
+            "mood": "flat"
+          }
+        ],
+        [
+          21.6,
+          "mia",
+          "say",
+          "Mà Bơ cho Mía bông đẹp mà!",
+          "But Bơ gave me a pretty flower!"
+        ],
+        [
+          24.0,
+          "me",
+          "say",
+          "Đồ của ai thì người đó đổi. Con đổi đồ của con thôi.",
+          "Only the owner can trade a thing. Trade your own things."
+        ],
+        [
+          28.0,
+          "mia",
+          "set",
+          {
+            "eyes": "happy"
+          }
+        ],
+        [
+          28.0,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          28.4,
+          "bo",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          29.2,
+          "noc",
+          "jump",
+          0.3
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 22,
+      "cast": {
+        "mia": {
+          "x": -200,
+          "face": 1,
+          "hold": "duck",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "be_bo": {
+          "x": 680,
+          "face": -1,
+          "hold": "phone",
+          "pose": "hold"
+        },
+        "bo": {
+          "x": -200,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "run",
+          420,
+          0.7
+        ],
+        [
+          0.2,
+          "bo",
+          "walk",
+          180,
+          0.9
+        ],
+        [
+          0.2,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          1.2,
+          "mia",
+          "say",
+          "Bơ ơi, trả điện thoại Bố nha. Mía đổi con vịt của Mía!",
+          "Bơ, please give back Daddy's phone. I'll trade my duck!"
+        ],
+        [
+          4.8,
+          "be_bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          5.0,
+          "be_bo",
+          "say",
+          "Vịt vàng! Bơ thích vịt hơn!",
+          "A yellow duck! I like the duck better!"
+        ],
+        [
+          7.4,
+          "mia",
+          "set",
+          {
+            "hold": "phone"
+          }
+        ],
+        [
+          7.4,
+          "be_bo",
+          "set",
+          {
+            "hold": "duck"
+          }
+        ],
+        [
+          7.5,
+          "sfx",
+          "pop"
+        ],
+        [
+          8.0,
+          "be_bo",
+          "jump",
+          0.3
+        ],
+        [
+          8.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          8.6,
+          "mia",
+          "say",
+          "Bố ơi, điện thoại nè!",
+          "Daddy, here's your phone!"
+        ],
+        [
+          9.8,
+          "mia",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand"
+          }
+        ],
+        [
+          9.8,
+          "bo",
+          "set",
+          {
+            "hold": "phone",
+            "pose": "hold"
+          }
+        ],
+        [
+          9.9,
+          "sfx",
+          "pop"
+        ],
+        [
+          10.4,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin",
+            "sweat": false
+          }
+        ],
+        [
+          10.6,
+          "bo",
+          "say",
+          "Cảm ơn con. Mà… bông của con đâu rồi?",
+          "Thank you. But… where's your flower?"
+        ],
+        [
+          13.4,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          13.4,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          1.0
+        ],
+        [
+          13.8,
+          "mia",
+          "say",
+          "Ủa… Mía để quên trong nhà rồi!",
+          "Oops… I left it in the house!"
+        ],
+        [
+          16.2,
+          "be_bo",
+          "laugh",
+          1.0
+        ],
+        [
+          16.2,
+          "bo",
+          "laugh",
+          1.0
+        ],
+        [
+          16.4,
+          "sfx",
+          "ting"
+        ]
+      ]
+    }
+  ]
+}
