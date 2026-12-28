@@ -121,6 +121,17 @@ def item(cr, name, x, y, ang=0.0, s=1.0, wet=True):
             a = k * 2 * math.pi / 5
             ell(cr, math.cos(a) * 18, -100 + math.sin(a) * 18, 14, 14, hexc("#FF9EB5"), 4)
         ell(cr, 0, -100, 10, 10, hexc("#FFD25A"), 4)
+    elif name in BANANA_LEN:   # a peeled banana (peel still around the bottom), a piece of it, or only the peel
+        L = BANANA_LEN[name]
+        if L:
+            rrect(cr, -15, -L, 30, L, 15); shape(cr, hexc("#FFF3C4"), 5)
+            line(cr, [(-4, -L + 20), (-4, -22)], 3, hexc("#EAD79A"))
+        if name != "banana_half":
+            rrect(cr, -15, -28, 30, 52, 12); shape(cr, hexc("#FFD84D"), 5)
+            for sg in (-1, 1):                                # the peel hangs open on both sides
+                cr.move_to(sg * 4, -30); cr.curve_to(sg * 30, -42, sg * 48, -22, sg * 46, 14)
+                cr.curve_to(sg * 32, 4, sg * 22, -4, sg * 13, -6); cr.close_path()
+                shape(cr, hexc("#FFD84D"), 5)
     elif name == "candle":     # a memorial candle in a paper cup
         rrect(cr, -9, -78, 18, 60, 4); shape(cr, hexc("#FFF6E6"), 4)
         cr.move_to(-24, -34); cr.line_to(24, -34); cr.line_to(15, 10); cr.line_to(-15, 10); cr.close_path()
@@ -213,8 +224,11 @@ def xmas_tree(cr, x, t=0.0, lights=0.0, star=0.0, tilt=0.0):
     cr.restore()
 
 
+# how far each banana sticks up above the hand (item size 1)
+BANANA_LEN = {"banana": 104, "banana_half": 56, "banana_peel": 0}
+
 FLOOR_TOYS = ("ball", "book", "blocks", "car", "teddy", "duck", "candy", "remote", "flower", "phone", "bauble", "gift", "parcel",
-              "drum")
+              "drum", "dog_bowl")
 
 
 def floor_toy(cr, name, x, y, s=1.0, ang=0.0):
@@ -275,6 +289,16 @@ def floor_toy(cr, name, x, y, s=1.0, ang=0.0):
         drum(cr, 0, 0)
     elif name == "parcel":
         parcel(cr, 0, 0)
+    elif name == "dog_bowl":   # Nóc's own food bowl, with his name on it
+        for dx in (-34, -12, 12, 34):
+            ell(cr, dx, -52, 14, 11, hexc("#A8683A"), 4)
+        for dx in (-23, 0, 23):
+            ell(cr, dx, -62, 13, 10, hexc("#B97B48"), 4)
+        cr.move_to(-54, -50); cr.line_to(54, -50); cr.line_to(72, 0); cr.line_to(-72, 0); cr.close_path()
+        shape(cr, hexc("#5FB7E8"), 6)
+        cr.select_font_face("Be Vietnam Pro", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        cr.set_font_size(30); cr.set_source_rgb(1, 1, 1)
+        e = cr.text_extents("NÓC"); cr.move_to(-e.width / 2 - e.x_bearing, -12); cr.show_text("NÓC"); cr.new_path()
     elif name == "gift":
         rrect(cr, -62, -88, 124, 88, 8); shape(cr, hexc("#5FB7B0"), 5)
         rrect(cr, -70, -108, 140, 32, 8); shape(cr, hexc("#6CC9C1"), 5)
@@ -1252,7 +1276,8 @@ def mia_bow(cr, x, y, ang, col=None):
 
 def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         arm_l=0.3, arm_r=-0.3, brush=None, head_rot=0.0, step=0.0, teeth=False, point=False, hold=None,
-        lie=0.0, sweat=False, hold_l=None, brushing=False, hips=False, cover=False, call=False, eat=None, wear=None, hug=False, crouch=0.0, turn=0.0, look=None):
+        lie=0.0, sweat=False, hold_l=None, brushing=False, hips=False, cover=False, call=False, eat=None, wear=None, hug=False, crouch=0.0, turn=0.0, look=None,
+        bite=None):
     """Mía, or another child with `look` (friends.LOOKS): same rig and poses, their own hair and clothes."""
     w = wear or {}
     green = hexc(look["top"]) if look else hexc(w["top"]) if w.get("top") else MIA_GREEN      # sleeves and onesie
@@ -1320,7 +1345,7 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
             ell(cr, sgn * 70, sh_y + 66, 17, 17, SKIN, 5)
     else:
         arm(cr, -60, sh_y, arm_l, 70, green, lw=28)
-    if not point and not brushing and not hips and not cover and not call and eat is None and not hug:
+    if not point and not brushing and not hips and not cover and not call and eat is None and not hug and bite is None:
         hr = arm(cr, 60, sh_y, arm_r, 70, green, lw=28)
         if hold:
             item(cr, hold, hr[0], hr[1] + 8, brush or 0.0, s=0.8)
@@ -1402,6 +1427,17 @@ def mia(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
         phone_ear(cr, 60, sh_y, hy, 94, green, lw=28, child=True)
     elif eat is not None and not brushing and not point:
         spoon_eat(cr, 60, sh_y, my, eat, green, lw=28, child=True)
+    elif bite is not None:     # finger food: (what, 0-1), the tip really goes to her mouth, in front of the face
+        name, k = bite
+        ang = -0.75
+        reach_ = BANANA_LEN[name] * 0.8 - 12
+        tx, ty = 6 + (1 - k) * 46, my + 6 + (1 - k) * 46      # where the tip is
+        hx, hy2 = tx - math.sin(ang) * reach_, ty + math.cos(ang) * reach_
+        dx, dy = hx - 60, hy2 - sh_y
+        arm(cr, 60, sh_y, math.atan2(dx, dy), max(20.0, math.hypot(dx, dy)), green, lw=28)
+        item(cr, name, hx, hy2, ang, s=0.8)
+        ell(cr, hx, hy2 + 4, 17, 17, SKIN, 5)
+        SPOON_LOG.append(cr.user_to_device(tx, ty))
     cr.restore()
 
 
@@ -1412,8 +1448,9 @@ NOC_M = hexc("#E0AE7E")
 
 
 def noc(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", chin=0.0, step=0.0,
-        brush=None, crown=False, point=False, sit=False, hold=None, lie=0.0, sweat=False, mood="smile", wear=None, turn=0.0):
-    """Teddy-bear poodle seen from the front; face=1 turns the face a little to the right."""
+        brush=None, crown=False, point=False, sit=False, hold=None, lie=0.0, sweat=False, mood="smile", wear=None, turn=0.0,
+        dip=0.0):
+    """Teddy-bear poodle seen from the front; face=1 turns the face a little to the right. dip = head down to his food."""
     w = wear or {}
     cr.save()
     cr.translate(x, y)
@@ -1437,7 +1474,7 @@ def noc(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", chin=0.0, ste
         paw = (130, by - 33)
         ell(cr, paw[0], paw[1], 20, 20, NOC_C, 6)
     # head
-    hx, hy = 0, -210 + bob - chin * 10
+    hx, hy = 58 * dip, -210 + bob - chin * 10 + 78 * dip
     cr.save()
     cr.translate(hx, hy)
     cr.rotate(-chin * 0.2)
@@ -1697,9 +1734,18 @@ def chair_back(cr, x, top, w=150):
     shape(cr, hexc("#C08552"), 5)
 
 
-def dining_table(cr, night=False):
-    """Front of the family dinner table, with dinner on it (drawn over the seated people)."""
+def dining_table(cr, night=False, food="dinner"):
+    """Front of the family dinner table, with dinner on it (drawn over the seated people). food="fruit": a snack plate."""
     y = DINING_TOP
+    if food == "fruit":
+        ell(cr, 540, y - 6, 120, 26, (1, 1, 1), 6)
+        for k, a in enumerate((-0.35, 0.0, 0.35)):             # a bunch of bananas
+            cr.save(); cr.translate(540 + (k - 1) * 40, y - 14); cr.rotate(a)
+            cr.move_to(-52, -22); cr.curve_to(-30, 12, 30, 12, 52, -22); cr.curve_to(28, -10, -28, -10, -52, -22)
+            cr.close_path(); shape(cr, hexc("#FFD84D"), 5); cr.restore()
+        ell(cr, 540, y - 34, 11, 9, hexc("#8A6A2F"), 4)
+        _table_front(cr, y)
+        return
     # food on the table top (back half shows above the edge)
     ell(cr, 540, y - 8, 95, 30, hexc("#FFFFFF"), 6)                       # fish plate
     cr.move_to(470, y - 14); cr.curve_to(510, y - 46, 590, y - 46, 615, y - 14)
@@ -1717,7 +1763,11 @@ def dining_table(cr, night=False):
     ell(cr, 800, y - 6, 44, 16, hexc("#8FCFB8"), 5)                        # vegetable dish
     for k in range(5):
         ell(cr, 780 + k * 10, y - 12 + (k % 2) * 4, 9, 6, hexc("#62AD5F"), 0)
-    # table edge + tablecloth front
+    _table_front(cr, y)
+
+
+def _table_front(cr, y):
+    """Table edge + tablecloth."""
     rrect(cr, 80, y, 920, 34, 14)
     shape(cr, hexc("#C99466"), 7)
     rrect(cr, 100, y + 30, 880, 230, 18)

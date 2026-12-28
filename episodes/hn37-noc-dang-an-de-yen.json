@@ -1,0 +1,831 @@
+{
+ "id": "hn37-noc-dang-an-de-yen",
+ "series": "hoc-ngoan",
+ "title": "Nóc đang ăn, để yên",
+ "tags": [
+  "dog-food",
+  "friend-bo",
+  "snack"
+ ],
+ "story": {
+  "topic": "leave-eating-dog-alone",
+  "shape": "safety-lesson",
+  "event": "Nóc giựt miếng chuối của Bơ, Mía chạy theo đòi lại để dạy Nóc chia, Nóc gừ",
+  "event_scene": 2,
+  "event_who": [
+   "mia",
+   "noc",
+   "me",
+   "be_bo"
+  ]
+ },
+ "research": [
+  "https://raisingchildren.net.au/toddlers/safety/home-pets/dogs",
+  "https://www.rch.org.au/uploadedFiles/Main/Content/kidsinfo/vietnamese-dog-bite-prevention.pdf",
+  "https://www.huggies.com.vn/lam-cha-me/cha-me-va-con-cai/be-va-dong-vat/phong-ngua-cho-can",
+  "https://vietnamnet.vn/cha-me-can-lam-gi-de-bao-ve-tre-khoi-bi-cho-can-2197434.html",
+  "https://kidshealth.org/ArkansasChildrens/en/parents/dog-bites.html",
+  "https://www.aspca.org/pet-care/dog-care/common-dog-behavior-issues/food-guarding",
+  "https://www.dogstrust.org.uk/dog-advice/training/unwanted-behaviours/resource-guarding-food-and-toys",
+  "https://www.pets4homes.co.uk/pet-advice/the-five-golden-rules-children-need-to-learn-about-dogs-and-human-food.html",
+  "https://www.akc.org/expert-advice/nutrition/fruits-vegetables-dogs-can-and-cant-eat/"
+ ],
+ "method": {
+  "what": "chó đang ăn hay lấy đồ ăn thì để yên, đừng đòi lại, kêu người lớn",
+  "line": "Nóc lấy gì, con để yên, kêu Mẹ nha.",
+  "why": "chó giữ đồ ăn vì sợ bị giành, trẻ tới gần có thể bị cắn; người lớn mới là người lo chuyện đó",
+  "sources": [
+   "https://raisingchildren.net.au/toddlers/safety/home-pets/dogs",
+   "https://www.rch.org.au/uploadedFiles/Main/Content/kidsinfo/vietnamese-dog-bite-prevention.pdf",
+   "https://www.huggies.com.vn/lam-cha-me/cha-me-va-con-cai/be-va-dong-vat/phong-ngua-cho-can",
+   "https://kidshealth.org/ArkansasChildrens/en/parents/dog-bites.html",
+   "https://www.aspca.org/pet-care/dog-care/common-dog-behavior-issues/food-guarding"
+  ]
+ },
+ "lesson": "When a dog is eating or has grabbed food, leave him alone and call a grown-up. Sharing is for people: share your own snack with your friend. Adults: keep the dog away from children's snack time.",
+ "caption": "Nóc giựt miếng chuối của Bơ! Mía chạy theo, tính dạy Nóc biết chia… mà Nóc gừ 😮 Chó đang ăn mà có người tới gần, nó tưởng bị giành, chó hiền cũng có khi cắn. Dạy bé một câu thôi: \"Nóc đang ăn, để yên! Kêu Mẹ!\" Còn chia thì chia với bạn nè 🍌 Ba mẹ nhớ cho chó ăn riêng lúc bé ăn, và đừng để chó ăn nho, nho khô, sô-cô-la nha. Nhà bạn có bé cún nào hay giựt đồ ăn hông? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #thucung",
+ "question": "Cún nhà bạn có hay giựt đồ ăn hông?",
+ "meaning": {
+  "worry": "Chó giựt đồ ăn của con, con chạy theo giành lại rồi bị cắn",
+  "mia_does": "chạy theo Nóc đòi lại miếng chuối vì muốn dạy Nóc biết chia cho bạn",
+  "why_line": "Nóc tưởng con giành. Chó sợ mất đồ ăn, có khi cắn đó.",
+  "pushback_line": "Mà Mía dạy Nóc chia mà! Chia mới ngoan!",
+  "answer_line": "Con với Bơ biết chia. Nóc là chó, nó hông hiểu.",
+  "adult_caused": true,
+  "adult_owns_line": "Mẹ để Nóc đứng gần bàn ăn, là Mẹ sai.",
+  "mia_uses_line": "Dừng lại! Nóc đang ăn, để yên!",
+  "parent_takeaway": "Lúc bé ăn, cho chó ở chỗ khác; chó lấy đồ thì bé để yên và kêu người lớn, đừng dạy bé đòi lại"
+ },
+ "scenes": [
+  {
+   "set": "dining",
+   "night": false,
+   "food": "fruit",
+   "length": 12.1,
+   "cast": {
+    "me": {
+     "x": 210,
+     "face": 1
+    },
+    "be_bo": {
+     "x": 490,
+     "face": 1,
+     "hold": "banana",
+     "pose": "hold",
+     "eyes": "happy"
+    },
+    "mia": {
+     "x": 800,
+     "face": -1,
+     "hold": "banana",
+     "pose": "hold",
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 660,
+     "face": -1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "camera",
+     "zoom",
+     "mia",
+     1.5,
+     2.0
+    ],
+    [
+     0.1,
+     "mia",
+     "say",
+     "Bơ ơi, ăn chuối nè! Ngon lắm!",
+     "Bơ, have a banana! It's so good!"
+    ],
+    [
+     2.2,
+     "mia",
+     "eat",
+     1.6
+    ],
+    [
+     2.4,
+     "be_bo",
+     "say",
+     "Cảm ơn Mía!",
+     "Thanks, Mía!"
+    ],
+    [
+     3.6,
+     "noc",
+     "set",
+     {
+      "sit": false,
+      "eyes": "shock"
+     }
+    ],
+    [
+     3.8,
+     "noc",
+     "jump",
+     0.6
+    ],
+    [
+     3.8,
+     "sfx",
+     "whoosh"
+    ],
+    [
+     4.1,
+     "noc",
+     "set",
+     {
+      "hold": "banana_half"
+     }
+    ],
+    [
+     4.1,
+     "be_bo",
+     "set",
+     {
+      "hold": "banana_peel",
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     4.1,
+     "sfx",
+     "pop"
+    ],
+    [
+     4.1,
+     "me",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     4.4,
+     "be_bo",
+     "say",
+     "Á! Chuối của Bơ!",
+     "Ah! My banana!"
+    ],
+    [
+     4.5,
+     "noc",
+     "run",
+     1330,
+     0.9
+    ],
+    [
+     4.4,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     6.1,
+     "be_bo",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "cry"
+     }
+    ],
+    [
+     6.2,
+     "be_bo",
+     "say",
+     "Còn có cái vỏ hà…",
+     "Only the peel is left…"
+    ],
+    [
+     8.0,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "angry",
+      "pose": "stand"
+     }
+    ],
+    [
+     8.0,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     8.1,
+     "mia",
+     "say",
+     "Nóc hông biết chia! Để Mía dạy!",
+     "Nóc can't share! I'll teach him!"
+    ],
+    [
+     10.4,
+     "mia",
+     "run",
+     1330,
+     0.9
+    ],
+    [
+     10.8,
+     "me",
+     "say",
+     "Mía ơi, khoan con!",
+     "Mía, wait!"
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 31.9,
+   "cast": {
+    "me": {
+     "x": 1330,
+     "face": -1
+    },
+    "noc": {
+     "x": 190,
+     "face": 1,
+     "hold": "banana_half"
+    },
+    "mia": {
+     "x": 905,
+     "face": -1,
+     "mood": "angry",
+     "hold": "banana",
+     "pose": "stand"
+    },
+    "be_bo": {
+     "x": 1330,
+     "face": -1,
+     "hold": "banana_peel",
+     "pose": "hold",
+     "mood": "sad"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "noc",
+     "eat",
+     2.8
+    ],
+    [
+     0.0,
+     "mia",
+     "run",
+     560,
+     0.8
+    ],
+    [
+     0.2,
+     "mia",
+     "say",
+     "Nóc! Trả Bơ miếng chuối!",
+     "Nóc! Give Bơ her banana back!"
+    ],
+    [
+     1.9,
+     "mia",
+     "walk",
+     470,
+     0.6
+    ],
+    [
+     2.8,
+     "noc",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "sad"
+     }
+    ],
+    [
+     2.8,
+     "sfx",
+     "growl"
+    ],
+    [
+     2.8,
+     "camera",
+     "zoom",
+     "noc",
+     1.5,
+     1.8
+    ],
+    [
+     2.9,
+     "fx",
+     "mark",
+     "noc",
+     "!",
+     1.0
+    ],
+    [
+     3.4,
+     "noc",
+     "say",
+     "Của Nóc! Đừng tới!",
+     "Mine! Stay back!"
+    ],
+    [
+     3.3,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     4.2,
+     "me",
+     "run",
+     735,
+     0.8
+    ],
+    [
+     4.9,
+     "me",
+     "say",
+     "Dừng lại con! Nóc đang ăn.",
+     "Stop, sweetie! Nóc is eating."
+    ],
+    [
+     5.4,
+     "mia",
+     "walk",
+     510,
+     0.5
+    ],
+    [
+     6.0,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     6.9,
+     "mia",
+     "say",
+     "Sao Nóc gừ Mía?",
+     "Why did Nóc growl at me?"
+    ],
+    [
+     8.6,
+     "noc",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     8.7,
+     "noc",
+     "eat",
+     9
+    ],
+    [
+     8.7,
+     "me",
+     "say",
+     "Nóc tưởng con giành. Chó sợ mất đồ ăn, có khi cắn đó.",
+     "He thinks you'll take it. A dog afraid to lose food may bite."
+    ],
+    [
+     12.6,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "open"
+     }
+    ],
+    [
+     12.7,
+     "mia",
+     "say",
+     "Mà Mía dạy Nóc chia mà! Chia mới ngoan!",
+     "But I'm teaching him to share! Sharing is good!"
+    ],
+    [
+     15.8,
+     "me",
+     "say",
+     "Con với Bơ biết chia. Nóc là chó, nó hông hiểu.",
+     "You and Bơ can share. Nóc is a dog, he doesn't get it."
+    ],
+    [
+     19.4,
+     "me",
+     "say",
+     "Nóc lấy gì, con để yên, kêu Mẹ nha.",
+     "If Nóc takes something, leave him and call me."
+    ],
+    [
+     22.3,
+     "mia",
+     "set",
+     {
+      "mood": "smile"
+     }
+    ],
+    [
+     22.4,
+     "mia",
+     "say",
+     "Để yên! Kêu Mẹ!",
+     "Leave him! Call Mommy!"
+    ],
+    [
+     22.4,
+     "noc",
+     "set",
+     {
+      "hold": null,
+      "sit": true,
+      "eyes": "happy"
+     }
+    ],
+    [
+     24.2,
+     "me",
+     "say",
+     "Mẹ để Nóc đứng gần bàn ăn, là Mẹ sai.",
+     "I let Nóc stay by the table. That was my mistake."
+    ],
+    [
+     25.6,
+     "be_bo",
+     "walk",
+     905,
+     0.9
+    ],
+    [
+     25.4,
+     "me",
+     "walk",
+     690,
+     0.4
+    ],
+    [
+     26.6,
+     "be_bo",
+     "say",
+     "Vậy… Bơ hết chuối rồi hả?",
+     "So… I have no banana now?"
+    ],
+    [
+     28.7,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin",
+      "pose": "hold"
+     }
+    ],
+    [
+     28.8,
+     "mia",
+     "say",
+     "Mía chia Bơ nè! Mình ngồi ăn!",
+     "I'll share mine! Let's sit and eat!"
+    ]
+   ]
+  },
+  {
+   "set": "dining",
+   "night": false,
+   "food": "fruit",
+   "length": 9.7,
+   "cast": {
+    "me": {
+     "x": 210,
+     "face": 1
+    },
+    "be_bo": {
+     "x": 490,
+     "face": 1
+    },
+    "mia": {
+     "x": 800,
+     "face": -1,
+     "hold": "banana",
+     "pose": "hold",
+     "eyes": "happy",
+     "mood": "grin"
+    }
+   },
+   "events": [
+    [
+     0.4,
+     "sfx",
+     "pop"
+    ],
+    [
+     0.4,
+     "mia",
+     "set",
+     {
+      "hold": "banana_half"
+     }
+    ],
+    [
+     0.5,
+     "be_bo",
+     "set",
+     {
+      "hold": "banana_half",
+      "pose": "hold",
+      "eyes": "happy"
+     }
+    ],
+    [
+     0.5,
+     "mia",
+     "say",
+     "Chia đôi! Nửa Bơ, nửa Mía!",
+     "Half and half! Half for Bơ, half for Mía!"
+    ],
+    [
+     2.9,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     3.0,
+     "mia",
+     "say",
+     "Ủa… nửa của Bơ bự hơn hả ta?",
+     "Hey… is Bơ's half bigger?"
+    ],
+    [
+     5.2,
+     "be_bo",
+     "say",
+     "Đâu có! Bằng nhau mà!",
+     "No! They're the same!"
+    ],
+    [
+     7.0,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     7.0,
+     "mia",
+     "eat",
+     2.6
+    ],
+    [
+     7.1,
+     "be_bo",
+     "eat",
+     2.5
+    ],
+    [
+     7.2,
+     "me",
+     "say",
+     "Hai đứa ngoan quá.",
+     "You two are so sweet."
+    ],
+    [
+     7.6,
+     "fx",
+     "hearts",
+     "be_bo",
+     1.8
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "length": 17.6,
+   "toys": [
+    {
+     "item": "dog_bowl",
+     "x": 325
+    }
+   ],
+   "cast": {
+    "me": {
+     "x": 705,
+     "face": -1
+    },
+    "noc": {
+     "x": 190,
+     "face": 1
+    },
+    "mia": {
+     "x": 600,
+     "face": 1,
+     "eyes": "happy"
+    },
+    "be_bo": {
+     "x": 1200,
+     "face": -1,
+     "eyes": "happy",
+     "mood": "grin"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "noc",
+     "eat",
+     10.6
+    ],
+    [
+     0.0,
+     "be_bo",
+     "run",
+     815,
+     0.9
+    ],
+    [
+     0.1,
+     "be_bo",
+     "say",
+     "Bơ qua chơi nè! Nóc ơi, Bơ vuốt cái!",
+     "I came to play! Nóc, let me pet you!"
+    ],
+    [
+     2.7,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "pose": "armsup",
+      "mood": "flat"
+     }
+    ],
+    [
+     2.7,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     0.9
+    ],
+    [
+     2.6,
+     "sfx",
+     "boing"
+    ],
+    [
+     2.8,
+     "mia",
+     "say",
+     "Dừng lại! Nóc đang ăn, để yên!",
+     "Stop! Nóc is eating, leave him be!"
+    ],
+    [
+     2.9,
+     "be_bo",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     5.2,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     5.2,
+     "be_bo",
+     "set",
+     {
+      "eyes": "open"
+     }
+    ],
+    [
+     5.3,
+     "be_bo",
+     "say",
+     "Vậy chờ Nóc ăn xong ha?",
+     "So we wait till he's done?"
+    ],
+    [
+     7.4,
+     "mia",
+     "say",
+     "Ừ! Xong chưa Nóc?",
+     "Yeah! Are you done, Nóc?"
+    ],
+    [
+     7.4,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     9.2,
+     "be_bo",
+     "say",
+     "Chưa! Còn liếm tô kìa!",
+     "Not yet! He's still licking the bowl!"
+    ],
+    [
+     10.8,
+     "noc",
+     "set",
+     {
+      "eyes": "happy"
+     }
+    ],
+    [
+     11.0,
+     "noc",
+     "say",
+     "Nóc xong rồi! Chơi đi!",
+     "I'm done! Let's play!"
+    ],
+    [
+     11.0,
+     "noc",
+     "run",
+     400,
+     0.6
+    ],
+    [
+     11.8,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     12.4,
+     "mia",
+     "laugh",
+     1.5
+    ],
+    [
+     12.5,
+     "be_bo",
+     "laugh",
+     1.5
+    ],
+    [
+     12.5,
+     "noc",
+     "jump",
+     0.5
+    ],
+    [
+     12.6,
+     "fx",
+     "hearts",
+     "noc",
+     2
+    ],
+    [
+     13.0,
+     "me",
+     "say",
+     "Mía nhớ giỏi ghê!",
+     "Good remembering, Mía!"
+    ],
+    [
+     13.0,
+     "fx",
+     "tip",
+     "Chó đang ăn: để yên",
+     "Chó giựt đồ: kêu người lớn",
+     4.5
+    ]
+   ]
+  }
+ ]
+}

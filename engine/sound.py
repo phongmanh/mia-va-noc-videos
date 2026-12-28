@@ -110,7 +110,17 @@ def bark():
     return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 
 
-SFX = {"bark": bark, "ting": lambda: ting(2600, 1.0), "boing": boing, "whoosh": lambda: whoosh(0.6), "thud": thud, "drum": drum,
+def growl(d=0.9):
+    """A small dog's low warning growl."""
+    t = np.arange(int(SR * d)) / SR
+    f = 95 + 12 * np.sin(2 * np.pi * 2.2 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = sum(np.sin(k * ph) / k for k in range(1, 9))
+    rasp = 0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 27 * t)) * np.abs(np.sin(2 * np.pi * 27 * t)) ** 0.5
+    return (x * rasp * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 0.6 * 0.28).astype(np.float32)
+
+
+SFX = {"bark": bark, "growl": growl, "ting": lambda: ting(2600, 1.0), "boing": boing, "whoosh": lambda: whoosh(0.6), "thud": thud, "drum": drum,
        "pop": pop, "jingle": jingle, "snore": snore, "sad": sad, "tada": tada,
        "ding": lambda: ting(1500, 0.6)}
 

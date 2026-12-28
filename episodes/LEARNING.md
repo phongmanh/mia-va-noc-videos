@@ -75,6 +75,12 @@ The scorecard never overrides meaning: a script that fails the `meaning` check i
     Education; Everymum: visiting family and deliveries too; UPO: people can pose as delivery men).
   - A face or a name she knows is still someone we don't know well (Kidpower). Calm voice, no "stranger danger", the visitor is kind.
   - Told in hn08 (a knock, unknown voice) and hn38 (delivery man she sees every day, Mẹ had sent her to the door): not a third time.
+- **Nóc and food (27 Dec; read before any story where Nóc eats, begs or steals food).** Sources in hn37 `"research"`:
+  - A child never takes food back from the dog and never teaches him to "share": she leaves him alone and calls a grown-up
+    (Raising Children, RCH, KidsHealth). Even a small, kind dog may guard food. Don't show a child reaching for it as cute or right.
+  - Keep the dog away from children's meals and snacks; a grown-up feeds him. Don't punish a growl (ASPCA): it is a warning.
+  - Food on screen must be safe for him: plain banana, apple without seeds, carrot are fine; grapes, raisins and chocolate are not (AKC, hn28).
+  - Told in hn37 (leave him alone while he eats). Near it: hn18 (sleeping dog), hn28 (no candy), bm29 (gentle hugs).
 - **Holidays (Liam, 23 Dec: "know the Vietnamese festivals and write stories for that time").** Before choosing
   ideas, look at the calendar below. Any holiday in the next 5–21 days gets a story in the series that fits
   (Tết dọn nhà / lì xì / chúc Tết, Trung thu lồng đèn, 1/6 Thiếu nhi, 8/3 & 20/10 tặng Mẹ, Vu Lan, khai giảng…).

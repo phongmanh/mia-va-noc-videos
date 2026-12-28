@@ -252,6 +252,13 @@ Events: `[t, "toys", "tidy", 1]` the toy hops into the toy box (or pops away if 
 room. To send Mía out: run to x 850, open, `set {"in_door": true, "dy": -300}`, run to 620, `hide`. `"bike": 230` in `garden` parks the
 delivery scooter. Things: `parcel` (hold or floor). Doorbell: `[t, "sfx", "ding"]`.
 
+### Finger food and Nóc's bowl
+
+`hold` `banana` (peel still on), `banana_half` (a piece, no peel) or `banana_peel` (only the peel): a child holding a banana and
+told to `eat` bites it, no spoon needed. `"food": "fruit"` in a `dining` scene puts a banana plate on the table instead of dinner.
+Floor toy `dog_bowl` = Nóc's own bowl; put it ~135 px in front of him and `[t, "noc", "eat", 5]` bends his head down to it.
+Keep children 400 px away while he eats. `sfx growl` = his low warning.
+
 ### A jigsaw puzzle (something hard to finish)
 
 `"puzzle"` in a scene stands a big wooden jigsaw on the floor. The loose piece is really in Mía's hand: it bumps against
@@ -314,7 +321,7 @@ calls, photos, games and watching), `hold` (`toothbrush`, `toothbrush_blue`, `bo
 | `[t, "tooth", "set", {"mood": "worried", "germs": 6, "food": true, "cavity": 1, "shine": false}]` | Only in the `tooth` set (inside the mouth): a big tooth with a face. `mood` happy / worried / hurt, `germs` 0–10 green germs (pop in), `food` leftover bits, `cavity` 0–1 black hole (grows), `shine` sparkles. Put a hidden actor in the cast (`{"noc": {"visible": false}}`) to narrate. |
 | `[t, "tooth", "brush", 2.5]` | A giant toothbrush sweeps the germs away. |
 | `[t, "toys", "tidy", 0]` / `"mess"` | Put a floor toy away / drop it back (see *Toys on the floor*). |
-| `[t, "sfx", "boing"]` | Sound: `ting`, `boing`, `whoosh`, `thud`, `pop`, `jingle`, `snore`, `sad`, `tada`, `ding`. |
+| `[t, "sfx", "boing"]` | Sound: `ting`, `boing`, `whoosh`, `thud`, `pop`, `jingle`, `snore`, `sad`, `tada`, `ding`, `growl`. |
 
 Scene changes (circle wipe), background music, end card and the series badge are added automatically.
 See `hn01b-vi-sao-danh-rang.json` for a full Mía học ngoan example (with the tooth close-up).

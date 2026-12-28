@@ -103,7 +103,7 @@ EYES = {"open", "happy", "shock", "sleepy", "smug", "closed"}
 MOODS = {"smile", "grin", "sad", "flat", "cry", "angry"}      # angry: children only
 TOOTH_MOODS = {"happy", "worried", "hurt"}
 ITEMS = {"toothbrush", "toothbrush_blue", "bowl", "phone", "book", "ball", "candy", "remote", "flower", "spoon", "car", "duck",
-         "bauble", "drum", "candle", "parcel"}
+         "bauble", "drum", "candle", "parcel", *C.BANANA_LEN}
 VERBS = {"say", "laugh", "walk", "run", "tiptoe", "face", "set", "shake", "jump", "fall", "getup", "brush", "point",
          "enter", "exit", "eat", "sleep", "wave", "hide", "show", "climb"}
 FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title", "think", "outside", "steam"}
@@ -129,7 +129,8 @@ AUDIT_RULES = [
     ("remote", r"điều khiển|remote", {"remote"}, 0),
     ("toothbrush", r"bàn chải|đánh răng", {"toothbrush", "toothbrush_blue", "brush", "set:tooth", "set:bathroom"}, 0),
     ("book", r"\bsách\b", {"book"}, 0),
-    ("bowl / food", r"\btô\b|\bchén\b|\bcanh\b|\bcơm\b", {"bowl", "eat", "set:kitchen", "set:dining"}, 0),
+    ("bowl / food", r"\btô\b|\bchén\b|\bcanh\b|\bcơm\b", {"bowl", "dog_bowl", "eat", "set:kitchen", "set:dining"}, 0),
+    ("banana", r"\bchuối\b", set(C.BANANA_LEN), 0),
     ("spoon", r"\bmuỗng\b|\bthìa\b", {"spoon", "eat"}, 0),
     ("flower", r"bông hoa|\bhoa\b(?! hậu)", {"flower"}, 0),
     ("teddy", r"gấu bông", {"teddy"}, 0),
@@ -877,6 +878,8 @@ class Episode:
             where = f"scene {si + 1}"
             if sc.get("set") not in SETS:
                 err.append(f"{where}: set must be one of {SETS}")
+            if "food" in sc and (sc.get("set") != "dining" or sc["food"] not in ("dinner", "fruit")):
+                err.append(f"{where}: food (on the dining table) must be \"dinner\" or \"fruit\"")
             toys = sc.get("toys", [])
             for k, ty in enumerate(toys):
                 name = ty.get("item") if isinstance(ty, dict) else ty
@@ -1724,6 +1727,9 @@ class Renderer:
         if s.get("reach") is not None:      # a hand on a puzzle piece
             ar = s["reach"]
         hold = s["hold"]
+        bite = None
+        if s["eating"] and not fed and a.name in KIDS and hold in C.BANANA_LEN:      # finger food, no spoon
+            bite = (hold, 0.5 - 0.5 * math.cos(t * EAT_SPEED))
         if s["brushing"]:
             hold = hold or "toothbrush"
             ar, ang = 2.6 + math.sin(t * 20) * 0.25, 0.0
@@ -1736,7 +1742,7 @@ class Renderer:
             hold = None
             if a.name in KIDS:
                 hold_l = "bowl"
-        elif s["eating"] and not fed:
+        elif s["eating"] and not fed and a.name != "noc":
             hold = hold or "spoon"
         if feed is not None:   # aim the spoon at the eater's mouth, in and out ("airplane")
             mx, my = feed
@@ -1765,6 +1771,8 @@ class Renderer:
         mouth = self.talk(a.name, abs_t)
         if s["eating"] and fed:
             mouth = max(mouth, max(0.0, math.sin(t * 5)) * 0.7)
+        elif bite:
+            mouth = max(mouth, max(0.0, (bite[1] - 0.4) / 0.6) * 0.7, (1 - bite[1]) * abs(math.sin(t * 14)) * 0.25)
         elif eat_k is not None:   # open as the spoon arrives, chew while it goes back down
             mouth = max(mouth, max(0.0, (eat_k - 0.55) / 0.45) * 0.7, (1 - eat_k) * abs(math.sin(t * 14)) * 0.25)
         elif s["eating"]:
@@ -1794,7 +1802,7 @@ class Renderer:
                 item_s=spoon_s, hips=s["pose"] == "hips" and not s["move"] and not hold, step=s["step"],
                 sweat=s["sweat"], lie=s["lie"], **common)
         elif a.name in KIDS:
-            common["look"] = F.LOOKS.get(a.name)
+            common["look"], common["bite"] = F.LOOKS.get(a.name), bite
             ey = {"sleepy": "closed", "smug": "happy"}.get(eyes, eyes)
             C.mia(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brush=ang,
                   hold=None if s["brushing"] or hold == "drum" else hold, head_rot=s["shake"], step=s["step"], teeth=s["teeth"],
@@ -1805,7 +1813,8 @@ class Renderer:
             nb = 1.2 + math.sin(t * 22) * 0.22 if s["brushing"] else None
             C.noc(cr, x, y, scale, s["face"], eyes=ey, chin=s["chin"], step=s["step"],
                   brush=nb, hold="toothbrush" if s["brushing"] else hold, crown=s["crown"], point=s["point"],
-                  sit=s["sit"], lie=s["lie"], mood=mood_draw, **common)
+                  sit=s["sit"], lie=s["lie"], mood=mood_draw,
+                  dip=0.85 + 0.15 * math.sin(t * 9) if s["eating"] and not s["move"] else 0.0, **common)
         if a.name in KIDS and hold == "drum":     # the drum sits in front of her tummy, sticks in both hands
             cr.save()
             cr.translate(x, y - 62 * scale)
@@ -2174,7 +2183,7 @@ class Renderer:
             if sc["set"] == "bathroom":
                 C.counter(cr)
             if dining:
-                C.dining_table(cr, sc.get("night", True))
+                C.dining_table(cr, sc.get("night", True), sc.get("food", "dinner"))
                 for n in front:
                     self.draw_actor(cr, actors[n], states[n], t, abs_t, sc["set"])
             self.fx(cr, other, actors, t, sc["set"])
