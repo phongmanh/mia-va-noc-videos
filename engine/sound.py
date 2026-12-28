@@ -120,7 +120,21 @@ def growl(d=0.9):
     return (x * rasp * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 0.6 * 0.28).astype(np.float32)
 
 
-SFX = {"bark": bark, "growl": growl, "ting": lambda: ting(2600, 1.0), "boing": boing, "whoosh": lambda: whoosh(0.6), "thud": thud, "drum": drum,
+def cheer(d=2.2):
+    """People in the street cheering, heard from the balcony."""
+    n = int(d * SR)
+    k = np.arange(n) / SR
+    rng = np.random.default_rng(7)
+    out = np.zeros(n)
+    for _ in range(26):
+        f = rng.uniform(260, 620) * (1 + 0.12 * np.sin(2 * np.pi * rng.uniform(0.3, 1.1) * k + rng.uniform(0, 6)))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        out += (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph)) * (0.6 + 0.4 * np.sin(2 * np.pi * rng.uniform(2, 6) * k))
+    air = np.convolve(rng.normal(0, 1, n), np.ones(12) / 12, "same") * 14
+    return ((out + air) / 60 * np.sin(np.pi * np.clip(k / d, 0, 1)) ** 0.7 * 0.5).astype(np.float32)
+
+
+SFX = {"cheer": cheer, "bark": bark, "growl": growl, "ting": lambda: ting(2600, 1.0), "boing": boing, "whoosh": lambda: whoosh(0.6), "thud": thud, "drum": drum,
        "pop": pop, "jingle": jingle, "snore": snore, "sad": sad, "tada": tada,
        "ding": lambda: ting(1500, 0.6)}
 

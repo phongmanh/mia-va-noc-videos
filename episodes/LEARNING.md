@@ -98,6 +98,9 @@ The scorecard never overrides meaning: a script that fails the `meaning` check i
   (3) what does a 3-year-old see and misunderstand (that is the story's want); (4) what must stay respectful. If a
   source and your memory disagree, trust the source; never state a fact you did not read. List the sources in the
   commit. A story that would work on any other day fails: the day must cause the plot.
+  **1 January is not Tết (Liam, 28 Dec).** Vietnam's main New Year is the lunar one (Tết ta). 1 January is Tết Dương lịch: one
+  day off by law, fireworks at midnight in the big cities, no lì xì, no áo dài, no "mùng 1" (that means the lunar date). A
+  1 January story says "1 tháng 1" / "Tết Dương lịch" and that Tết ta is still to come.
   Calendar to end 2027 (lunar days worked out for UTC+7): 1 Jan Tết Dương lịch · 30 Jan ông Công ông Táo ·
   5 Feb giao thừa · 6 Feb mùng 1 Tết · 20 Feb rằm tháng Giêng · 8 Mar · 16 Apr giỗ Tổ · 30 Apr–1 May ·
   14 Feb Valentine · 1 Jun Thiếu nhi · 9 Jun Đoan Ngọ · 28 Jun Gia đình VN · 27 Jul Thương binh Liệt sĩ · 16 Aug Vu Lan · 2 Sep · ~5 Sep khai giảng ·
@@ -188,6 +191,8 @@ what fails (`state/remake.txt`; set the old YouTube copies to Private by hand), 
 
 | Date | What Liam saw | Why it slipped | New rule / check | Episodes swept |
 |---|---|---|---|---|
+| 28 Dec | bm33 (not posted): Mẹ stands still for a long time; the countdown and the fireworks are only talked about | scene lengths were guessed and nothing cut the empty end (Mẹ alone for 8 s after all ran out); no scene could show fireworks | Set `ban_cong` + fx `countdown` / `fireworks`; the engine ends a scene 1.5 s after the last action (`trim_tails`); `audit` notes anyone still for over 10 s. Rule: the moment the story is about is on screen, and everyone in the picture has something to do | bm33 rebuilt; empty ends are cut in 10 waiting episodes (bm35, bm36, bm38, fn36, fn37, fn38, hn34, hn36, hn37 and bm33) |
+| 28 Dec | bm33 (not posted): 1 January called "mùng 1" and "năm mới thiệt", nothing about Tết ta or the one day off | the calendar listed the date but not what kind of day it is; `audit` only looked at the clothes | Rule "1 January is not Tết"; `audit` check `new year` on 1 Jan episodes | bm33 fixed; no other episode talks about the new year |
 | 27 Dec | hn35 (not posted): "Why shake?" Mía calms down by shaking like Nóc | the writer read sources for the problem, not for the answer, and filled the gap with its own idea; `audit` only counted links | `"method"` block: what is taught needs 2+ different sites that recommend it; `audit` check `method` | hn35 rewritten (put it down, a break with a hug, try again); bm37 lists 6 pages, starts at bm38 |
 | 27 Dec | hn29 (posted): Mía shows off to Bơ, who is never seen; bm27: a school story only talked about at home. Also: "make rules for all the shortcomings, checked when creating" | the engine had no other children and no classroom, so writers kept friends "off screen"; `audit` checked things, never people | Bơ, Su, Tin, cô giáo + set `lop`; `audit`: retold, opening, narrator, tip length, first frame, research; notes: same skeleton, holiday with no story. All rules and their checks: the table below | all unposted + booked: only bm27 failed (rewritten with 2 classroom scenes); posted ones (hn29, fn15…) left as they are |
 | 26 Dec | Hugs: arms straight out to the sides, a step apart, nobody touches | pose `hug` was only two arm angles; `audit` never looked at contact between two people | Engine draws a real hug (step in, arms around, bend down, carry); `audit` hug check: nobody hugs the air, a line about "ôm" needs a hug. Rule: when two people touch in the story, look at the frame and check they really touch. 27 Dec: Liam saw both faces still looking at us, so the heads now turn to each other (`turn_face`). Again on 27 Dec (bm27, teacher and Tin): a half turn still looks at us and the arm was 1.5 times too long, so heads now turn fully to the side, the grown-up kneels, arms are capped. Rule: check where people look, and look at a frame close up before showing it | 33 hug scenes in 25 episodes looked at; posted and booked ones (up to bm32, 30 Dec) left as they are; every episode made later gets the new hug |
@@ -211,6 +216,8 @@ can judge it. When Liam points out something new, add a line here and, if a scri
 | Hugs that don't touch; arms too long; faces looking at us (26–27 Dec) | pose `hug`, near each other; the engine makes the grown-up kneel, turns both heads to the side and keeps arms at their real length | BLOCK `hug`, `hug_look` (measured on the drawing); READ the frame, close up |
 | Phone held out during a voice call (25 Dec) | pose `call` | BLOCK `phone` |
 | Everyday clothes on a holiday (24 Dec) | `outfit` | BLOCK `outfit` |
+| 1 January told like the lunar Tết (28 Dec) | "1 tháng 1", Tết ta still to come | BLOCK `new year` |
+| People standing still; empty end of a scene (28 Dec) | everyone on screen has a gesture, a look, a step or a line | the engine cuts the empty end; NOTE over 10 s |
 | No story for a coming holiday (23 Dec) | `post_on`, written 4+ days early | NOTE |
 | What the story teaches was made up, not researched (27 Dec) | `method` with 2+ sites that recommend it; compare first, decide after | BLOCK `method` (from bm38, hn35); READ: do the pages really say it? |
 | Story written without research (24 Dec) | `research` links | BLOCK (from bm37, fn37, hn35) |

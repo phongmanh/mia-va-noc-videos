@@ -144,7 +144,7 @@ def main():
         problems = ep.audit() + r.eating_audit() + r.first_frame_audit() + r.hug_look_audit()
         for p in problems:
             print(f"  AUDIT: {p}")
-        for n in freshness(ep) + reminders(ep):
+        for n in freshness(ep) + reminders(ep) + ep.still_notes():
             print(f"  NOTE: {n}")
         out = contact_sheet(ep, r)
         print(f"  {out}  <- look at every frame: is what each line talks about really on screen?")

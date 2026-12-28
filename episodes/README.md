@@ -205,6 +205,7 @@ of an empty table is a mistake.
 | A meal at the table (family dinner, eating together) | `dining`: everyone sits on a chair behind the dinner table (rice pot, fish, nước mắm, vegetables on it). Nóc stands on the floor in front of the table. People who walk in or out walk standing, then sit when they stop. Keep people ~220 px apart, between x=170 and 910. |
 | At school: playing with classmates, the teacher, drop-off and pick-up | `lop` (Lớp Mầm: blackboard, shelf, foam tiles, door on the right) |
 | At Ông Bà Nội's home in the countryside | `que` (tiled house, rice field, coconut tree, brick yard) |
+| New Year countdown, fireworks, looking over the city | `ban_cong` (balcony at night: city roofs, a tower with a big screen, railing) |
 | Cooking, hot things, feeding Mía with a spoon | `kitchen` |
 | Brushing teeth, washing hands, bath | `bathroom` |
 | Playing with toys, TV, the phone, someone at the door | `living` / `living_door` |
@@ -321,7 +322,9 @@ calls, photos, games and watching), `hold` (`toothbrush`, `toothbrush_blue`, `bo
 | `[t, "tooth", "set", {"mood": "worried", "germs": 6, "food": true, "cavity": 1, "shine": false}]` | Only in the `tooth` set (inside the mouth): a big tooth with a face. `mood` happy / worried / hurt, `germs` 0–10 green germs (pop in), `food` leftover bits, `cavity` 0–1 black hole (grows), `shine` sparkles. Put a hidden actor in the cast (`{"noc": {"visible": false}}`) to narrate. |
 | `[t, "tooth", "brush", 2.5]` | A giant toothbrush sweeps the germs away. |
 | `[t, "toys", "tidy", 0]` / `"mess"` | Put a floor toy away / drop it back (see *Toys on the floor*). |
-| `[t, "sfx", "boing"]` | Sound: `ting`, `boing`, `whoosh`, `thud`, `pop`, `jingle`, `snore`, `sad`, `tada`, `ding`, `growl`. |
+| `[t, "fx", "countdown", 10]` | Only in `ban_cong`: the tower's big screen shows this number until the next one. One event per number, each at the same time as the line that says it. `0` = the new year (then the text to show, e.g. `"2027"`; a clock like `"0:15"` shows later that time has passed). |
+| `[t, "fx", "fireworks", 13]` | Only in `ban_cong`: fireworks for 13 s, with their bangs. Keep a few seconds without lines so the whole sky is seen. |
+| `[t, "sfx", "boing"]` | Sound: `ting`, `boing`, `whoosh`, `thud`, `pop`, `jingle`, `snore`, `sad`, `tada`, `cheer` (people in the street), `ding`, `growl`. |
 
 Scene changes (circle wipe), background music, end card and the series badge are added automatically.
 See `hn01b-vi-sao-danh-rang.json` for a full Mía học ngoan example (with the tooth close-up).

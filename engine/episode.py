@@ -14,6 +14,7 @@ import cairo
 import numpy as np
 
 from . import chars as C
+from . import fireworks as K
 from . import friends as F
 from . import outfits as O
 from . import puzzle as P
@@ -32,6 +33,8 @@ MOVES = {"walk", "run", "tiptoe", "enter", "exit", "jump", "fall", "getup", "sha
          "eat", "brush", "sleep", "hide", "show"}
 LIVELY_MAX_STILL = 10.0       # funny series: longest stretch (s) with no movement, gesture, sound or effect
 LIVELY_MOVES_PER_MIN = 8.0
+TAIL_MAX = 1.5                # a scene ends this soon (s) after the last thing that happens in it
+STILL_MAX = 10.0              # someone on screen this long (s) without a word or a move gets a note in `audit`
 # the "meaning" block every episode carries (see episodes/README.md, audit step 3)
 MEANING_TEXT = ("worry", "mia_does", "why_line", "pushback_line", "answer_line", "parent_takeaway")
 BAD_WORDS = ["đồ khùng", "đồ ngốc", "đồ điên", "đồ quỷ"]
@@ -46,9 +49,9 @@ SERIES = {
     "bo-hay-me": ("Bố hay Mẹ?", "#F08A3C"),
 }
 MAX_LENGTH = 150             # hard stop: well under YouTube's 3-minute Shorts limit
-SETS = ("living", "living_door", "bathroom", "kitchen", "dining", "bedroom", "garden", "que", "lop", "tooth")
+SETS = ("living", "living_door", "bathroom", "kitchen", "dining", "bedroom", "garden", "que", "lop", "ban_cong", "tooth")
 # feet y on each set; scale per actor; head height (for camera / marks)
-FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "dining": 1700, "bedroom": 1700, "garden": 1700, "que": 1700, "lop": 1700, "bathroom": 1540, "tooth": 1700}
+FLOOR = {"living": 1700, "living_door": 1700, "kitchen": 1700, "dining": 1700, "bedroom": 1700, "garden": 1700, "que": 1700, "lop": 1700, "ban_cong": 1700, "bathroom": 1540, "tooth": 1700}
 # Where people sleep: a "sleep" of SLEEP_MIN seconds or more puts them in the bed (bedroom) or on the sofa
 # (living room). head_x = where the head rests, y = body line, slot = shift for a 2nd/3rd person.
 # A shorter "sleep" is nodding off where they stand.
@@ -106,7 +109,7 @@ ITEMS = {"toothbrush", "toothbrush_blue", "bowl", "phone", "book", "ball", "cand
          "bauble", "drum", "candle", "parcel", *C.BANANA_LEN}
 VERBS = {"say", "laugh", "walk", "run", "tiptoe", "face", "set", "shake", "jump", "fall", "getup", "brush", "point",
          "enter", "exit", "eat", "sleep", "wave", "hide", "show", "climb"}
-FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title", "think", "outside", "steam"}
+FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title", "think", "outside", "steam", "countdown", "fireworks"}
 TREE_VERBS = {"hang", "drop", "take", "star", "lights", "shake"}
 CLIMB_SETS = ("living", "living_door")   # sets with a sofa to climb on
 CLIMB_S = 0.8                # seconds a climb up / down takes
@@ -189,6 +192,48 @@ class Episode:
         self.lines = []      # (abs_t, who, vn, en, audio)
         self.laughs = []     # same shape, no subtitle
         self.events = []     # (abs_t, scene_idx, ev)
+
+    def trim_tails(self, audio_of):
+        """End a scene TAIL_MAX seconds after the last thing that happens in it (Liam, 28 Dec 2026: Mẹ stood alone in
+        the empty bedroom for 8 s after everyone had run out)."""
+        out = []
+        for si, sc in enumerate(self.scenes):
+            end = 0.0
+            for e in sc.get("events", []):
+                nums = [float(x) for x in e[3:] if isinstance(x, (int, float)) and not isinstance(x, bool)]
+                if e[2] == "say":
+                    d = len(audio_of[id(e)]) / SR
+                elif e[2] in ("walk", "run", "tiptoe", "enter", "exit"):
+                    d = float(e[4])
+                elif e[1] == "camera":
+                    d = 0.0                       # a zoom on people who do nothing is not an action
+                elif e[2] in ("set", "face", "hide", "show"):
+                    d = 0.6
+                else:                             # any other number may be how long it takes; the longest one counts
+                    d = max([x for x in nums if x <= 20] + [1.5])
+                end = max(end, float(e[0]) + d)
+            want = round(end + TAIL_MAX, 2)
+            if float(sc["length"]) > want + 0.05:
+                out.append(f"scene {si + 1}: nothing happens in the last {float(sc['length']) - end:.1f}s; "
+                           f"ends at {want:g}s instead of {float(sc['length']):g}s")
+                sc["length"] = want
+        return out
+
+    def still_notes(self):
+        """People who stand on screen for more than STILL_MAX s without a word, a move or a new face
+        (Liam, 28 Dec 2026). Listening is fine for a while; after that give them something to do."""
+        out = []
+        for si, sc in enumerate(self.scenes):
+            seen, length = self.seen(si), float(sc.get("length", 0))
+            for a in sc.get("cast", {}):
+                if a not in ACTORS or a == "noc":
+                    continue
+                b = sorted([0.0, length] + [float(e[0]) for e in sc.get("events", []) if e[1] == a])
+                for x, y in zip(b, b[1:]):
+                    if y - x > STILL_MAX and sum(x < t < y for t in seen.get(a, ())) / 4 > STILL_MAX:
+                        out.append(f"scene {si + 1}: {a} does nothing for {y - x:.0f}s (from {x:g}s); give them a gesture, "
+                                   "a look, a step or a line, or let them leave")
+        return out
 
     def layout_warnings(self):
         """People too close (bodies overlap) or standing where the zoomed frame cuts them."""
@@ -339,7 +384,7 @@ class Episode:
                         if dur >= SLEEP_MIN and sc.get("set") not in BEDS:
                             out.append(f"scene {si + 1}: {ev[1]} sleeps {dur:g}s in the {sc.get('set')}, where "
                                        f"there is no bed or sofa (use set bedroom or living)")
-        return out + self.meaning_audit() + self.story_audit() + self.lively_audit() + self.climb_audit() + self.outfit_audit() \
+        return out + self.meaning_audit() + self.story_audit() + self.lively_audit() + self.climb_audit() + self.outfit_audit() + self.new_year_audit() \
             + self.phone_audit() + self.hug_audit() + self.retold_audit() + self.opening_audit() \
             + self.narrator_audit() + self.tip_audit() + self.research_audit()
 
@@ -514,6 +559,25 @@ class Episode:
             return []
         return [f"outfit: posts on {self.d['post_on']}, a day the family dresses up, but nobody wears \"{want}\"; add "
                 f"\"outfit\": \"{want}\" to the episode or scene (or say why not in audit_ok \"outfit\")"]
+
+    def new_year_audit(self):
+        """Tết is the lunar New Year; 1 January is only Tết Dương lịch, one day off (Liam, 28 Dec 2026: bm33 called
+        it "mùng 1" and "năm mới thiệt"). For an episode held for 1 January: no "mùng 1", no "real" new year, no
+        lunar Tết clothes, and somebody says that Tết ta is still to come."""
+        import re
+        if not str(self.d.get("post_on", "")).endswith("-01-01") or "new year" in self.d.get("audit_ok", {}):
+            return []
+        said = [t for _, _, t in self.spoken()]
+        titles = [str(e[3]) for sc in self.scenes for e in sc.get("events", [])
+                  if isinstance(e, list) and len(e) > 3 and e[1:3] == ["fx", "title"]]
+        out = [f"new year: \"{t}\" makes 1 January sound like the lunar Tết; say \"1 tháng 1\" / \"Tết Dương lịch\""
+               for t in said + titles + [self.d.get("title", ""), self.d.get("caption", "")]
+               if re.search(r"m[ùồ]ng (1|một)\b|năm mới thiệt", t, re.I)]
+        if "tet" in [o for _, o in self.outfits_used()]:
+            out.append("new year: outfit \"tet\" is for the lunar Tết; 1 January wears \"nam-moi\"")
+        if not re.search(r"tết ta|tết âm|tết nguyên đán", " ".join(said), re.I):
+            out.append("new year: nobody says that Tết ta (the lunar one) is still to come")
+        return out
 
     def phone_audit(self):
         """A voice call is held to the ear (Liam, 25 Dec 2026: bm28 Bố and Mẹ talked on a phone held out in front).
@@ -949,6 +1013,9 @@ class Episode:
                         err.append(f"{where}: unknown fx '{verb}' ({sorted(FX)})")
                     if verb == "think" and (len(ev) < 5 or ev[4] not in C.FLOOR_TOYS):
                         err.append(f"{where}: think needs an actor and a thing ({list(C.FLOOR_TOYS)}): {ev}")
+                    elif verb in ("countdown", "fireworks") and (
+                            sc.get("set") != K.SET or len(ev) < 4 or not isinstance(ev[3], (int, float))):
+                        err.append(f"{where}: {verb} needs set \"{K.SET}\" and a number: {ev}")
                     elif verb == "outside" and sc.get("window") != "sofa":
                         err.append(f"{where}: fx outside is seen through the sofa window; add \"window\": \"sofa\"")
                 elif who == "tree":
@@ -1020,6 +1087,7 @@ class Episode:
                     warn.append(f"scene {si + 1}: '{e[3]}' is {dur:.1f}s long; later events moved {delta:.2f}s")
                 if end_local + 0.3 > float(sc["length"]):
                     sc["length"] = round(end_local + 0.3, 2)
+        warn += self.trim_tails(audio_of)
         t = 0.0
         self.starts = []
         for sc in self.scenes:
@@ -1520,7 +1588,7 @@ class Renderer:
              "bathroom": lambda: C.bathroom(c), "kitchen": lambda: C.kitchen(c, night),
              "dining": lambda: C.kitchen(c, night, table=False),
              "bedroom": lambda: C.bedroom(c, night), "garden": lambda: C.garden(c, night), "que": lambda: C.que(c, night),
-             "lop": lambda: F.lop(c, night),
+             "lop": lambda: F.lop(c, night), "ban_cong": lambda: K.balcony(c, night),
              "tooth": lambda: C.mouth_bg(c)}[sc["set"]]()
             self.bg[key] = s
         return self.bg[key]
@@ -1905,6 +1973,8 @@ class Renderer:
             if e[1] != "fx" or (e[2] in ("tip", "title")) != screen:
                 continue
             t0, kind, args = e[0], e[2], e[3:]
+            if kind in ("countdown", "fireworks"):      # drawn behind the people by fireworks.py
+                continue
             if kind == "tip":
                 dur = float(args[2]) if len(args) > 2 else 4
                 if t0 <= t < t0 + dur:
@@ -2116,6 +2186,8 @@ class Renderer:
             cr.paint()
             if sc["set"] == "tooth":
                 self.draw_tooth(cr, sc, t)
+            if sc["set"] == K.SET:
+                K.draw_sky(cr, other, t)
             if sc.get("front_door"):
                 F.front_door(cr, sc["set"], self.door_state(sc, other, t), sc.get("night", True))
             if "bike" in sc:
@@ -2186,6 +2258,8 @@ class Renderer:
                 C.dining_table(cr, sc.get("night", True), sc.get("food", "dinner"))
                 for n in front:
                     self.draw_actor(cr, actors[n], states[n], t, abs_t, sc["set"])
+            if sc["set"] == K.SET:
+                K.glow(cr, other, t)
             self.fx(cr, other, actors, t, sc["set"])
             cr.restore()
             if sc.get("call"):
@@ -2280,6 +2354,8 @@ class Renderer:
                     gap = float(e[4]) if len(e) > 4 else 0.25
                     for m in range(n_):
                         add(sound.pop(), t0 + m * gap + (TOY_FLY if verb == "tidy" else 0), 0.7)
+                elif who == "fx" and verb in ("countdown", "fireworks"):
+                    K.add_audio(e, t0, add)
                 elif who == "fx" and verb in ("sparkle",):
                     add(sound.ting(2600, 1.2), t0)
                     add(sound.ting(3300, 1.0), t0 + 0.15, 0.7)
