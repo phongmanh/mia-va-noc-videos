@@ -100,6 +100,9 @@ def item(cr, name, x, y, ang=0.0, s=1.0, wet=True):
     elif name == "book":
         rrect(cr, -55, -45, 110, 80, 6); shape(cr, hexc("#FF9E6B"), 5)
         line(cr, [(0, -45), (0, 35)], 4)
+    elif name == "parcel":
+        cr.rotate(-ang)            # a box is carried level
+        parcel(cr, 0, 26)
     elif name == "ball":
         ell(cr, 0, -30, 38, 38, hexc("#FF6B6B"), 5)
         line(cr, [(-38, -30), (38, -30)], 4, (1, 1, 1))
@@ -159,6 +162,16 @@ def drum(cr, x, y, beat=0.0):
         ell(cr, x + sg * 12, y - 71 - up, 7, 7, hexc("#C99466"), 3)
 
 
+def parcel(cr, x, y):
+    """A cardboard delivery box with tape and a paw label. (x, y) = the middle of its bottom edge."""
+    rrect(cr, x - 68, y - 100, 136, 100, 6); shape(cr, hexc("#D9A066"), 5)
+    cr.rectangle(x - 13, y - 98, 26, 96); cr.set_source_rgb(*hexc("#F2D9A8")); cr.fill()
+    rrect(cr, x + 18, y - 82, 44, 40, 4); shape(cr, (1, 1, 1), 3)
+    ell(cr, x + 40, y - 57, 9, 7, hexc("#A86B3C"), 0)
+    for dx, dy in ((-11, -67), (0, -72), (11, -67)):
+        ell(cr, x + 40 + dx, y + dy, 4, 5, hexc("#A86B3C"), 0)
+
+
 def star5(cr, x, y, r, col="#FFD25A"):
     for k in range(10):
         a = -math.pi / 2 + k * math.pi / 5
@@ -200,7 +213,7 @@ def xmas_tree(cr, x, t=0.0, lights=0.0, star=0.0, tilt=0.0):
     cr.restore()
 
 
-FLOOR_TOYS = ("ball", "book", "blocks", "car", "teddy", "duck", "candy", "remote", "flower", "phone", "bauble", "gift",
+FLOOR_TOYS = ("ball", "book", "blocks", "car", "teddy", "duck", "candy", "remote", "flower", "phone", "bauble", "gift", "parcel",
               "drum")
 
 
@@ -260,6 +273,8 @@ def floor_toy(cr, name, x, y, s=1.0, ang=0.0):
         bauble(cr, 0, -56)
     elif name == "drum":
         drum(cr, 0, 0)
+    elif name == "parcel":
+        parcel(cr, 0, 0)
     elif name == "gift":
         rrect(cr, -62, -88, 124, 88, 8); shape(cr, hexc("#5FB7B0"), 5)
         rrect(cr, -70, -108, 140, 32, 8); shape(cr, hexc("#6CC9C1"), 5)
@@ -424,7 +439,7 @@ def hug_arm(cr, p, q, col, side, s, bend, hand="front", child=False):
         hug_hand(cr, q, math.atan2(q[0] - mx, q[1] - my), s, side, child)
 
 
-SLEEVES = {"bo": "#5B8DEF", "me": "#6CC58A", "ba": "#A4507F", "ong": "#EFE4C8", "ba_noi": "#5FA9A5", "ong_noi": "#C9DCEF", "co": F.CO_TOP,
+SLEEVES = {"bo": "#5B8DEF", "me": "#6CC58A", "ba": "#A4507F", "ong": "#EFE4C8", "ba_noi": "#5FA9A5", "ong_noi": "#C9DCEF", "co": F.CO_TOP, "shipper": F.SHIP_TOP,
            **{k: v["top"] for k, v in F.LOOKS.items()}}
 
 

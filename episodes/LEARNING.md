@@ -70,6 +70,11 @@ The scorecard never overrides meaning: a script that fails the `meaning` check i
   - Don't take over: 4–5-year-olds gave up sooner after an adult finished the puzzle for them (Leonard 2021). No "Dễ ợt mà!".
   - "Chưa được", not "dở" (Sesame: "not yet"). Praise the trying. Finishing tomorrow is fine.
   - Told in hn35 (puzzle). Near it: hn21 (say it, don't hit) and hn33 (ask in words): pick another problem next time.
+- **Someone at the door (27 Dec; read before any door / stranger story).** Sources in hn38 `"research"`:
+  - Age 2–4: one rule for everyone, no judging who is safe: don't open, get Mom or Dad; opening is a grown-up's job (Home Safe
+    Education; Everymum: visiting family and deliveries too; UPO: people can pose as delivery men).
+  - A face or a name she knows is still someone we don't know well (Kidpower). Calm voice, no "stranger danger", the visitor is kind.
+  - Told in hn08 (a knock, unknown voice) and hn38 (delivery man she sees every day, Mẹ had sent her to the door): not a third time.
 - **Holidays (Liam, 23 Dec: "know the Vietnamese festivals and write stories for that time").** Before choosing
   ideas, look at the calendar below. Any holiday in the next 5–21 days gets a story in the series that fits
   (Tết dọn nhà / lì xì / chúc Tết, Trung thu lồng đèn, 1/6 Thiếu nhi, 8/3 & 20/10 tặng Mẹ, Vu Lan, khai giảng…).

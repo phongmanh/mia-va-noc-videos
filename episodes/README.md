@@ -66,6 +66,7 @@ ball that isn't there; a tip card with numbers for the wrong age (Mía is 3).
 | **Su** (classmate, girl) | `su` | Bossy when she wants Mía for herself, sorry fast. Two long plaits, lilac dress | Ngọc Huyền, higher |
 | **Tin** (classmate, boy) | `tin` | Gentle, loves his ball. Spiky hair, blue T-shirt with a star | Mai Linh, much higher |
 | **Cô giáo** (Mía's teacher) | `co` | Kind, notices who is alone. Ponytail, blue blouse, sunflower apron | Diễm Trinh |
+| **Chú giao hàng** (delivery man) | `shipper` | Kind and polite, always sends Mía back to Mẹ. A stranger, never a villain. Orange helmet and jacket | Thành Đạt |
 
 The children use Mía's body, so every pose, prop, hug and move works for them. Their voices are a first pick, not yet approved.
 
@@ -243,6 +244,14 @@ Events: `[t, "toys", "tidy", 1]` the toy hops into the toy box (or pops away if 
 `[t, "toys", "mess", [2, 3, 4], 0.15]` toys pop back onto the floor (list = one after another, 0.15 s apart).
 `"all"` instead of a number = every toy. Pop sounds are automatic. Have someone walk to a toy just before it is tidied.
 
+### The front door and a delivery
+
+`"front_door": true` (or `"open"`) in `living` or `garden` draws the house's front door on the right; `[t, "door", "open"]` /
+`"close"` moves it. In `living`, someone on the doorstep starts with
+`{"x": 835, "face": -1, "dy": -315, "in_door": "reach"}`: only the open part of the doorway shows them, and their arm comes into the
+room. To send Mía out: run to x 850, open, `set {"in_door": true, "dy": -300}`, run to 620, `hide`. `"bike": 230` in `garden` parks the
+delivery scooter. Things: `parcel` (hold or floor). Doorbell: `[t, "sfx", "ding"]`.
+
 ### A jigsaw puzzle (something hard to finish)
 
 `"puzzle"` in a scene stands a big wooden jigsaw on the floor. The loose piece is really in Mía's hand: it bumps against
@@ -269,7 +278,7 @@ near = arms open ("come here"). Add `"with": "mia"` to choose who. Only for real
 `elbow` = sneeze/cough into the elbow, right sleeve over nose and mouth (all people, not Nóc),
 `call` = voice call, phone pressed to the ear; needs `"hold": "phone"` (all people, not Nóc). Keep pose `hold` for video
 calls, photos, games and watching), `hold` (`toothbrush`, `toothbrush_blue`, `bowl`, `spoon`, `phone`, `book`, `ball`, `candy`,
-`remote`, `flower`, `candle` (memorial candle), `car`, `duck`, `bauble`, `drum`, or `null`), `eyes` (`open`, `happy`, `shock`, `sleepy`, `smug`, `closed`),
+`remote`, `flower`, `candle` (memorial candle), `car`, `duck`, `bauble`, `drum`, `parcel`, or `null`), `eyes` (`open`, `happy`, `shock`, `sleepy`, `smug`, `closed`),
 `mood` (`smile`, `grin`, `sad`, `flat`, `cry` = tears, `angry` = brows down and red cheeks, children only), `brow` (Mẹ only, 0–1: the raised eyebrow), `sweat` (true/false),
 `crown` (Nóc), `chin` (Nóc 0–1, proud), `mood: sad` also works for Nóc (frown), `teeth` (show teeth with `grin`), `visible`, `dy` (move up/down px),
 `sit` (Nóc), `outfit` (holiday clothes, or `null`).

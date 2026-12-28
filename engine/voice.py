@@ -33,6 +33,7 @@ EDGE = {
     "su": ("vi-VN-HoaiMyNeural", "+4%", "+24Hz"),
     "tin": ("vi-VN-NamMinhNeural", "+0%", "+60Hz"),
     "co": ("vi-VN-HoaiMyNeural", "-6%", "+5Hz"),
+    "shipper": ("vi-VN-NamMinhNeural", "+2%", "+6Hz"),
 }
 # Main voices: Kokoro-Vietnamese (chosen Nov 2026). character -> (voice, speed, extra ffmpeg filter)
 # Mẹ and Bố are left natural; Mía is a little higher and quicker so she sounds like a small kid.
@@ -52,6 +53,8 @@ KOKORO = {
     "su": ("ngoc_huyen", 1.0, "rubberband=pitch=1.16:tempo=1.06,"),
     "tin": ("mai_linh", 0.96, "rubberband=pitch=1.26:tempo=1.02,"),
     "co": ("diem_trinh", 0.95, ""),
+    # The delivery man (27 Dec 2026): first pick, not yet approved. A speaker nobody else uses.
+    "shipper": ("thanh_dat", 1.0, ""),
 }
 ENGINE = os.environ.get("VOICE_ENGINE", "kokoro")   # "kokoro", "edge" or "piper"
 _kokoro_ok = None
@@ -116,6 +119,7 @@ CHARS = {
     "su": (1.1, 1.28, 1.0, ""),
     "tin": (1.2, 1.1, 1.0, ""),
     "co": (1.1, 0.95, 1.0, ""),
+    "shipper": (1.05, 0.88, 1.0, ""),
 }
 
 _voice = None
@@ -124,7 +128,7 @@ _voice = None
 # Liam picked these from a listening test. Mẹ has none yet (her laugh stays silent on screen).
 LAUGH = {"bo": "Ha ha ha!", "mia": "Hí hí hí!", "ong": "Hà hà hà!", "ba": "Hì hì hì!",
          "ong_noi": "Khà khà khà!", "ba_noi": "Hí hí hí!",
-         "be_bo": "Hi hi hi!", "su": "Hí hí hí!", "tin": "Ha ha ha!"}
+         "be_bo": "Hi hi hi!", "su": "Hí hí hí!", "tin": "Ha ha ha!", "shipper": "Ha ha ha!"}
 LAUGH_SPEED = 1.15
 for _w in list(KOKORO):
     _v, _sp, _ex = KOKORO[_w]

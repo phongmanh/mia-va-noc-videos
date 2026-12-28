@@ -23,9 +23,9 @@ from . import voice
 FPS, W, H, SR = 30, 1080, 1920, 48000
 END_CARD = 3.5
 ACTORS = ("bo", "me", "mia", "noc", "ba", "ong", "ba_noi", "ong_noi",   # ba / ong = Ngoại
-          "be_bo", "su", "tin", "co")                                      # friends and the teacher (friends.py)
+          "be_bo", "su", "tin", "co", "shipper")                           # friends, the teacher, the delivery man (friends.py)
 GRANDS = ("ba", "ong", "ba_noi", "ong_noi")
-ADULTS = ("bo", "me") + GRANDS + ("co",)
+ADULTS = ("bo", "me") + GRANDS + F.GROWNUPS
 KIDS = ("mia",) + F.KIDS          # same body rig, so the same size, poses and props
 SERIES_SHAPES = {"two-ways", "habit-lesson", "safety-lesson", "feelings-lesson"}
 MOVES = {"walk", "run", "tiptoe", "enter", "exit", "jump", "fall", "getup", "shake", "laugh", "point", "wave",
@@ -38,7 +38,8 @@ BAD_WORDS = ["đồ khùng", "đồ ngốc", "đồ điên", "đồ quỷ"]
 NAMES = {"me": ("Mẹ Heo", "#3FA36B"), "mia": ("Mía", "#FF5C9A"), "bo": ("Bố Ỉn", "#3D6FE0"), "noc": ("Nóc", "#A86B3C"),
          "ba": ("Bà Ngoại", "#A4507F"), "ong": ("Ông Ngoại", "#8C6A4A"),
          "ba_noi": ("Bà Nội", "#3B8884"), "ong_noi": ("Ông Nội", "#4F76A8"),
-         "be_bo": ("Bơ", "#6E9E3F"), "su": ("Su", "#8F6BD9"), "tin": ("Tin", "#3F87CF"), "co": ("Cô giáo", "#D9861F")}
+         "be_bo": ("Bơ", "#6E9E3F"), "su": ("Su", "#8F6BD9"), "tin": ("Tin", "#3F87CF"), "co": ("Cô giáo", "#D9861F"),
+         "shipper": ("Chú giao hàng", "#C4661A")}
 SERIES = {
     "hoc-ngoan": ("Mía học ngoan", "#FF7FB0"),
     "funny": ("Nhà có Nóc", "#3FB5A8"),
@@ -59,29 +60,29 @@ METHOD_FROM = {"bm": 38, "hn": 35}            # first episodes that need sources
 LAUGH_S = 1.5             # default length of a laugh on screen
 # "dining" set: everyone except Nóc sits on a chair behind the dinner table (feet y while seated).
 # Nóc stays on the floor in front of the table. Walking in/out is done standing, then they sit.
-SIT_Y = {"bo": 1622, "me": 1618, "ba": 1582, "ong": 1588, "ba_noi": 1582, "ong_noi": 1588, "co": 1582, "mia": 1585,
+SIT_Y = {"bo": 1622, "me": 1618, "ba": 1582, "ong": 1588, "ba_noi": 1582, "ong_noi": 1588, "co": 1582, "shipper": 1588, "mia": 1585,
          **dict.fromkeys(F.KIDS, 1585)}
-CHAIR_TOP = {"bo": 1209, "me": 1209, "ba": 1208, "ong": 1214, "ba_noi": 1208, "ong_noi": 1214, "co": 1208, "mia": 1300,
+CHAIR_TOP = {"bo": 1209, "me": 1209, "ba": 1208, "ong": 1214, "ba_noi": 1208, "ong_noi": 1214, "co": 1208, "shipper": 1214, "mia": 1300,
              **dict.fromkeys(F.KIDS, 1300)}
 
 
 def seated(name, s, set_name):
     return set_name == "dining" and name in SIT_Y and not s.get("move") and s.get("visible", True)
 BED_EASE = 0.6
-ACTOR_DY = {"me": -40, "bo": 0, "mia": 30, "noc": 100, "ba": -30, "ong": -20, "ba_noi": -30, "ong_noi": -20, "co": -30, **dict.fromkeys(F.KIDS, 30)}
-SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.05, "noc": 1.05, "ba": 0.9, "ong": 0.92, "ba_noi": 0.88, "ong_noi": 0.95, "co": 0.92,
+ACTOR_DY = {"me": -40, "bo": 0, "mia": 30, "noc": 100, "ba": -30, "ong": -20, "ba_noi": -30, "ong_noi": -20, "co": -30, "shipper": -20, **dict.fromkeys(F.KIDS, 30)}
+SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.05, "noc": 1.05, "ba": 0.9, "ong": 0.92, "ba_noi": 0.88, "ong_noi": 0.95, "co": 0.92, "shipper": 0.94,
          "be_bo": 1.02, "su": 1.08, "tin": 1.04}
-BATH_SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.15, "noc": 1.25, "ba": 0.9, "ong": 0.92, "ba_noi": 0.88, "ong_noi": 0.95, "co": 0.92,
+BATH_SCALE = {"me": 0.95, "bo": 0.92, "mia": 1.15, "noc": 1.25, "ba": 0.9, "ong": 0.92, "ba_noi": 0.88, "ong_noi": 0.95, "co": 0.92, "shipper": 0.94,
               **dict.fromkeys(F.KIDS, 1.15)}
-HEAD = {"me": 485, "bo": 475, "mia": 240, "noc": 215, "ba": 468, "ong": 462, "ba_noi": 468, "ong_noi": 461, "co": 470, **dict.fromkeys(F.KIDS, 240)}
+HEAD = {"me": 485, "bo": 475, "mia": 240, "noc": 215, "ba": 468, "ong": 462, "ba_noi": 468, "ong_noi": 461, "co": 470, "shipper": 470, **dict.fromkeys(F.KIDS, 240)}
 # Default camera: zoom in a little and lift the floor, so faces stay above the Reels caption/buttons
 # (bottom ~350 px of the phone screen is covered by the page name, caption and buttons).
 BASE_ZOOM = 1.15
 FEET_ON_SCREEN = 1560
 SAFE_X = (170, 910)          # stand inside this so nobody is cut by the zoomed edges
-HALF_W = {"bo": 105, "me": 115, "mia": 105, "noc": 100, "ba": 110, "ong": 115, "ba_noi": 118, "ong_noi": 115, "co": 112, **dict.fromkeys(F.KIDS, 105), "su": 120}   # body half-width (x scale) for overlap checks
+HALF_W = {"bo": 105, "me": 115, "mia": 105, "noc": 100, "ba": 110, "ong": 115, "ba_noi": 118, "ong_noi": 115, "co": 112, "shipper": 118, **dict.fromkeys(F.KIDS, 105), "su": 120}   # body half-width (x scale) for overlap checks
 SHOULDER = {"bo": (82, -355, 150), "me": (80, -365, 145), "ba": (78, -352, 140), "ong": (84, -345, 145),
-            "ba_noi": (80, -352, 140), "ong_noi": (84, -345, 145), "co": (78, -352, 140)}  # local shoulder x, y, arm length
+            "ba_noi": (80, -352, 140), "ong_noi": (84, -345, 145), "co": (78, -352, 140), "shipper": (82, -352, 145)}  # local shoulder x, y, arm length
 SPOON = 92
 EAT_SPEED = 5.0              # spoon bowl -> mouth -> bowl, radians per second (one bite ~1.25 s)
 SPOON_REACH = 40             # audit: the spoon must get this close (world px) to the eater's mouth
@@ -102,7 +103,7 @@ EYES = {"open", "happy", "shock", "sleepy", "smug", "closed"}
 MOODS = {"smile", "grin", "sad", "flat", "cry", "angry"}      # angry: children only
 TOOTH_MOODS = {"happy", "worried", "hurt"}
 ITEMS = {"toothbrush", "toothbrush_blue", "bowl", "phone", "book", "ball", "candy", "remote", "flower", "spoon", "car", "duck",
-         "bauble", "drum", "candle"}
+         "bauble", "drum", "candle", "parcel"}
 VERBS = {"say", "laugh", "walk", "run", "tiptoe", "face", "set", "shake", "jump", "fall", "getup", "brush", "point",
          "enter", "exit", "eat", "sleep", "wave", "hide", "show", "climb"}
 FX = {"mark", "tip", "sparkle", "hearts", "zzz", "bubbles", "title", "think", "outside", "steam"}
@@ -139,12 +140,14 @@ AUDIT_RULES = [
     ("Christmas tree", r"cây thông|cây noel", {"tree"}, 0),
     ("ornament", r"trái châu", {"bauble"}, 0),
     ("drum", r"cái trống|đánh trống", {"drum"}, 0),
+    ("parcel", r"gói hàng|thùng hàng|cái hộp", {"parcel"}, 0),
     ("gift box", r"hộp quà|mở quà", {"gift"}, 0),
     ("candle", r"thắp nến|cây nến|ngọn nến", {"candle"}, 0),
     ("bedroom", r"lên giường|giường", {"set:bedroom"}, 1),
     ("garden", r"\bvườn\b|ngoài sân|ra sân|\bsân\b|ra ngoài chơi|tưới cây|tưới hoa", {"set:garden", "set:que"}, 0),
 ]
 TOY_Y = 1735                 # where floor toys sit (just in front of the sofa, behind people's feet)
+DOOR_S = 0.45                # seconds the front door takes to open or close
 TREE_DROP = 0.45             # seconds an ornament takes to fall off the tree
 TOY_FLY = 0.55               # seconds a toy takes to fly into the toy box
 
@@ -222,6 +225,8 @@ class Episode:
                 for b in names[i + 1:]:
                     if a in lying or b in lying:
                         continue
+                    if sc.get("front_door") and any(sc["cast"].get(n, {}).get("in_door") for n in (a, b)):
+                        continue          # on the other side of the front door
                     need = HALF_W[a] * sc_[a] + HALF_W[b] * sc_[b]
                     for t, xa in spots[a]:
                         xb = max([p for p in spots[b] if p[0] <= t + 0.01], default=spots[b][0])[1]
@@ -645,7 +650,7 @@ class Episode:
                 for n, s_ in st.items():
                     if n in told or not s_["visible"] or s_.get("inbed") or s_.get("bed", 0) > 0:
                         continue
-                    if s_["dy"] < -40 and not s_.get("on"):
+                    if s_["dy"] < -40 and not s_.get("on") and not (s_.get("in_door") and sc.get("front_door")):
                         lifted = n in KIDS + ("noc",) and any(
                             m in ADULTS and o["visible"] and o["pose"] in ("hug", "armsup") and abs(o["x"] - s_["x"]) <= LIFT_NEAR
                             for m, o in st.items() if m != n)
@@ -891,6 +896,8 @@ class Episode:
                     err.append(f"{where}: a video call doesn't work in the {sc.get('set')} set")
                 if any(sc["cast"][c].get("visible", True) for c in call):
                     err.append(f"{where}: people in \"call\" need \"visible\": false (they are in the small picture)")
+            if (sc.get("front_door") or "bike" in sc) and sc.get("set") not in F.DOOR_SETS:
+                err.append(f"{where}: \"front_door\" and \"bike\" only work in {F.DOOR_SETS}")
             tree = sc.get("tree")
             if tree is not None and sc.get("set") not in ("living", "living_door"):
                 err.append(f"{where}: the Christmas tree only works in living / living_door")
@@ -950,6 +957,11 @@ class Episode:
                             len(ev) > 3 and isinstance(ev[3], int) and 0 <= ev[3] < len(tree.get("balls", []))):
                         err.append(f"{where}: tree {verb} needs an ornament number "
                                    f"0..{len(tree.get('balls', [])) - 1}: {ev}")
+                elif who == "door":
+                    if not sc.get("front_door"):
+                        err.append(f"{where}: 'door' event but the scene has no \"front_door\"")
+                    elif verb not in ("open", "close"):
+                        err.append(f"{where}: door supports open and close: {ev}")
                 elif who == "puzzle":
                     pass          # checked by puzzle.errors
                 elif who == "sfx":
@@ -980,7 +992,7 @@ class Episode:
                     if verb != "zoom":
                         err.append(f"{where}: camera only supports zoom")
                 else:
-                    err.append(f"{where}: unknown subject '{who}' (actor, fx, sfx, toys, tree, puzzle or camera)")
+                    err.append(f"{where}: unknown subject '{who}' (actor, fx, sfx, toys, tree, door, puzzle or camera)")
         warn += self.layout_warnings()
         if err or not with_voice:
             return err, warn
@@ -1261,7 +1273,7 @@ class Renderer:
                 a.events = sorted([e for e in sc.get("events", []) if e[1] == name], key=lambda e: e[0])
                 actors[name] = a
             order = list(sc.get("cast", {}).keys())
-            other = sorted([e for e in sc.get("events", []) if e[1] in ("fx", "camera", "toys", "tree", "puzzle")], key=lambda e: e[0])
+            other = sorted([e for e in sc.get("events", []) if e[1] in ("fx", "camera", "toys", "tree", "puzzle", "door")], key=lambda e: e[0])
             self.scenes.append((sc, actors, order, other))
 
     # -------------------------------------------------------------- tooth close-up
@@ -1413,6 +1425,16 @@ class Renderer:
             cr.paint_with_alpha(a)
         if box is not None:
             C.toybox(cr, float(box), TOY_Y + 20, front=True)
+
+    # -------------------------------------------------------------- front door
+    @staticmethod
+    def door_state(sc, other, t):
+        """0 = shut, 1 = open. "front_door": true starts shut, "open" starts open."""
+        u = 1.0 if sc.get("front_door") == "open" else 0.0
+        for e in other:
+            if e[1] == "door" and t >= e[0]:
+                u = lerp(u, 1.0 if e[2] == "open" else 0.0, ease(seg(t, e[0], e[0] + DOOR_S)))
+        return u
 
     # -------------------------------------------------------------- Christmas tree
     @staticmethod
@@ -1765,9 +1787,9 @@ class Renderer:
             C.me(cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brow=s["brow"],
                  brush=spoon_ang, hold=hold, item_s=spoon_s, hips=s["pose"] == "hips" and not s["move"] and not hold,
                  step=s["step"], sweat=s["sweat"], lie=s["lie"], **common)
-        elif a.name in GRANDS + ("co",):
+        elif a.name in GRANDS + F.GROWNUPS:
             ey = {"sleepy": "closed"}.get(eyes, eyes)
-            (F.co if a.name == "co" else getattr(C, a.name))(
+            getattr(F if a.name in F.GROWNUPS else C, a.name)(
                 cr, x, y, scale, s["face"], eyes=ey, mood=mood_draw, arm_l=al, arm_r=ar, brush=spoon_ang, hold=hold,
                 item_s=spoon_s, hips=s["pose"] == "hips" and not s["move"] and not hold, step=s["step"],
                 sweat=s["sweat"], lie=s["lie"], **common)
@@ -2085,6 +2107,10 @@ class Renderer:
             cr.paint()
             if sc["set"] == "tooth":
                 self.draw_tooth(cr, sc, t)
+            if sc.get("front_door"):
+                F.front_door(cr, sc["set"], self.door_state(sc, other, t), sc.get("night", True))
+            if "bike" in sc:
+                F.bike(cr, float(sc["bike"]))
             self.draw_tree(cr, sc, other, t)
             self.draw_outside(cr, sc, other, t)
             self.draw_toys(cr, sc, other, t)
@@ -2125,8 +2151,13 @@ class Renderer:
                 for h in hugs:
                     if h["to"] == n:
                         self.draw_hug(cr, h, "back", actors, states, sc["set"])
+                cr.save()
+                if states[n].get("in_door") and sc.get("front_door"):   # on the other side of the front door
+                    F.door_clip(cr, sc["set"], self.door_state(sc, other, t),
+                                states[n]["in_door"] == "reach")
                 self.draw_actor(cr, actors[n], states[n], t, abs_t, sc["set"], feed=feed,
                                 fed=n in feeds.values())
+                cr.restore()
                 drawn.add(n)
                 for h in hugs:       # once both are drawn, the front arm goes around them
                     if n in (h["who"], h["to"]) and {h["who"], h["to"]} <= drawn:
@@ -2211,6 +2242,11 @@ class Renderer:
                         add(sound.tada(), t0, 0.5)
                     elif verb == "shake":
                         add(sound.jingle(), t0)
+                elif who == "door":
+                    if verb == "open":
+                        add(sound.pop(), t0, 0.6)               # the latch
+                    else:
+                        add(sound.thud(), t0 + DOOR_S, 0.8)
                 elif who == "puzzle":
                     dur = float(e[5]) if len(e) > 5 else P.DUR[verb]
                     if verb == "try":            # knock, knock against the board

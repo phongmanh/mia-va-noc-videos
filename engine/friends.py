@@ -4,7 +4,8 @@ Children are drawn with Mía's body rig (chars.mia, `look=`), so every pose, pro
   be_bo  Bơ, the girl next door: short bob, avocado clip, yellow T-shirt with an avocado
   su     Su, a classmate: two long plaits, lilac dress
   tin    Tin, a classmate: short spiky hair, blue T-shirt with a star, shorts
-Adult: co = cô giáo (Mía's teacher), ponytail, light blue blouse, sunflower apron.
+Adults: co = cô giáo (Mía's teacher), ponytail, light blue blouse, sunflower apron;
+        shipper = chú giao hàng (the delivery man), orange helmet and jacket. Always kind: a stranger, never a villain.
 Set: lop = Mía's classroom (Lớp Mầm, the class for 3-year-olds).
 """
 import math
@@ -14,6 +15,7 @@ import cairo
 from . import chars as C          # circular on purpose: only used inside functions
 
 KIDS = ("be_bo", "su", "tin")
+GROWNUPS = ("co", "shipper")
 NAMES = {"Bơ": "be_bo", "Su": "su", "Tin": "tin"}      # how the lines call them (the audit looks for these)
 DARK = "#2E2523"
 BROWN = "#5A3A28"
@@ -175,6 +177,124 @@ def co(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
 
     C._grand(cr, x, y, s, face, lie, step, t, body, head, 78, -352, 140, top_col, arm_l, arm_r, hips, hold, brush,
              item_s, cover=cover, call=call, mouth_dy=55, eat=eat, hug=hug, crouch=crouch)
+
+
+# ------------------------------------------------------------------ the delivery man
+SHIP_TOP = "#F2913D"
+
+
+def shipper(cr, x, y, s=1.0, face=1, t=0.0, mouth_op=0.0, eyes="open", mood="smile",
+            arm_l=0.2, arm_r=-0.2, brush=None, hips=False, step=0.0, hold=None, sweat=False, item_s=1.0, lie=0.0,
+            cover=False, call=False, eat=None, wear=None, hug=False, crouch=0.0, turn=0.0):
+    """Chú giao hàng: young man in an orange jacket and helmet, a parcel badge on his chest."""
+    top_col = C.hexc(SHIP_TOP)
+    hair = C.hexc(DARK)
+
+    def body(part, bob, lx):
+        if part == "legs":
+            for dx, sgn in ((-28, 1), (28, -1)):
+                C.rrect(cr, dx - 21 + lx * sgn, -165, 42, 165, 14); C.shape(cr, C.hexc("#3F4A5E"))
+                C.ell(cr, dx + lx * sgn + 6, -8, 32, 14, C.hexc("#FFFFFF"))
+            return
+        top = -375 + bob
+        C.rrect(cr, -90, top, 180, 224, 44); C.shape(cr, top_col, 7)
+        C.line(cr, [(0, top + 12), (0, top + 218)], 5, C.hexc("#B8621C"))                 # zip
+        C.rrect(cr, -86, top + 128, 172, 22, 4); C.shape(cr, C.hexc("#FFF2B0"), 4)        # reflective band
+        C.rrect(cr, 22, top + 62, 44, 38, 5); C.shape(cr, C.hexc("#D9A066"), 4)           # parcel badge
+        C.line(cr, [(44, top + 64), (44, top + 98)], 5, C.hexc("#FFF4E0"))
+
+    def head(bob):
+        hy = -470 + bob
+        for sg in (-1, 1):
+            if sg * turn < 0.5:
+                C.ell(cr, sg * 98, hy + 18, 14, 18, C.SKIN, 5)
+        C.ell(cr, 0, hy, 100, 97, C.SKIN)
+        C.turn_face(cr, turn, hy, 100, 97, hair, child=False)
+        ex = 37
+        for sg in (-1, 1):
+            C.eye(cr, sg * ex, hy + 12, 14, eyes)
+            C.line(cr, [(sg * (ex - 16), hy - 17), (sg * (ex + 16), hy - 18)], 9, hair)
+            C.ell(cr, sg * 60, hy + 46, 16, 10, C.CHEEK, 0)
+        cr.translate(-turn * 18, 0)       # side view: the whole smile stays in the picture
+        C.mouth(cr, 0, hy + 57, 38, mouth_op, mood)
+        cr.restore()       # end of turn_face
+        cr.arc(0, hy - 16, 112, math.pi, math.pi * 2)                                     # half helmet
+        cr.curve_to(80, hy - 32, -80, hy - 32, -112, hy - 16)
+        cr.close_path(); C.shape(cr, top_col, 7)
+        C.rrect(cr, -122, hy - 34, 244, 22, 11); C.shape(cr, C.hexc("#D9762A"), 6)
+        C.line(cr, [(0, hy - 120), (0, hy - 42)], 14, C.hexc("#FFF2B0"))
+        if sweat:
+            cr.move_to(-104, hy - 6); cr.curve_to(-124, hy + 34, -84, hy + 34, -104, hy - 6)
+            C.shape(cr, (0.6, 0.85, 1.0), 4)
+
+    C._grand(cr, x, y, s, face, lie, step, t, body, head, 82, -352, 145, top_col, arm_l, arm_r, hips, hold, brush,
+             item_s, cover=cover, call=call, mouth_dy=57, eat=eat, hug=hug, crouch=crouch)
+
+
+def bike(cr, x, y=1560):
+    """The delivery scooter from the side (facing left), a crate of parcels on the back. (x, y) = the ground under it."""
+    h = C.hexc
+    C.rrect(cr, x + 10, y - 270, 150, 112, 10); C.shape(cr, h("#3FA08C"), 7)               # crate
+    C.rrect(cr, x + 24, y - 326, 70, 58, 5); C.shape(cr, h("#D9A066"), 5)
+    C.rrect(cr, x + 98, y - 306, 50, 38, 5); C.shape(cr, h("#C98F58"), 5)
+    for wx in (x - 118, x + 104):
+        C.ell(cr, wx, y - 44, 46, 46, h("#34343F"), 6)
+        C.ell(cr, wx, y - 44, 18, 18, h("#CFCFD8"), 5)
+    cr.move_to(x - 150, y - 92); cr.line_to(x - 104, y - 226); cr.line_to(x - 66, y - 226); cr.line_to(x - 70, y - 92)
+    cr.line_to(x - 10, y - 86); cr.line_to(x + 6, y - 158); cr.line_to(x + 158, y - 158); cr.line_to(x + 150, y - 84)
+    cr.line_to(x + 40, y - 50); cr.line_to(x - 66, y - 50); cr.close_path()
+    C.shape(cr, h("#5B8DEF"), 7)
+    C.rrect(cr, x - 8, y - 178, 160, 26, 12); C.shape(cr, h("#3B3B4A"), 5)                # seat
+    C.line(cr, [(x - 84, y - 226), (x - 60, y - 262)], 12)                                # handlebar
+    C.ell(cr, x - 122, y - 196, 14, 18, h("#FFF2B0"), 5)                                  # light
+
+
+# ------------------------------------------------------------------ the front door
+DOOR_BOX = {"living": (740, 640, 270, 716), "garden": (830, 860, 200, 500)}      # x, y, width, height
+DOOR_SETS = tuple(DOOR_BOX)
+
+
+def door_leaf(u):
+    """How much of the doorway the leaf still covers (1 = shut)."""
+    return max(0.16, 1 - 0.84 * u)
+
+
+def door_clip(cr, set_name, u, reach=False):
+    """Only the open part of the doorway: for someone standing on the other side of it.
+    reach = they stand on the doorstep and their arm comes into the room (handing over a parcel)."""
+    x, y, w, dh = DOOR_BOX[set_name]
+    into = 200 * max(0.0, 2 * u - 1) if reach else 0
+    cr.rectangle(x + 4 - into, y + 4, max(0.0, w * (1 - door_leaf(u)) - 8) + into, dh - 4)
+    cr.clip()
+
+
+def front_door(cr, set_name, u, night=False):
+    """The house's front door from inside (living) or outside (garden). u: 0 = shut, 1 = wide open.
+    The hinge is on the right, so the leaf gets narrower toward it as it opens."""
+    h = C.hexc
+    x, y, w, dh = DOOR_BOX[set_name]
+    C.rrect(cr, x - 16, y - 16, w + 32, dh + 16, 14); C.shape(cr, h("#FFF4E0"), 7)         # frame
+    cr.save()
+    cr.rectangle(x, y, w, dh); cr.clip()
+    if set_name == "living":          # the garden outside
+        cr.set_source_rgb(*h("#2C3E73" if night else "#BFE6FA")); cr.paint()
+        cr.rectangle(x, y + dh - 150, w, 150); cr.set_source_rgb(*h("#4E7F4A" if night else "#8FD27A")); cr.fill()
+        for i in range(4):
+            C.rrect(cr, x + 8 + i * 68, y + dh - 290, 46, 150, 10); C.shape(cr, h("#FFF8EC"), 5)
+        C.rrect(cr, x - 10, y + dh - 230, w + 20, 22, 4); C.shape(cr, h("#FFF8EC"), 5)
+    else:                             # the warm room inside
+        cr.set_source_rgb(*h("#F3D3B2")); cr.paint()
+        cr.rectangle(x, y + dh - 90, w, 90); cr.set_source_rgb(*h("#C99B6F")); cr.fill()
+    cr.restore()
+    cr.rectangle(x, y, w, dh); cr.set_source_rgb(*C.OUT); cr.set_line_width(7); cr.stroke()
+    cr.save()                         # the leaf
+    cr.translate(x + w, y); cr.scale(door_leaf(u), 1)
+    C.rrect(cr, -w, 0, w, dh, 8); C.shape(cr, h("#4F9C8F"), 8)
+    k = dh / 716
+    C.rrect(cr, -w + 0.2 * w, 60 * k, 0.6 * w, 210 * k, 10); C.shape(cr, h("#DDF1FF"), 6)
+    C.rrect(cr, -w + 0.2 * w, 400 * k, 0.6 * w, 240 * k, 10); C.shape(cr, h("#63B3A5"), 5)
+    C.ell(cr, -w + 0.1 * w, 370 * k, 13, 13, h("#F5C542"), 4)
+    cr.restore()
 
 
 # ------------------------------------------------------------------ the classroom

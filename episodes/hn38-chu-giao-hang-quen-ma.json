@@ -1,0 +1,931 @@
+{
+ "id": "hn38-chu-giao-hang-quen-ma",
+ "series": "hoc-ngoan",
+ "title": "Chú giao hàng quen mà!",
+ "tags": [
+  "front-door",
+  "delivery",
+  "runs-outside"
+ ],
+ "story": {
+  "topic": "opens-door-for-familiar-delivery-man",
+  "shape": "safety-lesson",
+  "event": "Nghe chú giao hàng tới, Mía tự mở cửa chạy ra sân một mình lúc Mẹ đang tắm",
+  "event_scene": 3,
+  "event_who": [
+   "mia",
+   "shipper",
+   "me"
+  ]
+ },
+ "research": [
+  "https://homesafeeducation.com/blog/stranger-danger-front-door-children",
+  "https://everymum.ie/my-family/safety-expert-rule/",
+  "https://upo.edu.vn/cung-tre-lon-khon/ky-nang-song-khong-mo-cua-cho-nguoi-la.html",
+  "https://kidpower.org/library/article/check-first",
+  "https://www.kidpower.org/library/article/my-child-keeps-talking-to-strangers-help-kidpower-stranger-safety-rules/",
+  "https://www.hopkinsmedicine.org/health/wellness-and-prevention/stranger-danger-and-stranger-safety",
+  "https://phunuvietnam.vn/day-tre-ky-nang-ung-pho-voi-cac-tinh-huong-nguy-hiem-20221020103452047.htm",
+  "https://www.vinmec.com/vie/bai-viet/lam-nao-de-day-cach-tuong-tac-khi-tre-gap-nguoi-la-vi",
+  "https://caringforkids.cps.ca/handouts/your_preschooler_and_safety"
+ ],
+ "method": {
+  "what": "ai gọi cửa cũng chạy đi kêu Bố Mẹ; mở cửa là việc của người lớn",
+  "line": "Ai gọi cửa, con cũng chạy đi kêu Mẹ nha.",
+  "why": "bé 3 tuổi hông tự biết ai an toàn, kể cả người gặp hoài; một luật cho mọi người thì dễ nhớ",
+  "sources": [
+   "https://homesafeeducation.com/blog/stranger-danger-front-door-children",
+   "https://everymum.ie/my-family/safety-expert-rule/",
+   "https://upo.edu.vn/cung-tre-lon-khon/ky-nang-song-khong-mo-cua-cho-nguoi-la.html"
+  ]
+ },
+ "lesson": "Whoever is at the door, even someone you see all the time: don't open it, run and get Mom or Dad. Opening the door is a grown-up's job. Adults: don't send a small child to the door for you.",
+ "caption": "\"Con ra lấy hàng giùm Mẹ nha!\" Nhờ một lần, lần sau Mía tự mở cửa chạy ra luôn, lúc Mẹ đang tắm 😨 Với bé 3 tuổi, chú giao hàng gặp hoài là \"người quen\". Nên nhà mình chọn một câu dễ nhớ: ai gọi cửa cũng chạy đi kêu Bố Mẹ, mở cửa là việc của người lớn 💛 Bé nhà bạn có hay giành mở cửa hông? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #daycon #antoanchobe",
+ "question": "Bé nhà bạn có hay giành mở cửa hông?",
+ "meaning": {
+  "worry": "Con tự mở cửa chạy ra ngoài lúc mình hông để ý",
+  "mia_does": "tự mở cửa vì Mẹ từng nhờ, và nghĩ chú giao hàng là người quen",
+  "why_line": "Con ra một mình, lỡ có gì, Mẹ đâu thấy mà giúp.",
+  "pushback_line": "Mà chú này quen mà! Mía gặp hoài!",
+  "answer_line": "Gặp hoài, mà mình chưa biết chú là ai đâu con.",
+  "adult_caused": true,
+  "adult_owns_line": "Ừ, bữa trước Mẹ biểu con mở. Mẹ sai.",
+  "mia_uses_line": "Mẹ ơi, ra mở cửa nè!",
+  "parent_takeaway": "Đừng nhờ bé nhỏ ra mở cửa giùm; một luật cho mọi người: ai gọi cửa cũng đi kêu Bố Mẹ"
+ },
+ "scenes": [
+  {
+   "set": "living",
+   "night": false,
+   "front_door": true,
+   "length": 9.73,
+   "cast": {
+    "me": {
+     "x": 190,
+     "face": 1,
+     "hold": "bowl",
+     "pose": "hold"
+    },
+    "mia": {
+     "x": 440,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "shipper": {
+     "x": 835,
+     "face": -1,
+     "dy": -315,
+     "in_door": "reach",
+     "hold": "parcel",
+     "pose": "hold"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "camera",
+     "zoom",
+     "mia",
+     1.5,
+     1.9
+    ],
+    [
+     0.0,
+     "sfx",
+     "ding"
+    ],
+    [
+     0.1,
+     "mia",
+     "say",
+     "Chú giao hàng tới! Có quà!",
+     "The delivery man's here! A present!"
+    ],
+    [
+     1.0,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     1.83,
+     "me",
+     "say",
+     "Mẹ dở tay. Con mở cửa lấy giùm Mẹ nha!",
+     "My hands are full. Open the door and get it for me!"
+    ],
+    [
+     4.43,
+     "mia",
+     "run",
+     620,
+     0.6
+    ],
+    [
+     5.03,
+     "door",
+     "open"
+    ],
+    [
+     5.53,
+     "shipper",
+     "say",
+     "Hàng nhà mình nè con!",
+     "Here's your delivery, kid!"
+    ],
+    [
+     6.93,
+     "shipper",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     6.93,
+     "mia",
+     "set",
+     {
+      "hold": "parcel",
+      "pose": "hold"
+     }
+    ],
+    [
+     7.23,
+     "mia",
+     "say",
+     "Quà nữa! Con cảm ơn chú!",
+     "Another present! Thank you!"
+    ],
+    [
+     8.93,
+     "door",
+     "close"
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "front_door": true,
+   "length": 11.61,
+   "cast": {
+    "me": {
+     "x": -250,
+     "face": 1
+    },
+    "mia": {
+     "x": 250,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 490,
+     "face": 1,
+     "sit": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "sfx",
+     "ding"
+    ],
+    [
+     0.1,
+     "mia",
+     "say",
+     "Hôm nay chú tới nữa kìa!",
+     "He's here again today!"
+    ],
+    [
+     1.75,
+     "mia",
+     "say",
+     "Mẹ đang tắm… Mía lấy luôn!",
+     "Mommy's in the shower… I'll get it!"
+    ],
+    [
+     3.65,
+     "mia",
+     "run",
+     850,
+     0.9
+    ],
+    [
+     4.45,
+     "door",
+     "open"
+    ],
+    [
+     4.75,
+     "mia",
+     "set",
+     {
+      "in_door": true,
+      "dy": -300
+     }
+    ],
+    [
+     5.15,
+     "mia",
+     "run",
+     620,
+     0.5
+    ],
+    [
+     5.75,
+     "mia",
+     "hide"
+    ],
+    [
+     5.85,
+     "noc",
+     "set",
+     {
+      "sit": false,
+      "eyes": "shock"
+     }
+    ],
+    [
+     5.85,
+     "noc",
+     "face",
+     1
+    ],
+    [
+     6.15,
+     "me",
+     "enter",
+     190,
+     0.8
+    ],
+    [
+     6.55,
+     "me",
+     "say",
+     "Mía ơi? Mía đâu rồi?",
+     "Mía? Where are you?"
+    ],
+    [
+     7.86,
+     "noc",
+     "say",
+     "Ngoài kia kìa!",
+     "Out there!"
+    ],
+    [
+     8.15,
+     "noc",
+     "run",
+     620,
+     0.5
+    ],
+    [
+     9.61,
+     "me",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat",
+      "sweat": true
+     }
+    ],
+    [
+     9.61,
+     "fx",
+     "mark",
+     "me",
+     "!",
+     1.0
+    ],
+    [
+     9.81,
+     "me",
+     "say",
+     "Trời ơi, cửa mở!",
+     "Oh no, the door's open!"
+    ],
+    [
+     10.61,
+     "me",
+     "run",
+     385,
+     0.6
+    ]
+   ]
+  },
+  {
+   "set": "garden",
+   "night": false,
+   "front_door": "open",
+   "bike": 230,
+   "length": 30.37,
+   "cast": {
+    "shipper": {
+     "x": 300,
+     "face": 1,
+     "hold": "parcel",
+     "pose": "hold"
+    },
+    "mia": {
+     "x": 840,
+     "face": -1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "me": {
+     "x": 900,
+     "face": -1,
+     "visible": false,
+     "sweat": true
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "mia",
+     "run",
+     570,
+     0.8
+    ],
+    [
+     0.2,
+     "mia",
+     "say",
+     "Quà của Mía đâu chú?",
+     "Where's my present?"
+    ],
+    [
+     1.54,
+     "shipper",
+     "set",
+     {
+      "eyes": "shock"
+     }
+    ],
+    [
+     1.64,
+     "shipper",
+     "say",
+     "Ủa, con ra có một mình hả?",
+     "Wait, did you come out all alone?"
+    ],
+    [
+     3.53,
+     "mia",
+     "say",
+     "Dạ! Mẹ đang tắm!",
+     "Yep! Mommy's in the shower!"
+    ],
+    [
+     4.63,
+     "me",
+     "show"
+    ],
+    [
+     4.63,
+     "me",
+     "run",
+     830,
+     0.4
+    ],
+    [
+     4.63,
+     "shipper",
+     "set",
+     {
+      "eyes": "open"
+     }
+    ],
+    [
+     4.83,
+     "me",
+     "say",
+     "Mía! Mẹ kiếm con hoài, sợ quá trời!",
+     "Mía! I looked everywhere! I was so scared!"
+    ],
+    [
+     5.43,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     6.63,
+     "me",
+     "set",
+     {
+      "pose": "hug"
+     }
+    ],
+    [
+     6.73,
+     "mia",
+     "set",
+     {
+      "pose": "hug",
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     7.03,
+     "camera",
+     "zoom",
+     [
+      690,
+      1450
+     ],
+     1.45,
+     2.6
+    ],
+    [
+     7.1,
+     "mia",
+     "say",
+     "Mía lấy giùm Mẹ mà…",
+     "But I was getting it for you…"
+    ],
+    [
+     8.42,
+     "me",
+     "set",
+     {
+      "pose": "stand",
+      "mood": "sad",
+      "sweat": false
+     }
+    ],
+    [
+     8.42,
+     "mia",
+     "set",
+     {
+      "pose": "stand"
+     }
+    ],
+    [
+     8.62,
+     "me",
+     "say",
+     "Ừ, bữa trước Mẹ biểu con mở. Mẹ sai.",
+     "I know, I told you to open it before. I was wrong."
+    ],
+    [
+     10.86,
+     "me",
+     "say",
+     "Con ra một mình, lỡ có gì, Mẹ đâu thấy mà giúp.",
+     "If you're out alone and something happens, I can't see to help."
+    ],
+    [
+     13.79,
+     "mia",
+     "set",
+     {
+      "mood": "smile"
+     }
+    ],
+    [
+     13.79,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     13.79,
+     "mia",
+     "point",
+     1.6
+    ],
+    [
+     13.89,
+     "mia",
+     "say",
+     "Mà chú này quen mà! Mía gặp hoài!",
+     "But I know him! I see him all the time!"
+    ],
+    [
+     15.87,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     15.87,
+     "me",
+     "set",
+     {
+      "mood": "smile"
+     }
+    ],
+    [
+     15.97,
+     "me",
+     "say",
+     "Gặp hoài, mà mình chưa biết chú là ai đâu con.",
+     "We see him a lot, but we don't really know him."
+    ],
+    [
+     18.49,
+     "mia",
+     "set",
+     {
+      "pose": "hips",
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     18.59,
+     "mia",
+     "say",
+     "Biết chớ! Chú tên là… Chú Giao Hàng!",
+     "I do! His name is… Mr. Delivery!"
+    ],
+    [
+     20.65,
+     "shipper",
+     "laugh",
+     1.1
+    ],
+    [
+     20.8,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     21.8,
+     "shipper",
+     "say",
+     "Đúng đó, chờ Mẹ ra với nha con!",
+     "She's right. Wait for your mom, kid!"
+    ],
+    [
+     21.8,
+     "mia",
+     "set",
+     {
+      "pose": "stand",
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     21.8,
+     "mia",
+     "face",
+     -1
+    ],
+    [
+     23.94,
+     "me",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "smile"
+     }
+    ],
+    [
+     24.14,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     24.14,
+     "me",
+     "say",
+     "Mở cửa là việc của người lớn.",
+     "Opening the door is a grown-up's job."
+    ],
+    [
+     25.83,
+     "me",
+     "say",
+     "Ai gọi cửa, con cũng chạy đi kêu Mẹ nha.",
+     "Whoever it is, you run and get me."
+    ],
+    [
+     28.17,
+     "mia",
+     "jump",
+     0.4
+    ],
+    [
+     28.27,
+     "mia",
+     "say",
+     "Dạ! Chạy đi kêu Mẹ!",
+     "Okay! Run and get Mommy!"
+    ]
+   ]
+  },
+  {
+   "set": "living",
+   "night": false,
+   "front_door": true,
+   "length": 22.79,
+   "cast": {
+    "me": {
+     "x": -250,
+     "face": 1
+    },
+    "mia": {
+     "x": 330,
+     "face": 1,
+     "eyes": "happy",
+     "mood": "grin"
+    },
+    "noc": {
+     "x": 860,
+     "face": -1,
+     "sit": true
+    },
+    "shipper": {
+     "x": 835,
+     "face": -1,
+     "dy": -315,
+     "in_door": "reach",
+     "hold": "parcel",
+     "pose": "hold"
+    }
+   },
+   "events": [
+    [
+     0.0,
+     "sfx",
+     "ding"
+    ],
+    [
+     0.1,
+     "mia",
+     "say",
+     "Có hàng! Để Mía m…",
+     "A delivery! I'll op…"
+    ],
+    [
+     0.4,
+     "mia",
+     "run",
+     600,
+     0.7
+    ],
+    [
+     1.7,
+     "mia",
+     "set",
+     {
+      "eyes": "shock",
+      "mood": "flat"
+     }
+    ],
+    [
+     1.7,
+     "fx",
+     "mark",
+     "mia",
+     "!",
+     1.0
+    ],
+    [
+     1.72,
+     "mia",
+     "say",
+     "Á! Việc của người lớn!",
+     "Oh! That's a grown-up's job!"
+    ],
+    [
+     3.0,
+     "mia",
+     "run",
+     430,
+     0.5
+    ],
+    [
+     3.1,
+     "mia",
+     "say",
+     "Mẹ ơi, ra mở cửa nè!",
+     "Mommy, come open the door!"
+    ],
+    [
+     4.6,
+     "me",
+     "enter",
+     190,
+     0.8
+    ],
+    [
+     4.75,
+     "me",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     4.85,
+     "me",
+     "say",
+     "Con kêu Mẹ liền, giỏi quá!",
+     "You got me right away. Good job!"
+    ],
+    [
+     5.05,
+     "fx",
+     "hearts",
+     "mia",
+     1.6
+    ],
+    [
+     7.25,
+     "noc",
+     "run",
+     200,
+     0.8
+    ],
+    [
+     7.35,
+     "me",
+     "walk",
+     650,
+     0.8
+    ],
+    [
+     8.25,
+     "door",
+     "open"
+    ],
+    [
+     8.35,
+     "me",
+     "set",
+     {
+      "eyes": "open"
+     }
+    ],
+    [
+     8.65,
+     "shipper",
+     "say",
+     "Dạ, hàng của chị đây!",
+     "Here's your package, ma'am!"
+    ],
+    [
+     10.05,
+     "shipper",
+     "set",
+     {
+      "hold": null,
+      "pose": "wave",
+      "eyes": "happy"
+     }
+    ],
+    [
+     10.05,
+     "me",
+     "set",
+     {
+      "hold": "parcel",
+      "pose": "hold"
+     }
+    ],
+    [
+     10.32,
+     "door",
+     "close"
+    ],
+    [
+     10.82,
+     "me",
+     "face",
+     -1
+    ],
+    [
+     11.12,
+     "mia",
+     "say",
+     "Quà của Mía hả Mẹ?",
+     "Is it a present for me?"
+    ],
+    [
+     12.55,
+     "me",
+     "say",
+     "Hông, đồ ăn của Nóc đó!",
+     "Nope, it's Nóc's food!"
+    ],
+    [
+     13.95,
+     "noc",
+     "jump",
+     0.5
+    ],
+    [
+     14.15,
+     "mia",
+     "set",
+     {
+      "eyes": "open",
+      "mood": "flat"
+     }
+    ],
+    [
+     14.24,
+     "noc",
+     "say",
+     "Của tui!",
+     "Mine!"
+    ],
+    [
+     14.44,
+     "noc",
+     "jump",
+     0.4
+    ],
+    [
+     16.09,
+     "mia",
+     "set",
+     {
+      "eyes": "happy",
+      "mood": "grin"
+     }
+    ],
+    [
+     16.19,
+     "mia",
+     "say",
+     "Vậy cái hộp là của Mía!",
+     "Then the box is mine!"
+    ],
+    [
+     16.19,
+     "me",
+     "set",
+     {
+      "hold": null,
+      "pose": "stand"
+     }
+    ],
+    [
+     16.19,
+     "mia",
+     "set",
+     {
+      "hold": "parcel",
+      "pose": "hold"
+     }
+    ],
+    [
+     16.19,
+     "mia",
+     "face",
+     1
+    ],
+    [
+     16.29,
+     "mia",
+     "jump",
+     0.5
+    ],
+    [
+     17.89,
+     "me",
+     "laugh",
+     1.3
+    ],
+    [
+     17.89,
+     "mia",
+     "laugh",
+     1.4
+    ],
+    [
+     18.09,
+     "noc",
+     "jump",
+     0.5
+    ],
+    [
+     18.29,
+     "fx",
+     "tip",
+     "Ai gọi cửa: đi kêu Bố Mẹ",
+     "Mở cửa là việc người lớn",
+     4.2
+    ]
+   ]
+  }
+ ]
+}
