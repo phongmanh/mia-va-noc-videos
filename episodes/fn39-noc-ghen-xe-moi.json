@@ -1,0 +1,591 @@
+{
+  "id": "fn39-noc-ghen-xe-moi",
+  "series": "funny",
+  "title": "Nóc ghen với xe mới",
+  "tags": [
+    "pet-jealousy",
+    "new-toy",
+    "playing-with-pet"
+  ],
+  "story": {
+    "topic": "pet-jealous-of-new-toy",
+    "shape": "jealous-dog-tricks",
+    "event": "Mía mải chơi xe mới, Nóc làm đủ trò để Mía chú ý rồi nằm buồn; ra vườn Mía chơi cả xe và banh với Nóc, tới lượt Bố bị bỏ quên",
+    "event_scene": 1,
+    "event_who": [
+      "mia",
+      "noc",
+      "bo"
+    ]
+  },
+  "research": [
+    "https://today.ucsd.edu/story/dog_jealousy_study_suggests_primordial_origins_for_the_green_eyed_monster",
+    "https://www.chewy.com/education/dog/training-and-behavior/deal-jealous-dog",
+    "https://www.royalcanin.com/vn/dogs/thinking-of-getting-a-dog/educating-children-on-how-to-care-for-a-dog"
+  ],
+  "caption": "Ông Ngoại cho Mía chiếc xe mới, Mía chơi quên trời đất 🚗 Nóc nhảy, sủa, lăn, đứng chắn đường… hông ai thèm coi, Nóc nằm buồn thiu 🥺 Bố chỉ cách chơi chung cả hai. Tới khi Mía với Nóc chơi vui quá, người bị bỏ quên lại là… Bố 😂 Cún nhà bạn có biết ghen hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #funny",
+  "question": "Cún nhà bạn có biết ghen hông?",
+  "meaning": {
+    "worry": "Con có đồ chơi mới là bỏ quên thú cưng",
+    "mia_does": "mải chơi xe mới, đuổi Nóc đi chỗ khác",
+    "why_line": "Nóc buồn vì Mía chơi xe hoài, hông chơi với Nóc.",
+    "pushback_line": "Mà xe mới mà! Mía muốn chơi xe!",
+    "answer_line": "Chơi chung luôn: tay con đẩy xe, Nóc chạy theo. Vui gấp đôi.",
+    "adult_caused": false,
+    "mia_uses_line": "Nóc ơi, đua với xe Mía nha!",
+    "parent_takeaway": "Chó cũng biết buồn, biết ghen khi bị bỏ rơi; dạy con rủ thú cưng chơi chung thay vì đuổi đi"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 34,
+      "cast": {
+        "mia": {
+          "x": 430,
+          "face": 1,
+          "hold": "car",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 700,
+          "face": -1
+        },
+        "bo": {
+          "x": -200,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Xe mới Ông Ngoại cho! Vù vù!",
+          "A new car from Grandpa! Vroom vroom!"
+        ],
+        [
+          2.4,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          2.5,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          3.0,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          3.2,
+          "noc",
+          "say",
+          "Gâu gâu!",
+          "Woof woof!"
+        ],
+        [
+          4.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          4.6,
+          "mia",
+          "say",
+          "Suỵt, Mía đang lái xe!",
+          "Shh, I'm driving!"
+        ],
+        [
+          6.4,
+          "noc",
+          "run",
+          250,
+          0.5
+        ],
+        [
+          6.5,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          7.0,
+          "noc",
+          "jump",
+          0.5
+        ],
+        [
+          7.2,
+          "sfx",
+          "boing"
+        ],
+        [
+          7.8,
+          "noc",
+          "run",
+          700,
+          0.5
+        ],
+        [
+          8.4,
+          "noc",
+          "jump",
+          0.5
+        ],
+        [
+          8.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          9.0,
+          "noc",
+          "say",
+          "Gâu! Gâu! Gâu!",
+          "Woof! Woof! Woof!"
+        ],
+        [
+          10.4,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          10.6,
+          "mia",
+          "say",
+          "Nóc đi chỗ khác chơi đi!",
+          "Nóc, go play somewhere else!"
+        ],
+        [
+          12.6,
+          "noc",
+          "set",
+          {
+            "sit": true,
+            "mood": "sad"
+          }
+        ],
+        [
+          12.6,
+          "sfx",
+          "sad"
+        ],
+        [
+          12.8,
+          "fx",
+          "mark",
+          "noc",
+          "?",
+          1.0
+        ],
+        [
+          14.0,
+          "bo",
+          "walk",
+          180,
+          1.0
+        ],
+        [
+          15.2,
+          "bo",
+          "set",
+          {
+            "eyes": "open"
+          }
+        ],
+        [
+          15.4,
+          "bo",
+          "say",
+          "Nóc buồn vì Mía chơi xe hoài, hông chơi với Nóc.",
+          "Nóc is sad because you only play with the car, not with him."
+        ],
+        [
+          19.2,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          19.2,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          19.4,
+          "mia",
+          "say",
+          "Mà xe mới mà! Mía muốn chơi xe!",
+          "But it's a new car! I want to play with it!"
+        ],
+        [
+          22.0,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          22.2,
+          "bo",
+          "say",
+          "Chơi chung luôn: tay con đẩy xe, Nóc chạy theo. Vui gấp đôi.",
+          "Play together: you push the car, Nóc runs after it. Double the fun."
+        ],
+        [
+          26.6,
+          "mia",
+          "set",
+          {
+            "pose": "hold",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          26.6,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          27.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          27.2,
+          "mia",
+          "say",
+          "Nóc ơi, đua với xe Mía nha!",
+          "Nóc, race my car!"
+        ],
+        [
+          29.4,
+          "noc",
+          "set",
+          {
+            "sit": false,
+            "mood": "smile"
+          }
+        ],
+        [
+          29.4,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          29.5,
+          "sfx",
+          "ting"
+        ],
+        [
+          30.0,
+          "mia",
+          "run",
+          1300,
+          0.8
+        ],
+        [
+          30.2,
+          "noc",
+          "run",
+          1300,
+          0.8
+        ],
+        [
+          30.3,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          30.8,
+          "bo",
+          "laugh",
+          1.0
+        ],
+        [
+          31.8,
+          "bo",
+          "walk",
+          1300,
+          1.2
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 26,
+      "toys": [
+        {
+          "item": "ball",
+          "x": 540
+        }
+      ],
+      "cast": {
+        "mia": {
+          "x": -200,
+          "face": 1,
+          "hold": "car",
+          "pose": "hold",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": -200,
+          "face": 1
+        },
+        "bo": {
+          "x": -200,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "run",
+          620,
+          1.0
+        ],
+        [
+          0.3,
+          "noc",
+          "run",
+          380,
+          1.0
+        ],
+        [
+          0.1,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          1.4,
+          "mia",
+          "say",
+          "Vù vù! Nóc đuổi kịp hông?",
+          "Vroom! Can you catch me, Nóc?"
+        ],
+        [
+          3.4,
+          "noc",
+          "run",
+          420,
+          0.3
+        ],
+        [
+          3.6,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          3.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          4.4,
+          "mia",
+          "run",
+          420,
+          0.6
+        ],
+        [
+          4.4,
+          "noc",
+          "run",
+          200,
+          0.6
+        ],
+        [
+          4.5,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          5.6,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          5.6,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          5.7,
+          "sfx",
+          "ting"
+        ],
+        [
+          6.8,
+          "noc",
+          "say",
+          "Gâu gâu gâu!",
+          "Woof woof woof!"
+        ],
+        [
+          8.2,
+          "mia",
+          "run",
+          650,
+          0.6
+        ],
+        [
+          8.2,
+          "noc",
+          "run",
+          400,
+          0.6
+        ],
+        [
+          8.3,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          9.2,
+          "fx",
+          "hearts",
+          "noc",
+          1.2
+        ],
+        [
+          10.0,
+          "bo",
+          "walk",
+          180,
+          0.8
+        ],
+        [
+          10.2,
+          "noc",
+          "run",
+          380,
+          0.3
+        ],
+        [
+          11.0,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          11.2,
+          "bo",
+          "say",
+          "Cho Bố chơi với!",
+          "Let me play too!"
+        ],
+        [
+          13.0,
+          "mia",
+          "run",
+          860,
+          0.5
+        ],
+        [
+          13.0,
+          "noc",
+          "run",
+          620,
+          0.5
+        ],
+        [
+          13.1,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          13.8,
+          "mia",
+          "say",
+          "Bố đi chỗ khác chơi đi!",
+          "Daddy, go play somewhere else!"
+        ],
+        [
+          16.0,
+          "bo",
+          "set",
+          {
+            "mood": "sad",
+            "eyes": "open"
+          }
+        ],
+        [
+          16.0,
+          "sfx",
+          "sad"
+        ],
+        [
+          16.2,
+          "fx",
+          "mark",
+          "bo",
+          "?",
+          1.0
+        ],
+        [
+          17.2,
+          "bo",
+          "say",
+          "Giờ tới lượt Bố buồn hiu…",
+          "Now it's my turn to be sad…"
+        ],
+        [
+          19.6,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          19.8,
+          "noc",
+          "say",
+          "Gâu!",
+          "Woof!"
+        ],
+        [
+          21.0,
+          "mia",
+          "laugh",
+          1.0
+        ]
+      ]
+    }
+  ]
+}
