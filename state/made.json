@@ -607,5 +607,17 @@
     "video_id": "2208880913170125",
     "cover": true,
     "youtube_id": "uvL2s5hozBg"
+  },
+  "fn36-mia-chup-hinh": {
+    "slot": "2027-01-01T12:00:00+07:00",
+    "video_id": "1230712356050663",
+    "cover": true,
+    "youtube_id": "YxRH-kyRP_Y"
+  },
+  "hn34-ba-dang-ngu": {
+    "slot": "2027-01-01T18:00:00+07:00",
+    "video_id": "1531606482177196",
+    "cover": true,
+    "youtube_id": "FzVuGAHmDVE"
   }
 }
