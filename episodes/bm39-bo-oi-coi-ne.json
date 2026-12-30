@@ -1,0 +1,547 @@
+{
+  "id": "bm39-bo-oi-coi-ne",
+  "series": "bo-hay-me",
+  "title": "Bố ơi, coi nè!",
+  "tags": [
+    "attention",
+    "praise",
+    "screen-time"
+  ],
+  "story": {
+    "topic": "look-at-me-constant-attention",
+    "shape": "two-ways",
+    "event": "Mía gọi Bố coi mình nhảy, Bố vừa bấm điện thoại vừa ừ ừ, Mía càng la to rồi giựt điện thoại; Mẹ đang nấu thì dừng lại coi kỹ mười giây, Mía chịu đi chơi mà nồi canh trào",
+    "event_scene": 1,
+    "event_who": [
+      "mia",
+      "bo"
+    ]
+  },
+  "research": [
+    "https://www.cdc.gov/parents/essentials/toddlersandpreschoolers/communication/goodbehavior.html",
+    "https://talk.ku.edu/wp-content/uploads/2021/12/Praise-and-Positive-Attention.pdf",
+    "https://childmind.org/article/talking-to-toddlers/"
+  ],
+  "method": {
+    "what": "Dừng lại nhìn con thật sự vài giây, khen cụ thể điều con làm, rồi nói rõ mình cần làm tiếp",
+    "line": "Mẹ coi liền mười giây nè. Rồi con chơi, Mẹ nấu.",
+    "why": "Trẻ cần sự chú ý; được chú ý thật và khen cụ thể khi ngoan thì con ít phải la hét đòi chú ý; ừ ừ hông nhìn làm con gọi to hơn",
+    "sources": [
+      "https://www.cdc.gov/parents/essentials/toddlersandpreschoolers/communication/goodbehavior.html",
+      "https://talk.ku.edu/wp-content/uploads/2021/12/Praise-and-Positive-Attention.pdf"
+    ]
+  },
+  "caption": "\"Bố ơi coi nè!\" lần thứ mười… Bố mắt dán điện thoại: \"Ừ ừ, giỏi\" 📱 Mía càng la to, rồi giựt luôn điện thoại. Mẹ đang nấu cơm thì dừng lại, nhìn Mía xoay vòng, khen đúng chỗ: Mía chịu đi chơi liền… mà nồi canh trào, năm phút sau lại \"Mẹ ơi coi nè!\" 😅 Nhà bạn xử lý \"coi nè\" sao? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #daycon",
+  "question": "Nhà bạn xử lý \"coi nè\" sao?",
+  "meaning": {
+    "worry": "Con đòi người lớn coi mình hoài lúc mình đang bận",
+    "mia_does": "gọi \"coi nè\" liên tục, Bố hông nhìn thì la to hơn, giựt điện thoại",
+    "why_line": "Mẹ đang nấu, mắt phải coi nồi, hông thì cháy.",
+    "pushback_line": "Mà Mía muốn Mẹ coi bây giờ!",
+    "answer_line": "Mẹ coi liền mười giây nè. Rồi con chơi, Mẹ nấu.",
+    "adult_caused": false,
+    "mia_uses_line": "Mẹ coi rồi! Giờ Mía đi chơi với Nóc!",
+    "parent_takeaway": "Ừ ừ mà hông nhìn làm con gọi to hơn; dừng lại coi thật vài giây thì con yên, nhưng cái giá là việc mình bị ngắt quãng"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 30,
+      "cast": {
+        "bo": {
+          "x": 240,
+          "face": 1,
+          "hold": "phone",
+          "pose": "hold"
+        },
+        "mia": {
+          "x": 520,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 880,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bố ơi coi nè! Mía nhảy nè!",
+          "Daddy, watch! I'm jumping!"
+        ],
+        [
+          2.2,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          2.3,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.0,
+          "bo",
+          "say",
+          "Ừ ừ… giỏi.",
+          "Uh-huh… good job."
+        ],
+        [
+          4.6,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          4.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          5.2,
+          "mia",
+          "say",
+          "Bố coi chưa? Coi nè! Coi nè!",
+          "Did you watch? Watch! Watch!"
+        ],
+        [
+          7.6,
+          "bo",
+          "say",
+          "Ừ… giỏi…",
+          "Uh-huh… good…"
+        ],
+        [
+          9.0,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          9.2,
+          "mia",
+          "say",
+          "BỐ ƠI! COI NÈ!",
+          "DADDY! WATCH ME!"
+        ],
+        [
+          10.8,
+          "mia",
+          "jump",
+          0.5
+        ],
+        [
+          10.9,
+          "sfx",
+          "thud"
+        ],
+        [
+          11.4,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          11.4,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          11.6,
+          "noc",
+          "say",
+          "Gâu gâu!",
+          "Woof woof!"
+        ],
+        [
+          13.0,
+          "mia",
+          "walk",
+          420,
+          0.6
+        ],
+        [
+          13.8,
+          "mia",
+          "set",
+          {
+            "hold": "phone",
+            "pose": "hold"
+          }
+        ],
+        [
+          13.8,
+          "bo",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand",
+            "eyes": "shock"
+          }
+        ],
+        [
+          13.9,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          14.2,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.8
+        ],
+        [
+          14.6,
+          "bo",
+          "say",
+          "Ê! Điện thoại Bố!",
+          "Hey! My phone!"
+        ],
+        [
+          16.4,
+          "mia",
+          "say",
+          "Giờ Bố coi Mía chưa?",
+          "Now are you watching me?"
+        ],
+        [
+          18.8,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          19.0,
+          "bo",
+          "say",
+          "Mười lần ừ ừ… vẫn hông xong.",
+          "Ten uh-huhs… and still not done."
+        ],
+        [
+          22.0,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          22.1,
+          "sfx",
+          "boing"
+        ]
+      ]
+    },
+    {
+      "set": "kitchen",
+      "night": false,
+      "length": 40,
+      "cast": {
+        "me": {
+          "x": 250,
+          "face": -1,
+          "hold": "spoon",
+          "pose": "hold"
+        },
+        "mia": {
+          "x": 540,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 860,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Chiều hôm sau",
+          1.2
+        ],
+        [
+          1.4,
+          "mia",
+          "say",
+          "Mẹ ơi coi nè! Mía xoay vòng!",
+          "Mommy, watch! I'm spinning!"
+        ],
+        [
+          3.4,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          3.7,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          4.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          4.3,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          4.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          4.8,
+          "me",
+          "say",
+          "Mẹ đang nấu, mắt phải coi nồi, hông thì cháy.",
+          "I'm cooking, my eyes have to watch the pot or it burns."
+        ],
+        [
+          8.6,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          8.8,
+          "mia",
+          "say",
+          "Mà Mía muốn Mẹ coi bây giờ!",
+          "But I want you to watch now!"
+        ],
+        [
+          11.2,
+          "me",
+          "face",
+          1
+        ],
+        [
+          11.2,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "smile"
+          }
+        ],
+        [
+          11.4,
+          "me",
+          "say",
+          "Mẹ coi liền mười giây nè. Rồi con chơi, Mẹ nấu.",
+          "I'll watch for ten seconds right now. Then you play, I cook."
+        ],
+        [
+          15.4,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          15.6,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          15.9,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          16.2,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          16.5,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          16.2,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          17.2,
+          "me",
+          "say",
+          "Mẹ thấy rồi! Con xoay hai vòng mà hông té luôn!",
+          "I saw! You spun twice and didn't fall!"
+        ],
+        [
+          20.6,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          20.7,
+          "sfx",
+          "tada"
+        ],
+        [
+          20.8,
+          "fx",
+          "sparkle",
+          "mia",
+          1.0
+        ],
+        [
+          21.4,
+          "mia",
+          "say",
+          "Mẹ coi rồi! Giờ Mía đi chơi với Nóc!",
+          "You watched! Now I'll go play with Nóc!"
+        ],
+        [
+          24.0,
+          "mia",
+          "run",
+          1300,
+          0.8
+        ],
+        [
+          24.0,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          24.2,
+          "noc",
+          "run",
+          1300,
+          0.8
+        ],
+        [
+          24.1,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          25.6,
+          "sfx",
+          "pop"
+        ],
+        [
+          25.6,
+          "fx",
+          "mark",
+          "me",
+          "!",
+          0.8
+        ],
+        [
+          25.8,
+          "me",
+          "face",
+          -1
+        ],
+        [
+          25.8,
+          "me",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          26.0,
+          "me",
+          "say",
+          "Ui! Nồi canh trào rồi!",
+          "Oh no! The soup is boiling over!"
+        ],
+        [
+          28.4,
+          "me",
+          "shake",
+          0.6
+        ],
+        [
+          29.4,
+          "fx",
+          "title",
+          "Năm phút sau",
+          1.2
+        ],
+        [
+          30.8,
+          "mia",
+          "run",
+          540,
+          0.6
+        ],
+        [
+          31.6,
+          "mia",
+          "say",
+          "Mẹ ơi! Coi nè!",
+          "Mommy! Watch!"
+        ],
+        [
+          32.6,
+          "me",
+          "face",
+          1
+        ],
+        [
+          33.4,
+          "me",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ]
+      ]
+    }
+  ]
+}

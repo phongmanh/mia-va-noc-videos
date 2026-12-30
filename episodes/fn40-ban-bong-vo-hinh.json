@@ -1,0 +1,580 @@
+{
+  "id": "fn40-ban-bong-vo-hinh",
+  "series": "funny",
+  "title": "Bạn Bống vô hình",
+  "tags": [
+    "imaginary-friend",
+    "tidying",
+    "pretend-play"
+  ],
+  "story": {
+    "topic": "imaginary-friend-blamed-for-mess",
+    "shape": "imaginary-friend",
+    "event": "Mía có bạn tưởng tượng tên Bống; Bố suýt đạp lên Bống, phải xin lỗi không khí; đồ chơi bày đầy nhà, Mía nói tại Bống; Mẹ cho Mía làm tay giùm Bống, hai bạn cùng dọn",
+    "event_scene": 1,
+    "event_who": [
+      "mia",
+      "bo",
+      "me"
+    ]
+  },
+  "research": [
+    "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/invisible-friend-should-i-be-concerned.aspx",
+    "https://www.pbs.org/parents/thrive/when-your-family-includes-an-imaginary-friend",
+    "https://www.apa.org/monitor/jan05/imaginary",
+    "https://hellobacsi.com/nuoi-day-con/bi-quyet-day-con/con-noi-chuyen-voi-ban-tuong-tuong-bo-me-nen-lam-gi/"
+  ],
+  "caption": "Nhà mình có thêm thành viên: bạn Bống, mà chỉ Mía thấy 👻 Bố suýt đạp lên Bống, phải cúi đầu xin lỗi… không khí 😂 Tới lúc đồ chơi bày đầy nhà: \"Tại Bống bày!\" Mẹ hông cãi Bống có thiệt hay hông, chỉ nói: vậy Mía làm tay giùm Bống dọn. Bé nhà bạn có bạn tưởng tượng hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #funny",
+  "question": "Bé nhà bạn có bạn tưởng tượng hông?",
+  "meaning": {
+    "worry": "Con có bạn tưởng tượng, còn đổ lỗi cho bạn đó",
+    "mia_does": "bày đồ chơi đầy nhà rồi nói tại bạn Bống vô hình bày",
+    "why_line": "Bống hông có tay thiệt, đồ chơi đâu tự cất được con.",
+    "pushback_line": "Mà Bống bày mà, hông phải Mía!",
+    "answer_line": "Vậy Mía làm tay giùm Bống. Hai bạn cùng dọn.",
+    "adult_caused": false,
+    "mia_uses_line": "Bống ơi, Mía cất xe, Mía cất vịt giùm Bống luôn!",
+    "parent_takeaway": "Bạn tưởng tượng là bình thường ở tuổi mẫu giáo; cứ chơi theo, nhưng việc con làm thì con vẫn dọn, có thể \"cùng bạn\" dọn"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 40,
+      "toybox": 880,
+      "toys": [
+        {
+          "item": "car",
+          "x": 170,
+          "tilt": -8
+        },
+        {
+          "item": "duck",
+          "x": 300
+        },
+        {
+          "item": "book",
+          "x": 560
+        },
+        {
+          "item": "ball",
+          "x": 720
+        }
+      ],
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": -200,
+          "face": 1
+        },
+        "me": {
+          "x": -200,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bống ơi, ngồi đây nè! Mía rót trà cho Bống!",
+          "Bống, sit here! I'll pour you some tea!"
+        ],
+        [
+          2.8,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          2.9,
+          "sfx",
+          "ting"
+        ],
+        [
+          3.4,
+          "bo",
+          "walk",
+          650,
+          1.4
+        ],
+        [
+          5.0,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          5.0,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          5.2,
+          "mia",
+          "say",
+          "Bố! Bố đạp lên Bống rồi!",
+          "Daddy! You stepped on Bống!"
+        ],
+        [
+          7.4,
+          "bo",
+          "jump",
+          0.5
+        ],
+        [
+          7.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          7.6,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          8.2,
+          "bo",
+          "say",
+          "Hả? Bống nào? Bố có thấy ai đâu!",
+          "What? Who's Bống? I don't see anyone!"
+        ],
+        [
+          10.8,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          11.0,
+          "mia",
+          "say",
+          "Bống đang khóc kìa! Bố xin lỗi Bống đi!",
+          "Bống is crying! Say sorry to Bống!"
+        ],
+        [
+          13.6,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          13.6,
+          "bo",
+          "set",
+          {
+            "pose": "shrug"
+          }
+        ],
+        [
+          13.8,
+          "bo",
+          "say",
+          "Dạ… Bố xin lỗi bạn Bống… không khí.",
+          "Um… sorry, Bống… the air."
+        ],
+        [
+          16.6,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          16.6,
+          "sfx",
+          "ting"
+        ],
+        [
+          17.4,
+          "bo",
+          "set",
+          {
+            "pose": "stand",
+            "sweat": false
+          }
+        ],
+        [
+          17.6,
+          "me",
+          "walk",
+          190,
+          1.0
+        ],
+        [
+          18.8,
+          "me",
+          "set",
+          {
+            "brow": 0.6
+          }
+        ],
+        [
+          19.0,
+          "me",
+          "say",
+          "Ai bày đồ chơi đầy nhà vậy nè?",
+          "Who made this huge toy mess?"
+        ],
+        [
+          21.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          21.6,
+          "mia",
+          "say",
+          "Bống bày đó! Hông phải Mía!",
+          "Bống did it! Not me!"
+        ],
+        [
+          22.4,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          22.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          23.6,
+          "bo",
+          "laugh",
+          1.0
+        ],
+        [
+          24.4,
+          "me",
+          "set",
+          {
+            "brow": 0,
+            "eyes": "smug",
+            "mood": "smile"
+          }
+        ],
+        [
+          24.6,
+          "me",
+          "say",
+          "Bống hông có tay thiệt, đồ chơi đâu tự cất được con.",
+          "Bống doesn't have real hands. Toys can't tidy themselves."
+        ],
+        [
+          27.0,
+          "bo",
+          "set",
+          {
+            "pose": "shrug"
+          }
+        ],
+        [
+          27.2,
+          "bo",
+          "shake",
+          0.5
+        ],
+        [
+          28.4,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          28.4,
+          "mia",
+          "shake",
+          0.5
+        ],
+        [
+          28.6,
+          "mia",
+          "say",
+          "Mà Bống bày mà, hông phải Mía!",
+          "But Bống made the mess, not me!"
+        ],
+        [
+          30.6,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          30.8,
+          "me",
+          "point",
+          1.0
+        ],
+        [
+          31.0,
+          "me",
+          "say",
+          "Vậy Mía làm tay giùm Bống. Hai bạn cùng dọn.",
+          "Then you be Bống's hands. You two tidy together."
+        ],
+        [
+          34.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          34.6,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          1.0
+        ],
+        [
+          35.6,
+          "bo",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          35.6,
+          "bo",
+          "point",
+          1.0
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 26,
+      "toybox": 880,
+      "toys": [
+        {
+          "item": "car",
+          "x": 170,
+          "tilt": -8
+        },
+        {
+          "item": "duck",
+          "x": 300
+        },
+        {
+          "item": "book",
+          "x": 560
+        },
+        {
+          "item": "ball",
+          "x": 720
+        }
+      ],
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": -1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "me": {
+          "x": -200,
+          "face": 1
+        },
+        "bo": {
+          "x": -200,
+          "face": 1
+        },
+        "noc": {
+          "x": -200,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "say",
+          "Bống ơi, Mía cất xe, Mía cất vịt giùm Bống luôn!",
+          "Bống, I'll put away the car, and the duck for you too!"
+        ],
+        [
+          3.2,
+          "mia",
+          "walk",
+          210,
+          0.6
+        ],
+        [
+          3.9,
+          "toys",
+          "tidy",
+          0
+        ],
+        [
+          4.4,
+          "mia",
+          "walk",
+          320,
+          0.4
+        ],
+        [
+          4.9,
+          "toys",
+          "tidy",
+          1
+        ],
+        [
+          5.4,
+          "mia",
+          "say",
+          "Bống giỏi quá! Bống cất sách đi!",
+          "Good job, Bống! Now Bống puts the book away!"
+        ],
+        [
+          8.0,
+          "mia",
+          "walk",
+          560,
+          0.6
+        ],
+        [
+          8.7,
+          "toys",
+          "tidy",
+          2
+        ],
+        [
+          9.2,
+          "noc",
+          "run",
+          260,
+          0.8
+        ],
+        [
+          9.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          10.2,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          10.3,
+          "noc",
+          "say",
+          "Gâu gâu!",
+          "Woof woof!"
+        ],
+        [
+          11.6,
+          "mia",
+          "walk",
+          680,
+          0.4
+        ],
+        [
+          12.1,
+          "toys",
+          "tidy",
+          3
+        ],
+        [
+          12.6,
+          "mia",
+          "set",
+          {
+            "pose": "armsup"
+          }
+        ],
+        [
+          12.6,
+          "sfx",
+          "tada"
+        ],
+        [
+          12.8,
+          "fx",
+          "sparkle",
+          "mia",
+          1.2
+        ],
+        [
+          13.4,
+          "mia",
+          "say",
+          "Xong rồi! Bống với Mía dọn sạch trơn!",
+          "Done! Bống and I cleaned it all up!"
+        ],
+        [
+          16.2,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          16.4,
+          "mia",
+          "say",
+          "Nóc ơi, Bống nói mai Bống bày nữa đó!",
+          "Nóc, Bống says he'll make a mess again tomorrow!"
+        ],
+        [
+          19.4,
+          "noc",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          19.4,
+          "fx",
+          "mark",
+          "noc",
+          "?",
+          1.0
+        ],
+        [
+          20.0,
+          "mia",
+          "laugh",
+          1.0
+        ]
+      ]
+    }
+  ]
+}
