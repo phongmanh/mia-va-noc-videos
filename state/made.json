@@ -625,5 +625,17 @@
     "video_id": "1902211900794310",
     "cover": true,
     "youtube_id": "qFFJ1j4ld8M"
+  },
+  "fn37-noc-biet-noi": {
+    "slot": "2027-01-02T12:00:00+07:00",
+    "video_id": "1189666870624038",
+    "cover": true,
+    "youtube_id": "EcPj7Wr5GWo"
+  },
+  "hn35-chua-duoc-thi-nghi-chut": {
+    "slot": "2027-01-02T18:00:00+07:00",
+    "video_id": "1193607406451688",
+    "cover": true,
+    "youtube_id": "TkyeuxyRtdE"
   }
 }
