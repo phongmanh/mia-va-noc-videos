@@ -534,6 +534,11 @@
       "slot": "2027-01-02T18:00:00+07:00",
       "file": "hn35-chua-duoc-thi-nghi-chut.json",
       "video_id": "1193607406451688"
+    },
+    {
+      "slot": "2027-01-03T07:00:00+07:00",
+      "file": "bm36-ao-noel-mac-hoai.json",
+      "video_id": "1737558661296759"
     }
   ]
 }
