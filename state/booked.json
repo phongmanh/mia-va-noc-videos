@@ -539,6 +539,16 @@
       "slot": "2027-01-03T07:00:00+07:00",
       "file": "bm36-ao-noel-mac-hoai.json",
       "video_id": "1737558661296759"
+    },
+    {
+      "slot": "2027-01-03T12:00:00+07:00",
+      "file": "fn38-doi-dien-thoai-lay-bong.json",
+      "video_id": "1494718769298069"
+    },
+    {
+      "slot": "2027-01-03T18:00:00+07:00",
+      "file": "hn36-ban-te-goi-co.json",
+      "video_id": "1060054997149623"
     }
   ]
 }
