@@ -1,0 +1,472 @@
+{
+  "id": "hn39-hoi-truoc-khi-om",
+  "series": "hoc-ngoan",
+  "title": "Hỏi trước khi ôm bạn",
+  "tags": [
+    "consent",
+    "friends",
+    "school"
+  ],
+  "story": {
+    "topic": "ask-before-hugging-friends",
+    "shape": "habit-lesson",
+    "event": "Mía ôm chặt Tin từ sau lưng, Tin la lên và bỏ đi buồn; cô dạy hỏi trước; Mía hỏi Tin, Tin chọn đập tay, Su thì cho ôm",
+    "event_scene": 1,
+    "event_who": [
+      "mia",
+      "tin",
+      "su",
+      "co"
+    ]
+  },
+  "research": [
+    "https://www.zerotothree.org/resource/high-five-or-hug-teaching-toddlers-about-consent/",
+    "https://www.healthlinkbc.ca/healthwise/teaching-your-young-child-about-consent",
+    "https://www.gse.harvard.edu/news/18/12/consent-every-age"
+  ],
+  "method": {
+    "what": "Muốn ôm bạn thì hỏi trước; bạn nói hông thì chọn cách khác như đập tay",
+    "line": "Thương thì hỏi trước: Tin cho Mía ôm hông? Bạn nói hông thì đập tay.",
+    "why": "Trẻ học tôn trọng cơ thể người khác và cơ thể mình; cho bạn được chọn (ôm, đập tay, vẫy tay) giữ tình bạn mà bạn hông khó chịu",
+    "sources": [
+      "https://www.zerotothree.org/resource/high-five-or-hug-teaching-toddlers-about-consent/",
+      "https://www.healthlinkbc.ca/healthwise/teaching-your-young-child-about-consent"
+    ]
+  },
+  "lesson": "Before hugging a friend, ask \"Can I hug you?\". If they say no, give a high five or a wave instead. Everyone decides about their own body.",
+  "caption": "Mía thương Tin quá, ôm chặt từ sau lưng… Tin la \"Buông ra!\" rồi bỏ đi buồn 😢 Cô dạy: thương thì hỏi trước. Mía hỏi lại, Tin chọn đập tay, còn Su thì cho ôm liền 🤗 Bé nhà bạn có biết hỏi trước khi ôm bạn hông? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #kynangsong",
+  "question": "Bé nhà bạn có biết hỏi trước khi ôm bạn hông?",
+  "meaning": {
+    "worry": "Con ôm, hôn bạn mà bạn hông thích",
+    "mia_does": "ôm chặt Tin từ sau lưng vì thương bạn, mà Tin hông chịu",
+    "why_line": "Tin hông thích bị ôm chặt. Ôm mà bạn hông chịu là bạn khó chịu lắm.",
+    "pushback_line": "Mà Mía thương Tin mà!",
+    "answer_line": "Thương thì hỏi trước: Tin cho Mía ôm hông? Bạn nói hông thì đập tay.",
+    "adult_caused": false,
+    "mia_uses_line": "Tin ơi, cho Mía ôm hông?",
+    "parent_takeaway": "Dạy con hỏi trước khi ôm và chấp nhận câu \"hông\"; đưa con lựa chọn khác như đập tay, vẫy tay"
+  },
+  "scenes": [
+    {
+      "set": "lop",
+      "night": false,
+      "length": 46,
+      "cast": {
+        "tin": {
+          "x": 520,
+          "face": -1,
+          "hold": "ball",
+          "pose": "hold"
+        },
+        "mia": {
+          "x": 200,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "su": {
+          "x": -200,
+          "face": 1
+        },
+        "co": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Tin ơi! Mía thương Tin nhất!",
+          "Tin! I love you the most!"
+        ],
+        [
+          2.2,
+          "mia",
+          "run",
+          400,
+          0.4
+        ],
+        [
+          2.3,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          2.8,
+          "mia",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          2.9,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.2,
+          "tin",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "flat"
+          }
+        ],
+        [
+          3.2,
+          "fx",
+          "mark",
+          "tin",
+          "!",
+          0.8
+        ],
+        [
+          3.4,
+          "tin",
+          "say",
+          "Ứ! Chặt quá! Buông ra!",
+          "Ugh! Too tight! Let go!"
+        ],
+        [
+          5.4,
+          "tin",
+          "shake",
+          0.6
+        ],
+        [
+          6.0,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          6.2,
+          "tin",
+          "walk",
+          680,
+          0.6
+        ],
+        [
+          7.0,
+          "tin",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          7.0,
+          "sfx",
+          "sad"
+        ],
+        [
+          7.2,
+          "tin",
+          "say",
+          "Tin hông thích vậy…",
+          "I don't like that…"
+        ],
+        [
+          9.2,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          9.2,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          1.0
+        ],
+        [
+          10.0,
+          "co",
+          "walk",
+          900,
+          1.0
+        ],
+        [
+          11.2,
+          "co",
+          "say",
+          "Tin hông thích bị ôm chặt. Ôm mà bạn hông chịu là bạn khó chịu lắm.",
+          "Tin doesn't like tight hugs. A hug your friend doesn't want feels bad."
+        ],
+        [
+          12.6,
+          "tin",
+          "face",
+          1
+        ],
+        [
+          14.6,
+          "tin",
+          "shake",
+          0.5
+        ],
+        [
+          15.8,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          16.0,
+          "mia",
+          "say",
+          "Mà Mía thương Tin mà!",
+          "But I love Tin!"
+        ],
+        [
+          18.2,
+          "co",
+          "set",
+          {
+            "mood": "smile",
+            "eyes": "happy"
+          }
+        ],
+        [
+          18.4,
+          "co",
+          "say",
+          "Thương thì hỏi trước: Tin cho Mía ôm hông? Bạn nói hông thì đập tay.",
+          "If you love him, ask first: Tin, can I hug you? If he says no, high-five."
+        ],
+        [
+          20.8,
+          "tin",
+          "face",
+          -1
+        ],
+        [
+          22.6,
+          "co",
+          "point",
+          0.8
+        ],
+        [
+          23.4,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "smile"
+          }
+        ],
+        [
+          23.6,
+          "mia",
+          "walk",
+          440,
+          0.4
+        ],
+        [
+          24.2,
+          "mia",
+          "say",
+          "Tin ơi, cho Mía ôm hông?",
+          "Tin, can I hug you?"
+        ],
+        [
+          26.4,
+          "tin",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          26.6,
+          "tin",
+          "say",
+          "Hông… mà đập tay nha!",
+          "No… but let's high-five!"
+        ],
+        [
+          28.6,
+          "mia",
+          "set",
+          {
+            "pose": "raise"
+          }
+        ],
+        [
+          28.6,
+          "tin",
+          "set",
+          {
+            "hold": null,
+            "pose": "raise"
+          }
+        ],
+        [
+          28.8,
+          "sfx",
+          "ting"
+        ],
+        [
+          28.8,
+          "fx",
+          "sparkle",
+          "mia",
+          0.8
+        ],
+        [
+          29.4,
+          "mia",
+          "laugh",
+          0.8
+        ],
+        [
+          29.4,
+          "tin",
+          "laugh",
+          0.8
+        ],
+        [
+          29.6,
+          "co",
+          "laugh",
+          0.8
+        ],
+        [
+          30.4,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          30.4,
+          "tin",
+          "set",
+          {
+            "pose": "stand",
+            "hold": "ball"
+          }
+        ],
+        [
+          28.0,
+          "su",
+          "walk",
+          190,
+          1.2
+        ],
+        [
+          30.6,
+          "su",
+          "say",
+          "Còn Su thì cho Mía ôm nè!",
+          "And you can hug me!"
+        ],
+        [
+          32.6,
+          "co",
+          "walk",
+          1300,
+          1.0
+        ],
+        [
+          33.8,
+          "mia",
+          "say",
+          "Su cho hả? Ôm nè!",
+          "You said yes? Hug!"
+        ],
+        [
+          35.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          35.8,
+          "mia",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          35.8,
+          "su",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          35.9,
+          "fx",
+          "hearts",
+          "mia",
+          1.2
+        ],
+        [
+          36.6,
+          "tin",
+          "laugh",
+          0.8
+        ],
+        [
+          37.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          39.0,
+          "tin",
+          "jump",
+          0.3
+        ],
+        [
+          40.4,
+          "su",
+          "laugh",
+          0.8
+        ],
+        [
+          37.6,
+          "su",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          38.0,
+          "fx",
+          "tip",
+          "Muốn ôm bạn: hỏi trước,",
+          "bạn nói hông thì thôi",
+          4.5
+        ]
+      ]
+    }
+  ]
+}

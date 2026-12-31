@@ -1,0 +1,559 @@
+{
+  "id": "fn41-co-nha-ong-cao-qua",
+  "series": "funny",
+  "title": "Cỏ nhà Ông cao quá!",
+  "tags": [
+    "countryside",
+    "rice",
+    "grandparents"
+  ],
+  "story": {
+    "topic": "city-kid-thinks-rice-comes-from-cooker",
+    "shape": "city-kid-in-countryside",
+    "event": "Về quê, Mía tưởng ruộng lúa là cỏ, cãi cơm ở trong nồi cơm điện; Ông Bà chỉ ruộng lúa; tối về Mía giữ từng hạt cơm và la Bố làm rớt",
+    "event_scene": 1,
+    "event_who": [
+      "mia",
+      "ong_noi",
+      "ba_noi",
+      "noc"
+    ]
+  },
+  "research": [
+    "https://vnexpress.net/bai-hoc-dau-doi-tu-cay-lua-3258374.html",
+    "https://hoatieu.vn/giao-an-mam-non-kham-pha-hat-lu-a-ha-t-ga-o-249981",
+    "https://www.canr.msu.edu/resources/exploring-food-systems-with-young-children"
+  ],
+  "caption": "Lần đầu về quê, Mía chỉ ruộng lúa: \"Cỏ nhà Ông cao quá trời!\" 🌾 Còn cãi tới cùng: \"Cơm ở trong nồi cơm điện mà!\" Ông Bà chỉ cho coi hạt lúa, tối về Mía giữ từng hạt cơm, còn la Bố làm rớt 😂 Bé nhà bạn biết cơm từ đâu ra chưa? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #funny",
+  "question": "Bé nhà bạn biết cơm từ đâu ra chưa?",
+  "meaning": {
+    "worry": "Con ở phố hông biết cơm từ đâu ra, ăn rớt bỏ mứa",
+    "mia_does": "tưởng ruộng lúa là cỏ, cãi cơm có sẵn trong nồi cơm điện",
+    "why_line": "Cơm từ hạt lúa, Ông Bà trồng cả mấy tháng mới có đó con.",
+    "pushback_line": "Mà cơm ở trong nồi cơm điện mà!",
+    "answer_line": "Nồi chỉ nấu thôi. Lúa ngoài ruộng nè, con nhìn kìa.",
+    "adult_caused": false,
+    "mia_uses_line": "Hạt cơm này Ông trồng mấy tháng đó! Mía ăn hết!",
+    "parent_takeaway": "Cho con thấy lúa, rau ngoài đời thật là cách dạy quý đồ ăn dễ nhất; con sẽ tự nhắc cả người lớn"
+  },
+  "scenes": [
+    {
+      "set": "que",
+      "night": false,
+      "length": 40,
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "ong_noi": {
+          "x": 680,
+          "face": -1
+        },
+        "ba_noi": {
+          "x": 180,
+          "face": 1,
+          "hold": "bowl",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 900,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.6
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Ông ơi! Cỏ nhà Ông cao quá trời!",
+          "Grandpa! Your grass is so tall!"
+        ],
+        [
+          2.6,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          2.7,
+          "sfx",
+          "boing"
+        ],
+        [
+          3.2,
+          "ong_noi",
+          "laugh",
+          1.0
+        ],
+        [
+          3.6,
+          "ong_noi",
+          "say",
+          "Ha ha! Lúa đó con, hông phải cỏ!",
+          "Ha ha! That's rice, not grass!"
+        ],
+        [
+          6.2,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          6.2,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          1.0
+        ],
+        [
+          6.6,
+          "mia",
+          "say",
+          "Lúa là gì? Ăn được hông?",
+          "What's rice? Can you eat it?"
+        ],
+        [
+          8.8,
+          "ba_noi",
+          "say",
+          "Cơm từ hạt lúa, Ông Bà trồng cả mấy tháng mới có đó con.",
+          "Our rice comes from these plants. We grow it for months."
+        ],
+        [
+          10.6,
+          "ong_noi",
+          "face",
+          1
+        ],
+        [
+          12.4,
+          "ong_noi",
+          "face",
+          -1
+        ],
+        [
+          12.8,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          12.8,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          13.0,
+          "mia",
+          "say",
+          "Mà cơm ở trong nồi cơm điện mà!",
+          "But rice comes from the rice cooker!"
+        ],
+        [
+          15.4,
+          "ong_noi",
+          "laugh",
+          1.0
+        ],
+        [
+          15.6,
+          "ba_noi",
+          "laugh",
+          1.0
+        ],
+        [
+          15.8,
+          "sfx",
+          "ting"
+        ],
+        [
+          16.8,
+          "ong_noi",
+          "point",
+          1.2
+        ],
+        [
+          17.0,
+          "ong_noi",
+          "say",
+          "Nồi chỉ nấu thôi. Lúa ngoài ruộng nè, con nhìn kìa.",
+          "The cooker only cooks it. The rice grows out in the field, look."
+        ],
+        [
+          21.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          21.0,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "shock"
+          }
+        ],
+        [
+          21.0,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          21.6,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          21.8,
+          "noc",
+          "say",
+          "Gâu gâu!",
+          "Woof woof!"
+        ],
+        [
+          22.4,
+          "ba_noi",
+          "shake",
+          0.5
+        ],
+        [
+          23.0,
+          "ong_noi",
+          "laugh",
+          0.8
+        ],
+        [
+          23.4,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          23.5,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          24.2,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin",
+            "pose": "armsup"
+          }
+        ],
+        [
+          24.4,
+          "mia",
+          "say",
+          "Lúa ơi, lớn nhanh lên! Mía đói rồi!",
+          "Rice, grow faster! I'm hungry!"
+        ],
+        [
+          26.0,
+          "ong_noi",
+          "point",
+          0.8
+        ],
+        [
+          27.2,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          27.3,
+          "sfx",
+          "boing"
+        ],
+        [
+          28.0,
+          "ba_noi",
+          "laugh",
+          1.0
+        ],
+        [
+          28.4,
+          "ong_noi",
+          "say",
+          "Lúa này tháng sau mới gặt, con ơi!",
+          "This rice won't be harvested till next month!"
+        ],
+        [
+          31.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "flat"
+          }
+        ],
+        [
+          31.6,
+          "sfx",
+          "sad"
+        ],
+        [
+          32.0,
+          "mia",
+          "say",
+          "Tháng sau… lâu quá…",
+          "Next month… that's so long…"
+        ],
+        [
+          33.4,
+          "ba_noi",
+          "laugh",
+          0.8
+        ],
+        [
+          34.2,
+          "noc",
+          "set",
+          {
+            "sit": true
+          }
+        ]
+      ]
+    },
+    {
+      "set": "dining",
+      "night": true,
+      "length": 30,
+      "cast": {
+        "me": {
+          "x": 210,
+          "face": 1
+        },
+        "mia": {
+          "x": 450,
+          "face": 1,
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "bo": {
+          "x": 690,
+          "face": -1
+        },
+        "noc": {
+          "x": 910,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Tối về nhà",
+          1.2
+        ],
+        [
+          1.4,
+          "mia",
+          "eat",
+          1.4
+        ],
+        [
+          2.4,
+          "bo",
+          "eat",
+          1.2
+        ],
+        [
+          3.0,
+          "mia",
+          "say",
+          "Hạt cơm này Ông trồng mấy tháng đó! Mía ăn hết!",
+          "Grandpa grew this rice for months! I'm eating it all!"
+        ],
+        [
+          6.0,
+          "mia",
+          "eat",
+          1.4
+        ],
+        [
+          7.6,
+          "me",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "smile"
+          }
+        ],
+        [
+          7.6,
+          "fx",
+          "hearts",
+          "me",
+          1.0
+        ],
+        [
+          8.0,
+          "me",
+          "say",
+          "Bữa nay Mía ăn sạch bát luôn!",
+          "Mía's cleaning her whole bowl today!"
+        ],
+        [
+          10.4,
+          "bo",
+          "eat",
+          1.2
+        ],
+        [
+          11.0,
+          "me",
+          "eat",
+          1.0
+        ],
+        [
+          11.8,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          11.8,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          11.9,
+          "fx",
+          "mark",
+          "noc",
+          "!",
+          0.8
+        ],
+        [
+          12.2,
+          "noc",
+          "say",
+          "Gâu!",
+          "Woof!"
+        ],
+        [
+          13.4,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          13.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          13.6,
+          "mia",
+          "say",
+          "Bố! Bố làm rớt hạt cơm của Ông rồi!",
+          "Daddy! You dropped Grandpa's rice!"
+        ],
+        [
+          16.4,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          16.4,
+          "bo",
+          "jump",
+          0.3
+        ],
+        [
+          16.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          15.0,
+          "me",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          17.0,
+          "bo",
+          "say",
+          "Dạ… Bố lượm liền… xin lỗi Ông!",
+          "Yes… picking it up… sorry, Grandpa!"
+        ],
+        [
+          19.8,
+          "me",
+          "laugh",
+          1.0
+        ],
+        [
+          19.8,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          20.0,
+          "sfx",
+          "ting"
+        ],
+        [
+          21.2,
+          "noc",
+          "set",
+          {
+            "sit": true,
+            "mood": "sad"
+          }
+        ],
+        [
+          21.2,
+          "fx",
+          "mark",
+          "noc",
+          "?",
+          1.0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,929 @@
+{
+  "id": "bm40-bo-me-cai-nhau",
+  "series": "bo-hay-me",
+  "title": "Bố Mẹ cãi nhau, Mía sợ",
+  "tags": [
+    "parents-argue",
+    "repair",
+    "feelings"
+  ],
+  "story": {
+    "topic": "parents-argue-in-front-of-child",
+    "shape": "two-ways",
+    "event": "Bố Mẹ to tiếng vì quên đóng tiền điện, Mía ôm Nóc núp sau sofa; Bố bảo hông có gì đi chơi đi, Mía lấy xe với vịt la nhau y chang; tối Mẹ giải thích, Bố xin lỗi, Bố Mẹ ôm nhau làm hòa cho Mía coi",
+    "event_scene": 1,
+    "event_who": [
+      "mia",
+      "bo",
+      "me",
+      "noc"
+    ]
+  },
+  "research": [
+    "https://greatergood.berkeley.edu/article/item/the_right_way_for_parents_to_argue_in_front_of_the_kids",
+    "https://vnexpress.net/tre-dung-dau-khi-bo-me-cai-va-4269595.html",
+    "https://chla.org/blog/advice-experts/tips-parents-arguing-right-way-front-your-kids",
+    "https://www.mghclaycenter.org/parenting-concerns/families/when-parents-have-an-argument"
+  ],
+  "method": {
+    "what": "Khi lỡ cãi nhau trước mặt con: nói con biết giận là chuyện người lớn, hông phải tại con, rồi làm hòa cho con thấy",
+    "line": "Bố Mẹ nói to là vì giận, hông phải giận con.",
+    "why": "Trẻ thấy cãi mà hông thấy làm hòa sẽ sợ và tự trách mình; thấy người lớn làm hòa, con học được cách giận rồi nói lại nhẹ nhàng",
+    "sources": [
+      "https://greatergood.berkeley.edu/article/item/the_right_way_for_parents_to_argue_in_front_of_the_kids",
+      "https://vnexpress.net/tre-dung-dau-khi-bo-me-cai-va-4269595.html"
+    ]
+  },
+  "caption": "Bố Mẹ lỡ to tiếng, Mía ôm Nóc núp sau sofa 😢 Bố: \"Hông có gì, con đi chơi đi\" thì Mía lấy xe với vịt la nhau y chang. Mẹ thì nói thật, Bố xin lỗi, hai người ôm nhau làm hòa… giờ Mía thành trọng tài: Bố Mẹ nói khác nhau chút xíu là \"Ôm nhau đi!\" 😂 Nhà bạn lỡ cãi trước mặt con thì làm sao? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #daycon",
+  "question": "Nhà bạn lỡ cãi trước mặt con thì làm sao?",
+  "meaning": {
+    "worry": "Con thấy Bố Mẹ cãi nhau thì sợ, nghĩ tại mình hay nghĩ Bố Mẹ hết thương nhau",
+    "mia_does": "ôm Nóc núp sau sofa, rồi lấy đồ chơi la nhau y như Bố Mẹ",
+    "why_line": "Bố Mẹ nói to là vì giận, hông phải giận con.",
+    "pushback_line": "Mà Bố Mẹ hết thương nhau hả?",
+    "answer_line": "Vẫn thương. Giận thì mình nói lại nhẹ nhàng, rồi làm hòa. Coi nè.",
+    "adult_caused": true,
+    "adult_owns_line": "Bố nói to làm con sợ. Bố xin lỗi con.",
+    "mia_uses_line": "Bố Mẹ làm hòa đi! Ôm nhau đi!",
+    "parent_takeaway": "Lỡ cãi trước mặt con thì làm hòa trước mặt con; đổi lại con có thể soi mỗi lần Bố Mẹ nói khác nhau"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 40,
+      "cast": {
+        "bo": {
+          "x": 430,
+          "face": -1,
+          "mood": "flat",
+          "hold": "phone",
+          "pose": "hold"
+        },
+        "me": {
+          "x": 200,
+          "face": 1,
+          "mood": "flat"
+        },
+        "mia": {
+          "x": 680,
+          "face": -1
+        },
+        "noc": {
+          "x": 900,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "toys": [
+        {
+          "item": "car",
+          "x": 600
+        },
+        {
+          "item": "duck",
+          "x": 760
+        }
+      ],
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "me",
+          1.4,
+          1.5
+        ],
+        [
+          0.1,
+          "me",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          0.2,
+          "me",
+          "say",
+          "Anh lại quên đóng tiền điện! Người ta cắt điện rồi kìa!",
+          "You forgot the electricity bill again! They cut us off!"
+        ],
+        [
+          3.6,
+          "bo",
+          "set",
+          {
+            "eyes": "open"
+          }
+        ],
+        [
+          3.6,
+          "bo",
+          "shake",
+          0.4
+        ],
+        [
+          3.7,
+          "sfx",
+          "thud"
+        ],
+        [
+          3.9,
+          "bo",
+          "say",
+          "Em nói nhỏ được hông? Anh bận mà!",
+          "Can you say it quieter? I was busy!"
+        ],
+        [
+          6.6,
+          "me",
+          "jump",
+          0.3
+        ],
+        [
+          6.8,
+          "me",
+          "say",
+          "Bận gì mà tháng nào cũng quên!",
+          "Busy with what? You forget every month!"
+        ],
+        [
+          9.4,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "sad"
+          }
+        ],
+        [
+          9.4,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          9.5,
+          "sfx",
+          "sad"
+        ],
+        [
+          10.2,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          10.4,
+          "mia",
+          "set",
+          {
+            "pose": "hug",
+            "mood": "cry"
+          }
+        ],
+        [
+          10.6,
+          "noc",
+          "set",
+          {
+            "sit": false,
+            "mood": "sad"
+          }
+        ],
+        [
+          10.6,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          11.0,
+          "mia",
+          "say",
+          "Nóc ơi… Mía sợ…",
+          "Nóc… I'm scared…"
+        ],
+        [
+          13.4,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          13.4,
+          "bo",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "smile",
+            "eyes": "open"
+          }
+        ],
+        [
+          13.6,
+          "bo",
+          "say",
+          "Hông có gì đâu, con đi chơi đi!",
+          "It's nothing, go play!"
+        ],
+        [
+          16.4,
+          "me",
+          "face",
+          -1
+        ],
+        [
+          16.4,
+          "me",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          16.4,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          16.6,
+          "me",
+          "walk",
+          -250,
+          1.2
+        ],
+        [
+          16.8,
+          "bo",
+          "walk",
+          -250,
+          1.4
+        ],
+        [
+          17.0,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "sad"
+          }
+        ],
+        [
+          18.0,
+          "fx",
+          "title",
+          "Một lát sau",
+          1.2
+        ],
+        [
+          19.6,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          20.0,
+          "noc",
+          "set",
+          {
+            "sit": true
+          }
+        ],
+        [
+          21.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          21.4,
+          "mia",
+          "set",
+          {
+            "mood": "flat",
+            "eyes": "open"
+          }
+        ],
+        [
+          21.6,
+          "mia",
+          "say",
+          "Xe quên tiền điện! Vịt la: nói nhỏ coi!",
+          "Car forgot the bill! Duck yells: be quiet!"
+        ],
+        [
+          25.2,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          25.3,
+          "sfx",
+          "thud"
+        ],
+        [
+          25.6,
+          "mia",
+          "say",
+          "Hai đứa hết chơi với nhau luôn!",
+          "They're not friends anymore!"
+        ],
+        [
+          26.4,
+          "me",
+          "walk",
+          180,
+          1.0
+        ],
+        [
+          26.6,
+          "bo",
+          "walk",
+          410,
+          1.2
+        ],
+        [
+          27.8,
+          "me",
+          "face",
+          1
+        ],
+        [
+          27.8,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          28.4,
+          "me",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          28.4,
+          "fx",
+          "mark",
+          "me",
+          "!",
+          0.8
+        ],
+        [
+          28.6,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          30.6,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          28.6,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          29.0,
+          "me",
+          "say",
+          "Anh nghe hông? Con nghe hết rồi đó.",
+          "Hear that? She heard everything."
+        ],
+        [
+          32.0,
+          "bo",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          32.0,
+          "sfx",
+          "sad"
+        ],
+        [
+          32.4,
+          "bo",
+          "say",
+          "Anh tưởng con hông để ý…",
+          "I thought she didn't notice…"
+        ]
+      ]
+    },
+    {
+      "set": "bedroom",
+      "night": true,
+      "length": 40,
+      "cast": {
+        "me": {
+          "x": 380,
+          "face": 1
+        },
+        "mia": {
+          "x": 620,
+          "face": -1,
+          "mood": "sad"
+        },
+        "bo": {
+          "x": -200,
+          "face": 1
+        },
+        "noc": {
+          "x": 900,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "me",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          0.8,
+          "me",
+          "say",
+          "Bố Mẹ nói to là vì giận, hông phải giận con.",
+          "We were loud because we were angry, not at you."
+        ],
+        [
+          4.8,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          5.0,
+          "mia",
+          "shake",
+          0.4
+        ],
+        [
+          5.6,
+          "mia",
+          "say",
+          "Mà Bố Mẹ hết thương nhau hả?",
+          "But don't you love each other anymore?"
+        ],
+        [
+          8.4,
+          "me",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          8.4,
+          "me",
+          "shake",
+          0.4
+        ],
+        [
+          8.8,
+          "me",
+          "say",
+          "Vẫn thương. Giận thì mình nói lại nhẹ nhàng, rồi làm hòa. Coi nè.",
+          "We still do. When we're angry we talk again gently, then make up. Watch."
+        ],
+        [
+          11.8,
+          "mia",
+          "set",
+          {
+            "eyes": "open"
+          }
+        ],
+        [
+          12.0,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          0.8
+        ],
+        [
+          14.0,
+          "bo",
+          "walk",
+          160,
+          1.2
+        ],
+        [
+          14.2,
+          "me",
+          "face",
+          -1
+        ],
+        [
+          15.4,
+          "bo",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          15.6,
+          "bo",
+          "say",
+          "Anh xin lỗi em. Mai anh đóng tiền liền.",
+          "I'm sorry. I'll pay the bill tomorrow."
+        ],
+        [
+          17.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          18.8,
+          "me",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          19.0,
+          "me",
+          "say",
+          "Em cũng xin lỗi, em hông nên la.",
+          "I'm sorry too, I shouldn't have yelled."
+        ],
+        [
+          21.6,
+          "bo",
+          "walk",
+          270,
+          0.4
+        ],
+        [
+          22.0,
+          "bo",
+          "set",
+          {
+            "pose": "hug",
+            "mood": "smile"
+          }
+        ],
+        [
+          22.0,
+          "me",
+          "set",
+          {
+            "pose": "hug",
+            "mood": "smile"
+          }
+        ],
+        [
+          22.1,
+          "fx",
+          "hearts",
+          "me",
+          1.2
+        ],
+        [
+          22.2,
+          "sfx",
+          "ting"
+        ],
+        [
+          23.6,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          23.6,
+          "me",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          23.6,
+          "bo",
+          "walk",
+          160,
+          0.4
+        ],
+        [
+          24.2,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          24.2,
+          "me",
+          "face",
+          1
+        ],
+        [
+          24.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          24.4,
+          "bo",
+          "say",
+          "Bố nói to làm con sợ. Bố xin lỗi con.",
+          "I was loud and scared you. I'm sorry."
+        ],
+        [
+          27.6,
+          "mia",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          27.6,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          27.7,
+          "sfx",
+          "tada"
+        ],
+        [
+          28.0,
+          "mia",
+          "say",
+          "Hết sợ rồi! Nóc ơi, Bố Mẹ làm hòa rồi!",
+          "Not scared anymore! Nóc, they made up!"
+        ],
+        [
+          30.2,
+          "me",
+          "laugh",
+          1.0
+        ],
+        [
+          30.6,
+          "bo",
+          "laugh",
+          1.0
+        ],
+        [
+          31.0,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          31.0,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          31.2,
+          "noc",
+          "say",
+          "Gâu!",
+          "Woof!"
+        ]
+      ]
+    },
+    {
+      "set": "kitchen",
+      "night": false,
+      "length": 30,
+      "cast": {
+        "me": {
+          "x": 330,
+          "face": 1,
+          "hold": "spoon",
+          "pose": "hold"
+        },
+        "bo": {
+          "x": 570,
+          "face": -1
+        },
+        "mia": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Hôm sau",
+          1.2
+        ],
+        [
+          1.4,
+          "bo",
+          "say",
+          "Canh này nêm thêm muối nha em.",
+          "Add a bit more salt to the soup."
+        ],
+        [
+          3.8,
+          "me",
+          "shake",
+          0.4
+        ],
+        [
+          4.0,
+          "me",
+          "say",
+          "Hông, vậy vừa rồi anh.",
+          "No, it's just right."
+        ],
+        [
+          6.2,
+          "mia",
+          "run",
+          820,
+          0.6
+        ],
+        [
+          6.4,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          7.0,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat",
+            "eyes": "open"
+          }
+        ],
+        [
+          7.0,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          7.2,
+          "mia",
+          "say",
+          "Bố Mẹ làm hòa đi! Ôm nhau đi!",
+          "Make up! Hug each other!"
+        ],
+        [
+          10.0,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          10.0,
+          "me",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          10.0,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          10.4,
+          "bo",
+          "say",
+          "Ủa… Bố Mẹ đâu có giận!",
+          "Huh… we're not angry!"
+        ],
+        [
+          13.0,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          13.2,
+          "mia",
+          "say",
+          "Ôm đi! Mía coi nè!",
+          "Hug! I'm watching!"
+        ],
+        [
+          15.6,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          15.8,
+          "bo",
+          "walk",
+          470,
+          0.4
+        ],
+        [
+          16.2,
+          "bo",
+          "set",
+          {
+            "pose": "hug",
+            "mood": "grin"
+          }
+        ],
+        [
+          16.2,
+          "me",
+          "set",
+          {
+            "pose": "hug",
+            "mood": "grin"
+          }
+        ],
+        [
+          16.3,
+          "fx",
+          "hearts",
+          "bo",
+          1.0
+        ],
+        [
+          16.4,
+          "sfx",
+          "ting"
+        ],
+        [
+          17.6,
+          "me",
+          "say",
+          "Từ giờ nói khác nhau chút xíu là có trọng tài…",
+          "Now every small difference gets a referee…"
+        ],
+        [
+          20.6,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          20.8,
+          "sfx",
+          "boing"
+        ],
+        [
+          21.4,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          21.4,
+          "bo",
+          "laugh",
+          1.0
+        ]
+      ]
+    }
+  ]
+}
