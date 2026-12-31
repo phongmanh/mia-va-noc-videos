@@ -602,24 +602,6 @@
     "cover": true,
     "youtube_id": "CsLG4J-P2Vo"
   },
-  "bm33-dem-nguoc-nam-moi": {
-    "slot": "2027-01-01T07:00:00+07:00",
-    "video_id": "2208880913170125",
-    "cover": true,
-    "youtube_id": "uvL2s5hozBg"
-  },
-  "fn36-mia-chup-hinh": {
-    "slot": "2027-01-01T12:00:00+07:00",
-    "video_id": "1230712356050663",
-    "cover": true,
-    "youtube_id": "YxRH-kyRP_Y"
-  },
-  "hn34-ba-dang-ngu": {
-    "slot": "2027-01-01T18:00:00+07:00",
-    "video_id": "1531606482177196",
-    "cover": true,
-    "youtube_id": "FzVuGAHmDVE"
-  },
   "bm35-tai-noc-an": {
     "slot": "2027-01-02T07:00:00+07:00",
     "video_id": "1902211900794310",
@@ -655,5 +637,26 @@
     "video_id": "1060054997149623",
     "cover": true,
     "youtube_id": "smQIK7HosOA"
+  },
+  "bm33-dem-nguoc-nam-moi": {
+    "slot": "2027-01-01T07:00:00+07:00",
+    "video_id": "1925134272263964",
+    "cover": true,
+    "rules": "2026-12-30",
+    "youtube_id": "Mt2NjgFKgPM"
+  },
+  "fn36-mia-chup-hinh": {
+    "slot": "2027-01-01T12:00:00+07:00",
+    "video_id": "1997420111234726",
+    "cover": true,
+    "rules": "2026-12-30",
+    "youtube_id": "QCX-tLUa87I"
+  },
+  "hn34-ba-dang-ngu": {
+    "slot": "2027-01-01T18:00:00+07:00",
+    "video_id": "30058652037094317",
+    "cover": true,
+    "rules": "2026-12-30",
+    "youtube_id": "8LPFybcK25M"
   }
 }

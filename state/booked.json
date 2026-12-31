@@ -506,21 +506,6 @@
       "video_id": "1191356886731771"
     },
     {
-      "slot": "2027-01-01T07:00:00+07:00",
-      "file": "bm33-dem-nguoc-nam-moi.json",
-      "video_id": "2208880913170125"
-    },
-    {
-      "slot": "2027-01-01T12:00:00+07:00",
-      "file": "fn36-mia-chup-hinh.json",
-      "video_id": "1230712356050663"
-    },
-    {
-      "slot": "2027-01-01T18:00:00+07:00",
-      "file": "hn34-ba-dang-ngu.json",
-      "video_id": "1531606482177196"
-    },
-    {
       "slot": "2027-01-02T07:00:00+07:00",
       "file": "bm35-tai-noc-an.json",
       "video_id": "1902211900794310"
@@ -549,6 +534,21 @@
       "slot": "2027-01-03T18:00:00+07:00",
       "file": "hn36-ban-te-goi-co.json",
       "video_id": "1060054997149623"
+    },
+    {
+      "slot": "2027-01-01T07:00:00+07:00",
+      "file": "bm33-dem-nguoc-nam-moi.json",
+      "video_id": "1925134272263964"
+    },
+    {
+      "slot": "2027-01-01T12:00:00+07:00",
+      "file": "fn36-mia-chup-hinh.json",
+      "video_id": "1997420111234726"
+    },
+    {
+      "slot": "2027-01-01T18:00:00+07:00",
+      "file": "hn34-ba-dang-ngu.json",
+      "video_id": "30058652037094317"
     }
   ]
 }
