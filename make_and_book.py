@@ -15,7 +15,7 @@ from pathlib import Path
 
 import autopost
 import youtube
-from engine.episode import Episode, Renderer
+from engine.episode import RULES, Episode, Renderer
 
 ROOT = Path(__file__).resolve().parent
 MADE = ROOT / "state" / "made.json"
@@ -205,7 +205,7 @@ def main():
             lines.append(f"- ❌ `{path.name}` has errors, skipped: " + "; ".join(errors[:3]))
             continue
         r = Renderer(ep)
-        problems = ep.audit() + r.eating_audit() + r.first_frame_audit() + r.hug_look_audit()
+        problems = ep.audit() + r.eating_audit() + r.first_frame_audit() + r.hug_look_audit() + ep.silence_audit() + ep.english_audit()
         if problems:   # story vs screen: never post a video that talks about something viewers can't see
             lines.append(f"- 🔍 `{path.name}` failed the story audit, skipped: " + "; ".join(problems[:3]))
             continue
@@ -223,11 +223,15 @@ def main():
             continue
         state["booked"].append({"slot": slot.isoformat(), "file": path.name, "video_id": vid})
         autopost.save_state(state)
-        made[path.stem] = {"slot": slot.isoformat(), "video_id": vid, "cover": True}
+        made[path.stem] = {"slot": slot.isoformat(), "video_id": vid, "cover": True, "rules": RULES}
         save_made(made)
         lines.append(f"- ✅ {autopost.fmt(slot)} ← `{path.name}` ({ep.length:.0f}s, id {vid})")
         if yt and to_youtube(yt, ep, mp4, thumb, slot, made[path.stem], lines):
             save_made(made)
+    old = [eid for eid, m in made.items() if datetime.fromisoformat(m["slot"]) > now and m.get("rules", "") < RULES]
+    if old:      # a fix made after a video was booked never reaches it by itself
+        lines += ["", f"⚠️ Booked before the newest rules ({RULES}), remake if they matter (state/remake.txt): "
+                  + ", ".join(f"`{e}`" for e in old)]
     left = [p for p in EPISODES.glob("*.json") if p.stem not in made]
     lines += ["", f"Scripts not made yet: **{len(left)}**"]
     if len(left) < 6:

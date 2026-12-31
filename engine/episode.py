@@ -28,12 +28,16 @@ ACTORS = ("bo", "me", "mia", "noc", "ba", "ong", "ba_noi", "ong_noi",   # ba / o
 GRANDS = ("ba", "ong", "ba_noi", "ong_noi")
 ADULTS = ("bo", "me") + GRANDS + F.GROWNUPS
 KIDS = ("mia",) + F.KIDS          # same body rig, so the same size, poses and props
+# Bump when a rule changes how a finished video looks or sounds: the robot then lists the booked videos made before it.
+RULES = "2026-12-30"
 SERIES_SHAPES = {"two-ways", "habit-lesson", "safety-lesson", "feelings-lesson"}
 MOVES = {"walk", "run", "tiptoe", "enter", "exit", "jump", "fall", "getup", "shake", "laugh", "point", "wave",
          "eat", "brush", "sleep", "hide", "show"}
 LIVELY_MAX_STILL = 10.0       # funny series: longest stretch (s) with no movement, gesture, sound or effect
 LIVELY_MOVES_PER_MIN = 8.0
 TAIL_MAX = 1.5                # a scene ends this soon (s) after the last thing that happens in it
+GAP_MAX = 0.8                 # longest pause (s) inside a scene where nobody speaks or moves; longer ones are closed
+SILENT_MAX = 3.0              # `audit` fails on a longer stretch with no voice, no sound and no real movement
 STILL_MAX = 10.0              # someone on screen this long (s) without a word or a move gets a note in `audit`
 # the "meaning" block every episode carries (see episodes/README.md, audit step 3)
 MEANING_TEXT = ("worry", "mia_does", "why_line", "pushback_line", "answer_line", "parent_takeaway")
@@ -193,25 +197,78 @@ class Episode:
         self.laughs = []     # same shape, no subtitle
         self.events = []     # (abs_t, scene_idx, ev)
 
+    @staticmethod
+    def busy_for(e, audio_of):
+        """How long (s) one event keeps the scene alive: a spoken line, a move, a new face..."""
+        nums = [float(x) for x in e[3:] if isinstance(x, (int, float)) and not isinstance(x, bool)]
+        if e[2] == "say":
+            return len(audio_of[id(e)]) / SR
+        if e[2] in ("walk", "run", "tiptoe", "enter", "exit"):
+            return float(e[4])
+        if e[1] == "camera":
+            return 0.0                    # a zoom on people who do nothing is not an action
+        if e[2] in ("set", "face", "hide", "show"):
+            return 0.6
+        return max([x for x in nums if x <= 20] + [1.5])     # any other number may be how long it takes
+
+    def close_gaps(self, audio_of):
+        """Pull later events earlier when nobody speaks or moves for more than GAP_MAX s (Liam, 30 Dec 2026: bm32 had
+        pauses for no reason). Start times are guessed before the voice exists; a line shorter than the guess left a
+        hole, and only lines that were too long were ever corrected."""
+        out = []
+        for si, sc in enumerate(self.scenes):
+            evs = sorted(sc.get("events", []), key=lambda e: e[0])
+            end, cut = 0.0, 0.0
+            for e in evs:
+                t = float(e[0]) - cut
+                if t - end > GAP_MAX + 0.01:
+                    cut += t - end - GAP_MAX
+                    t = end + GAP_MAX
+                e[0] = round(t, 2)
+                end = max(end, t + self.busy_for(e, audio_of))
+            if cut > 0.05:
+                sc["length"] = round(float(sc["length"]) - cut, 2)
+                out.append(f"scene {si + 1}: {cut:.1f}s of pauses where nothing happens were closed")
+        return out
+
+    def english_audit(self):
+        """Words the voice would read as English ("to" sounded like "too", Liam, 30 Dec 2026)."""
+        bad = {}
+        for si, who, text in self.spoken():
+            if who != "noc":
+                for w in voice.english_words(text):
+                    bad.setdefault(w, si)
+        return [f"voice: \"{w}\" (scene {si}) is read the English way; add its Vietnamese sounds to READ_AS in "
+                "engine/voice.py, or to LOANWORDS if that is how people say it" for w, si in bad.items()]
+
+    def silence_audit(self):
+        """Pauses in the finished timing (needs `check` with voices): nobody talks or laughs for SILENT_MAX s and nothing
+        big happens either. A silent chase, a long eat or fireworks are fine; new faces alone are not."""
+        out = []
+        if not self.lines:
+            return out
+        for si, sc in enumerate(self.scenes):
+            a, b = self.starts[si], self.starts[si] + float(sc["length"])
+            busy = [(t, t + len(x[4]) / SR) for x in self.lines + self.laughs for t in [x[0]] if a <= t < b]
+            for e in sc.get("events", []):
+                pose = e[2] == "set" and isinstance(e[3], dict) and e[3].get("pose") not in (None, "stand")   # a hug is a moment
+                if e[2] != "say" and (pose or e[2] in MOVES or e[1] in ("sfx", "fx", "toys", "tree", "puzzle", "door")):
+                    d = 1.5 if pose else 0.8 if e[1] == "sfx" else self.busy_for(e, {})
+                    busy.append((a + float(e[0]), a + float(e[0]) + d))
+            end = a
+            for x, y in sorted(busy) + [(b, b)]:
+                if x - end > SILENT_MAX:
+                    out.append(f"silence: scene {si + 1} is quiet for {x - end:.1f}s (from {end - a:.1f}s, max "
+                               f"{SILENT_MAX:g}s): nobody talks or moves; shorten it or let something happen")
+                end = max(end, y)
+        return out
+
     def trim_tails(self, audio_of):
         """End a scene TAIL_MAX seconds after the last thing that happens in it (Liam, 28 Dec 2026: Mẹ stood alone in
         the empty bedroom for 8 s after everyone had run out)."""
         out = []
         for si, sc in enumerate(self.scenes):
-            end = 0.0
-            for e in sc.get("events", []):
-                nums = [float(x) for x in e[3:] if isinstance(x, (int, float)) and not isinstance(x, bool)]
-                if e[2] == "say":
-                    d = len(audio_of[id(e)]) / SR
-                elif e[2] in ("walk", "run", "tiptoe", "enter", "exit"):
-                    d = float(e[4])
-                elif e[1] == "camera":
-                    d = 0.0                       # a zoom on people who do nothing is not an action
-                elif e[2] in ("set", "face", "hide", "show"):
-                    d = 0.6
-                else:                             # any other number may be how long it takes; the longest one counts
-                    d = max([x for x in nums if x <= 20] + [1.5])
-                end = max(end, float(e[0]) + d)
+            end = max([0.0] + [float(e[0]) + self.busy_for(e, audio_of) for e in sc.get("events", [])])
             want = round(end + TAIL_MAX, 2)
             if float(sc["length"]) > want + 0.05:
                 out.append(f"scene {si + 1}: nothing happens in the last {float(sc['length']) - end:.1f}s; "
@@ -1087,6 +1144,7 @@ class Episode:
                     warn.append(f"scene {si + 1}: '{e[3]}' is {dur:.1f}s long; later events moved {delta:.2f}s")
                 if end_local + 0.3 > float(sc["length"]):
                     sc["length"] = round(end_local + 0.3, 2)
+        warn += self.close_gaps(audio_of)
         warn += self.trim_tails(audio_of)
         t = 0.0
         self.starts = []

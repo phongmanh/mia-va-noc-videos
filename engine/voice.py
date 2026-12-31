@@ -68,7 +68,7 @@ _edge_ok = None
 # a 50 ms blend and no pause, so "…" sounded like a jump, and tiny pieces ("ạ.", "Bà…") came out broken.
 # Now we cut the line ourselves, drop the "…", join 1-word pieces to a neighbour with a comma,
 # and put real silence between the pieces.
-VOICE_VERSION = "v2"          # bump to remake cached voices
+VOICE_VERSION = "v3"          # bump to remake cached voices
 ELLIPSIS = re.compile(r"\s*(?:…|\.{3,})\s*")
 PAUSE_S = 0.35                # silence for one "…"
 MIN_WORDS = 2                 # pieces shorter than this are joined to a neighbour
@@ -165,6 +165,52 @@ def _piper():
     return _voice
 
 
+# Vietnamese words spelled like English ones (30 Dec 2026). The phonemizer reads a line word by word, and a lone "to",
+# "no", "bay", "leo", "bin", "may" was looked up as English ("too", "no", "bay"...). prefer_vi asks for the Vietnamese
+# reading; READ_AS covers the few words it still gets wrong; LOANWORDS are fine the English way.
+READ_AS = {"pin": "pˈin", "alô": "ˈaː lˈo", "hihi": "hˈi hˈi", "noel": "nˈo ˈɛn"}
+LOANWORDS = {"boss", "facebook", "video", "remote", "size", "yeah", "woa"}
+_g2p = None
+
+
+class _PreferVi:
+    def __init__(self):
+        from vig2p.core import create_backend
+        self.b = create_backend()
+
+    def run(self, word):
+        return self.b.run(word, prefer_vi=True)
+
+
+def phonemize(text: str) -> str:
+    """Line -> sounds, every word read as Vietnamese."""
+    global _g2p
+    from vig2p.core import WORD_RE, phonemize_text, tokenize_text
+    _g2p = _g2p or _PreferVi()
+    return "".join(READ_AS.get(t.lower()) or (phonemize_text(t, backend=_g2p) if WORD_RE.match(t) else
+                   (" " if t.isspace() else phonemize_text(t, backend=_g2p))) for t in tokenize_text(text)).strip()
+
+
+def english_words(text: str) -> list[str]:
+    """Words of a line that still come out the English way. A word is Vietnamese when it sounds like itself
+    with a tone mark added ("to" / "tò")."""
+    import unicodedata
+    try:
+        from vig2p.core import WORD_RE, tokenize_text
+    except ImportError:            # no Kokoro here (backup voices only): nothing to check
+        return []
+    bare = lambda ph: re.sub("[↘↗↓→ʔˈˌ ]", "", ph)
+    out = []
+    for w in dict.fromkeys(t.lower() for t in tokenize_text(text) if WORD_RE.match(t)):
+        if w in LOANWORDS or w in READ_AS or re.search("[\u0300\u0301\u0303\u0309\u0323]", unicodedata.normalize("NFD", w)):
+            continue
+        toned = {unicodedata.normalize("NFC", w[:i + 1] + "\u0300" + w[i + 1:])
+                 for i, c in enumerate(w) if c in "aeiouyăâêôơư"}
+        if toned and bare(phonemize(w)) not in {bare(phonemize(t)) for t in toned}:
+            out.append(w)
+    return out
+
+
 def _kokoro(who, text, out):
     """Kokoro-Vietnamese voice -> trimmed 48 kHz wav. Returns True on success."""
     global _kokoro_ok, _kokoro_tts
@@ -174,8 +220,10 @@ def _kokoro(who, text, out):
         import soundfile as sf
         import torch
         from huggingface_hub import hf_hub_download
+        import kokoro_vietnamese.core
         from kokoro_vietnamese import KokoroVietnamese
         from kokoro_vietnamese.core import DEFAULT_HF_REPO_ID, VOICES
+        kokoro_vietnamese.core.phonemize = phonemize      # their own reads "to" as English
         v, speed, extra = KOKORO[who]
         if _kokoro_tts is None:
             _kokoro_tts = KokoroVietnamese(device="cpu", voice=v)

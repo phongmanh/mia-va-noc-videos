@@ -167,6 +167,28 @@
           "say",
           "Ờ… mặc một bữa thôi nha.",
           "Um… just for one day."
+        ],
+        [
+          15.4,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "eyes": "smug"
+          }
+        ],
+        [
+          15.5,
+          "mia",
+          "say",
+          "Dạ! Một bữa… dài thiệt dài!",
+          "Okay! One day… a very, very long one!"
+        ],
+        [
+          17.6,
+          "noc",
+          "jump",
+          0.3
         ]
       ]
     },

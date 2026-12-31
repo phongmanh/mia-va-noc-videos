@@ -141,7 +141,7 @@ def main():
         sys.exit(1)
     r = Renderer(ep)
     if a.cmd == "audit":
-        problems = ep.audit() + r.eating_audit() + r.first_frame_audit() + r.hug_look_audit()
+        problems = ep.audit() + r.eating_audit() + r.first_frame_audit() + r.hug_look_audit() + ep.silence_audit() + ep.english_audit()
         for p in problems:
             print(f"  AUDIT: {p}")
         for n in freshness(ep) + reminders(ep) + ep.still_notes():
