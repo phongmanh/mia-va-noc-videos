@@ -665,5 +665,19 @@
     "cover": true,
     "rules": "2026-12-30",
     "youtube_id": "r65YkvYccxQ"
+  },
+  "fn39-noc-ghen-xe-moi": {
+    "slot": "2027-01-04T12:00:00+07:00",
+    "video_id": "1574352931184138",
+    "cover": true,
+    "rules": "2026-12-30",
+    "youtube_id": "okzYryvo-B8"
+  },
+  "bm37-bi-ban-choc": {
+    "slot": "2027-01-04T18:00:00+07:00",
+    "video_id": "1573360591561106",
+    "cover": true,
+    "rules": "2026-12-30",
+    "youtube_id": "z43-OdqBC5g"
   }
 }
