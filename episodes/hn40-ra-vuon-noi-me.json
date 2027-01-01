@@ -1,0 +1,554 @@
+{
+  "id": "hn40-ra-vuon-noi-me",
+  "series": "hoc-ngoan",
+  "title": "Ra vườn phải nói Mẹ",
+  "tags": [
+    "safety",
+    "check-first",
+    "garden"
+  ],
+  "story": {
+    "topic": "going-outside-without-telling",
+    "shape": "safety-lesson",
+    "event": "Mía thấy bóng ngoài vườn, lẳng lặng mở cửa ra vườn chơi một mình; Mẹ đi tìm khắp nhà hoảng hốt gọi; ra tới vườn thấy Mía đứng sát cổng",
+    "event_scene": 1,
+    "event_who": [
+      "mia",
+      "me",
+      "noc"
+    ]
+  },
+  "research": [
+    "https://www.kidpower.org/library/videos/ellen-presents-check-first/",
+    "https://healthychildren.org/English/safety-prevention/all-around/Pages/Preventing-Child-Abductions.aspx",
+    "https://vinwonders.com/vi/wonderpedia/news/ky-nang-an-toan-cho-be-mam-non/"
+  ],
+  "method": {
+    "what": "Trước khi đi đâu, kể cả ra vườn, con phải nói Bố Mẹ và chờ người lớn đi cùng",
+    "line": "Đá bóng cũng nói Mẹ trước, Mẹ đi với con.",
+    "why": "Trẻ ba tuổi chưa tự biết nguy hiểm ở cổng, ngoài đường; con nói trước thì người lớn biết con ở đâu và đi cùng con",
+    "sources": [
+      "https://www.kidpower.org/library/videos/ellen-presents-check-first/",
+      "https://vinwonders.com/vi/wonderpedia/news/ky-nang-an-toan-cho-be-mam-non/"
+    ]
+  },
+  "lesson": "Before going anywhere, even to the garden, tell Bố or Mẹ first and wait for a grown-up to come with you.",
+  "caption": "Mía thấy bóng ngoài vườn, lẳng lặng đi ra chơi một mình… Mẹ tìm khắp nhà hông thấy, sợ hết hồn 😰 Ra tới vườn thì thấy Mía đứng sát cổng, xe chạy ngoài đường. Mẹ dạy: muốn ra vườn thì nói Mẹ, Mẹ đi với con. Bé nhà bạn có biết nói trước khi đi đâu hông? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #kynangsong",
+  "question": "Bé nhà bạn có biết nói trước khi đi đâu hông?",
+  "meaning": {
+    "worry": "Con tự đi ra ngoài mà người lớn hông biết",
+    "mia_does": "thấy bóng ngoài vườn thì lẳng lặng tự đi ra, đứng chơi sát cổng",
+    "why_line": "Mẹ tìm hông thấy con, Mẹ sợ lắm. Cổng mở là ra đường, xe chạy đó.",
+    "pushback_line": "Mà Mía chỉ đá bóng chút xíu thôi mà!",
+    "answer_line": "Đá bóng cũng nói Mẹ trước, Mẹ đi với con.",
+    "adult_caused": false,
+    "mia_uses_line": "Bố ơi, Mía muốn ra vườn! Bố đi với Mía nha!",
+    "parent_takeaway": "Dạy con 'nói trước khi đi' từ những chỗ gần như ra vườn; con làm đúng thì khen và đi cùng liền"
+  },
+  "audit_ok": {
+    "garden": "Mía says she is going to the garden; scene 2 is the garden and scene 3 ends with them leaving for it"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 20,
+      "cast": {
+        "mia": {
+          "x": 520,
+          "face": 1,
+          "hold": "ball",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 760,
+          "face": -1,
+          "sit": true
+        },
+        "me": {
+          "x": -250,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.6,
+          1.2
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Nóc ơi, mình ra vườn đá bóng đi!",
+          "Nóc, let's go kick the ball in the garden!"
+        ],
+        [
+          2.8,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          2.8,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          2.9,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          3.8,
+          "mia",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          4.0,
+          "mia",
+          "say",
+          "Suỵt… hông cần nói Mẹ đâu.",
+          "Shh… no need to tell Mẹ."
+        ],
+        [
+          6.4,
+          "mia",
+          "tiptoe",
+          1300,
+          2.2
+        ],
+        [
+          7.0,
+          "noc",
+          "run",
+          1400,
+          1.2
+        ],
+        [
+          7.2,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          9.2,
+          "me",
+          "walk",
+          400,
+          1.4
+        ],
+        [
+          10.8,
+          "me",
+          "say",
+          "Mía ơi! Con đâu rồi? Mía ơi!",
+          "Mía! Where are you? Mía!"
+        ],
+        [
+          13.6,
+          "me",
+          "face",
+          -1
+        ],
+        [
+          14.0,
+          "me",
+          "face",
+          1
+        ],
+        [
+          14.0,
+          "me",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "sad",
+            "sweat": true
+          }
+        ],
+        [
+          14.0,
+          "fx",
+          "mark",
+          "me",
+          "!",
+          0.8
+        ],
+        [
+          14.1,
+          "sfx",
+          "sad"
+        ],
+        [
+          14.4,
+          "me",
+          "say",
+          "Hông có trong nhà… Mía!",
+          "She's not inside… Mía!"
+        ],
+        [
+          16.4,
+          "me",
+          "run",
+          1300,
+          1.0
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 40,
+      "cast": {
+        "mia": {
+          "x": 860,
+          "face": 1,
+          "hold": "ball",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 640,
+          "face": 1
+        },
+        "me": {
+          "x": -250,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "noc",
+          "say",
+          "Gâu gâu!",
+          "Woof woof!"
+        ],
+        [
+          1.4,
+          "me",
+          "run",
+          300,
+          0.8
+        ],
+        [
+          1.6,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          2.4,
+          "me",
+          "set",
+          {
+            "pose": "armsup"
+          }
+        ],
+        [
+          2.6,
+          "me",
+          "say",
+          "Mía! Đừng đứng đó! Lại đây với Mẹ!",
+          "Mía! Don't stand there! Come to me!"
+        ],
+        [
+          5.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          5.4,
+          "mia",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          5.8,
+          "mia",
+          "walk",
+          540,
+          1.2
+        ],
+        [
+          5.8,
+          "noc",
+          "walk",
+          820,
+          0.8
+        ],
+        [
+          7.4,
+          "me",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "sad"
+          }
+        ],
+        [
+          7.6,
+          "me",
+          "say",
+          "Mẹ tìm hông thấy con, Mẹ sợ lắm. Cổng mở là ra đường, xe chạy đó.",
+          "I couldn't find you, I was so scared. The gate opens to the road, with cars."
+        ],
+        [
+          12.4,
+          "sfx",
+          "ding"
+        ],
+        [
+          12.4,
+          "fx",
+          "mark",
+          "noc",
+          "!",
+          0.8
+        ],
+        [
+          12.6,
+          "noc",
+          "say",
+          "Gâu!",
+          "Woof!"
+        ],
+        [
+          13.8,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          13.8,
+          "mia",
+          "shake",
+          0.4
+        ],
+        [
+          14.0,
+          "mia",
+          "say",
+          "Mà Mía chỉ đá bóng chút xíu thôi mà!",
+          "But I was only kicking the ball a little!"
+        ],
+        [
+          16.6,
+          "me",
+          "shake",
+          0.4
+        ],
+        [
+          16.8,
+          "me",
+          "say",
+          "Đá bóng cũng nói Mẹ trước, Mẹ đi với con.",
+          "Even for the ball, tell me first, and I'll come with you."
+        ],
+        [
+          20.6,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          20.8,
+          "mia",
+          "say",
+          "Dạ… Mía làm Mẹ sợ. Mía xin lỗi.",
+          "Okay… I scared you. I'm sorry."
+        ],
+        [
+          23.6,
+          "me",
+          "set",
+          {
+            "pose": "hug",
+            "mood": "smile"
+          }
+        ],
+        [
+          23.6,
+          "mia",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          24.2,
+          "fx",
+          "hearts",
+          "me",
+          1.0
+        ],
+        [
+          25.6,
+          "me",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          25.6,
+          "mia",
+          "set",
+          {
+            "pose": "hold"
+          }
+        ],
+        [
+          26.6,
+          "fx",
+          "tip",
+          "Muốn ra vườn, ra cửa:",
+          "nói Bố Mẹ, chờ người lớn",
+          4.5
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": false,
+      "length": 20,
+      "cast": {
+        "bo": {
+          "x": 220,
+          "face": 1,
+          "hold": "phone",
+          "pose": "hold"
+        },
+        "mia": {
+          "x": 600,
+          "face": -1,
+          "hold": "ball",
+          "pose": "hold"
+        },
+        "noc": {
+          "x": 850,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Chiều hôm sau",
+          1.2
+        ],
+        [
+          1.4,
+          "mia",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          1.6,
+          "mia",
+          "say",
+          "Bố ơi, Mía muốn ra vườn! Bố đi với Mía nha!",
+          "Daddy, I want to go to the garden! Come with me!"
+        ],
+        [
+          4.8,
+          "bo",
+          "set",
+          {
+            "hold": null,
+            "pose": "armsup",
+            "mood": "grin"
+          }
+        ],
+        [
+          4.8,
+          "sfx",
+          "tada"
+        ],
+        [
+          5.0,
+          "bo",
+          "say",
+          "Nói trước rồi nè! Giỏi quá, Bố đi liền!",
+          "You told me first! Great, let's go!"
+        ],
+        [
+          7.8,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          7.8,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          8.0,
+          "noc",
+          "say",
+          "Gâu gâu!",
+          "Woof woof!"
+        ],
+        [
+          9.2,
+          "mia",
+          "jump",
+          0.4
+        ],
+        [
+          9.3,
+          "sfx",
+          "boing"
+        ],
+        [
+          9.8,
+          "mia",
+          "run",
+          1300,
+          1.0
+        ],
+        [
+          10.0,
+          "bo",
+          "walk",
+          1300,
+          1.6
+        ],
+        [
+          10.2,
+          "noc",
+          "run",
+          1400,
+          0.8
+        ]
+      ]
+    }
+  ]
+}

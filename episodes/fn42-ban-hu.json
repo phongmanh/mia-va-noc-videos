@@ -1,0 +1,750 @@
+{
+  "id": "fn42-ban-hu",
+  "series": "funny",
+  "title": "Cái bàn hư!",
+  "tags": [
+    "falls",
+    "grandparents",
+    "blame"
+  ],
+  "story": {
+    "topic": "hitting-the-naughty-table-after-a-bump",
+    "shape": "copies-adult-habit-backfires",
+    "event": "Mía chạy đụng cái bàn té khóc, Bà Ngoại đánh cái bàn hư cho Mía nín; Mía ra vườn té thì đánh đất; Bố đụng chân bàn, Mía chạy tới đánh bàn giùm Bố rồi đau tay",
+    "event_scene": 1,
+    "event_who": [
+      "mia",
+      "ba"
+    ]
+  },
+  "research": [
+    "https://vnexpress.net/dung-gian-ca-chem-thot-voi-con-cai-2262363.html",
+    "https://oldblog.erikras.com/2011/02/17/parenting-in-spain-inanimate-retribution",
+    "https://www.healthline.com/health/parenting/toddler-hitting"
+  ],
+  "caption": "Mía đụng bàn té khóc, Bà Ngoại dỗ liền: \"Cái bàn hư! Bà đánh nó nè!\" 😆 Mía nín… rồi té ngoài vườn cũng đánh đất, Bố đụng chân bàn thì chạy tới đánh bàn giùm… đau tay luôn! Nhà bạn có dỗ con kiểu \"đánh cái bàn\" hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #funny",
+  "question": "Nhà bạn có dỗ con kiểu \"đánh cái bàn\" hông?",
+  "meaning": {
+    "worry": "Dỗ con bằng cách đánh đồ vật làm con quen đổ lỗi và đánh để hết giận",
+    "mia_does": "té là đánh cái bàn, đánh đất, rồi đánh bàn giùm Bố tới đau tay",
+    "why_line": "Bàn đứng yên, hông đánh ai. Mình chạy nhanh nên đụng thôi.",
+    "pushback_line": "Mà Bà nói cái bàn hư mà!",
+    "answer_line": "Đụng đau thì xoa xoa, rồi đi chậm lại nha con.",
+    "adult_caused": true,
+    "adult_owns_line": "Bà dỗ cho con nín thôi. Bàn hông hư, Bà nói sai rồi.",
+    "mia_uses_line": "Bố đi chậm thôi! Mía xoa xoa cho nè!",
+    "parent_takeaway": "Dỗ con té bằng ôm và xoa, nói thật chuyện gì xảy ra; đánh cái bàn làm con học đổ lỗi và đánh"
+  },
+  "scenes": [
+    {
+      "set": "kitchen",
+      "night": false,
+      "length": 30,
+      "cast": {
+        "ba": {
+          "x": 200,
+          "face": 1
+        },
+        "mia": {
+          "x": 900,
+          "face": -1
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.5,
+          1.6
+        ],
+        [
+          0.0,
+          "mia",
+          "run",
+          560,
+          0.6
+        ],
+        [
+          0.0,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          0.2,
+          "mia",
+          "say",
+          "Nóc ơi, rượt Mía nè!",
+          "Nóc, chase me!"
+        ],
+        [
+          0.4,
+          "noc",
+          "run",
+          880,
+          0.8
+        ],
+        [
+          1.8,
+          "mia",
+          "fall",
+          0.8
+        ],
+        [
+          1.9,
+          "sfx",
+          "thud"
+        ],
+        [
+          2.2,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.6
+        ],
+        [
+          2.8,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          2.8,
+          "sfx",
+          "sad"
+        ],
+        [
+          3.0,
+          "mia",
+          "say",
+          "Oa oa! Cái bàn đụng Mía!",
+          "Waaah! The table bumped me!"
+        ],
+        [
+          5.4,
+          "ba",
+          "walk",
+          330,
+          0.6
+        ],
+        [
+          6.0,
+          "ba",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          6.2,
+          "ba",
+          "say",
+          "Cái bàn hư! Bà đánh nó nè! Bốp bốp!",
+          "Naughty table! I'll smack it! Smack smack!"
+        ],
+        [
+          8.6,
+          "ba",
+          "shake",
+          0.6
+        ],
+        [
+          8.7,
+          "sfx",
+          "thud"
+        ],
+        [
+          9.2,
+          "sfx",
+          "thud"
+        ],
+        [
+          9.8,
+          "mia",
+          "getup",
+          0.6
+        ],
+        [
+          10.4,
+          "mia",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          10.4,
+          "mia",
+          "laugh",
+          0.8
+        ],
+        [
+          10.8,
+          "mia",
+          "say",
+          "Bàn hư! Bà đánh nữa đi!",
+          "Naughty table! Smack it again!"
+        ],
+        [
+          13.2,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          13.3,
+          "noc",
+          "say",
+          "Gâu gâu!",
+          "Woof woof!"
+        ],
+        [
+          14.8,
+          "ba",
+          "set",
+          {
+            "mood": "grin"
+          }
+        ],
+        [
+          14.8,
+          "ba",
+          "laugh",
+          1.0
+        ],
+        [
+          15.2,
+          "ba",
+          "say",
+          "Nín rồi! Cháu Bà giỏi quá!",
+          "No more tears! Good girl!"
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 20,
+      "cast": {
+        "mia": {
+          "x": 300,
+          "face": 1
+        },
+        "noc": {
+          "x": 760,
+          "face": -1
+        },
+        "me": {
+          "x": -250,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Chiều",
+          1.0
+        ],
+        [
+          0.2,
+          "mia",
+          "run",
+          520,
+          0.6
+        ],
+        [
+          0.3,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          1.0,
+          "mia",
+          "fall",
+          0.8
+        ],
+        [
+          1.1,
+          "sfx",
+          "thud"
+        ],
+        [
+          2.0,
+          "mia",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          2.0,
+          "mia",
+          "getup",
+          0.6
+        ],
+        [
+          2.8,
+          "mia",
+          "say",
+          "Đất hư! Mía đánh nè! Bốp!",
+          "Naughty ground! Smack!"
+        ],
+        [
+          5.2,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          5.3,
+          "sfx",
+          "thud"
+        ],
+        [
+          5.8,
+          "noc",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          5.8,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          5.8,
+          "fx",
+          "mark",
+          "noc",
+          "?",
+          1.0
+        ],
+        [
+          7.0,
+          "me",
+          "walk",
+          200,
+          1.0
+        ],
+        [
+          8.2,
+          "me",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          8.4,
+          "me",
+          "say",
+          "Ủa… ai dạy con đánh đất vậy?",
+          "Huh… who taught you to smack the ground?"
+        ],
+        [
+          11.2,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          11.2,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "grin"
+          }
+        ],
+        [
+          11.4,
+          "mia",
+          "say",
+          "Bà Ngoại đó! Bàn hư, đất hư hết!",
+          "Grandma! Tables and ground are naughty!"
+        ],
+        [
+          14.2,
+          "me",
+          "set",
+          {
+            "mood": "flat"
+          }
+        ],
+        [
+          14.2,
+          "me",
+          "shake",
+          0.4
+        ],
+        [
+          14.4,
+          "noc",
+          "laugh",
+          0.8
+        ]
+      ]
+    },
+    {
+      "set": "kitchen",
+      "night": true,
+      "length": 45,
+      "cast": {
+        "ba": {
+          "x": 180,
+          "face": 1
+        },
+        "mia": {
+          "x": 420,
+          "face": 1
+        },
+        "bo": {
+          "x": 680,
+          "face": -1
+        },
+        "me": {
+          "x": 910,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.6,
+          "bo",
+          "jump",
+          0.4
+        ],
+        [
+          0.6,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          0.7,
+          "sfx",
+          "thud"
+        ],
+        [
+          0.8,
+          "bo",
+          "say",
+          "Á! Đụng chân bàn rồi!",
+          "Ow! Stubbed my toe on the table!"
+        ],
+        [
+          2.0,
+          "ba",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          3.2,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat",
+            "eyes": "open"
+          }
+        ],
+        [
+          3.2,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.6
+        ],
+        [
+          3.4,
+          "mia",
+          "say",
+          "Để Mía! Bàn hư! Bốp!",
+          "Let me! Naughty table! Smack!"
+        ],
+        [
+          5.8,
+          "mia",
+          "shake",
+          0.5
+        ],
+        [
+          5.9,
+          "sfx",
+          "thud"
+        ],
+        [
+          6.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "cry"
+          }
+        ],
+        [
+          6.6,
+          "sfx",
+          "sad"
+        ],
+        [
+          6.8,
+          "mia",
+          "say",
+          "Á! Bàn đánh lại Mía!",
+          "Ow! The table hit me back!"
+        ],
+        [
+          9.2,
+          "bo",
+          "set",
+          {
+            "sweat": false
+          }
+        ],
+        [
+          9.2,
+          "bo",
+          "laugh",
+          1.0
+        ],
+        [
+          9.4,
+          "ba",
+          "laugh",
+          0.8
+        ],
+        [
+          9.6,
+          "me",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          9.8,
+          "me",
+          "say",
+          "Bàn đứng yên, hông đánh ai. Mình chạy nhanh nên đụng thôi.",
+          "The table stands still, it hits no one. We bump it when we rush."
+        ],
+        [
+          12.6,
+          "bo",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          12.6,
+          "bo",
+          "shake",
+          0.4
+        ],
+        [
+          14.0,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          14.2,
+          "mia",
+          "say",
+          "Mà Bà nói cái bàn hư mà!",
+          "But Grandma said the table is naughty!"
+        ],
+        [
+          16.4,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          16.6,
+          "me",
+          "laugh",
+          0.6
+        ],
+        [
+          16.8,
+          "ba",
+          "set",
+          {
+            "sweat": true,
+            "mood": "flat"
+          }
+        ],
+        [
+          16.8,
+          "ba",
+          "shake",
+          0.4
+        ],
+        [
+          17.2,
+          "ba",
+          "say",
+          "Bà dỗ cho con nín thôi. Bàn hông hư, Bà nói sai rồi.",
+          "I only said it to stop your tears. The table isn't naughty. I was wrong."
+        ],
+        [
+          20.0,
+          "bo",
+          "laugh",
+          0.8
+        ],
+        [
+          21.4,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          19.6,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          21.8,
+          "me",
+          "shake",
+          0.4
+        ],
+        [
+          23.0,
+          "ba",
+          "set",
+          {
+            "sweat": false,
+            "mood": "smile"
+          }
+        ],
+        [
+          23.2,
+          "ba",
+          "shake",
+          0.4
+        ],
+        [
+          22.0,
+          "me",
+          "say",
+          "Đụng đau thì xoa xoa, rồi đi chậm lại nha con.",
+          "When it hurts, rub it, then slow down."
+        ],
+        [
+          25.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "smile"
+          }
+        ],
+        [
+          26.2,
+          "bo",
+          "jump",
+          0.3
+        ],
+        [
+          26.2,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          26.3,
+          "sfx",
+          "thud"
+        ],
+        [
+          27.4,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          27.6,
+          "mia",
+          "say",
+          "Bố đi chậm thôi! Mía xoa xoa cho nè!",
+          "Slow down, Daddy! I'll rub it for you!"
+        ],
+        [
+          30.6,
+          "bo",
+          "set",
+          {
+            "mood": "grin"
+          }
+        ],
+        [
+          30.6,
+          "bo",
+          "say",
+          "Dạ… Bố đi chậm!",
+          "Yes… slowly!"
+        ],
+        [
+          32.8,
+          "ba",
+          "laugh",
+          1.0
+        ],
+        [
+          32.8,
+          "me",
+          "laugh",
+          1.0
+        ],
+        [
+          33.0,
+          "sfx",
+          "ting"
+        ],
+        [
+          33.6,
+          "bo",
+          "laugh",
+          0.8
+        ]
+      ]
+    }
+  ]
+}

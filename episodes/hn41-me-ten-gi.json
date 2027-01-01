@@ -1,0 +1,607 @@
+{
+  "id": "hn41-me-ten-gi",
+  "series": "hoc-ngoan",
+  "title": "Mẹ con tên gì?",
+  "tags": [
+    "safety",
+    "names",
+    "school"
+  ],
+  "story": {
+    "topic": "knowing-parents-names",
+    "shape": "safety-lesson",
+    "event": "Ở lớp cô hỏi Mẹ con tên gì, Su nói được, Mía nói Mẹ tên là Mẹ, cả lớp cười; về nhà Bố giỡn Mẹ tên Em ơi, Mẹ dạy tên thật; hôm sau Mía trả lời cô được",
+    "event_scene": 1,
+    "event_who": [
+      "mia",
+      "su",
+      "co"
+    ]
+  },
+  "research": [
+    "https://nhathuoclongchau.com.vn/bai-viet/day-tre-ky-nang-khi-bi-lac-va-tranh-bi-lac-ky-nang-quan-trong-can-trang-bi.html",
+    "https://voh.com.vn/giao-duc/day-tre-ung-pho-khi-di-lac-nhu-the-nao-220575.html",
+    "https://missingkids.ca/en/how-can-we-help/lost-child/prevention/",
+    "https://www.understood.org/en/articles/why-cant-my-child-remember-my-phone-number"
+  ],
+  "method": {
+    "what": "Dạy con nói được tên thật của Bố Mẹ, tập như trò chơi hỏi đáp mỗi ngày",
+    "line": "Con lạc, con nói: Mẹ con tên Heo. Cô chú tìm Mẹ liền.",
+    "why": "Trẻ thường chỉ biết gọi Bố, Mẹ; khi lạc, tên thật giúp người lớn như cô giáo, chú bảo vệ tìm đúng Bố Mẹ",
+    "sources": [
+      "https://nhathuoclongchau.com.vn/bai-viet/day-tre-ky-nang-khi-bi-lac-va-tranh-bi-lac-ky-nang-quan-trong-can-trang-bi.html",
+      "https://missingkids.ca/en/how-can-we-help/lost-child/prevention/"
+    ]
+  },
+  "lesson": "Learn your parents' real names. If you ever get lost, tell a teacher or a guard: \"My mom's name is…\"",
+  "caption": "Cô hỏi: \"Mẹ con tên gì?\" Mía tự tin: \"Mẹ tên… Mẹ!\" 😂 Về nhà hỏi, Bố còn giỡn \"Mẹ tên Em ơi\". Mẹ dạy tên thật và lý do: lỡ lạc thì cô chú tìm Mẹ được. Bé nhà bạn biết tên Bố Mẹ chưa? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #kynangsong",
+  "question": "Bé nhà bạn biết tên Bố Mẹ chưa?",
+  "meaning": {
+    "worry": "Con lạc mà chỉ biết gọi Bố, Mẹ, người ta hông biết tìm ai",
+    "mia_does": "tưởng Mẹ tên là Mẹ, Bố tên là Bố",
+    "why_line": "Con lạc, con nói: Mẹ con tên Heo. Cô chú tìm Mẹ liền.",
+    "pushback_line": "Mà Mía đâu có lạc!",
+    "answer_line": "Hông ai muốn lạc. Mà lỡ lạc, tên Mẹ giúp mình gặp lại nhau.",
+    "adult_caused": false,
+    "mia_uses_line": "Mẹ con tên Heo! Bố con tên Ỉn!",
+    "parent_takeaway": "Biến tên Bố Mẹ thành trò hỏi đáp mỗi ngày; trẻ ba tuổi nhớ tên trước, số điện thoại để sau"
+  },
+  "scenes": [
+    {
+      "set": "lop",
+      "night": false,
+      "length": 25,
+      "cast": {
+        "co": {
+          "x": 200,
+          "face": 1
+        },
+        "su": {
+          "x": 440,
+          "face": -1
+        },
+        "mia": {
+          "x": 680,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.5,
+          1.2
+        ],
+        [
+          0.1,
+          "mia",
+          "set",
+          {
+            "pose": "raise",
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          0.2,
+          "mia",
+          "say",
+          "Cô ơi! Con biết! Con biết!",
+          "Teacher! I know! I know!"
+        ],
+        [
+          2.6,
+          "co",
+          "say",
+          "Su trước nha. Mẹ con tên gì?",
+          "Su first. What's your mom's name?"
+        ],
+        [
+          5.0,
+          "su",
+          "set",
+          {
+            "mood": "grin"
+          }
+        ],
+        [
+          5.0,
+          "su",
+          "jump",
+          0.3
+        ],
+        [
+          5.4,
+          "su",
+          "say",
+          "Mẹ con tên Lan ạ!",
+          "My mom's name is Lan!"
+        ],
+        [
+          7.6,
+          "co",
+          "set",
+          {
+            "mood": "smile",
+            "eyes": "happy"
+          }
+        ],
+        [
+          7.6,
+          "co",
+          "face",
+          -1
+        ],
+        [
+          7.8,
+          "co",
+          "say",
+          "Giỏi! Còn Mía, Mẹ con tên gì?",
+          "Good! And Mía, your mom's name?"
+        ],
+        [
+          10.6,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          10.8,
+          "mia",
+          "say",
+          "Mẹ con tên… Mẹ!",
+          "My mom's name is… Mom!"
+        ],
+        [
+          13.2,
+          "su",
+          "laugh",
+          1.2
+        ],
+        [
+          13.3,
+          "sfx",
+          "boing"
+        ],
+        [
+          14.2,
+          "su",
+          "say",
+          "Ai cũng có Mẹ mà!",
+          "Everyone has a mom!"
+        ],
+        [
+          16.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "sad"
+          }
+        ],
+        [
+          16.6,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          1.0
+        ],
+        [
+          17.0,
+          "mia",
+          "say",
+          "Ủa… Mẹ hông tên Mẹ hả?",
+          "Huh… Mom's name isn't Mom?"
+        ],
+        [
+          19.6,
+          "co",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          19.6,
+          "co",
+          "shake",
+          0.4
+        ],
+        [
+          19.8,
+          "co",
+          "say",
+          "Về hỏi Mẹ nha con.",
+          "Go home and ask her."
+        ]
+      ]
+    },
+    {
+      "set": "living",
+      "night": true,
+      "length": 40,
+      "cast": {
+        "bo": {
+          "x": 200,
+          "face": 1,
+          "hold": "phone",
+          "pose": "hold"
+        },
+        "me": {
+          "x": 440,
+          "face": 1
+        },
+        "mia": {
+          "x": 680,
+          "face": -1
+        },
+        "noc": {
+          "x": 900,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "mia",
+          "say",
+          "Mẹ ơi, Mẹ tên gì?",
+          "Mom, what's your name?"
+        ],
+        [
+          2.4,
+          "bo",
+          "set",
+          {
+            "hold": null,
+            "pose": "stand",
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          2.4,
+          "bo",
+          "laugh",
+          0.8
+        ],
+        [
+          2.8,
+          "bo",
+          "say",
+          "Mẹ tên… Em ơi! Bố gọi hoài mà!",
+          "Her name is… Honey! I call her that all the time!"
+        ],
+        [
+          5.8,
+          "me",
+          "face",
+          -1
+        ],
+        [
+          5.8,
+          "me",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          5.9,
+          "sfx",
+          "thud"
+        ],
+        [
+          6.2,
+          "me",
+          "say",
+          "Anh nha!",
+          "Hey, you!"
+        ],
+        [
+          4.4,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          4.6,
+          "mia",
+          "laugh",
+          0.8
+        ],
+        [
+          7.6,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          7.6,
+          "bo",
+          "set",
+          {
+            "sweat": true
+          }
+        ],
+        [
+          7.6,
+          "bo",
+          "shake",
+          0.4
+        ],
+        [
+          8.2,
+          "me",
+          "face",
+          1
+        ],
+        [
+          8.2,
+          "me",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "smile"
+          }
+        ],
+        [
+          8.4,
+          "me",
+          "say",
+          "Mẹ tên Heo. Bố tên Ỉn. Con nói lại coi.",
+          "My name is Heo. Dad is Ỉn. Say it back."
+        ],
+        [
+          10.2,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          12.0,
+          "mia",
+          "say",
+          "Heo… Ỉn… Mà biết tên chi vậy Mẹ?",
+          "Heo… Ỉn… But why do I need names?"
+        ],
+        [
+          14.0,
+          "bo",
+          "set",
+          {
+            "sweat": false,
+            "mood": "smile"
+          }
+        ],
+        [
+          15.0,
+          "me",
+          "say",
+          "Con lạc, con nói: Mẹ con tên Heo. Cô chú tìm Mẹ liền.",
+          "If you're lost, say: my mom is Heo. They'll find me fast."
+        ],
+        [
+          19.0,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          19.0,
+          "mia",
+          "shake",
+          0.4
+        ],
+        [
+          19.2,
+          "mia",
+          "say",
+          "Mà Mía đâu có lạc!",
+          "But I don't get lost!"
+        ],
+        [
+          21.4,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          21.4,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          21.5,
+          "noc",
+          "say",
+          "Gâu!",
+          "Woof!"
+        ],
+        [
+          20.0,
+          "bo",
+          "laugh",
+          0.8
+        ],
+        [
+          22.8,
+          "me",
+          "shake",
+          0.4
+        ],
+        [
+          25.0,
+          "bo",
+          "shake",
+          0.4
+        ],
+        [
+          23.0,
+          "me",
+          "say",
+          "Hông ai muốn lạc. Mà lỡ lạc, tên Mẹ giúp mình gặp lại nhau.",
+          "Nobody wants to. But if you do, my name helps us find each other."
+        ],
+        [
+          27.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          27.8,
+          "mia",
+          "say",
+          "Mẹ Heo! Bố Ỉn! Nóc… Nóc!",
+          "Mom Heo! Dad Ỉn! Nóc… Nóc!"
+        ],
+        [
+          30.6,
+          "bo",
+          "laugh",
+          1.0
+        ],
+        [
+          30.6,
+          "me",
+          "laugh",
+          1.0
+        ],
+        [
+          30.8,
+          "sfx",
+          "ting"
+        ],
+        [
+          31.8,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          32.2,
+          "fx",
+          "tip",
+          "Nhớ tên thật của Bố Mẹ,",
+          "lạc thì nói cho cô chú",
+          4.5
+        ]
+      ]
+    },
+    {
+      "set": "lop",
+      "night": false,
+      "length": 15,
+      "cast": {
+        "co": {
+          "x": 220,
+          "face": 1
+        },
+        "mia": {
+          "x": 500,
+          "face": -1
+        },
+        "su": {
+          "x": 760,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Hôm sau",
+          1.2
+        ],
+        [
+          1.4,
+          "co",
+          "say",
+          "Mía, Mẹ con tên gì nè?",
+          "Mía, what's your mom's name?"
+        ],
+        [
+          3.8,
+          "mia",
+          "set",
+          {
+            "pose": "armsup",
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          3.8,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          4.2,
+          "mia",
+          "say",
+          "Mẹ con tên Heo! Bố con tên Ỉn!",
+          "My mom is Heo! My dad is Ỉn!"
+        ],
+        [
+          7.0,
+          "co",
+          "set",
+          {
+            "pose": "armsup",
+            "mood": "grin"
+          }
+        ],
+        [
+          7.0,
+          "sfx",
+          "tada"
+        ],
+        [
+          7.0,
+          "fx",
+          "sparkle",
+          "mia",
+          1.0
+        ],
+        [
+          7.4,
+          "co",
+          "say",
+          "Giỏi quá! Mía nhớ rồi nè!",
+          "Great! You remembered!"
+        ],
+        [
+          9.6,
+          "su",
+          "laugh",
+          1.0
+        ],
+        [
+          9.6,
+          "su",
+          "jump",
+          0.3
+        ]
+      ]
+    }
+  ]
+}
