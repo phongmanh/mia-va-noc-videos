@@ -1,0 +1,652 @@
+{
+  "id": "fn43-bo-an-mia-luon",
+  "series": "funny",
+  "title": "Bố ăn Mía luôn!",
+  "tags": [
+    "literal-thinking",
+    "jokes",
+    "dad"
+  ],
+  "story": {
+    "topic": "adult-joke-eat-you-taken-literally",
+    "shape": "literal-thinking",
+    "event": "Bố ôm Mía: dễ thương quá Bố ăn luôn, măm măm; tối Bố than đói quá ăn gì bây giờ, Mía chạy trốn la đừng ăn Mía; Mẹ múc cơm cho Bố, Bố xin lỗi; Mía giỡn lại với Nóc",
+    "event_scene": 1,
+    "event_who": [
+      "mia",
+      "bo"
+    ]
+  },
+  "research": [
+    "https://www.uio.no/english/research/research-news/articles/2025/why-do-children-take-things-so-literally-.html",
+    "https://vnexpress.net/be-so-hai-vi-nguoi-lon-hu-doa-2265762.html",
+    "https://www.aol.com/tiktok-trend-im-hungry-could-135645826.html"
+  ],
+  "caption": "Bố cưng Mía quá: \"Dễ thương quá, Bố ăn luôn nè! Măm măm!\" 😆 Tới tối Bố than \"Đói quá, ăn gì bây giờ?\"… Mía chạy mất dép: \"Đừng ăn Mía!\" 🏃‍♀️ Nhà bạn có câu giỡn nào làm bé hiểu lầm hông? 👇\n#MiaVaNoc #NhaCoNoc #hoathinh #giadinh #funny",
+  "question": "Nhà bạn có câu giỡn nào làm bé hiểu lầm hông?",
+  "meaning": {
+    "worry": "Trẻ ba tuổi hiểu câu giỡn của người lớn theo nghĩa đen rồi sợ thật",
+    "mia_does": "tưởng Bố đói là Bố sẽ ăn Mía thiệt, chạy trốn",
+    "why_line": "Bố nói ăn con là Bố thương con quá thôi. Người hông ăn người.",
+    "pushback_line": "Mà Bố nói Bố đói mà!",
+    "answer_line": "Bố đói thì Bố ăn cơm. Coi nè, Mẹ múc cơm cho Bố.",
+    "adult_caused": true,
+    "adult_owns_line": "Bố giỡn làm con sợ. Bố hông ăn con đâu, Bố xin lỗi.",
+    "mia_uses_line": "Nóc dễ thương quá, Mía ăn luôn! Giỡn đó, Mía thương Nóc!",
+    "parent_takeaway": "Trẻ nhỏ chưa hiểu câu nói quá; giỡn xong nói rõ 'Bố giỡn', và thấy con sợ thì giải thích liền"
+  },
+  "scenes": [
+    {
+      "set": "living",
+      "night": false,
+      "length": 20,
+      "cast": {
+        "bo": {
+          "x": 400,
+          "face": 1,
+          "mood": "grin",
+          "eyes": "happy"
+        },
+        "mia": {
+          "x": 640,
+          "face": -1,
+          "mood": "grin"
+        },
+        "noc": {
+          "x": 880,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "bo",
+          1.5,
+          1.2
+        ],
+        [
+          0.0,
+          "bo",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          0.0,
+          "mia",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          0.2,
+          "bo",
+          "say",
+          "Con gái Bố dễ thương quá, Bố ăn luôn nè!",
+          "My girl is so cute, I'll eat you up!"
+        ],
+        [
+          3.0,
+          "bo",
+          "shake",
+          0.6
+        ],
+        [
+          3.0,
+          "sfx",
+          "pop"
+        ],
+        [
+          3.2,
+          "bo",
+          "say",
+          "Măm măm măm!",
+          "Nom nom nom!"
+        ],
+        [
+          4.8,
+          "mia",
+          "laugh",
+          1.2
+        ],
+        [
+          4.9,
+          "sfx",
+          "ting"
+        ],
+        [
+          5.0,
+          "mia",
+          "say",
+          "Hi hi! Nhột quá Bố ơi!",
+          "Hee hee! That tickles, Daddy!"
+        ],
+        [
+          7.6,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          7.6,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          7.8,
+          "noc",
+          "say",
+          "Gâu gâu!",
+          "Woof woof!"
+        ],
+        [
+          9.0,
+          "bo",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          9.0,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          9.2,
+          "mia",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "flat"
+          }
+        ],
+        [
+          9.2,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          1.2
+        ],
+        [
+          9.4,
+          "mia",
+          "say",
+          "Bố… ăn Mía thiệt hả ta?",
+          "Daddy… really eats me?"
+        ],
+        [
+          12.0,
+          "bo",
+          "laugh",
+          1.0
+        ]
+      ]
+    },
+    {
+      "set": "kitchen",
+      "night": true,
+      "length": 45,
+      "cast": {
+        "me": {
+          "x": 250,
+          "face": 1,
+          "hold": "bowl",
+          "pose": "hold"
+        },
+        "mia": {
+          "x": 490,
+          "face": 1
+        },
+        "bo": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "bo",
+          "walk",
+          760,
+          1.0
+        ],
+        [
+          1.2,
+          "bo",
+          "set",
+          {
+            "mood": "flat",
+            "sweat": true
+          }
+        ],
+        [
+          1.4,
+          "bo",
+          "say",
+          "Trời ơi, Bố đói quá! Ăn gì bây giờ ta?",
+          "Oh, I'm starving! What should I eat?"
+        ],
+        [
+          4.4,
+          "mia",
+          "set",
+          {
+            "eyes": "shock",
+            "mood": "sad"
+          }
+        ],
+        [
+          4.4,
+          "fx",
+          "mark",
+          "mia",
+          "!",
+          0.8
+        ],
+        [
+          4.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          4.8,
+          "mia",
+          "say",
+          "Á! Đừng ăn Mía! Mía hông ngon đâu!",
+          "Ahh! Don't eat me! I'm not tasty!"
+        ],
+        [
+          7.6,
+          "mia",
+          "run",
+          -250,
+          0.8
+        ],
+        [
+          7.7,
+          "sfx",
+          "whoosh"
+        ],
+        [
+          8.8,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          8.8,
+          "fx",
+          "mark",
+          "bo",
+          "?",
+          1.0
+        ],
+        [
+          9.2,
+          "bo",
+          "say",
+          "Ủa? Bố có ăn ai đâu!",
+          "Huh? I'm not eating anyone!"
+        ],
+        [
+          11.6,
+          "me",
+          "laugh",
+          1.0
+        ],
+        [
+          12.0,
+          "me",
+          "say",
+          "Anh nói ăn con hồi sáng đó. Con tin thiệt luôn.",
+          "You said you'd eat her this morning. She believed it."
+        ],
+        [
+          15.6,
+          "mia",
+          "walk",
+          210,
+          0.8
+        ],
+        [
+          15.6,
+          "mia",
+          "set",
+          {
+            "mood": "sad",
+            "eyes": "open"
+          }
+        ],
+        [
+          16.6,
+          "mia",
+          "say",
+          "Bố hết đói chưa?",
+          "Daddy, are you still hungry?"
+        ],
+        [
+          18.8,
+          "me",
+          "face",
+          -1
+        ],
+        [
+          19.0,
+          "me",
+          "say",
+          "Bố nói ăn con là Bố thương con quá thôi. Người hông ăn người.",
+          "When Daddy says he'll eat you, he just loves you lots. People don't eat people."
+        ],
+        [
+          23.6,
+          "mia",
+          "set",
+          {
+            "pose": "hips",
+            "mood": "flat"
+          }
+        ],
+        [
+          23.6,
+          "mia",
+          "shake",
+          0.4
+        ],
+        [
+          23.8,
+          "mia",
+          "say",
+          "Mà Bố nói Bố đói mà!",
+          "But Daddy said he's hungry!"
+        ],
+        [
+          26.2,
+          "me",
+          "face",
+          1
+        ],
+        [
+          26.4,
+          "bo",
+          "laugh",
+          0.8
+        ],
+        [
+          26.6,
+          "me",
+          "say",
+          "Bố đói thì Bố ăn cơm. Coi nè, Mẹ múc cơm cho Bố.",
+          "When Daddy's hungry, he eats rice. Look, I'm giving him some."
+        ],
+        [
+          30.6,
+          "me",
+          "walk",
+          510,
+          0.8
+        ],
+        [
+          30.6,
+          "bo",
+          "walk",
+          740,
+          0.4
+        ],
+        [
+          31.6,
+          "bo",
+          "eat",
+          1.4
+        ],
+        [
+          31.8,
+          "sfx",
+          "pop"
+        ],
+        [
+          33.4,
+          "bo",
+          "set",
+          {
+            "mood": "smile",
+            "sweat": false
+          }
+        ],
+        [
+          33.6,
+          "bo",
+          "say",
+          "Bố giỡn làm con sợ. Bố hông ăn con đâu, Bố xin lỗi.",
+          "My joke scared you. I'd never eat you, I'm sorry."
+        ],
+        [
+          37.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          37.6,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          38.0,
+          "mia",
+          "say",
+          "Phù! Cơm ngon hơn Mía!",
+          "Phew! Rice tastes better than me!"
+        ],
+        [
+          2.4,
+          "me",
+          "face",
+          1
+        ],
+        [
+          4.6,
+          "me",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          6.0,
+          "me",
+          "set",
+          {
+            "eyes": "open"
+          }
+        ],
+        [
+          13.0,
+          "bo",
+          "shake",
+          0.4
+        ],
+        [
+          17.4,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          21.0,
+          "bo",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          22.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          25.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          28.6,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          30.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          40.4,
+          "me",
+          "laugh",
+          1.0
+        ],
+        [
+          40.4,
+          "bo",
+          "laugh",
+          1.0
+        ],
+        [
+          40.6,
+          "sfx",
+          "ting"
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 15,
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": 1
+        },
+        "noc": {
+          "x": 660,
+          "face": -1
+        },
+        "bo": {
+          "x": -250,
+          "face": 1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Hôm sau",
+          1.0
+        ],
+        [
+          0.2,
+          "mia",
+          "set",
+          {
+            "pose": "hug",
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          1.2,
+          "mia",
+          "say",
+          "Nóc dễ thương quá, Mía ăn luôn! Giỡn đó, Mía thương Nóc!",
+          "Nóc is so cute, I'll eat you! Just kidding, I love you!"
+        ],
+        [
+          5.4,
+          "noc",
+          "set",
+          {
+            "eyes": "happy"
+          }
+        ],
+        [
+          5.4,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          5.5,
+          "sfx",
+          "boing"
+        ],
+        [
+          5.6,
+          "fx",
+          "hearts",
+          "noc",
+          1.0
+        ],
+        [
+          6.6,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          6.8,
+          "bo",
+          "walk",
+          180,
+          1.0
+        ],
+        [
+          8.0,
+          "bo",
+          "say",
+          "Giỡn xong nói giỡn đó liền, giỏi hơn Bố rồi!",
+          "You said just kidding right away, better than me!"
+        ],
+        [
+          11.0,
+          "mia",
+          "laugh",
+          1.0
+        ],
+        [
+          11.0,
+          "bo",
+          "laugh",
+          1.0
+        ]
+      ]
+    }
+  ]
+}

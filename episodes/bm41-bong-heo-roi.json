@@ -1,0 +1,689 @@
+{
+  "id": "bm41-bong-heo-roi",
+  "series": "bo-hay-me",
+  "title": "Bông ngủ hay bông héo?",
+  "tags": [
+    "death",
+    "honesty",
+    "feelings"
+  ],
+  "story": {
+    "topic": "explaining-death-flower",
+    "shape": "two-ways",
+    "event": "Bông Mía trồng héo; Bố nói bông ngủ, mai dậy; tối Mía hông dám ngủ vì sợ hông dậy; Mẹ nói thật héo là hết sống, Bố nhận nói sai; hôm sau trồng bông mới, Mía hỏi Nóc có héo hông",
+    "event_scene": 1,
+    "event_who": [
+      "mia",
+      "bo"
+    ]
+  },
+  "research": [
+    "https://www.zerotothree.org/resource/discussing-death-with-young-children/",
+    "https://www.pbs.org/parents/thrive/talking-with-preschoolers-about-the-death-of-a-pet",
+    "https://www.canr.msu.edu/news/tender_topics_part_1_discussing_death_and_dying_with_preschoolers",
+    "https://together.stjude.org/en-us/medical-care/end-of-life-care/helping-your-preschool-child-cope-with-death.html"
+  ],
+  "method": {
+    "what": "Nói thật với con bằng từ đơn giản: héo, chết là hết sống, hông dậy lại; đừng nói 'ngủ' hay 'đi xa'",
+    "line": "Héo là bông hết sống, hông dậy lại nữa. Hông phải tại con.",
+    "why": "Trẻ ba tuổi hiểu theo nghĩa đen: nói 'ngủ' làm con chờ hoài và sợ đi ngủ; nói thật nhẹ nhàng giúp con buồn rồi qua",
+    "sources": [
+      "https://www.zerotothree.org/resource/discussing-death-with-young-children/",
+      "https://www.pbs.org/parents/thrive/talking-with-preschoolers-about-the-death-of-a-pet"
+    ]
+  },
+  "caption": "Bông Mía trồng héo rũ 🥀 Bố thương con nên nói \"Bông ngủ đó, mai dậy\": Mía vui liền… tới tối hông dám đi ngủ vì sợ hông dậy. Mẹ nói thật: héo là hết sống. Mía khóc, rồi trồng bông mới, rồi hỏi một câu làm Mẹ cứng họng 😅 Nhà bạn giải thích chuyện này với con sao? 👇\n#MiaVaNoc #BoHayMe #hoathinh #giadinh #daycon",
+  "question": "Nhà bạn giải thích chuyện này với con sao?",
+  "meaning": {
+    "worry": "Con hỏi về cái chết, người lớn hông biết nói sao cho con khỏi buồn",
+    "mia_does": "thấy bông héo, tin lời Bố bông ngủ, rồi sợ mình ngủ cũng hông dậy",
+    "why_line": "Héo là bông hết sống, hông dậy lại nữa. Hông phải tại con.",
+    "pushback_line": "Mà Bố nói bông ngủ mà!",
+    "answer_line": "Ngủ thì sáng mai dậy. Héo thì hông. Con ngủ là mai dậy liền.",
+    "adult_caused": true,
+    "adult_owns_line": "Bố nói sai rồi. Bố sợ con buồn nên nói bông ngủ.",
+    "mia_uses_line": "Mía trồng bông mới! Mía tưới mỗi ngày!",
+    "parent_takeaway": "Nói 'ngủ' cho con đỡ buồn hôm nay có thể làm con sợ ngủ; nói thật thì con khóc và hỏi nhiều câu khó"
+  },
+  "scenes": [
+    {
+      "set": "garden",
+      "night": false,
+      "length": 30,
+      "cast": {
+        "mia": {
+          "x": 420,
+          "face": 1,
+          "mood": "sad"
+        },
+        "bo": {
+          "x": -250,
+          "face": 1
+        },
+        "noc": {
+          "x": 860,
+          "face": -1,
+          "sit": true
+        }
+      },
+      "toys": [
+        {
+          "item": "flower",
+          "x": 580,
+          "tilt": 75
+        }
+      ],
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.5,
+          1.4
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Bông của Mía cúi đầu hết rồi…",
+          "My flower's head is hanging down…"
+        ],
+        [
+          1.8,
+          "mia",
+          "point",
+          0.8
+        ],
+        [
+          2.6,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          2.6,
+          "sfx",
+          "sad"
+        ],
+        [
+          2.8,
+          "bo",
+          "walk",
+          190,
+          1.0
+        ],
+        [
+          3.8,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          3.8,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.6
+        ],
+        [
+          4.2,
+          "bo",
+          "say",
+          "À… bông ngủ đó con! Mai bông dậy.",
+          "Oh… the flower's sleeping! It'll wake up tomorrow."
+        ],
+        [
+          7.2,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          7.2,
+          "mia",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          7.2,
+          "sfx",
+          "ting"
+        ],
+        [
+          7.4,
+          "mia",
+          "say",
+          "Bông ngủ hả? Bông ngủ ngon nha!",
+          "It's sleeping? Sleep well, flower!"
+        ],
+        [
+          10.0,
+          "bo",
+          "set",
+          {
+            "sweat": false,
+            "mood": "smile"
+          }
+        ],
+        [
+          10.0,
+          "bo",
+          "laugh",
+          0.6
+        ],
+        [
+          10.4,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          10.4,
+          "noc",
+          "jump",
+          0.3
+        ],
+        [
+          10.6,
+          "noc",
+          "say",
+          "Gâu!",
+          "Woof!"
+        ],
+        [
+          12.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          12.0,
+          "mia",
+          "jump",
+          0.3
+        ],
+        [
+          12.4,
+          "mia",
+          "say",
+          "Nóc nói nhỏ thôi, bông đang ngủ!",
+          "Shh Nóc, the flower is sleeping!"
+        ],
+        [
+          15.0,
+          "bo",
+          "shake",
+          0.4
+        ]
+      ]
+    },
+    {
+      "set": "bedroom",
+      "night": true,
+      "length": 50,
+      "cast": {
+        "me": {
+          "x": 300,
+          "face": 1
+        },
+        "mia": {
+          "x": 540,
+          "face": -1,
+          "mood": "sad"
+        },
+        "bo": {
+          "x": 780,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "me",
+          "say",
+          "Mía lên giường ngủ nè con.",
+          "Time to get in bed, Mía."
+        ],
+        [
+          2.4,
+          "mia",
+          "shake",
+          0.5
+        ],
+        [
+          2.4,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          2.5,
+          "sfx",
+          "sad"
+        ],
+        [
+          2.8,
+          "mia",
+          "say",
+          "Hông! Mía ngủ rồi hông dậy như bông thì sao?",
+          "No! What if I sleep and don't wake up, like the flower?"
+        ],
+        [
+          6.4,
+          "me",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          6.4,
+          "me",
+          "face",
+          1
+        ],
+        [
+          6.6,
+          "bo",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          6.6,
+          "fx",
+          "mark",
+          "bo",
+          "!",
+          0.6
+        ],
+        [
+          7.6,
+          "me",
+          "set",
+          {
+            "eyes": "open",
+            "mood": "smile"
+          }
+        ],
+        [
+          7.8,
+          "me",
+          "say",
+          "Bông hông ngủ đâu con. Bông héo rồi.",
+          "The flower isn't sleeping. It wilted."
+        ],
+        [
+          10.6,
+          "me",
+          "say",
+          "Héo là bông hết sống, hông dậy lại nữa. Hông phải tại con.",
+          "Wilted means it stopped living and won't wake up. It's not your fault."
+        ],
+        [
+          15.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          15.0,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          15.2,
+          "mia",
+          "say",
+          "Mà Bố nói bông ngủ mà!",
+          "But Daddy said it's sleeping!"
+        ],
+        [
+          17.6,
+          "bo",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          17.6,
+          "bo",
+          "shake",
+          0.4
+        ],
+        [
+          17.8,
+          "bo",
+          "say",
+          "Bố nói sai rồi. Bố sợ con buồn nên nói bông ngủ.",
+          "I said it wrong. I didn't want you sad, so I said sleeping."
+        ],
+        [
+          21.8,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          21.8,
+          "mia",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          22.0,
+          "me",
+          "say",
+          "Ngủ thì sáng mai dậy. Héo thì hông. Con ngủ là mai dậy liền.",
+          "Sleeping means waking up in the morning. Wilting doesn't. You'll wake up tomorrow."
+        ],
+        [
+          26.4,
+          "mia",
+          "set",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          26.4,
+          "sfx",
+          "sad"
+        ],
+        [
+          26.6,
+          "mia",
+          "say",
+          "Mía buồn bông quá…",
+          "I'm so sad about my flower…"
+        ],
+        [
+          28.8,
+          "me",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          28.8,
+          "mia",
+          "set",
+          {
+            "pose": "hug"
+          }
+        ],
+        [
+          29.0,
+          "fx",
+          "hearts",
+          "me",
+          1.0
+        ],
+        [
+          29.4,
+          "me",
+          "say",
+          "Buồn thì mình buồn. Mai mình trồng bông mới nha.",
+          "It's okay to be sad. Tomorrow we'll plant a new one."
+        ],
+        [
+          33.0,
+          "bo",
+          "laugh",
+          0.6
+        ],
+        [
+          33.4,
+          "bo",
+          "say",
+          "Nói thật thì con khóc quá trời… Bố nói ngủ, con cười liền.",
+          "The truth made her cry so much… my way made her smile."
+        ],
+        [
+          5.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          9.6,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          12.0,
+          "mia",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          20.0,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          24.0,
+          "bo",
+          "shake",
+          0.3
+        ],
+        [
+          27.0,
+          "bo",
+          "set",
+          {
+            "mood": "smile",
+            "sweat": false
+          }
+        ],
+        [
+          37.2,
+          "me",
+          "set",
+          {
+            "pose": "stand"
+          }
+        ],
+        [
+          37.2,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "sad"
+          }
+        ],
+        [
+          37.4,
+          "me",
+          "shake",
+          0.4
+        ]
+      ]
+    },
+    {
+      "set": "garden",
+      "night": false,
+      "length": 30,
+      "cast": {
+        "me": {
+          "x": 200,
+          "face": 1
+        },
+        "mia": {
+          "x": 440,
+          "face": 1,
+          "hold": "flower",
+          "pose": "hold",
+          "mood": "grin",
+          "eyes": "happy"
+        },
+        "noc": {
+          "x": 680,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "fx",
+          "title",
+          "Hôm sau",
+          1.0
+        ],
+        [
+          1.2,
+          "mia",
+          "say",
+          "Mía trồng bông mới! Mía tưới mỗi ngày!",
+          "I planted a new flower! I'll water it every day!"
+        ],
+        [
+          4.2,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          4.3,
+          "sfx",
+          "boing"
+        ],
+        [
+          4.6,
+          "noc",
+          "say",
+          "Gâu gâu!",
+          "Woof woof!"
+        ],
+        [
+          6.0,
+          "me",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          6.0,
+          "me",
+          "laugh",
+          0.8
+        ],
+        [
+          6.4,
+          "mia",
+          "set",
+          {
+            "mood": "flat",
+            "eyes": "open"
+          }
+        ],
+        [
+          6.4,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          1.0
+        ],
+        [
+          6.8,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          7.0,
+          "mia",
+          "say",
+          "Mẹ ơi… Nóc có héo hông? Mẹ có héo hông?",
+          "Mom… will Nóc wilt? Will you wilt?"
+        ],
+        [
+          10.6,
+          "me",
+          "set",
+          {
+            "eyes": "shock",
+            "sweat": true
+          }
+        ],
+        [
+          10.6,
+          "fx",
+          "mark",
+          "me",
+          "!",
+          0.8
+        ],
+        [
+          10.7,
+          "sfx",
+          "drum"
+        ],
+        [
+          11.0,
+          "me",
+          "say",
+          "Ờ… lâu… lâu lắm lắm… Mình tưới bông trước nha!",
+          "Um… a long, long, long time… Let's water the flower first!"
+        ],
+        [
+          15.0,
+          "mia",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          15.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          15.2,
+          "noc",
+          "jump",
+          0.4
+        ],
+        [
+          15.6,
+          "me",
+          "shake",
+          0.4
+        ]
+      ]
+    }
+  ]
+}

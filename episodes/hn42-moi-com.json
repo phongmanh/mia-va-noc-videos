@@ -1,0 +1,550 @@
+{
+  "id": "hn42-moi-com",
+  "series": "hoc-ngoan",
+  "title": "Mời cơm rồi mới ăn",
+  "tags": [
+    "manners",
+    "family-meal",
+    "grandparents"
+  ],
+  "story": {
+    "topic": "inviting-elders-before-eating",
+    "shape": "habit-lesson",
+    "event": "Ông Ngoại tới ăn cơm, Mía vừa ngồi là múc ăn liền, cả nhà còn chưa ai cầm đũa; Mẹ dạy mời cơm; Mía mời Ông, Bố, Mẹ, rồi mời luôn Nóc",
+    "event_scene": 1,
+    "event_who": [
+      "mia",
+      "ong",
+      "me",
+      "bo"
+    ]
+  },
+  "research": [
+    "https://vnexpress.net/van-hoa-moi-com-dang-bien-mat-4920376.html",
+    "https://baovanhoa.vn/gia-dinh/can-day-con-cach-an-trong-noi-ngoi-trong-huong-77358.html",
+    "https://www.maricopa.gov/7485/Nuoi-Day-Tre-An-Uong-Vui-Ve"
+  ],
+  "method": {
+    "what": "Trước bữa ăn, con mời người lớn tuổi nhất trước rồi tới từng người, xong cả nhà cùng ăn",
+    "line": "Con nói: Con mời Ông ăn cơm. Mời xong ăn liền, nhanh lắm.",
+    "why": "Mời cơm là cách nói thương và cảm ơn người lớn, người nấu; cả nhà cùng bắt đầu ăn nên bữa cơm vui, hông ai bị bỏ lại",
+    "sources": [
+      "https://vnexpress.net/van-hoa-moi-com-dang-bien-mat-4920376.html",
+      "https://baovanhoa.vn/gia-dinh/can-day-con-cach-an-trong-noi-ngoi-trong-huong-77358.html"
+    ]
+  },
+  "lesson": "Before eating, invite the family: \"Con mời Ông ăn cơm, mời Bố Mẹ ăn cơm\". Then everyone starts together.",
+  "caption": "Ông Ngoại tới chơi, Mía vừa ngồi vô bàn là múc ăn liền 😅 Mẹ dạy mời cơm: \"Con mời Ông ăn cơm!\" Ông nghe cháu mời mà cười tít mắt, Mía còn mời luôn cả Nóc 🐶 Nhà bạn còn giữ thói quen mời cơm hông? 👇\n#MiaVaNoc #MiaHocNgoan #hoathinh #giadinh #kynangsong",
+  "question": "Nhà bạn còn giữ thói quen mời cơm hông?",
+  "meaning": {
+    "worry": "Con ngồi vô bàn là ăn trước, hông mời ai",
+    "mia_does": "vừa ngồi xuống là múc ăn liền trong khi Ông và cả nhà chưa ăn",
+    "why_line": "Mình mời Ông trước là nói thương Ông. Mẹ nấu cả buổi, nghe con mời là Mẹ vui.",
+    "pushback_line": "Mà Mía đói bụng lắm!",
+    "answer_line": "Con nói: Con mời Ông ăn cơm. Mời xong ăn liền, nhanh lắm.",
+    "adult_caused": false,
+    "mia_uses_line": "Con mời Ông ăn cơm! Mời Bố, mời Mẹ ăn cơm!",
+    "parent_takeaway": "Mời cơm là câu ngắn con ba tuổi nói được; người lớn làm mẫu và vui ra mặt khi con mời là con nhớ"
+  },
+  "scenes": [
+    {
+      "set": "dining",
+      "night": true,
+      "length": 45,
+      "cast": {
+        "ong": {
+          "x": 190,
+          "face": 1
+        },
+        "bo": {
+          "x": 410,
+          "face": 1
+        },
+        "mia": {
+          "x": 630,
+          "face": -1,
+          "hold": "spoon",
+          "eyes": "happy",
+          "mood": "grin"
+        },
+        "me": {
+          "x": 850,
+          "face": -1
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "camera",
+          "zoom",
+          "mia",
+          1.5,
+          1.4
+        ],
+        [
+          0.1,
+          "mia",
+          "say",
+          "Cơm thơm quá! Mía ăn nè!",
+          "The rice smells so good! Eating!"
+        ],
+        [
+          2.0,
+          "mia",
+          "eat",
+          1.4
+        ],
+        [
+          2.2,
+          "sfx",
+          "pop"
+        ],
+        [
+          3.8,
+          "ong",
+          "set",
+          {
+            "eyes": "open"
+          }
+        ],
+        [
+          3.8,
+          "ong",
+          "laugh",
+          0.6
+        ],
+        [
+          4.0,
+          "me",
+          "set",
+          {
+            "eyes": "shock"
+          }
+        ],
+        [
+          4.0,
+          "fx",
+          "mark",
+          "me",
+          "!",
+          0.6
+        ],
+        [
+          4.4,
+          "me",
+          "say",
+          "Ủa Mía, con mời Ông chưa?",
+          "Mía, did you invite Grandpa yet?"
+        ],
+        [
+          6.8,
+          "mia",
+          "set",
+          {
+            "mood": "flat",
+            "eyes": "open"
+          }
+        ],
+        [
+          6.8,
+          "fx",
+          "mark",
+          "mia",
+          "?",
+          1.0
+        ],
+        [
+          7.2,
+          "mia",
+          "say",
+          "Mời là sao Mẹ?",
+          "What's inviting?"
+        ],
+        [
+          9.4,
+          "bo",
+          "face",
+          -1
+        ],
+        [
+          9.4,
+          "bo",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          9.6,
+          "bo",
+          "say",
+          "Bố làm mẫu nè: Con mời Ba ăn cơm!",
+          "I'll show you: Dad, please eat!"
+        ],
+        [
+          12.6,
+          "ong",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          12.6,
+          "ong",
+          "shake",
+          0.4
+        ],
+        [
+          12.8,
+          "ong",
+          "say",
+          "Ừ, mời cả nhà ăn cơm!",
+          "Yes, let's all eat!"
+        ],
+        [
+          15.0,
+          "mia",
+          "set",
+          {
+            "pose": "hips"
+          }
+        ],
+        [
+          15.0,
+          "mia",
+          "shake",
+          0.4
+        ],
+        [
+          15.2,
+          "mia",
+          "say",
+          "Mà Mía đói bụng lắm!",
+          "But I'm so hungry!"
+        ],
+        [
+          17.6,
+          "me",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          17.8,
+          "me",
+          "say",
+          "Mình mời Ông trước là nói thương Ông. Mẹ nấu cả buổi, nghe con mời là Mẹ vui.",
+          "Inviting Grandpa first shows you love him. I cooked all afternoon; hearing you invite makes me happy."
+        ],
+        [
+          23.4,
+          "bo",
+          "laugh",
+          0.6
+        ],
+        [
+          23.8,
+          "me",
+          "say",
+          "Con nói: Con mời Ông ăn cơm. Mời xong ăn liền, nhanh lắm.",
+          "Say: Grandpa, please eat. Then you eat right away, it's quick."
+        ],
+        [
+          28.2,
+          "mia",
+          "set",
+          {
+            "pose": "stand",
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          28.4,
+          "mia",
+          "say",
+          "Con mời Ông ăn cơm! Mời Bố, mời Mẹ ăn cơm!",
+          "Grandpa, please eat! Daddy, Mommy, please eat!"
+        ],
+        [
+          32.2,
+          "ong",
+          "set",
+          {
+            "mood": "grin",
+            "eyes": "happy"
+          }
+        ],
+        [
+          32.2,
+          "fx",
+          "hearts",
+          "ong",
+          1.2
+        ],
+        [
+          32.3,
+          "sfx",
+          "ting"
+        ],
+        [
+          32.6,
+          "ong",
+          "say",
+          "Cháu mời, Ông ăn ngon gấp đôi!",
+          "When you invite me, it tastes twice as good!"
+        ],
+        [
+          35.4,
+          "ong",
+          "eat",
+          1.2
+        ],
+        [
+          35.6,
+          "mia",
+          "eat",
+          1.2
+        ],
+        [
+          35.8,
+          "bo",
+          "eat",
+          1.2
+        ],
+        [
+          11.0,
+          "me",
+          "laugh",
+          0.6
+        ],
+        [
+          14.0,
+          "me",
+          "shake",
+          0.3
+        ],
+        [
+          16.4,
+          "bo",
+          "shake",
+          0.3
+        ],
+        [
+          19.0,
+          "ong",
+          "laugh",
+          0.6
+        ],
+        [
+          20.4,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          22.0,
+          "mia",
+          "set",
+          {
+            "mood": "smile"
+          }
+        ],
+        [
+          24.6,
+          "ong",
+          "shake",
+          0.3
+        ],
+        [
+          26.4,
+          "bo",
+          "face",
+          1
+        ],
+        [
+          27.0,
+          "mia",
+          "face",
+          1
+        ],
+        [
+          30.6,
+          "me",
+          "laugh",
+          0.8
+        ],
+        [
+          31.0,
+          "bo",
+          "laugh",
+          0.8
+        ],
+        [
+          33.6,
+          "me",
+          "eat",
+          1.0
+        ],
+        [
+          37.4,
+          "fx",
+          "tip",
+          "Trước khi ăn: mời Ông Bà,",
+          "mời Bố Mẹ ăn cơm",
+          4.5
+        ]
+      ]
+    },
+    {
+      "set": "dining",
+      "night": true,
+      "length": 20,
+      "cast": {
+        "bo": {
+          "x": 410,
+          "face": 1
+        },
+        "mia": {
+          "x": 630,
+          "face": -1,
+          "hold": "spoon"
+        },
+        "me": {
+          "x": 850,
+          "face": -1
+        },
+        "noc": {
+          "x": 1300,
+          "face": -1
+        }
+      },
+      "events": [
+        [
+          0.0,
+          "noc",
+          "walk",
+          200,
+          1.2
+        ],
+        [
+          0.2,
+          "noc",
+          "say",
+          "Gâu gâu!",
+          "Woof woof!"
+        ],
+        [
+          1.6,
+          "noc",
+          "set",
+          {
+            "sit": true,
+            "eyes": "happy"
+          }
+        ],
+        [
+          2.0,
+          "mia",
+          "face",
+          -1
+        ],
+        [
+          2.0,
+          "mia",
+          "set",
+          {
+            "eyes": "happy",
+            "mood": "grin"
+          }
+        ],
+        [
+          2.2,
+          "mia",
+          "say",
+          "Mía mời Nóc ăn cơm luôn!",
+          "I invite Nóc to eat too!"
+        ],
+        [
+          4.8,
+          "noc",
+          "set",
+          {
+            "sit": false
+          }
+        ],
+        [
+          4.8,
+          "noc",
+          "jump",
+          0.5
+        ],
+        [
+          4.9,
+          "sfx",
+          "boing"
+        ],
+        [
+          5.6,
+          "bo",
+          "laugh",
+          1.0
+        ],
+        [
+          5.6,
+          "me",
+          "laugh",
+          1.0
+        ],
+        [
+          6.2,
+          "me",
+          "say",
+          "Mía mời thôi nha, cơm người mặn, Nóc hông ăn được!",
+          "Just invite him. Our food is salty, Nóc can't eat it!"
+        ],
+        [
+          9.0,
+          "noc",
+          "set",
+          {
+            "mood": "sad"
+          }
+        ],
+        [
+          9.0,
+          "fx",
+          "mark",
+          "noc",
+          "?",
+          1.0
+        ],
+        [
+          9.6,
+          "mia",
+          "eat",
+          1.2
+        ],
+        [
+          10.0,
+          "bo",
+          "eat",
+          1.2
+        ],
+        [
+          11.0,
+          "mia",
+          "laugh",
+          0.8
+        ]
+      ]
+    }
+  ]
+}
