@@ -686,5 +686,19 @@
     "cover": true,
     "rules": "2026-12-30",
     "youtube_id": "4OaF2dS47lo"
+  },
+  "fn40-ban-bong-vo-hinh": {
+    "slot": "2027-01-05T12:00:00+07:00",
+    "video_id": "1022928313825964",
+    "cover": true,
+    "rules": "2026-12-30",
+    "youtube_id": "2MB4frKFXxI"
+  },
+  "bm38-qua-tang-ban": {
+    "slot": "2027-01-05T18:00:00+07:00",
+    "video_id": "1758489512311419",
+    "cover": true,
+    "rules": "2026-12-30",
+    "youtube_id": "PlXJPHm13n8"
   }
 }

@@ -569,6 +569,16 @@
       "slot": "2027-01-05T07:00:00+07:00",
       "file": "hn38-chu-giao-hang-quen-ma.json",
       "video_id": "1028721843646486"
+    },
+    {
+      "slot": "2027-01-05T12:00:00+07:00",
+      "file": "fn40-ban-bong-vo-hinh.json",
+      "video_id": "1022928313825964"
+    },
+    {
+      "slot": "2027-01-05T18:00:00+07:00",
+      "file": "bm38-qua-tang-ban.json",
+      "video_id": "1758489512311419"
     }
   ]
 }
