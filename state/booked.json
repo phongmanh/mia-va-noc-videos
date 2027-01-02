@@ -564,6 +564,11 @@
       "slot": "2027-01-04T18:00:00+07:00",
       "file": "bm37-bi-ban-choc.json",
       "video_id": "1573360591561106"
+    },
+    {
+      "slot": "2027-01-05T07:00:00+07:00",
+      "file": "hn38-chu-giao-hang-quen-ma.json",
+      "video_id": "1028721843646486"
     }
   ]
 }
